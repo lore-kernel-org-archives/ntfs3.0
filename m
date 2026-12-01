@@ -1,170 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=89.108.82.222
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796132161;
-	b=uDMG8BQc5SJplfUA+zzWd9HrWMxjG2pL8YuA6zhqMR5wBa1/57XusBbS0y7B1bzj8T8B
-	 Z5eDaalMLtZ9Gdq7FzcIRIfwi2YR+eqvBBS+XgTrrmkpd+KYDpO2xerMDYA+y0eVKuTi8
-	 YWqAbTrxAzD1UcxN48M1GoMYyIRQ564tOmJz6s/O7IwAsU4Bq4TB1ZNsFzqyNWZpHjSyl
-	 zooTMzZMvKYyB59W2Nw0AHuycezQMC8iTyWSoqDd/7ot8Lj1DNTku1Bpa/6AQIe2X3yaO
-	 WUa7aaP57ti6cozg2G8i3aZ71zuHpvrOtAUDKQyGDfPkFSW1UTO+FKD0GjkergUK9Ww==
+	t=1796134704;
+	b=sCaiHstG00wBlU/k8JFYte2BJylN5wZgeMxmBNhh02O4P9weKxRNB/pGSu1wThETItjb
+	 u+SpcetLoJ5iLDdRD+C+MM2WAHfvHyDFPiqhyj8KJcJtcsn6938h7avHv28Z38GwfrduX
+	 JwsG/P4yvCbPFIaTpw64COiYjOA5/hmHtFjoC8dAuPjd5jVgn+huc1oe8X52ncTQT5fWE
+	 e/XSpdiqnK6LesiFHxSb0ic2lNb3Ws7AGKfs5+ki91bLq09CK7ZZKJ2+otcmsX31WAQSe
+	 tSOAHaHW3iKIzjcLl9eRNSOxgRYqQHxQ9xhtSL4rrFrstiRrfjmawAnWCrGHDvAZIsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796132161;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:In-Reply-To:
-	 References:From:Date:Subject:To:Cc;
-	bh=Upe/6pc9vtWlRDSLy+85XX1qHQS7hFnGGqSsX+HLUYw=;
-	b=b5mD0D1NC7SZni4cuqTwkCllwNf5yJPHdN93vcQJ02H0joVqGVh9im83MvDRcGwe8oQA
-	 URNUVDTL0T0jlLmOAlO7H+fK++Q+Wud8MyZ5JFucG5gk0WTA5iP30pNXgb/NuIeBbUuGz
-	 OfHsqAGuRUgZmic2UBEYNJrp8zDou/ltRq6UKFty6g5awv2FyEw3mTBNLjfkHri6gh0dy
-	 5jdy4pvE44RNRwCnLMclPDlxg3THM41m6lx2JUJyGUocHEbT0A2cs5s7TrkMSyW/35Dus
-	 7btliHng4GX8P7p39OHE22IuDwV0oYokCjDtA4RGacOV3Smo5g/z5RDz8qJWmf1RP9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796134704;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=llMg/XER0gN/NaXgMqHd8erxvHiN3hKlRlaxiaEzx0M=;
+	b=0OQMWV/R0J1eOOVSMWCovWwbETMWhAVZb5MVGjjHlumX/8jEGWXYHfrWDSgJvtp3ic8j
+	 74J4gASotBOgTDgAPZL916oZiTyR1RBWbHcWs6iqpvoXacX3fneJO36kEZpioVnjk0+oV
+	 2cWekqiQgX+DbET1OMhFRXfazEUwsCfEcgjXDkyS4lzlfIjBa/MM3Uxp70Xow8PvWskPI
+	 /bZgBXtKBDfRtMadsXUxCQ3LjN7jsGZo4ev1EEgbuNFgdAu6XHNT/+64gfS5K7i/it2K3
+	 HPE2YfemRB0WTl3Eak3XMr5/22qjWCMLIt+WDpSYYvQTnuutcr8TChOB9QX/nnN2Hpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=massivetech.ru;
-	spf=pass smtp.mailfrom=massivetech.ru;
-	dkim=pass header.d=massivetech.ru header.i=@massivetech.ru header.a=rsa-sha256 header.s=dkim header.b=BQNPf6MI;
-	arc=none smtp.remote-ip=89.108.82.222
-Received: from mail.shopvds.ru (mail.shopvds.ru [89.108.82.222])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eVHWJzs+;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7888606A33B;
-	Tue,  1 Dec 2026 13:35:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7888606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=massivetech.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=massivetech.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73109606A320
+	for <ntfs3@lists.linux.dev>; Tue,  1 Dec 2026 14:18:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73109606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=massivetech.ru header.i=@massivetech.ru header.a=rsa-sha256 header.s=dkim header.b=BQNPf6MI
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=massivetech.ru; s=dkim; h=Cc:To:Subject:Date:From:References:In-Reply-To:
-	Message-ID:Sender:Reply-To:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
-	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=Upe/6pc9vtWlRDSLy+85XX1qHQS7hFnGGqSsX+HLUYw=; b=BQNPf6MIU0HmF++yhrWsV5Gsuf
-	Cda7rxbThtw2xK3W/60w2P4/N0jXfky8p6BB2wwVc+gJSHxb2uTwto95fC4759KyWQceOTBiMVadh
-	aOF/NvWc8Ms0PrNEpTu1nThtA6EoR7TgL5vUnK7IgEiTXmRTDDUOv3RfNHKgIKoXJdn1SCDDn2EPM
-	SiL0mhAh3n3r8lknt6/CI6KlPM/LDifZSxeAv0ztLAZxTplkgmFiRjJNnf1neAk8M5UrfWLQvucf8
-	aG8RnwyBG+5pNUNC1Ros7Bw+kXtyTEFo+vmVZjvXK3ReqYDtvoBebZin+CdzweTr3cCHKln+PWdMu
-	FPUs0tFg==;
-Received: from root by panel.shopvds.ru with local (Exim 4.97)
-	(envelope-from <info@massivetech.ru>)
-	id 1xYO0Q-0000000FxHn-1JYi;
-	Tue, 01 Dec 2026 16:34:50 +0300
-Message-ID: <66c696d294765fa5692ba07a5dcc4e7a2b41887f.1796132090.git.info@massivetech.ru>
-In-Reply-To: <cover.1796132090.git.info@massivetech.ru>
-References: <cover.1796132090.git.info@massivetech.ru>
-From: Konstantin Adzer <info@massivetech.ru>
-Date: Tue, 1 Dec 2026 16:06:10 +0300
-Subject: [PATCH 2/3] hfs: return ERR_PTR() from hfs_iget()
-To: Alexander Viro <viro@zeniv.linux.org.uk>,
-    Christian Brauner <brauner@kernel.org>
-Cc: Jonathan Corbet <corbet@lwn.net>,
-    Shuah Khan <skhan@linuxfoundation.org>,
-    Randy Dunlap <rdunlap@infradead.org>,
-    Dan Williams <djbw@kernel.org>,
-    Vishal Verma <vishal.l.verma@intel.com>,
-    Dave Jiang <dave.jiang@intel.com>,
-    Alison Schofield <alison.schofield@intel.com>,
-    Eric Van Hensbergen <ericvh@kernel.org>,
-    Latchesar Ionkov <lucho@ionkov.net>,
-    Dominique Martinet <asmadeus@codewreck.org>,
-    Christian Schoenebeck <linux_oss@crudebyte.com>,
-    David Sterba <dsterba@suse.com>,
-    David Howells <dhowells@redhat.com>,
-    Marc Dionne <marc.dionne@auristor.com>,
-    Luis de Bethencourt <luisbg@kernel.org>,
-    Salah Triki <salah.triki@gmail.com>,
-    Chris Mason <mason@kernel.org>,
-    Ilya Dryomov <idryomov@gmail.com>,
-    Alex Markuze <amarkuze@redhat.com>,
-    Xiubo Li <xiubo.li@clyso.com>,
-    Viacheslav Dubeyko <slava@dubeyko.com>,
-    Jan Harkes <jaharkes@cs.cmu.edu>,
-    coda@cs.cmu.edu,
-    Nicolas Pitre <nico@fluxnic.net>,
-    Tyler Hicks <code@tyhicks.com>,
-    Gao Xiang <xiang@kernel.org>,
-    Chao Yu <chao@kernel.org>,
-    Yue Hu <zbestahu@gmail.com>,
-    Jingbo Xu <jefflexu@163.com>,
-    Sandeep Dhavale <dhavale@google.com>,
-    Hongbo Li <hongbohbli@tencent.com>,
-    Chunhai Guo <guochunhai@vivo.com>,
-    Jan Kara <jack@suse.cz>,
-    "Theodore Ts'o" <tytso@mit.edu>,
-    Andreas Dilger <adilger.kernel@dilger.ca>,
-    Baokun Li <libaokun@linux.alibaba.com>,
-    Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-    "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-    Zhang Yi <yi.zhang@huawei.com>,
-    Jaegeuk Kim <jaegeuk@kernel.org>,
-    Miklos Szeredi <miklos@szeredi.hu>,
-    Andreas Gruenbacher <agruenba@redhat.com>,
-    John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-    Yangtao Li <frank.li@vivo.com>,
-    Richard Weinberger <richard@nod.at>,
-    Anton Ivanov <anton.ivanov@cambridgegreys.com>,
-    Johannes Berg <johannes@sipsolutions.net>,
-    Mikulas Patocka <mikulas@artax.karlin.mff.cuni.cz>,
-    David Woodhouse <dwmw2@infradead.org>,
-    Dave Kleikamp <shaggy@kernel.org>,
-    Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-    Tejun Heo <tj@kernel.org>,
-    Trond Myklebust <trondmy@kernel.org>,
-    Anna Schumaker <anna@kernel.org>,
-    Ryusuke Konishi <konishi.ryusuke@gmail.com>,
-    Namjae Jeon <linkinjeon@kernel.org>,
-    Hyunchul Lee <hyc.lee@gmail.com>,
-    Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
-    Mark Fasheh <mark@fasheh.com>,
-    Joel Becker <jlbec@evilplan.org>,
-    Joseph Qi <joseph.qi@linux.alibaba.com>,
-    Heming Zhao <heming.zhao@suse.com>,
-    Mike Marshall <hubcap@omnibond.com>,
-    Martin Brandenburg <martin@omnibond.com>,
-    Amir Goldstein <amir73il@gmail.com>,
-    Anders Larsen <al@alarsen.net>,
-    Paulo Alcantara <pc@manguebit.org>,
-    Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-    Shyam Prasad N <sprasad@microsoft.com>,
-    Tom Talpey <tom@talpey.com>,
-    Bharath SM <bharathsm@microsoft.com>,
-    Phillip Lougher <phillip@squashfs.org.uk>,
-    Zhihao Cheng <chengzhihao1@huawei.com>,
-    Jori Koolstra <jkoolstra@xs4all.nl>,
-    Damien Le Moal <dlemoal@kernel.org>,
-    Naohiro Aota <naohiro.aota@wdc.com>,
-    Johannes Thumshirn <jth@kernel.org>,
-    Johannes Weiner <hannes@cmpxchg.org>,
-    "Michal Koutný" <mkoutny@suse.com>,
-    linux-doc@vger.kernel.org,
-    nvdimm@lists.linux.dev,
-    linux-cxl@vger.kernel.org,
-    v9fs@lists.linux.dev,
-    linux-fsdevel@vger.kernel.org,
-    linux-afs@lists.infradead.org,
-    linux-kernel@vger.kernel.org,
-    linux-btrfs@vger.kernel.org,
-    ceph-devel@vger.kernel.org,
-    codalist@coda.cs.cmu.edu,
-    ecryptfs@vger.kernel.org,
-    linux-erofs@lists.ozlabs.org,
-    linux-ext4@vger.kernel.org,
-    linux-f2fs-devel@lists.sourceforge.net,
-    fuse-devel@lists.linux.dev,
-    gfs2@lists.linux.dev,
-    linux-um@lists.infradead.org,
-    linux-mtd@lists.infradead.org,
-    jfs-discussion@lists.sourceforge.net,
-    driver-core@lists.linux.dev,
-    linux-nfs@vger.kernel.org,
-    linux-nilfs@vger.kernel.org,
-    ntfs@lists.linux.dev,
-    ntfs3@lists.linux.dev,
-    ocfs2-devel@lists.linux.dev,
-    devel@lists.orangefs.org,
-    linux-unionfs@vger.kernel.org,
-    linux-cifs@vger.kernel.org,
-    samba-technical@lists.samba.org,
-    cgroups@vger.kernel.org
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eVHWJzs+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID; bh=llMg/XER0gN/NaX
+	gMqHd8erxvHiN3hKlRlaxiaEzx0M=; b=eVHWJzs+AZWQp2cLDXghIWCqwUztrLb
+	gsFzs7ALPD5yDgr8z1aRTAyblsR6zF4tYwHc3lcH0H7O7Z9WuhIvhYl09ZtbzC82
+	RL1o4KEKqtYH6i4QAdH/6TErYSmXxUkOs77igRo49odspiFZS8OkTJlZ5yZRJEwt
+	sOeqN99D4JxI=
+From: Shawn Shao <shawnq1@163.com>
+To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Cc: ntfs3@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: [PATCH] fs/ntfs3: reject undersized log replay buffers
+Date: Tue, 01 Dec 2026 14:18:15 -0000
+Message-ID:
+ <179613469562.187341.13042886466841481819.1796134695.2-1-shawnq1@163.com>
+X-CM-TRANSID:PigvCgB3nS4n1w5rXnmRJQ--.9687S3
+X-Coremail-Antispam: 1Uf129KBjvJXoWxCw4fuFykCr1ruF1DJr18Xwb_yoWrWryUp3
+	yvyF45tFWYkw13J393ta1Yg3ySg397Ar15KF18Jw1Iva15twn7Aa4Ik3s0v3WrXrs5WayY
+	qrWYy3W7Xws0vaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jU73gUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8glebGsO1ymIZQAA3-
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -174,80 +60,91 @@ List-Unsubscribe: <mailto:ntfs3+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
 
-hfs_iget() returns NULL both for a catalog record that is neither a
-file nor a directory and for a failed iget5_locked(). hfs_lookup() turns
-that into -EACCES and hfs_fill_super() into -EINVAL.
+Hello,
 
-Return ERR_PTR(-EIO) for the unexpected record type, the error
-hfs_read_inode() returns for a bad record, and ERR_PTR(-ENOMEM) for a
-failed iget5_locked(), and pass the error on in both callers, so that
-hfs_iget() can forward the error of iget5_locked() once that returns
-ERR_PTR().
+During $LogFile replay, do_action() derives the read buffer length for an
+ATTR_ALLOC operation from the redo payload or the logged cluster range.  A
+crafted UpdateNonresidentValue record can make both the redo length and
+bytes_per_index zero while the cluster range equals the cluster offset.  The
+computed length is then zero; kmalloc(0) returns ZERO_SIZE_PTR, which passes
+the NULL check, and the following four-byte probe of buffer_le faults at
+address 0x10 during a read-write mount.
 
-Signed-off-by: Konstantin Adzer <info@massivetech.ru>
+The patch rejects underflowing or unrepresentable fallback lengths and
+addition/alignment overflow.  It also rejects an ATTR_ALLOC buffer smaller
+than the four-byte value read by the existing probe, marking the volume
+dirty and skipping that replay action through the existing dirty_vol path.
+
+The reproducer uses a crafted NTFS image and mounts it with the in-tree
+ntfs3 driver.  Two independent non-KASAN baseline runs fault at the
+ZERO_SIZE_PTR load.  A redo_len=8 control and an unmodified image
+mount without fault.  The fixed-kernel positive image is also included in
+the verification; the malformed action is rejected and the kernel does not
+fault.
+
+The issue requires a crafted filesystem image and a read-write mount.  The
+mount operation requires CAP_SYS_ADMIN; I do not claim an unprivileged
+user-namespace trigger, information disclosure, memory corruption, or
+privilege escalation.  The demonstrated impact is a kernel denial of
+service when a privileged service mounts an attacker-controlled NTFS image.
+
+HEAD commit:    7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+git tree:       194227446ae61b4971eea1b7bed06856fe3cc477
+source version: v7.3-23903-g7cd8495c0f162 (Linux 7.4.0-rc4)
+compiler:       gcc 11.4.0, GNU ld 2.38
+
+The Gist contains the image-log builder and verifier, mount PoC, kernel
+configuration, baseline/control/fixed console output, patch, and full build
+and QEMU instructions:
+
+    https://gist.githubusercontent.com/shaos26/59408b516b6301d431564110ee2b2711/raw/9127b8fb0a888b9ddf50f7facd40bc5cb71ac368/poc.c
+    https://gist.githubusercontent.com/shaos26/59408b516b6301d431564110ee2b2711/raw/9127b8fb0a888b9ddf50f7facd40bc5cb71ac368/craft_log.py
+    https://gist.githubusercontent.com/shaos26/59408b516b6301d431564110ee2b2711/raw/9127b8fb0a888b9ddf50f7facd40bc5cb71ac368/verify_log.py
+    https://gist.githubusercontent.com/shaos26/59408b516b6301d431564110ee2b2711/raw/9127b8fb0a888b9ddf50f7facd40bc5cb71ac368/kernel-config.txt
+    https://gist.githubusercontent.com/shaos26/59408b516b6301d431564110ee2b2711/raw/9127b8fb0a888b9ddf50f7facd40bc5cb71ac368/console-output.txt
+    https://gist.githubusercontent.com/shaos26/59408b516b6301d431564110ee2b2711/raw/9127b8fb0a888b9ddf50f7facd40bc5cb71ac368/fix.patch
+    https://gist.githubusercontent.com/shaos26/59408b516b6301d431564110ee2b2711/raw/9127b8fb0a888b9ddf50f7facd40bc5cb71ac368/repro.md
+
+Fixes: b46acd6a6a62 ("fs/ntfs3: Add NTFS journal")
+Signed-off-by: Shawn Shao <shawnq1@163.com>
+
+Thanks,
+Shawn Shao
+
 ---
- fs/hfs/dir.c   | 2 --
- fs/hfs/inode.c | 8 +++++---
- fs/hfs/super.c | 4 +++-
- 3 files changed, 8 insertions(+), 6 deletions(-)
+fs/ntfs3/fslog.c | 16 +++++++++++++---
+1 file changed, 13 insertions(+), 3 deletions(-)
 
-diff --git a/fs/hfs/dir.c b/fs/hfs/dir.c
-index f6b97da19788..b6b8945712a9 100644
---- a/fs/hfs/dir.c
-+++ b/fs/hfs/dir.c
-@@ -35,8 +35,6 @@ static struct dentry *hfs_lookup(struct inode *dir, struct dentry *dentry,
- 			inode = ERR_PTR(res);
- 	} else {
- 		inode = hfs_iget(dir->i_sb, &fd.search_key->cat, &rec);
--		if (!inode)
--			inode = ERR_PTR(-EACCES);
- 	}
- 	hfs_find_exit(&fd);
- 	return d_splice_alias(inode, dentry);
-diff --git a/fs/hfs/inode.c b/fs/hfs/inode.c
-index 7e590e1308ea..b836b2f8d544 100644
---- a/fs/hfs/inode.c
-+++ b/fs/hfs/inode.c
-@@ -433,7 +433,7 @@ static int hfs_read_inode(struct inode *inode, void *data)
-  *
-  * Given the MDB for a HFS filesystem, a 'key' and an 'entry' in
-  * the catalog B-tree and the 'type' of the desired file return the
-- * inode for that file/directory or NULL.  Note that 'type' indicates
-+ * inode for that file/directory or an ERR_PTR().  Note that 'type' indicates
-  * whether we want the actual file or directory, or the corresponding
-  * metadata (AppleDouble header file or CAP metadata file).
-  */
-@@ -451,10 +451,12 @@ struct inode *hfs_iget(struct super_block *sb, struct hfs_cat_key *key, hfs_cat_
- 		cnid = be32_to_cpu(rec->file.FlNum);
- 		break;
- 	default:
--		return NULL;
-+		return ERR_PTR(-EIO);
- 	}
- 	inode = iget5_locked(sb, cnid, hfs_test_inode, hfs_read_inode, &data);
--	if (inode && (inode_state_read_once(inode) & I_NEW))
-+	if (!inode)
-+		return ERR_PTR(-ENOMEM);
-+	if (inode_state_read_once(inode) & I_NEW)
- 		unlock_new_inode(inode);
- 	return inode;
- }
-diff --git a/fs/hfs/super.c b/fs/hfs/super.c
-index 7abc0e61a222..809da672fb0f 100644
---- a/fs/hfs/super.c
-+++ b/fs/hfs/super.c
-@@ -378,8 +378,10 @@ static int hfs_fill_super(struct super_block *sb, struct fs_context *fc)
- 	res = -EINVAL;
- 	root_inode = hfs_iget(sb, &fd.search_key->cat, &rec);
- 	hfs_find_exit(&fd);
--	if (!root_inode)
-+	if (IS_ERR(root_inode)) {
-+		res = PTR_ERR(root_inode);
- 		goto bail_no_root;
-+	}
+diff --git a/fs/ntfs3/fslog.c b/fs/ntfs3/fslog.c
+index bb8d40bb58696..69ad03b40ade8 100644
+--- a/fs/ntfs3/fslog.c
++++ b/fs/ntfs3/fslog.c
+@@ -3262,12 +3262,22 @@ static int do_action(struct ntfs_log *log, struct OPEN_ATTR_ENRTY *oe,
+ 				bytes = t32;
+ 		}
  
- 	if (is_bad_inode(root_inode)) {
- 		iput(root_inode);
+-		if (!bytes)
++		if (!bytes) {
++			if (lco < cbo || lco - cbo > U32_MAX)
++				goto dirty_vol;
+ 			bytes = lco - cbo;
++		}
+ 
++		if (bytes > U32_MAX - roff)
++			goto dirty_vol;
+ 		bytes += roff;
+-		if (attr->type == ATTR_ALLOC)
+-			bytes = (bytes + 511) & ~511; // align
++		if (attr->type == ATTR_ALLOC) {
++			if (bytes > U32_MAX - 511)
++				goto dirty_vol;
++			bytes = (bytes + 511) & ~511;
++			if (bytes < sizeof(u32))
++				goto dirty_vol;
++		}
+ 
+ 		buffer_le = kmalloc(bytes, GFP_NOFS);
+ 		if (!buffer_le)
 -- 
-2.56.1
+2.43.0
 
