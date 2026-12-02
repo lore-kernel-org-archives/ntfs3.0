@@ -1,56 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796134704;
-	b=sCaiHstG00wBlU/k8JFYte2BJylN5wZgeMxmBNhh02O4P9weKxRNB/pGSu1wThETItjb
-	 u+SpcetLoJ5iLDdRD+C+MM2WAHfvHyDFPiqhyj8KJcJtcsn6938h7avHv28Z38GwfrduX
-	 JwsG/P4yvCbPFIaTpw64COiYjOA5/hmHtFjoC8dAuPjd5jVgn+huc1oe8X52ncTQT5fWE
-	 e/XSpdiqnK6LesiFHxSb0ic2lNb3Ws7AGKfs5+ki91bLq09CK7ZZKJ2+otcmsX31WAQSe
-	 tSOAHaHW3iKIzjcLl9eRNSOxgRYqQHxQ9xhtSL4rrFrstiRrfjmawAnWCrGHDvAZIsg==
+	t=1796181348;
+	b=xumVR0ndRgPWZAmXkSoFmMjJjSZ11t0/IaHFyrTv8yB2NnvrDr6/PkiA4aMwQReZq24F
+	 OBbgnS/cDRYfbHLT77q04GvB3gKicSdWnLduAHli6n9ha1FhYhbWOCLJDjA5+Rx3JPqo7
+	 K1vTmp1GyifJ6mGJ/BlUuK6xBRh3F3HxD9s0maupc0p+xGjE5wOpZRSIaCcwyzvNe/gsU
+	 l4a5wb0E/9YX1ARZJMsnaaklFha0Do9nAu1x42osnWTOdMpSV6T7bfO98rOhIxD2orQyz
+	 s6/GvjA2Q9z+TOEIgpnHsWF0tmBvqR2U/9/26sfiiuT+nD8O6CjQd0g+5rv4pFE+Aew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796134704;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=llMg/XER0gN/NaXgMqHd8erxvHiN3hKlRlaxiaEzx0M=;
-	b=0OQMWV/R0J1eOOVSMWCovWwbETMWhAVZb5MVGjjHlumX/8jEGWXYHfrWDSgJvtp3ic8j
-	 74J4gASotBOgTDgAPZL916oZiTyR1RBWbHcWs6iqpvoXacX3fneJO36kEZpioVnjk0+oV
-	 2cWekqiQgX+DbET1OMhFRXfazEUwsCfEcgjXDkyS4lzlfIjBa/MM3Uxp70Xow8PvWskPI
-	 /bZgBXtKBDfRtMadsXUxCQ3LjN7jsGZo4ev1EEgbuNFgdAu6XHNT/+64gfS5K7i/it2K3
-	 HPE2YfemRB0WTl3Eak3XMr5/22qjWCMLIt+WDpSYYvQTnuutcr8TChOB9QX/nnN2Hpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181348;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=AEVTEauXaRFmHoBY4NDKieh823EWeUmEQ+QkpaW2zQ0=;
+	b=GeNBmP+QD44tD09j1tkg8e5hFTRMz1LGDPQhHp+9lz4eN8Jj/BwMVDgFU6Vh/FwSAyOg
+	 SJ606QKgJZ+btT6912ONAeISx4Pn7TUVXKdWeYgFjRKGNIY4Y6DwBIyD/If6bpZth89x/
+	 F0CRfTPSxYJ4Pev6oYqWrWo6lfyTCL7Vgig5yPPr4VFgdSRO2jAbW4kT4VzY4XqeLmffA
+	 VYCU/MknSGKD/LUhtXh7szCeCLkp0io27I+Zi+ifyTLHaR6R9B0mb+CUQyUyl24C8TZhj
+	 /z/9+cZYS1LZgYXIfm8WjlxlnPpSYsGhK4wqc90EvcoauseG/nV/NJTW7f+KsAzLB7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eVHWJzs+;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fNEL0ouE;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73109606A320
-	for <ntfs3@lists.linux.dev>; Tue,  1 Dec 2026 14:18:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73109606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3706606A333
+	for <ntfs3@lists.linux.dev>; Wed,  2 Dec 2026 03:15:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3706606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eVHWJzs+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID; bh=llMg/XER0gN/NaX
-	gMqHd8erxvHiN3hKlRlaxiaEzx0M=; b=eVHWJzs+AZWQp2cLDXghIWCqwUztrLb
-	gsFzs7ALPD5yDgr8z1aRTAyblsR6zF4tYwHc3lcH0H7O7Z9WuhIvhYl09ZtbzC82
-	RL1o4KEKqtYH6i4QAdH/6TErYSmXxUkOs77igRo49odspiFZS8OkTJlZ5yZRJEwt
-	sOeqN99D4JxI=
-From: Shawn Shao <shawnq1@163.com>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: ntfs3@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: [PATCH] fs/ntfs3: reject undersized log replay buffers
-Date: Tue, 01 Dec 2026 14:18:15 -0000
-Message-ID:
- <179613469562.187341.13042886466841481819.1796134695.2-1-shawnq1@163.com>
-X-CM-TRANSID:PigvCgB3nS4n1w5rXnmRJQ--.9687S3
-X-Coremail-Antispam: 1Uf129KBjvJXoWxCw4fuFykCr1ruF1DJr18Xwb_yoWrWryUp3
-	yvyF45tFWYkw13J393ta1Yg3ySg397Ar15KF18Jw1Iva15twn7Aa4Ik3s0v3WrXrs5WayY
-	qrWYy3W7Xws0vaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jU73gUUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8glebGsO1ymIZQAA3-
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fNEL0ouE
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a214c5c4c0so119694965e9.3
+        for <ntfs3@lists.linux.dev>; Tue, 01 Dec 2026 19:15:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796181346; x=1796786146; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AEVTEauXaRFmHoBY4NDKieh823EWeUmEQ+QkpaW2zQ0=;
+        b=fNEL0ouEmTUWyHxtPigMk509CdI+5GJPmsWIokIbDEbAGGuVv2BDaNXdlP5z7F7eo1
+         Y+jxOTeMQVdDv+qiH7+vPECfBcyQR/IBQfnqqGc8w8SjH71woSvPfR8K1fCoZ1qG0CVD
+         6f6CwAMbrDYbVDY3ASr1pRWTbniy+HUmlvsL9Fn9ZW0bEuCtyzmcfybmwLXpMnpCIqZb
+         jMPdSn57rzO9necCLZhl83vJ4ZhC1kKL/FdGjbFQzqq1FRuBOYi0V47eRuiF7l4dH3Kp
+         E3AmA7Ci6MbkbbicGROlv2c6HOlwyQ6tpayeWaRH1NNPiZk7DH41z11KEvpNx4CQp1Uc
+         59uw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796181346; x=1796786146;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AEVTEauXaRFmHoBY4NDKieh823EWeUmEQ+QkpaW2zQ0=;
+        b=obbcGT5rZ/5177Ka03RpYVsUfynZDPuqfDL+x2/o33gTbfyvMNdExkM3hYXjy/zSNb
+         X3KAmJ2tGDRiBH5l0ZzIRuKQcn3lz9DXxqY3pRDbtcmacFcSkfEspf11UQyZmFjB8wgE
+         QuS6V+xqs/fqhL1haEhSjU2cemslK+Wxw5qAR5GQiSVfJzhP9cFPjiY+CMV1rqO0hk8i
+         4UnXVD1axwDvRK6yRnYnv44/hABMTAeTjgsz6BOE9ARdgHsVq1ILHqFahFULHeK9iegc
+         2spjuQTlcFiGgKyx81eJniDeKY452XPkWOKhwFmA37xsQpEPmS12OfpOrtbbZw8ULpME
+         Zv1Q==
+X-Forwarded-Encrypted: i=1; AL+hErEP2lxAW1OPBLhfYLZ4yL8DVbpHAtA9RNqtPvMbuiBigJqEUxB9BshnTvQEWg8Ud16O4b4fGA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8+Q9c+5+OfvakD2tUkPjzEdOvNBeQScRWOLLKn6di8v9EgDWho
+	gXgK71L66kffnlEra7SO/HbT6ASuo1yWFSL4IJmr4J08KToYPQ9IhQDW
+X-Gm-Gg: AZFdTZc/CH2WYUh4rpj8hd08QTgRYkMw9u9+8HSrLwf7BWkxrtmC82l9MkYA4PRHSpB
+	KvvANuR1lr2mmkMaujfvV0xu8Nv6oRMZrVLP4NifaJ0pJiOY1h6VzOGH0lIQ1793aILJqLkQN52
+	o5ORq54jGOpvDLSJ/WAYdPycxERTZ2SfFZiQacu9uEkip98sro+vjDYO9F75TuooHc7wWEDrZIB
+	QsK054hi6sQs/ClTLFCmyszY1hdkKjzWjbTNzpgXYL/9cXp2xH6IjeWRlOD+fdigWhqlPhffkKq
+	VQmfNObTqbgjtRFwCDH65HsiO23/3AuajUGEYY8r7DfMfJcXMj3NPdNjTlaa+wQxGspQW2mUBPn
+	apJ6oUnGkmE+EF4D0MG6RSqe0KRffbHPzSMSw55vMnZqgN9om9dazOz+DurE77MD806VhWQ1Gio
+	moFKYK2yxZ0vG5Vp1Kbo7EtOOCwBpGTtD9wuGTawmeEeP5zjW4X56UbG5IIuLJt1DJAOQvQUpP0
+	DHqIJNz84DK1mZtEoX8e58CVv0CO4EF+or1zyrFz/lxImVOMqNrGRdOcEstGTCjAMDxDyG6ak57
+	pCjANE1nMq9UI7DX0DZ7Al64lDvX3GvXZd1O9A==
+X-Received: by 2002:a05:600c:45d4:b0:4bb:5df4:685b with SMTP id 5b1f17b1804b1-4bb88926da4mr784344435e9.23.1796181346193;
+        Tue, 01 Dec 2026 19:15:46 -0800 (PST)
+Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb4341sm73334766f8f.4.2026.12.01.19.15.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 19:15:44 -0800 (PST)
+From: Eric Curtin <ericcurtin17@gmail.com>
+To: linux-kernel@vger.kernel.org
+Cc: Eric Curtin <eric.curtin@docker.com>,
+	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+	ntfs3@lists.linux.dev
+Subject: [RFC PATCH v2 04/22] ntfs3: Use MAX_BUF_PER_PAGE_SIZE_MAX for struct ntfs_buffers
+Date: Wed,  2 Dec 2026 03:15:07 +0000
+Message-ID: <20261202031533.1665444-5-ericcurtin17@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261202031533.1665444-1-ericcurtin17@gmail.com>
+References: <20261202031533.1665444-1-ericcurtin17@gmail.com>
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -59,92 +97,36 @@ List-Subscribe: <mailto:ntfs3+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:ntfs3+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hello,
+From: Eric Curtin <eric.curtin@docker.com>
 
-During $LogFile replay, do_action() derives the read buffer length for an
-ATTR_ALLOC operation from the redo payload or the logged cluster range.  A
-crafted UpdateNonresidentValue record can make both the redo length and
-bytes_per_index zero while the cluster range equals the cluster offset.  The
-computed length is then zero; kmalloc(0) returns ZERO_SIZE_PTR, which passes
-the NULL check, and the following four-byte probe of buffer_le faults at
-address 0x10 during a read-write mount.
+With arm64 boot-time page size selection PAGE_SIZE is not a compile-time
+constant, so PAGE_SIZE >> SECTOR_SHIFT cannot size the bh[] array in
+struct ntfs_buffers.
 
-The patch rejects underflowing or unrepresentable fallback lengths and
-addition/alignment overflow.  It also rejects an ATTR_ALLOC buffer smaller
-than the four-byte value read by the existing probe, marking the volume
-dirty and skipping that replay action through the existing dirty_vol path.
+Use MAX_BUF_PER_PAGE_SIZE_MAX, the number of 512-byte buffers in the
+largest supported page, which is what the old expression evaluated to
+for a fixed page size.
 
-The reproducer uses a crafted NTFS image and mounts it with the in-tree
-ntfs3 driver.  Two independent non-KASAN baseline runs fault at the
-ZERO_SIZE_PTR load.  A redo_len=8 control and an unmodified image
-mount without fault.  The fixed-kernel positive image is also included in
-the verification; the malformed action is rejected and the kernel does not
-fault.
+No functional change for compile-time page sizes.
 
-The issue requires a crafted filesystem image and a read-write mount.  The
-mount operation requires CAP_SYS_ADMIN; I do not claim an unprivileged
-user-namespace trigger, information disclosure, memory corruption, or
-privilege escalation.  The demonstrated impact is a kernel denial of
-service when a privileged service mounts an attacker-controlled NTFS image.
-
-HEAD commit:    7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
-git tree:       194227446ae61b4971eea1b7bed06856fe3cc477
-source version: v7.3-23903-g7cd8495c0f162 (Linux 7.4.0-rc4)
-compiler:       gcc 11.4.0, GNU ld 2.38
-
-The Gist contains the image-log builder and verifier, mount PoC, kernel
-configuration, baseline/control/fixed console output, patch, and full build
-and QEMU instructions:
-
-    https://gist.githubusercontent.com/shaos26/59408b516b6301d431564110ee2b2711/raw/9127b8fb0a888b9ddf50f7facd40bc5cb71ac368/poc.c
-    https://gist.githubusercontent.com/shaos26/59408b516b6301d431564110ee2b2711/raw/9127b8fb0a888b9ddf50f7facd40bc5cb71ac368/craft_log.py
-    https://gist.githubusercontent.com/shaos26/59408b516b6301d431564110ee2b2711/raw/9127b8fb0a888b9ddf50f7facd40bc5cb71ac368/verify_log.py
-    https://gist.githubusercontent.com/shaos26/59408b516b6301d431564110ee2b2711/raw/9127b8fb0a888b9ddf50f7facd40bc5cb71ac368/kernel-config.txt
-    https://gist.githubusercontent.com/shaos26/59408b516b6301d431564110ee2b2711/raw/9127b8fb0a888b9ddf50f7facd40bc5cb71ac368/console-output.txt
-    https://gist.githubusercontent.com/shaos26/59408b516b6301d431564110ee2b2711/raw/9127b8fb0a888b9ddf50f7facd40bc5cb71ac368/fix.patch
-    https://gist.githubusercontent.com/shaos26/59408b516b6301d431564110ee2b2711/raw/9127b8fb0a888b9ddf50f7facd40bc5cb71ac368/repro.md
-
-Fixes: b46acd6a6a62 ("fs/ntfs3: Add NTFS journal")
-Signed-off-by: Shawn Shao <shawnq1@163.com>
-
-Thanks,
-Shawn Shao
-
+Signed-off-by: Eric Curtin <eric.curtin@docker.com>
 ---
-fs/ntfs3/fslog.c | 16 +++++++++++++---
-1 file changed, 13 insertions(+), 3 deletions(-)
+ fs/ntfs3/ntfs_fs.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/ntfs3/fslog.c b/fs/ntfs3/fslog.c
-index bb8d40bb58696..69ad03b40ade8 100644
---- a/fs/ntfs3/fslog.c
-+++ b/fs/ntfs3/fslog.c
-@@ -3262,12 +3262,22 @@ static int do_action(struct ntfs_log *log, struct OPEN_ATTR_ENRTY *oe,
- 				bytes = t32;
- 		}
- 
--		if (!bytes)
-+		if (!bytes) {
-+			if (lco < cbo || lco - cbo > U32_MAX)
-+				goto dirty_vol;
- 			bytes = lco - cbo;
-+		}
- 
-+		if (bytes > U32_MAX - roff)
-+			goto dirty_vol;
- 		bytes += roff;
--		if (attr->type == ATTR_ALLOC)
--			bytes = (bytes + 511) & ~511; // align
-+		if (attr->type == ATTR_ALLOC) {
-+			if (bytes > U32_MAX - 511)
-+				goto dirty_vol;
-+			bytes = (bytes + 511) & ~511;
-+			if (bytes < sizeof(u32))
-+				goto dirty_vol;
-+		}
- 
- 		buffer_le = kmalloc(bytes, GFP_NOFS);
- 		if (!buffer_le)
--- 
-2.43.0
-
+diff --git a/fs/ntfs3/ntfs_fs.h b/fs/ntfs3/ntfs_fs.h
+index 16e7eab3e16d..c742a2b9525b 100644
+--- a/fs/ntfs3/ntfs_fs.h
++++ b/fs/ntfs3/ntfs_fs.h
+@@ -130,7 +130,7 @@ struct runs_tree {
+ struct ntfs_buffers {
+ 	/* Biggest MFT / smallest cluster = 4096 / 512 = 8 */
+ 	/* Biggest index / smallest cluster = 4096 / 512 = 8 */
+-	struct buffer_head *bh[PAGE_SIZE >> SECTOR_SHIFT];
++	struct buffer_head *bh[MAX_BUF_PER_PAGE_SIZE_MAX];
+ 	u32 bytes;
+ 	u32 nbufs;
+ 	u32 off;
