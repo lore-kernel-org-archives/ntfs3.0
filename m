@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=81.180.145.125
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.157.23.187
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796204884;
-	b=NGA0JWmxmGm20AGsKTDwcB9z/UR7lyXgahSWhgShCXsfrWrPOSitUWBNjcwdX//P7ZPf
-	 y3QmuAGy83P6MbKGsgHGm+vg4N+wxeXmsgKLXIe9JEo372Ynv1HBcgOKc9VGS5Pz7THsz
-	 TeNYiXu/aIMc+0tITmggasCAu+Xe/Am2LfAd7j1Mxm8URncQw2ovA/WYxS6SkywAOlXTz
-	 li07QWI4rfmm7QNsCZ4LdF++f/gbGQ02GZlMYYuTn8aF9o/wAWb11stPg22rJ5BDoCgiY
-	 Jtb9PG/vBMgYN+2UjFZqbxy47tbXgBhD4xEX97fy8LwvQ0RGpSx+a39QdkB0Qi+6kmw==
+	t=1796208119;
+	b=CrVDG70PVy/a3nyqVDp7NuZTVJX6KTrh+CouiHu8MIbM/dSGedra8pf8r16Q/8MBcSuq
+	 oNxMRwOakjzu1VPhgC9kt0pHmkc+mkelAU12QVqm8zSOdYZFaR3gsh3GOQoLbOP/Dgv+M
+	 t2FuAHXiQIgEOSwuAP7VM8rIZ+9/YsdgJNSmogJMoXsR1YEFoMJ4VJbsUcLEJhqCo+lNl
+	 hLP+qxqshQ+v5RW23zVW5P5r+O4lwsQE41WMHasyCIW00uK5nfeLf0bZ6D3iD0HTbnRsB
+	 Q0dbMsGSMKlk9s1pBke+V/4qAMKEoJPMrrmm020ncWqHeD2OJJBo2OQmzf9syulFAOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204884;
-	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Date:From:To:Cc:
-	 Subject:User-Agent:Message-ID:X-Sender:Organization:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-Get-Message-Sender-Via:
-	 X-Authenticated-Sender:X-Source:X-Source-Args:X-Source-Dir;
-	bh=+VXEtFGLb5DWLAK0b1VrApmnleQ3G+UnMYRyCGcgUpE=;
-	b=jaBAd9FBodrrOC5HwCxKhiDEUnfVvt8CmNR0D0XvTrnlseWcYCZS4mkqixnoPiNNKVlN
-	 o/iXX8bKRFojYhyfhl1CxVSRq59mOywNOlQEWpudHk20KdYNeJkykAtPr2LgkrYcf+DGJ
-	 fIsNE9q0guDV/Cd+IvTEdEz9J4JXjyWNNfJae0IHv8feryOY5dfFjdCmoED9For+7WZ7J
-	 lDOm/cVx9DpfrXcCVWWeFk3RmaxA6fzKIj7NiicBAIB1wh1EEw3D50GR73rL9Ss+bO1pj
-	 zpZ0Xj1+zaAZwilkBvbB6UyP5P1Glv1wfZZjpFznt+FPZGPowdENNO3FdEC+44+n3/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796208119;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
+	bh=5C462VFBuoXeotAJUTeS/hpZLXWgP6lz1NskWJv29EM=;
+	b=zIWiJoDetXjdTiiIdxOQTurNScLU6bsqNpVSf6yreUW2zNadGw2L5qkdoaCgSk17DL9t
+	 liMX4/IfEUdCIXr741CY4dFEYT3vm7vP/BbURjvjSyHQIf5o331wuvdaAb481pg+IVBL/
+	 nYoHs6Fl6GB16VpzwcmqFc6P1o/7Jw2jqH2W9UlXttibVtXCxzkpcZYi6KhxZHuFdyrkT
+	 n1rWaYIRBIa8878pDAjNXlyKZIu6eoE4wiZLbHWvQl4arDXhS4tA7W/kWcGGIAT1NtJ+u
+	 7GrcB2ga8ce3K+tKPZ81MenXYQNhvmBLp+EXYXvHQIMTWDtL89SIIeahs9mUmmgKK1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pegazus-soft.ro;
-	spf=pass smtp.mailfrom=pegazus-soft.ro;
-	dkim=pass header.d=pegazus-soft.ro header.i=@pegazus-soft.ro header.a=rsa-sha256 header.s=default header.b=RjqGPstx;
-	arc=none smtp.remote-ip=81.180.145.125
-Received: from nbx145-125.nbxmail.ro (nbx145-125.nbxmail.ro [81.180.145.125])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=paragon-software.com;
+	spf=pass smtp.mailfrom=paragon-software.com;
+	dkim=pass header.d=paragon-software.com header.i=@paragon-software.com header.a=rsa-sha256 header.s=mail header.b=MJx7iNdi;
+	arc=none smtp.remote-ip=35.157.23.187
+Received: from relayaws-01.paragon-software.com (relayaws-01.paragon-software.com [35.157.23.187])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44C28606A329
-	for <ntfs3@lists.linux.dev>; Wed,  2 Dec 2026 09:48:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44C28606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pegazus-soft.ro
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pegazus-soft.ro
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06B1D606A681
+	for <ntfs3@lists.linux.dev>; Wed,  2 Dec 2026 10:41:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06B1D606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=paragon-software.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paragon-software.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pegazus-soft.ro header.i=@pegazus-soft.ro header.a=rsa-sha256 header.s=default header.b=RjqGPstx
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=pegazus-soft.ro; s=default; h=Content-Transfer-Encoding:Content-Type:
-	Message-ID:Subject:Cc:To:From:Date:MIME-Version:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=+VXEtFGLb5DWLAK0b1VrApmnleQ3G+UnMYRyCGcgUpE=; b=RjqGPstxYnnoG/ImbTdeqn3o8B
-	LhCAP9c4bDe0oYhI+rVLbQz4yOUBM4BG+P31wxzGUtUbKh5PjeqNDqSlY956SXkxPQjK1QnSHlGP6
-	0whp9zYsyJFnsA3cRvCeWJztRBOSZdpjGaj+qzzcl6K1junJaUQbarCj4PRz5LRFIsdSHALmf+Pc8
-	LfGj+6mQ3/vG4GRwUIt75HGxQD4/AZ9WuIyRe28jSLslaPZAkkCasDJC9gNPS6ihY7GLJMYDx9RdY
-	GMVr2u23Q3kcS0qM3j+k4T4Xys6Mc0ZtxC9SVgRjIPb0njieWc9MHppXeyTWmiqYqu0Lp8tZZM+cW
-	czBhtO/A==;
-Received: from [127.0.0.1] (port=50208 helo=cl87.namebox.ro)
-	by cl87.namebox.ro with esmtpa (Exim 4.100.2)
-	(envelope-from <borbely.szabolcs@pegazus-soft.ro>)
-	id 1xYgwM-0000000AFCZ-3bzo;
-	Wed, 02 Dec 2026 11:47:54 +0200
+	dkim=pass (1024-bit key, unprotected) header.d=paragon-software.com header.i=@paragon-software.com header.a=rsa-sha256 header.s=mail header.b=MJx7iNdi
+Received: from relayfre-01.paragon-software.com (relayfre-01.paragon-software.com [176.12.100.13])
+	by relayaws-01.paragon-software.com (Postfix) with ESMTPS id C86641D1C;
+	Wed,  2 Dec 2026 10:42:35 +0000 (UTC)
+Authentication-Results: relayaws-01.paragon-software.com;
+	dkim=pass (1024-bit key; unprotected) header.d=paragon-software.com header.i=@paragon-software.com header.b=MJx7iNdi;
+	dkim-atps=neutral
+Received: from dlg2.mail.paragon-software.com (vdlg-exch-02.paragon-software.com [172.30.1.105])
+	by relayfre-01.paragon-software.com (Postfix) with ESMTPS id 2741A1FDF;
+	Wed,  2 Dec 2026 10:41:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=paragon-software.com; s=mail; t=1796208115;
+	bh=5C462VFBuoXeotAJUTeS/hpZLXWgP6lz1NskWJv29EM=;
+	h=Date:Subject:To:CC:References:From:In-Reply-To;
+	b=MJx7iNdivH4sTW0IWm7KG88lJjB8aRL6JiHEGBWyN4AcCD3AXhWwIyRhn94A9unp2
+	 t+mVzF2hG1+KvQMRZPoDJ1mDZIwhBjIEr6EnJhNWmns9REpnQ8r2BKb7pDwZAyhfBd
+	 WPzx47wkfWlEe84zyI3ISajDXhIWF1ShRKx3MYeQ=
+Received: from [192.168.95.128] (192.168.211.24) by
+ vdlg-exch-02.paragon-software.com (172.30.1.105) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2375.7; Wed, 2 Dec 2026 13:41:54 +0300
+Message-ID: <38da7288-3d98-4457-a3ef-ddf62f76d187@paragon-software.com>
+Date: Wed, 2 Dec 2026 11:41:54 +0100
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -61,113 +64,60 @@ List-Unsubscribe: <mailto:ntfs3+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 02 Dec 2026 11:47:54 +0200
-From: =?UTF-8?Q?Szabolcs_BORB=C3=89LY?= <borbely.szabolcs@pegazus-soft.ro>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: ntfs3@lists.linux.dev
-Subject: [BUG] ntfs3: directories with FILE_ATTRIBUTE_READONLY lose write
- permission
-User-Agent: Roundcube Webmail/1.6.20
-Message-ID: <cddbf26eacc5de22ab4681590f8e50d7@pegazus-soft.ro>
-X-Sender: borbely.szabolcs@pegazus-soft.ro
-Organization: Pegazus Soft
-Content-Type: text/plain; charset=UTF-8;
- format=flowed
-Content-Transfer-Encoding: 8bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - cl87.namebox.ro
-X-AntiAbuse: Original Domain - lists.linux.dev
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - pegazus-soft.ro
-X-Get-Message-Sender-Via: cl87.namebox.ro: authenticated_id: borbely.szabolcs@pegazus-soft.ro
-X-Authenticated-Sender: cl87.namebox.ro: borbely.szabolcs@pegazus-soft.ro
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] fs/ntfs3: clear FILE_ATTRIBUTE_READONLY bit when
+ argument 'mode' contains write permission
+To: Zhenyan Wang <maximwang110@gmail.com>
+CC: Christian Brauner <brauner@kernel.org>, <ntfs3@lists.linux.dev>,
+	<linux-fsdevel@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+References: <20260927180359.3867508-1-maximwang110@gmail.com>
+ <20260927180359.3867508-2-maximwang110@gmail.com>
+Content-Language: en-US
+From: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+In-Reply-To: <20260927180359.3867508-2-maximwang110@gmail.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: vobn-exch-01.paragon-software.com (172.30.72.13) To
+ vdlg-exch-02.paragon-software.com (172.30.1.105)
+
+On 9/27/26 20:03, Zhenyan Wang wrote:
+
+> When creating a subdirectory, ntfs3 inherits the parent's
+> FILE_ATTRIBUTE_READONLY bit unconditionally, which means if the parent
+> is readonly, the child is readonly by default.
+>
+> When argument 'mode' does not contain write permission, ntfs3 sets this
+> bit to 1. However, when mode contains write permission, it does not clear
+> this bit.
+>
+> Fix this by clearing FILE_ATTRIBUTE_READONLY when mode contains write
+> permission.
+>
+> Signed-off-by: Zhenyan Wang <maximwang110@gmail.com>
+> ---
+>   fs/ntfs3/inode.c | 2 ++
+>   1 file changed, 2 insertions(+)
+>
+> diff --git a/fs/ntfs3/inode.c b/fs/ntfs3/inode.c
+> index 0c9bd66..6717563 100644
+> --- a/fs/ntfs3/inode.c
+> +++ b/fs/ntfs3/inode.c
+> @@ -1273,6 +1273,8 @@ int ntfs_create_inode(struct mnt_idmap *idmap, struct inode *dir,
+>
+>          if (!(mode & 0222))
+>                  fa |= FILE_ATTRIBUTE_READONLY;
+> +       else
+> +               fa &= ~FILE_ATTRIBUTE_READONLY;
+>
+>          new_de = kzalloc(PATH_MAX, GFP_KERNEL);
+>          if (!new_de) {
+> --
+> 2.53.0
 
 Hello,
 
-ntfs3 maps the DOS read-only attribute to "no write permission" for
-directories as well as for regular files. On a dual-boot system this
-makes ordinary folders unwritable on Linux, while Windows itself never
-enforces the attribute on directories.
+Your patch was applied, thanks.
 
-Windows semantics
------------------
-Microsoft documents FILE_ATTRIBUTE_READONLY as "This attribute is not
-honored on directories." The Windows shell sets it on folders as a
-marker that the folder is customized and Explorer should read its
-desktop.ini (PathMakeSystemFolder). For that reason it is found on
-the user shell folders (Documents, Downloads, Pictures, Music, Videos,
-Desktop) and on folders managed by sync clients such as Google Drive
-for desktop. Users never set it on purpose and cannot see it in
-Explorer, because the "Read-only" checkbox on a folder does not show
-it.
+Regards,
+Konstantin
 
-Code
-----
-Current mainline (693c2e04e3f1), fs/ntfs3/inode.c, ntfs_read_mft():
-
-	if (std5->fa & FILE_ATTRIBUTE_READONLY)
-		mode &= ~0222;
-
-This runs for directories and regular files alike. fs/ntfs3/xattr.c
-(system.dos_attrib / system.ntfs_attrib setter) and fs/ntfs3/file.c,
-ntfs_setattr() ("Linux 'w' -> Windows 'ro'"), tie the write bits and
-the attribute together in the same way, again without a directory
-check. No mount option changes this, and dmask/fmask/umask can only
-take bits away.
-
-For comparison, ntfs-3g's getattr derives a directory's mode only from
-dmask (S_IFDIR | (0777 & ~ctx->dmask)) and does not look at the
-read-only attribute.
-
-Impact
-------
-On one real data partition, after a normal Windows session, 269 of
-83,570 directories had FILE_ATTRIBUTE_READONLY set, including all the
-user shell folders and a whole Google Drive tree. On Linux, creating,
-renaming or deleting entries in any of them fails with EACCES for the
-owning uid, for example saving into ~/Videos. The workaround is
-"chmod u+w" on each affected directory, which clears the attribute.
-Windows sets it again later, so the workaround has to run after every
-Windows boot.
-
-Reproduction
-------------
-Kernel: 7.0.0-44-generic (Ubuntu). The code above is unchanged in
-current mainline.
-
-   truncate -s 64M img; mkntfs -Q -F img
-   mount -t ntfs3 -o uid=1000,gid=1000,dmask=022,fmask=133 \
-         $(losetup -f --show img) /mnt
-   mkdir /mnt/dir
-   # set FILE_ATTRIBUTE_READONLY, as Windows does ("attrib +r dir")
-   python3 -c 'import os,struct; os.setxattr("/mnt/dir", \
-       "system.dos_attrib", struct.pack("<I", 0x11))'
-   umount /mnt; mount ... /mnt       # reload the inode from disk
-   stat -c %A /mnt/dir                # dr-xr-xr-x, expected drwxr-xr-x
-   su <uid 1000> -c 'touch /mnt/dir/f'   # Permission denied
-
-The same result follows from running "attrib +r dir" on Windows, or
-from any folder that Explorer has customized.
-
-Suggested fix
--------------
-Ignore FILE_ATTRIBUTE_READONLY on directories, as Windows does:
-
-   - ntfs_read_mft(): apply "mode &= ~0222" only when !S_ISDIR(mode);
-   - the dos_attrib/ntfs_attrib setter: do not change i_mode for
-     directories;
-   - ntfs_setattr(): leave std_fa's READONLY bit alone for directories,
-     so a Linux chmod does not set or clear a bit that Windows reads as
-     "customized folder".
-
-If changing the default is not acceptable, a mount option for this
-would also solve it.
-
-Thanks,
-Szabolcs BORBÉLY
-IT&C specialist
-Tel. (+4)0740176661
-borbely.szabolcs@pegazus-soft.ro
