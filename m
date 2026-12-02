@@ -1,94 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181348;
-	b=xumVR0ndRgPWZAmXkSoFmMjJjSZ11t0/IaHFyrTv8yB2NnvrDr6/PkiA4aMwQReZq24F
-	 OBbgnS/cDRYfbHLT77q04GvB3gKicSdWnLduAHli6n9ha1FhYhbWOCLJDjA5+Rx3JPqo7
-	 K1vTmp1GyifJ6mGJ/BlUuK6xBRh3F3HxD9s0maupc0p+xGjE5wOpZRSIaCcwyzvNe/gsU
-	 l4a5wb0E/9YX1ARZJMsnaaklFha0Do9nAu1x42osnWTOdMpSV6T7bfO98rOhIxD2orQyz
-	 s6/GvjA2Q9z+TOEIgpnHsWF0tmBvqR2U/9/26sfiiuT+nD8O6CjQd0g+5rv4pFE+Aew==
+	t=1796204014;
+	b=g22caAT3rwIzqXQ05eV7dr1oyHMlro6qK4J4cKVn//2kM2sSEDYYDQK5C4lqircdqkxv
+	 unZ2oO6UhZKMZ37fairQJ+3C/OYDac6yKHI4GQ1+eoJpN7SzOBsW3ngOdKRZ+4j8Ytn9E
+	 3Tqz/xvw8q32d01QAcwt/wQ2dUQkIQsLXSUdIbRwsTfDlp4elQRkdr258GpSrLXJAGmLE
+	 7t5s93UktyDK8NWAtybWNBmSZx1EqSmm4RnEfzqpq4S2wrXp4es2G0zslrTE0x4A3mnLj
+	 0kDpkkp+D3ZVtv19F/IdHo2q1thXJzueNtqwzmCj/qA3LkBK3gCYGwH49A6mokM2EWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181348;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=AEVTEauXaRFmHoBY4NDKieh823EWeUmEQ+QkpaW2zQ0=;
-	b=GeNBmP+QD44tD09j1tkg8e5hFTRMz1LGDPQhHp+9lz4eN8Jj/BwMVDgFU6Vh/FwSAyOg
-	 SJ606QKgJZ+btT6912ONAeISx4Pn7TUVXKdWeYgFjRKGNIY4Y6DwBIyD/If6bpZth89x/
-	 F0CRfTPSxYJ4Pev6oYqWrWo6lfyTCL7Vgig5yPPr4VFgdSRO2jAbW4kT4VzY4XqeLmffA
-	 VYCU/MknSGKD/LUhtXh7szCeCLkp0io27I+Zi+ifyTLHaR6R9B0mb+CUQyUyl24C8TZhj
-	 /z/9+cZYS1LZgYXIfm8WjlxlnPpSYsGhK4wqc90EvcoauseG/nV/NJTW7f+KsAzLB7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204014;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=GpAwhzEJnuL3k4YR5n8Ba6/dUxIQ6Tqc0UIcRFCg0xk=;
+	b=v+WqfCUSgirJGFXdMg9XLGUgcU1M1zBAUqLM7of2OyVu/1iDDewmAiGYjOroBX7WHTa/
+	 6WI8loK6AELbf2OsdRqLIcfa4UjnMRW6kZoFIMsiSL4LiuoM8vhQf4zxvSnCsOsb/bIG6
+	 CVVE4SZVfaVbfpPKhzys2bmdlLeZHmXUflcKX90nAUt/XjcJrIYBgPYKWN1eqd04RF9a5
+	 RcNAup1VkEXGnnTB0Qg4EadoHaE4duhRqBjqQp90fm5m5cuZwAz9mOqZmqoPxeMQgg5H3
+	 aHztWzVNSHg2Oe/iOlEk1MNguhxI++oxeI7x33B4fz8MNu2FV4cRXzkl0IATiuxUvLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fNEL0ouE;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="bJDHThn/";
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3706606A333
-	for <ntfs3@lists.linux.dev>; Wed,  2 Dec 2026 03:15:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3706606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DF81606A31A
+	for <ntfs3@lists.linux.dev>; Wed,  2 Dec 2026 09:33:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DF81606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fNEL0ouE
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a214c5c4c0so119694965e9.3
-        for <ntfs3@lists.linux.dev>; Tue, 01 Dec 2026 19:15:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796181346; x=1796786146; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AEVTEauXaRFmHoBY4NDKieh823EWeUmEQ+QkpaW2zQ0=;
-        b=fNEL0ouEmTUWyHxtPigMk509CdI+5GJPmsWIokIbDEbAGGuVv2BDaNXdlP5z7F7eo1
-         Y+jxOTeMQVdDv+qiH7+vPECfBcyQR/IBQfnqqGc8w8SjH71woSvPfR8K1fCoZ1qG0CVD
-         6f6CwAMbrDYbVDY3ASr1pRWTbniy+HUmlvsL9Fn9ZW0bEuCtyzmcfybmwLXpMnpCIqZb
-         jMPdSn57rzO9necCLZhl83vJ4ZhC1kKL/FdGjbFQzqq1FRuBOYi0V47eRuiF7l4dH3Kp
-         E3AmA7Ci6MbkbbicGROlv2c6HOlwyQ6tpayeWaRH1NNPiZk7DH41z11KEvpNx4CQp1Uc
-         59uw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796181346; x=1796786146;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AEVTEauXaRFmHoBY4NDKieh823EWeUmEQ+QkpaW2zQ0=;
-        b=obbcGT5rZ/5177Ka03RpYVsUfynZDPuqfDL+x2/o33gTbfyvMNdExkM3hYXjy/zSNb
-         X3KAmJ2tGDRiBH5l0ZzIRuKQcn3lz9DXxqY3pRDbtcmacFcSkfEspf11UQyZmFjB8wgE
-         QuS6V+xqs/fqhL1haEhSjU2cemslK+Wxw5qAR5GQiSVfJzhP9cFPjiY+CMV1rqO0hk8i
-         4UnXVD1axwDvRK6yRnYnv44/hABMTAeTjgsz6BOE9ARdgHsVq1ILHqFahFULHeK9iegc
-         2spjuQTlcFiGgKyx81eJniDeKY452XPkWOKhwFmA37xsQpEPmS12OfpOrtbbZw8ULpME
-         Zv1Q==
-X-Forwarded-Encrypted: i=1; AL+hErEP2lxAW1OPBLhfYLZ4yL8DVbpHAtA9RNqtPvMbuiBigJqEUxB9BshnTvQEWg8Ud16O4b4fGA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8+Q9c+5+OfvakD2tUkPjzEdOvNBeQScRWOLLKn6di8v9EgDWho
-	gXgK71L66kffnlEra7SO/HbT6ASuo1yWFSL4IJmr4J08KToYPQ9IhQDW
-X-Gm-Gg: AZFdTZc/CH2WYUh4rpj8hd08QTgRYkMw9u9+8HSrLwf7BWkxrtmC82l9MkYA4PRHSpB
-	KvvANuR1lr2mmkMaujfvV0xu8Nv6oRMZrVLP4NifaJ0pJiOY1h6VzOGH0lIQ1793aILJqLkQN52
-	o5ORq54jGOpvDLSJ/WAYdPycxERTZ2SfFZiQacu9uEkip98sro+vjDYO9F75TuooHc7wWEDrZIB
-	QsK054hi6sQs/ClTLFCmyszY1hdkKjzWjbTNzpgXYL/9cXp2xH6IjeWRlOD+fdigWhqlPhffkKq
-	VQmfNObTqbgjtRFwCDH65HsiO23/3AuajUGEYY8r7DfMfJcXMj3NPdNjTlaa+wQxGspQW2mUBPn
-	apJ6oUnGkmE+EF4D0MG6RSqe0KRffbHPzSMSw55vMnZqgN9om9dazOz+DurE77MD806VhWQ1Gio
-	moFKYK2yxZ0vG5Vp1Kbo7EtOOCwBpGTtD9wuGTawmeEeP5zjW4X56UbG5IIuLJt1DJAOQvQUpP0
-	DHqIJNz84DK1mZtEoX8e58CVv0CO4EF+or1zyrFz/lxImVOMqNrGRdOcEstGTCjAMDxDyG6ak57
-	pCjANE1nMq9UI7DX0DZ7Al64lDvX3GvXZd1O9A==
-X-Received: by 2002:a05:600c:45d4:b0:4bb:5df4:685b with SMTP id 5b1f17b1804b1-4bb88926da4mr784344435e9.23.1796181346193;
-        Tue, 01 Dec 2026 19:15:46 -0800 (PST)
-Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb4341sm73334766f8f.4.2026.12.01.19.15.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 19:15:44 -0800 (PST)
-From: Eric Curtin <ericcurtin17@gmail.com>
-To: linux-kernel@vger.kernel.org
-Cc: Eric Curtin <eric.curtin@docker.com>,
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
-	ntfs3@lists.linux.dev
-Subject: [RFC PATCH v2 04/22] ntfs3: Use MAX_BUF_PER_PAGE_SIZE_MAX for struct ntfs_buffers
-Date: Wed,  2 Dec 2026 03:15:07 +0000
-Message-ID: <20261202031533.1665444-5-ericcurtin17@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202031533.1665444-1-ericcurtin17@gmail.com>
-References: <20261202031533.1665444-1-ericcurtin17@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bJDHThn/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Gp
+	AwhzEJnuL3k4YR5n8Ba6/dUxIQ6Tqc0UIcRFCg0xk=; b=bJDHThn/wIG6Cdv2Sk
+	jpniOCxXpCDOavxC+h64v5BE4U4/N7VjBB7TAK6Ms0MQkzjQh+wK0Cj2rmyRUA6M
+	V0zcCryMUjvOBRigjkPjz3md+gMHP7g8RNZgtiGxM3TZsH4l3vwersrux5k7Spbe
+	Hu/dRQN76dzbXXFsvzfyw9GhI=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3X9Xk5Q9rNgT7Mg--.20961S2;
+	Wed, 02 Dec 2026 17:33:26 +0800 (CST)
+From: Haoxiang Li <haoxiang_li2024@163.com>
+To: almaz.alexandrovich@paragon-software.com
+Cc: ntfs3@lists.linux.dev,
+	Haoxiang Li <haoxiang_li2024@163.com>
+Subject: [PATCH] fs/ntfs3: Fix a buffer head reference leak in ntfs_trim_fs()
+Date: Wed,  2 Dec 2026 17:33:24 +0800
+Message-Id: <20261202093324.19800-1-haoxiang_li2024@163.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -99,34 +60,40 @@ List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3X9Xk5Q9rNgT7Mg--.20961S2
+X-Coremail-Antispam: 1Uf129KBjvdXoW7Xw4UXFW5ZF1UJr4rZw4DCFg_yoW3twb_JF
+	y0va4kA34UXFn0yan8Cr909rW3u3WrKw4kJrWIvFy7tFyDXa95ur92yrs3trZ2grWUZF1U
+	J34vqryxJw1fKjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7VUUYii3UUUUU==
+X-CM-SenderInfo: xkdr5xpdqjszblsqjki6rwjhhfrp/xtbC7gZRv2sP5eaJ4gAA3K
 
-From: Eric Curtin <eric.curtin@docker.com>
+ntfs_trim_fs() obtains a buffer head through wnd_map() while
+scanning a bitmap window. If ntfs_discard() fails inside the
+window, the error path bypasses the corresponding put_bh(),
+leaking the buffer head reference. Call put_bh() on error path.
 
-With arm64 boot-time page size selection PAGE_SIZE is not a compile-time
-constant, so PAGE_SIZE >> SECTOR_SHIFT cannot size the bh[] array in
-struct ntfs_buffers.
-
-Use MAX_BUF_PER_PAGE_SIZE_MAX, the number of 512-byte buffers in the
-largest supported page, which is what the old expression evaluated to
-for a fixed page size.
-
-No functional change for compile-time page sizes.
-
-Signed-off-by: Eric Curtin <eric.curtin@docker.com>
+Fixes: 3f3b442b5ad2 ("fs/ntfs3: Add bitmap")
+Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
 ---
- fs/ntfs3/ntfs_fs.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/ntfs3/bitmap.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/fs/ntfs3/ntfs_fs.h b/fs/ntfs3/ntfs_fs.h
-index 16e7eab3e16d..c742a2b9525b 100644
---- a/fs/ntfs3/ntfs_fs.h
-+++ b/fs/ntfs3/ntfs_fs.h
-@@ -130,7 +130,7 @@ struct runs_tree {
- struct ntfs_buffers {
- 	/* Biggest MFT / smallest cluster = 4096 / 512 = 8 */
- 	/* Biggest index / smallest cluster = 4096 / 512 = 8 */
--	struct buffer_head *bh[PAGE_SIZE >> SECTOR_SHIFT];
-+	struct buffer_head *bh[MAX_BUF_PER_PAGE_SIZE_MAX];
- 	u32 bytes;
- 	u32 nbufs;
- 	u32 off;
+diff --git a/fs/ntfs3/bitmap.c b/fs/ntfs3/bitmap.c
+index 52feb3504d5b..fc6a4135c3eb 100644
+--- a/fs/ntfs3/bitmap.c
++++ b/fs/ntfs3/bitmap.c
+@@ -1471,8 +1471,10 @@ int ntfs_trim_fs(struct ntfs_sb_info *sbi, struct fstrim_range *range)
+ 			}
+ 			if (len >= minlen) {
+ 				err = ntfs_discard(sbi, lcn, len);
+-				if (err)
++				if (err) {
++					put_bh(bh);
+ 					goto out;
++				}
+ 				done += len;
+ 			}
+ 			len = 0;
+-- 
+2.25.1
+
