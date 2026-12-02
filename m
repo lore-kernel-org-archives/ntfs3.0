@@ -1,155 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796210949;
-	b=OnoNhJvTqzBr44ycXreZzcKwLqumcCtxsSKRhbvSBPfhHtT+8J/+b0LBS6E2D6awpuDE
-	 P0oaBilIEfPD6OcdP+6I8JWiggsmdLhZbWI6OOXu5F3SSTUfgEcfxFaPyB+KkVB49E86d
-	 d4tXoprXvv5U6vAMqnfYX2X/vR+wCje6gRKAqSvhtcsRyx/9ls72ZO7lOSeCBBC1NtB5P
-	 l665abEqmcAbHm5nWLNtmkTiy1xppf48QzOzGB3VbLcxb9bUJ2vupBEB3JwBcSIP+718g
-	 30iYev41FLopCHlWaw6jbVadFEZ/kQ+zrJRXmnpfPjzOdWB5ZF0aeZYpCUHnqn88krA==
+	t=1796218037;
+	b=MCG+NnEWIVnBY10J78UmImoMpmTt9u+I2EU9T5op3PGqGHRxGbXdOeMZFVFS0zuLUj9M
+	 eCd7gzalRmLUDkFXx55lGeP1mTaphWyDlFw02jYfbyF37kZTgCvD+3wo2i9EIkh8+wEjG
+	 zWs8Tu59BX83ATKh7sX59rZJJ9DRN+X9wABIouaintHloQL5Yhf2AT2pTcWuLUDylJ0Vy
+	 3oVRQ3C04oYEMAoB5b4mw8McG8oP73BlmRy+ovA81phBsx6ZV/BVLkVIMaSz2DhE78xC9
+	 guQ2t97ivOK0eDSva3b9bpm3BkBJHDjbCjB5P/uaFqQw4Ny+U/P2lBBYw2V2UsKJu7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796210949;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Rspamd-Queue-Id:X-Spam-Level:X-Rspamd-Server:
-	 X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:X-Spam-Score;
-	bh=jEFiyLIFzkMUkcYX3NcWd6hisQJji4yetlyWuMgXW+0=;
-	b=KUyuee1EaK2A3KS12QtHGZBXjZA/TN/8uyMo/a1GR0byPeZ0iSNgRJl2uesyvln+uu6x
-	 qfTfX5SWMKzbQe5aQVifDiABbj9T+f9mL+9k5B6opOYfJWe+zrzcF6Xsy8zGrzk0Io1Jg
-	 Lh5Xzl4cXRSqzIr0PWCMvkjTqjsJ4wxW04OjyLTFQ3lMW2KXTGaNsUPtmCNHXW3xzOD9B
-	 6H/zRGcxh9tKrmXUDHOt3LvSWJ+2c95f3BE+nXscddi76Dk5Yj4aRtUBRS+penwt0IBTV
-	 Sf+9Cs615pqoZrfIKZf+SQ2+nziLrZPnvZaulRnC12hOqh8385RNQ5hSYBGGJEKr+Yg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796218037;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Content-Type:Message-ID:Date:MIME-Version:
+	 From:Subject:To:Cc:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=Qd74jNhVH+7sURXT1+zeKuB9PSyW4Ytw75FSuMiwZmY=;
+	b=Iz3bnafZGZXAgzdkVbG0ZOLu9bN2voZKRyG63C/fWYb8oPPrxjSColWLG/3Ij1TnwUaX
+	 WGizCV+wCq9ofUe1WnFG0tgt8217FU1seSJdmwhibVbnFMmz698RLUNN3GGvwakpTD+qs
+	 NRHbx25Ju3iE+xfkml1ttLXJlvjzYnaot1BQ8SIfpkDkRXJYn3+a5tC6ASQMKatJkJuHJ
+	 pirYrsdiDt9CUJwlNJkjrcgJl5fCmh8wzPsSRrDOvBRhiBPda1huSWWMrO8C01OJOO/XT
+	 c1weTg1OFRtLGUsnjYUrKUYx9dZxKq69d2ZIoxjDaTt5gbUKtD9IlwR8WKljSyaAmug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=I1Z+OfrK;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=AGk0En40;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=I1Z+OfrK;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=AGk0En40;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dmarc=pass header.from=gmx.com;
+	spf=pass smtp.mailfrom=gmx.com;
+	dkim=pass header.d=gmx.com header.i=aros@gmx.com header.a=rsa-sha256 header.s=s31663417 header.b=NidlLVlz;
+	arc=none smtp.remote-ip=212.227.17.20
+Received: from mout.gmx.net (mout.gmx.net [212.227.17.20])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1ACC606A330;
-	Wed,  2 Dec 2026 11:29:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1ACC606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65AC4606A31A
+	for <ntfs3@lists.linux.dev>; Wed,  2 Dec 2026 13:27:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65AC4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=I1Z+OfrK;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=AGk0En40;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=I1Z+OfrK;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=AGk0En40
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id A6FFB222B3;
-	Wed,  2 Dec 2026 11:29:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796210945; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=jEFiyLIFzkMUkcYX3NcWd6hisQJji4yetlyWuMgXW+0=;
-	b=I1Z+OfrKPE4wp7QWFuMlShSuEOknPsclTSMIlzRidPMTr2RULoBdvJDBlUU8Xwyw4zFdvb
-	9X2pu44VSjm54JQXEoEuu8TWCj/q47T7IXker3n3kDxyD3qh4tfCCbUad7ETbmzqA7mnBL
-	mzjgu2EWDCr/gkDTPCcGkvkItpIvrEA=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796210945;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=jEFiyLIFzkMUkcYX3NcWd6hisQJji4yetlyWuMgXW+0=;
-	b=AGk0En40q5ONJcxBsfVxDks4PJFnT4/AcISRKkujm8/0VB07QDf0ozGZpaYLIaSEnZqDy1
-	UC9dwEBE9/XrtsBA==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=I1Z+OfrK;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=AGk0En40
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796210945; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=jEFiyLIFzkMUkcYX3NcWd6hisQJji4yetlyWuMgXW+0=;
-	b=I1Z+OfrKPE4wp7QWFuMlShSuEOknPsclTSMIlzRidPMTr2RULoBdvJDBlUU8Xwyw4zFdvb
-	9X2pu44VSjm54JQXEoEuu8TWCj/q47T7IXker3n3kDxyD3qh4tfCCbUad7ETbmzqA7mnBL
-	mzjgu2EWDCr/gkDTPCcGkvkItpIvrEA=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796210945;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=jEFiyLIFzkMUkcYX3NcWd6hisQJji4yetlyWuMgXW+0=;
-	b=AGk0En40q5ONJcxBsfVxDks4PJFnT4/AcISRKkujm8/0VB07QDf0ozGZpaYLIaSEnZqDy1
-	UC9dwEBE9/XrtsBA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 434121352B;
-	Wed,  2 Dec 2026 11:29:05 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 5KShBAEBEGvzKAAAD6G6ig
-	(envelope-from <jack@suse.cz>); Wed, 02 Dec 2026 11:29:05 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id A18B18D35D; Wed, 02 Dec 2026 12:29:04 +0100 (CET)
-Date: Wed, 2 Dec 2026 12:29:04 +0100
-From: Jan Kara <jack@suse.cz>
-To: Konstantin Adzer <info@massivetech.ru>
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Christian Brauner <brauner@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, 
-	Dave Jiang <dave.jiang@intel.com>, Alison Schofield <alison.schofield@intel.com>, 
-	Eric Van Hensbergen <ericvh@kernel.org>, Latchesar Ionkov <lucho@ionkov.net>, 
-	Dominique Martinet <asmadeus@codewreck.org>, Christian Schoenebeck <linux_oss@crudebyte.com>, 
-	David Sterba <dsterba@suse.com>, David Howells <dhowells@redhat.com>, 
-	Marc Dionne <marc.dionne@auristor.com>, Luis de Bethencourt <luisbg@kernel.org>, 
-	Salah Triki <salah.triki@gmail.com>, Chris Mason <mason@kernel.org>, 
-	Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
-	Xiubo Li <xiubo.li@clyso.com>, Viacheslav Dubeyko <slava@dubeyko.com>, 
-	Jan Harkes <jaharkes@cs.cmu.edu>, coda@cs.cmu.edu, Nicolas Pitre <nico@fluxnic.net>, 
-	Tyler Hicks <code@tyhicks.com>, Gao Xiang <xiang@kernel.org>, Chao Yu <chao@kernel.org>, 
-	Yue Hu <zbestahu@gmail.com>, Jingbo Xu <jefflexu@163.com>, 
-	Sandeep Dhavale <dhavale@google.com>, Hongbo Li <hongbohbli@tencent.com>, 
-	Chunhai Guo <guochunhai@vivo.com>, Jan Kara <jack@suse.cz>, Theodore Ts'o <tytso@mit.edu>, 
-	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, 
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Zhang Yi <yi.zhang@huawei.com>, Jaegeuk Kim <jaegeuk@kernel.org>, 
-	Miklos Szeredi <miklos@szeredi.hu>, Andreas Gruenbacher <agruenba@redhat.com>, 
-	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, Yangtao Li <frank.li@vivo.com>, 
-	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
-	Johannes Berg <johannes@sipsolutions.net>, Mikulas Patocka <mikulas@artax.karlin.mff.cuni.cz>, 
-	David Woodhouse <dwmw2@infradead.org>, Dave Kleikamp <shaggy@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Tejun Heo <tj@kernel.org>, Trond Myklebust <trondmy@kernel.org>, 
-	Anna Schumaker <anna@kernel.org>, Ryusuke Konishi <konishi.ryusuke@gmail.com>, 
-	Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>, 
-	Joseph Qi <joseph.qi@linux.alibaba.com>, Heming Zhao <heming.zhao@suse.com>, 
-	Mike Marshall <hubcap@omnibond.com>, Martin Brandenburg <martin@omnibond.com>, 
-	Amir Goldstein <amir73il@gmail.com>, Anders Larsen <al@alarsen.net>, 
-	Paulo Alcantara <pc@manguebit.org>, Ronnie Sahlberg <ronniesahlberg@gmail.com>, 
-	Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, 
-	Bharath SM <bharathsm@microsoft.com>, Phillip Lougher <phillip@squashfs.org.uk>, 
-	Zhihao Cheng <chengzhihao1@huawei.com>, Jori Koolstra <jkoolstra@xs4all.nl>, 
-	Damien Le Moal <dlemoal@kernel.org>, Naohiro Aota <naohiro.aota@wdc.com>, 
-	Johannes Thumshirn <jth@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, linux-doc@vger.kernel.org, nvdimm@lists.linux.dev, 
-	linux-cxl@vger.kernel.org, v9fs@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
-	linux-afs@lists.infradead.org, linux-kernel@vger.kernel.org, linux-btrfs@vger.kernel.org, 
-	ceph-devel@vger.kernel.org, codalist@coda.cs.cmu.edu, ecryptfs@vger.kernel.org, 
-	linux-erofs@lists.ozlabs.org, linux-ext4@vger.kernel.org, 
-	linux-f2fs-devel@lists.sourceforge.net, fuse-devel@lists.linux.dev, gfs2@lists.linux.dev, 
-	linux-um@lists.infradead.org, linux-mtd@lists.infradead.org, 
-	jfs-discussion@lists.sourceforge.net, driver-core@lists.linux.dev, linux-nfs@vger.kernel.org, 
-	linux-nilfs@vger.kernel.org, ntfs@lists.linux.dev, ntfs3@lists.linux.dev, 
-	ocfs2-devel@lists.linux.dev, devel@lists.orangefs.org, linux-unionfs@vger.kernel.org, 
-	linux-cifs@vger.kernel.org, samba-technical@lists.samba.org, cgroups@vger.kernel.org
-Subject: Re: [PATCH 3/3] fs: return ERR_PTR() from iget_locked() and friends
-Message-ID: <lsd3en6lubxzyaflppzwrtbvauggsvtt4735hxkqle6dfvu23v@inmq34ff5a73>
-References: <cover.1796132090.git.info@massivetech.ru>
- <367d7105e3efbc364ff4feb2facd723ad5ab0cc3.1796132090.git.info@massivetech.ru>
+	dkim=pass (2048-bit key) header.d=gmx.com header.i=aros@gmx.com header.a=rsa-sha256 header.s=s31663417 header.b=NidlLVlz
+DKIM2-Signature:  i=1; m=1; t=1796218034;
+ mf=PGFyb3NAZ214LmNvbT4=;
+ rt=PG50ZnMzQGxpc3RzLmxpbnV4LmRldj4=;
+ d=gmx.com;
+ s=s31663417:rsa-sha256:mdOVDfPob4PePBjKJqmFrlK2VJcA
+   hFnUaSl7Df9CKDojf0o2O09EKosdc+rCxZR5rH81J+OfyCww9Q9mFh4nDw9cy3dW7odwqGuh6Hv
+   /sIqyN2GysEHRd2UbQ73OFwUZuSzVFG+/+G+ZuIevcugJv4zTv2LL7UWfU7j6AlVfyF+OlL6jp0
+   TZ2mLfQo2hVjINlQf08KQadfddQNsUNzSDpBlbflUG4OhyZldq9QBAJlZFyjq2TcP9m3LQ3MPov
+   gTDRz6OodQbdL47eyvzy2cwHGZ8EzfXc/wm2YTCS+A6PeVXcRkhGF/MlPCuUC+fhalKKMWRYHNG
+   svoJ8scKcYrxgA==;
+Message-Instance:  m=1;
+ h=sha256:
+   XoPyh2kMpVAp5PRNjzFj8QQMzDdeR0iNuMja15cAtTI=:
+   Qd74jNhVH+7sURXT1+zeKuB9PSyW4Ytw75FSuMiwZmY=,
+  sha512:
+   tWKgCphYnW/hsfdkHqHgakSJN7wxqAPkbpbRRSPgJ2AsY/1Gu2vrRuhhMt3f8poqRNfXvnzoYZy6RljEGTr81w==:
+   zZNQu218vB8pAuJmnSOYDdvKgyjuVAA17SdvS2QcVOGrrYlaLI7072oAnhI8v5V9XqNjmrlI6hpl/FenZXSFfA==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.com;
+	s=s31663417; t=1796218033; x=1796822833; i=aros@gmx.com;
+	bh=Qd74jNhVH+7sURXT1+zeKuB9PSyW4Ytw75FSuMiwZmY=;
+	h=X-UI-Sender-Class:Content-Type:Message-ID:Date:MIME-Version:From:
+	 Subject:To:Cc:cc:content-transfer-encoding:content-type:date:from:
+	 message-id:mime-version:reply-to:subject:to;
+	b=NidlLVlzbQuqYTjYt6G8zi9QVHpxeZSaC+myXjNd2yp9iw8JjgqAyD43gGvLv1v5
+	 Obn05pgd3isBYOdqnjlT6pKMvRGVdsyVKLO1inMYoLKbPlGLHbYOlwPWIcF+/sNJK
+	 vdOAKGtujYr4PvvBbiaoSwnTW3XOdFDnFmgo7KxqAvzE+APAf+A26pkIPbuadI72v
+	 zFsdFyidZAFWOGPUFzWIqe35uEqqt3Fqdcu8LY7r/bW7AO3WtdVlDXmoD6Yg3d0iR
+	 0lWTwkIcHA1OBN9d49ggvQfZSHSVG/g2PX1X6qNQMAvdNF0V/IjJ012Asc2Krslv0
+	 qK5UEuXeB16c7MBXnw==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx105
+ [212.227.17.174]) with ESMTPSA (Nemesis) id 1N2mFY-1ybs0C3INg-0158F0; Wed, 02
+ Dec 2026 14:27:13 +0100
+Content-Type: multipart/mixed; boundary="------------9wClTL900qAeGXOC2b6YGrPo"
+Message-ID: <c2ca8e48-047c-4637-89f6-a6d3a7137681@gmx.com>
+Date: Wed, 2 Dec 2026 18:27:11 +0500
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -159,1497 +78,569 @@ List-Unsubscribe: <mailto:ntfs3+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <367d7105e3efbc364ff4feb2facd723ad5ab0cc3.1796132090.git.info@massivetech.ru>
-X-Rspamd-Queue-Id: A6FFB222B3
-X-Spam-Level: 
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Rspamd-Action: no action
+From: "Artem S. Tashkinov" <aros@gmx.com>
+Subject: [PATCH] ntfs3: defer clean $LogFile reset until the first write
+To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Cc: ntfs3@lists.linux.dev, linux-kernel@vger.kernel.org
+X-Provags-ID: V03:K1:mmkL+UOnZzR3VtT8MIwRkIk2OmP3veCtAV576ISe1CXo9LR0oAK
+ h69Qhx6tzyDtkK3ZENk8q0gemsHMyJriSmQYKDw5zy9nahqVVk+6nCBYhbGRxvPwUBHXOgm
+ n2jGPOj0FGMbXhS0x+PoZdf4QHMXLQeRoau4GH7+l8XIVMfNJoAQVGtu61qH/+YHZgY5nf8
+ 0OnK36JjmmzCgPUnA1wqQ==
 X-Spam-Flag: NO
-X-Spamd-Result: default: False [-9.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	FORGED_RECIPIENTS(2.00)[m:viro@zeniv.linux.org.uk,m:brauner@kernel.org,m:rdunlap@infradead.org,m:djbw@kernel.org,m:vishal.l.verma@intel.com,m:dave.jiang@intel.com,m:alison.schofield@intel.com,m:ericvh@kernel.org,m:lucho@ionkov.net,m:asmadeus@codewreck.org,m:linux_oss@crudebyte.com,m:marc.dionne@auristor.com,m:luisbg@kernel.org,m:salah.triki@gmail.com,m:mason@kernel.org,m:idryomov@gmail.com,m:xiubo.li@clyso.com,m:slava@dubeyko.com,m:jaharkes@cs.cmu.edu,m:coda@cs.cmu.edu,m:nico@fluxnic.net,m:xiang@kernel.org,m:chao@kernel.org,m:zbestahu@gmail.com,m:jefflexu@163.com,m:dhavale@google.com,m:guochunhai@vivo.com,m:adilger.kernel@dilger.ca,m:ritesh.list@gmail.com,m:yi.zhang@huawei.com,m:jaegeuk@kernel.org,m:frank.li@vivo.com,m:anton.ivanov@cambridgegreys.com,m:mikulas@artax.karlin.mff.cuni.cz,m:dwmw2@infradead.org,m:shaggy@kernel.org,m:tj@kernel.org,m:trondmy@kernel.org,m:anna@kernel.org,m:konishi.ryusuke@gmail.com,m:linkinjeon@kernel.org,m:hyc.lee@gmail.com,m:mark@fasheh.com,m:jlbec@evilpl
- an.org,m:amir73il@gmail.com,m:al@alarsen.net,m:ronniesahlberg@gmail.com,m:chengzhihao1@huawei.com,m:jkoolstra@xs4all.nl,m:dlemoal@kernel.org,m:naohiro.aota@wdc.com,m:jth@kernel.org,m:hannes@cmpxchg.org,m:codalist@coda.cs.cmu.edu,s:linux-mtd@lists.infradead.org,s:driver-core@lists.linux.dev,s:ntfs3@lists.linux.dev,s:ntfs@lists.linux.dev,s:ocfs2-devel@lists.linux.dev,s:devel@lists.orangefs.org,s:samba-technical@lists.samba.org,s:jfs-discussion@lists.sourceforge.net];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	RCVD_TLS_LAST(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCVD_COUNT_THREE(0.00)[3];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	TO_DN_SOME(0.00)[];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from,2a07:de40:b281:106:10:150:64:167:received];
-	RCPT_COUNT_GT_50(0.00)[112];
-	TO_MATCH_ENVRCPT_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	FREEMAIL_CC(0.00)[zeniv.linux.org.uk,kernel.org,lwn.net,linuxfoundation.org,infradead.org,intel.com,ionkov.net,codewreck.org,crudebyte.com,suse.com,redhat.com,auristor.com,gmail.com,clyso.com,dubeyko.com,cs.cmu.edu,fluxnic.net,tyhicks.com,163.com,google.com,tencent.com,vivo.com,suse.cz,mit.edu,dilger.ca,linux.alibaba.com,linux.ibm.com,huawei.com,szeredi.hu,physik.fu-berlin.de,nod.at,cambridgegreys.com,sipsolutions.net,artax.karlin.mff.cuni.cz,paragon-software.com,fasheh.com,evilplan.org,omnibond.com,alarsen.net,manguebit.org,microsoft.com,talpey.com,squashfs.org.uk,xs4all.nl,wdc.com,cmpxchg.org,vger.kernel.org,lists.linux.dev,lists.infradead.org,coda.cs.cmu.edu,lists.ozlabs.org,lists.sourceforge.net,lists.orangefs.org,lists.samba.org];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	R_RATELIMIT(0.00)[to_ip_from(RL66oar4wxgh9skwb8zu5p49s8)];
-	MISSING_XM_UA(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:dkim,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.com:email]
-X-Spam-Score: -9.51
+UI-OutboundReport: notjunk:1;M01:P0:aENqYaa+QSE=;uJjkOp43HOCZU+AJk4EdwQxYq6Z
+ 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
 
-On Tue 01-12-26 16:09:57, Konstantin Adzer wrote:
-> find_inode() and find_inode_fast() return ERR_PTR(-ESTALE) for an inode
-> that is being created (I_CREATING), but iget_locked(), iget5_locked(),
-> iget5_locked_rcu() and inode_insert5() turn that into NULL, as they do
-> with a failed allocation and with an error from the set() callback.
-> Callers can only read NULL as -ENOMEM.
-> 
-> open_by_handle_at() on ext4 hits this when the handle points to a
-> deleted inode whose number is being reused by a file under creation:
-> 
->   ext4_fh_to_dentry()
->     ext4_nfs_get_inode()
->       __ext4_iget(..., EXT4_IGET_HANDLE)
->         iget_locked()        -> NULL, find_inode_fast() saw I_CREATING
->       __ext4_iget()          -> ERR_PTR(-ENOMEM)
-> 
-> The caller gets ENOMEM instead of ESTALE although memory is not short,
-> and nfsd turns it into a jukebox/DELAY error, so an NFS client retries
-> instead of getting a stale file handle.
-> 
-> Make the four helpers return ERR_PTR(): -ENOMEM if no inode could be
-> allocated, -ESTALE for an inode under creation, and the error returned
-> by set(). insert_inode_locked4() still returns -EBUSY when it runs into
-> an inode under creation. Convert all callers to IS_ERR() and pass the
-> error on where they returned -ENOMEM so far. Wrappers that handed NULL
-> to their own callers (btrfs_iget_locked(), cifs_iget(), dax_dev_get(),
-> kernfs_get_inode(), nilfs_iget_locked(), ovl_iget5()) return the
-> ERR_PTR() as well.
-> 
-> Besides -ESTALE, callers now see:
-> - the -EIO or -ENOMEM of the set() callbacks of hfs, hostfs and ntfs
->   instead of -ENOMEM;
-> - in ecryptfs, the error instead of -EACCES.
-> overlayfs keeps -EEXIST for a new inode that collides with an inode
-> under creation.
-> 
-> Fixes: c2b6d621c4ff ("new primitive: discard_new_inode()")
-> Closes: https://lore.kernel.org/179612584364.3457081.15142720814992093613@massivetech.ru
-> Signed-off-by: Konstantin Adzer <info@massivetech.ru>
+This is a multi-part message in MIME format.
+--------------9wClTL900qAeGXOC2b6YGrPo
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
 
-Thanks for the patch! How did you generate it? I'm just slightly worried
-that merging this is error prone - if this patch races with anybody adding
-new user of these converted functions, we'll get mostly silent breakage.
-More robust would be to add a newly named function like iget5_locked_err()
-and iget_locked_err(), convert everybody and remove old functions, and then
-in the next release rename iget5_locked_err() and iget_locked_err() back.
-But I'm not sure if it's really worth the hassle - we don't get that many
-new iget users. I guess up to Christian how he feels about merging this.
+Hello everyone,
 
-								Honza
+The patch is against the Linux 7.4-rc5 NTFS3 source. Applies to 7.3.7 as=
+=20
+well.
 
-> ---
->  Documentation/filesystems/porting.rst |   9 ++
->  drivers/dax/super.c                   |   8 +-
->  fs/9p/vfs_inode.c                     |   4 +-
->  fs/9p/vfs_inode_dotl.c                |   4 +-
->  fs/affs/inode.c                       |   4 +-
->  fs/afs/dynroot.c                      |  14 +--
->  fs/afs/inode.c                        |  12 +--
->  fs/befs/linuxvfs.c                    |   4 +-
->  fs/btrfs/inode.c                      |  12 +--
->  fs/ceph/inode.c                       |   4 +-
->  fs/coda/cnode.c                       |   4 +-
->  fs/cramfs/inode.c                     |   4 +-
->  fs/ecryptfs/inode.c                   |   4 +-
->  fs/erofs/inode.c                      |   4 +-
->  fs/erofs/ishare.c                     |   6 +-
->  fs/ext2/inode.c                       |   4 +-
->  fs/ext4/inode.c                       |   4 +-
->  fs/f2fs/inode.c                       |   4 +-
->  fs/fuse/inode.c                       |   4 +-
->  fs/gfs2/inode.c                       |   4 +-
->  fs/hfs/btree.c                        |   2 +-
->  fs/hfs/inode.c                        |   4 +-
->  fs/hfsplus/super.c                    |   4 +-
->  fs/hostfs/hostfs_kern.c               |   4 +-
->  fs/hpfs/dir.c                         |   3 +-
->  fs/hpfs/inode.c                       |   2 +-
->  fs/hpfs/super.c                       |   2 +-
->  fs/inode.c                            | 126 +++++++++++++++-----------
->  fs/isofs/inode.c                      |   4 +-
->  fs/jffs2/fs.c                         |   4 +-
->  fs/jfs/inode.c                        |   4 +-
->  fs/kernfs/inode.c                     |   8 +-
->  fs/kernfs/mount.c                     |   4 +-
->  fs/minix/inode.c                      |   4 +-
->  fs/nfs/inode.c                        |   4 +-
->  fs/nilfs2/cpfile.c                    |   4 +-
->  fs/nilfs2/dat.c                       |   4 +-
->  fs/nilfs2/ifile.c                     |   4 +-
->  fs/nilfs2/inode.c                     |  16 ++--
->  fs/nilfs2/sufile.c                    |   4 +-
->  fs/ntfs/inode.c                       |  12 +--
->  fs/ntfs3/inode.c                      |   4 +-
->  fs/ocfs2/inode.c                      |   3 +-
->  fs/openpromfs/inode.c                 |   5 +-
->  fs/orangefs/inode.c                   |   4 +-
->  fs/overlayfs/inode.c                  |  10 +-
->  fs/qnx4/inode.c                       |   4 +-
->  fs/qnx6/inode.c                       |   4 +-
->  fs/romfs/super.c                      |   4 +-
->  fs/smb/client/file.c                  |   5 +-
->  fs/smb/client/inode.c                 |  12 ++-
->  fs/smb/client/readdir.c               |   2 -
->  fs/squashfs/inode.c                   |   4 +-
->  fs/ubifs/super.c                      |   4 +-
->  fs/udf/inode.c                        |   4 +-
->  fs/ufs/inode.c                        |   4 +-
->  fs/vboxsf/super.c                     |   4 +-
->  fs/zonefs/super.c                     |   8 +-
->  include/linux/kernfs.h                |   2 +-
->  kernel/cgroup/cgroup.c                |   4 +-
->  60 files changed, 228 insertions(+), 203 deletions(-)
-> 
-> diff --git a/Documentation/filesystems/porting.rst b/Documentation/filesystems/porting.rst
-> index 7d89f741f8b2..b13b11eb172c 100644
-> --- a/Documentation/filesystems/porting.rst
-> +++ b/Documentation/filesystems/porting.rst
-> @@ -1535,3 +1535,12 @@ the block device is still flushed, so the filesystem decides what its
->  writeback still writes. Without a journal refusing only the inodes while
->  the data and the bitmaps go out loses data. A remount to read-only must not
->  mark the filesystem clean in that state.
-> +
-> +---
-> +
-> +**mandatory**
-> +
-> +iget_locked(), iget5_locked(), iget5_locked_rcu() and inode_insert5() return
-> +ERR_PTR() instead of NULL on failure: -ENOMEM if no inode could be allocated,
-> +-ESTALE if the inode is being created (I_CREATING), or the error returned by
-> +the set() callback. set() must return 0 or a negative errno.
-> diff --git a/drivers/dax/super.c b/drivers/dax/super.c
-> index c35a7a27583a..59db8ad6e076 100644
-> --- a/drivers/dax/super.c
-> +++ b/drivers/dax/super.c
-> @@ -573,8 +573,8 @@ static struct dax_device *dax_dev_get(dev_t devt)
->  	inode = iget5_locked(dax_superblock, hash_32(devt + DAXFS_MAGIC, 31),
->  			dax_test, dax_set, &devt);
->  
-> -	if (!inode)
-> -		return NULL;
-> +	if (IS_ERR(inode))
-> +		return ERR_CAST(inode);
->  
->  	dax_dev = to_dax_dev(inode);
->  	if (inode_state_read_once(inode) & I_NEW) {
-> @@ -612,7 +612,7 @@ struct dax_device *alloc_dax(void *private, const struct dax_operations *ops)
->  
->  	devt = MKDEV(MAJOR(dax_devt), minor);
->  	dax_dev = dax_dev_get(devt);
-> -	if (!dax_dev)
-> +	if (IS_ERR(dax_dev))
->  		goto err_dev;
->  
->  	dax_dev->ops = ops;
-> @@ -621,7 +621,7 @@ struct dax_device *alloc_dax(void *private, const struct dax_operations *ops)
->  
->   err_dev:
->  	ida_free(&dax_minor_ida, minor);
-> -	return ERR_PTR(-ENOMEM);
-> +	return dax_dev;
->  }
->  EXPORT_SYMBOL_GPL(alloc_dax);
->  
-> diff --git a/fs/9p/vfs_inode.c b/fs/9p/vfs_inode.c
-> index 73776416902c..4b3fd24c4b39 100644
-> --- a/fs/9p/vfs_inode.c
-> +++ b/fs/9p/vfs_inode.c
-> @@ -422,8 +422,8 @@ static struct inode *v9fs_qid_iget(struct super_block *sb,
->  		test = v9fs_test_inode;
->  
->  	inode = iget5_locked(sb, QID2INO(qid), test, v9fs_set_inode, st);
-> -	if (!inode)
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
-> +		return inode;
->  	if (!(inode_state_read_once(inode) & I_NEW))
->  		return inode;
->  	/*
-> diff --git a/fs/9p/vfs_inode_dotl.c b/fs/9p/vfs_inode_dotl.c
-> index b224a0893177..4bf691e71e14 100644
-> --- a/fs/9p/vfs_inode_dotl.c
-> +++ b/fs/9p/vfs_inode_dotl.c
-> @@ -110,8 +110,8 @@ static struct inode *v9fs_qid_iget_dotl(struct super_block *sb,
->  		test = v9fs_test_inode_dotl;
->  
->  	inode = iget5_locked(sb, QID2INO(qid), test, v9fs_set_inode_dotl, st);
-> -	if (!inode)
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
-> +		return inode;
->  	if (!(inode_state_read_once(inode) & I_NEW))
->  		return inode;
->  	/*
-> diff --git a/fs/affs/inode.c b/fs/affs/inode.c
-> index c7de9c793ab8..892469bb2389 100644
-> --- a/fs/affs/inode.c
-> +++ b/fs/affs/inode.c
-> @@ -27,8 +27,8 @@ struct inode *affs_iget(struct super_block *sb, unsigned long ino)
->  	u16			 id;
->  
->  	inode = iget_locked(sb, ino);
-> -	if (!inode)
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
-> +		return inode;
->  	if (!(inode_state_read_once(inode) & I_NEW))
->  		return inode;
->  
-> diff --git a/fs/afs/dynroot.c b/fs/afs/dynroot.c
-> index 6e3c8c691ba9..5cac5a2f9345 100644
-> --- a/fs/afs/dynroot.c
-> +++ b/fs/afs/dynroot.c
-> @@ -54,9 +54,9 @@ static struct inode *afs_iget_pseudo_dir(struct super_block *sb, ino_t ino)
->  
->  	inode = iget5_locked(sb, fid.vnode,
->  			     afs_iget5_pseudo_test, afs_iget5_pseudo_set, &fid);
-> -	if (!inode) {
-> -		_leave(" = -ENOMEM");
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode)) {
-> +		_leave(" = %ld", PTR_ERR(inode));
-> +		return inode;
->  	}
->  
->  	_debug("GOT INODE %p { ino=%llu, vl=%llx, vn=%llx, u=%x }",
-> @@ -254,8 +254,8 @@ static struct dentry *afs_lookup_atcell(struct inode *dir, struct dentry *dentry
->  
->  	inode = iget5_locked(dir->i_sb, fid.vnode,
->  			     afs_iget5_pseudo_test, afs_iget5_pseudo_set, &fid);
-> -	if (!inode)
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
-> +		return ERR_CAST(inode);
->  
->  	vnode = AFS_FS_I(inode);
->  
-> @@ -378,8 +378,8 @@ struct inode *afs_dynroot_iget_root(struct super_block *sb)
->  
->  	inode = iget5_locked(sb, fid.vnode,
->  			     afs_iget5_pseudo_test, afs_iget5_pseudo_set, &fid);
-> -	if (!inode)
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
-> +		return inode;
->  
->  	vnode = AFS_FS_I(inode);
->  
-> diff --git a/fs/afs/inode.c b/fs/afs/inode.c
-> index af95640da03f..d2d4e4ffd706 100644
-> --- a/fs/afs/inode.c
-> +++ b/fs/afs/inode.c
-> @@ -490,9 +490,9 @@ struct inode *afs_iget(struct afs_operation *op, struct afs_vnode_param *vp)
->  	_enter(",{%llx:%llu.%u},,", vp->fid.vid, vp->fid.vnode, vp->fid.unique);
->  
->  	inode = iget5_locked(sb, vp->fid.vnode, afs_iget5_test, afs_iget5_set, vp);
-> -	if (!inode) {
-> -		_leave(" = -ENOMEM");
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode)) {
-> +		_leave(" = %ld", PTR_ERR(inode));
-> +		return inode;
->  	}
->  
->  	vnode = AFS_FS_I(inode);
-> @@ -554,9 +554,9 @@ struct inode *afs_root_iget(struct super_block *sb, struct key *key)
->  	_enter(",{%llx},,", as->volume->vid);
->  
->  	inode = iget5_locked(sb, 1, NULL, afs_iget5_set_root, NULL);
-> -	if (!inode) {
-> -		_leave(" = -ENOMEM");
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode)) {
-> +		_leave(" = %ld", PTR_ERR(inode));
-> +		return inode;
->  	}
->  
->  	_debug("GOT ROOT INODE %p { vl=%llx }", inode, as->volume->vid);
-> diff --git a/fs/befs/linuxvfs.c b/fs/befs/linuxvfs.c
-> index f715dd71a38c..3233e5e1c284 100644
-> --- a/fs/befs/linuxvfs.c
-> +++ b/fs/befs/linuxvfs.c
-> @@ -307,8 +307,8 @@ static struct inode *befs_iget(struct super_block *sb, unsigned long ino)
->  	befs_debug(sb, "---> %s inode = %lu", __func__, ino);
->  
->  	inode = iget_locked(sb, ino);
-> -	if (!inode)
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
-> +		return inode;
->  	if (!(inode_state_read_once(inode) & I_NEW))
->  		return inode;
->  
-> diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-> index 415c5145fcbe..0cb4d831963c 100644
-> --- a/fs/btrfs/inode.c
-> +++ b/fs/btrfs/inode.c
-> @@ -5892,8 +5892,8 @@ static struct btrfs_inode *btrfs_iget_locked(u64 ino, struct btrfs_root *root)
->  	inode = iget5_locked_rcu(root->fs_info->sb, hashval, btrfs_find_actor,
->  			     btrfs_init_locked_inode,
->  			     (void *)&args);
-> -	if (!inode)
-> -		return NULL;
-> +	if (IS_ERR(inode))
-> +		return ERR_CAST(inode);
->  	return BTRFS_I(inode);
->  }
->  
-> @@ -5908,8 +5908,8 @@ struct btrfs_inode *btrfs_iget_path(u64 ino, struct btrfs_root *root,
->  	int ret;
->  
->  	inode = btrfs_iget_locked(ino, root);
-> -	if (!inode)
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
-> +		return inode;
->  
->  	if (!(inode_state_read_once(&inode->vfs_inode) & I_NEW))
->  		return inode;
-> @@ -5932,8 +5932,8 @@ struct btrfs_inode *btrfs_iget(u64 ino, struct btrfs_root *root)
->  	int ret;
->  
->  	inode = btrfs_iget_locked(ino, root);
-> -	if (!inode)
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
-> +		return inode;
->  
->  	if (!(inode_state_read_once(&inode->vfs_inode) & I_NEW))
->  		return inode;
-> diff --git a/fs/ceph/inode.c b/fs/ceph/inode.c
-> index 9bd117ce4c7c..14c07cb0df44 100644
-> --- a/fs/ceph/inode.c
-> +++ b/fs/ceph/inode.c
-> @@ -203,9 +203,9 @@ struct inode *ceph_get_inode(struct super_block *sb, struct ceph_vino vino,
->  				     ceph_ino_compare, ceph_set_ino_cb, &vino);
->  	}
->  
-> -	if (!inode) {
-> +	if (IS_ERR(inode)) {
->  		doutc(cl, "no inode found for %llx.%llx\n", vino.ino, vino.snap);
-> -		return ERR_PTR(-ENOMEM);
-> +		return inode;
->  	}
->  
->  	doutc(cl, "on %llx=%llx.%llx got %p new %d\n",
-> diff --git a/fs/coda/cnode.c b/fs/coda/cnode.c
-> index 70bb0579b40c..d092c783d8dd 100644
-> --- a/fs/coda/cnode.c
-> +++ b/fs/coda/cnode.c
-> @@ -67,8 +67,8 @@ struct inode * coda_iget(struct super_block * sb, struct CodaFid * fid,
->  
->  retry:
->  	inode = iget5_locked(sb, hash, coda_test_inode, coda_set_inode, fid);
-> -	if (!inode)
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
-> +		return inode;
->  
->  	if (inode_state_read_once(inode) & I_NEW) {
->  		cii = ITOC(inode);
-> diff --git a/fs/cramfs/inode.c b/fs/cramfs/inode.c
-> index b55eb3bd29c1..b706b891023a 100644
-> --- a/fs/cramfs/inode.c
-> +++ b/fs/cramfs/inode.c
-> @@ -94,8 +94,8 @@ static struct inode *get_cramfs_inode(struct super_block *sb,
->  	static struct timespec64 zerotime;
->  
->  	inode = iget_locked(sb, cramino(cramfs_inode, offset));
-> -	if (!inode)
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
-> +		return inode;
->  	if (!(inode_state_read_once(inode) & I_NEW))
->  		return inode;
->  
-> diff --git a/fs/ecryptfs/inode.c b/fs/ecryptfs/inode.c
-> index 35afb94143b8..18e38838eaf7 100644
-> --- a/fs/ecryptfs/inode.c
-> +++ b/fs/ecryptfs/inode.c
-> @@ -99,9 +99,9 @@ static struct inode *__ecryptfs_get_inode(struct inode *lower_inode,
->  	inode = iget5_locked(sb, (unsigned long)lower_inode,
->  			     ecryptfs_inode_test, ecryptfs_inode_set,
->  			     lower_inode);
-> -	if (!inode) {
-> +	if (IS_ERR(inode)) {
->  		iput(lower_inode);
-> -		return ERR_PTR(-EACCES);
-> +		return inode;
->  	}
->  	if (!(inode_state_read_once(inode) & I_NEW))
->  		iput(lower_inode);
-> diff --git a/fs/erofs/inode.c b/fs/erofs/inode.c
-> index 26ea3790ff21..a81b314651c1 100644
-> --- a/fs/erofs/inode.c
-> +++ b/fs/erofs/inode.c
-> @@ -296,8 +296,8 @@ struct inode *erofs_iget(struct super_block *sb, erofs_nid_t nid)
->  
->  	inode = iget5_locked(sb, erofs_squash_ino(sb, nid), erofs_iget5_eq,
->  			     erofs_iget5_set, &nid);
-> -	if (!inode)
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
-> +		return inode;
->  
->  	if (inode_state_read_once(inode) & I_NEW) {
->  		int err = erofs_fill_inode(inode);
-> diff --git a/fs/erofs/ishare.c b/fs/erofs/ishare.c
-> index ea146fa8a27c..373dcc682ac8 100644
-> --- a/fs/erofs/ishare.c
-> +++ b/fs/erofs/ishare.c
-> @@ -58,7 +58,7 @@ bool erofs_ishare_fill_inode(struct inode *inode)
->  	si = iget5_locked(erofs_ishare_mnt->mnt_sb,
->  			  xxh32(fp.opaque, fp.size, 0),
->  			  erofs_ishare_iget5_eq, erofs_ishare_iget5_set, &fp);
-> -	if (si && (inode_state_read_once(si) & I_NEW)) {
-> +	if (!IS_ERR(si) && (inode_state_read_once(si) & I_NEW)) {
->  		si->i_fop = &backing_fops;
->  		si->i_mapping->a_ops = aops;
->  		si->i_mode = 0444 | S_IFREG;
-> @@ -68,7 +68,9 @@ bool erofs_ishare_fill_inode(struct inode *inode)
->  		unlock_new_inode(si);
->  	} else {
->  		kfree(fp.opaque);
-> -		if (!si || aops != si->i_mapping->a_ops ||
-> +		if (IS_ERR(si))
-> +			return false;
-> +		if (aops != si->i_mapping->a_ops ||
->  		    si->i_blkbits != inode->i_blkbits) {
->  			iput(si);
->  			return false;
-> diff --git a/fs/ext2/inode.c b/fs/ext2/inode.c
-> index 24efe68b6cb8..8fac6513fae0 100644
-> --- a/fs/ext2/inode.c
-> +++ b/fs/ext2/inode.c
-> @@ -1359,8 +1359,8 @@ struct inode *ext2_iget (struct super_block *sb, unsigned long ino)
->  	gid_t i_gid;
->  
->  	inode = iget_locked(sb, ino);
-> -	if (!inode)
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
-> +		return inode;
->  	if (!(inode_state_read_once(inode) & I_NEW))
->  		return inode;
->  
-> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-> index e3129353d4ed..aa2298c7fb17 100644
-> --- a/fs/ext4/inode.c
-> +++ b/fs/ext4/inode.c
-> @@ -6226,8 +6226,8 @@ struct inode *__ext4_iget(struct super_block *sb, unsigned long ino,
->  		}
->  	} else {
->  		inode = iget_locked(sb, ino);
-> -		if (!inode)
-> -			return ERR_PTR(-ENOMEM);
-> +		if (IS_ERR(inode))
-> +			return inode;
->  	}
->  
->  	if (!(inode_state_read_once(inode) & I_NEW)) {
-> diff --git a/fs/f2fs/inode.c b/fs/f2fs/inode.c
-> index 9164a2b5d9f0..9b6aaf1ec7aa 100644
-> --- a/fs/f2fs/inode.c
-> +++ b/fs/f2fs/inode.c
-> @@ -581,8 +581,8 @@ struct inode *f2fs_iget(struct super_block *sb, unsigned long ino)
->  	int ret = 0;
->  
->  	inode = iget_locked(sb, ino);
-> -	if (!inode)
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
-> +		return inode;
->  
->  	if (!(inode_state_read_once(inode) & I_NEW)) {
->  		trace_f2fs_iget(inode);
-> diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
-> index 23a4bbf5dfa0..99d3985cdbbe 100644
-> --- a/fs/fuse/inode.c
-> +++ b/fs/fuse/inode.c
-> @@ -516,8 +516,8 @@ struct inode *fuse_iget(struct super_block *sb, u64 nodeid,
->  
->  retry:
->  	inode = iget5_locked(sb, nodeid, fuse_inode_eq, fuse_inode_set, &nodeid);
-> -	if (!inode)
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
-> +		return inode;
->  
->  	is_new_inode = inode_state_read_once(inode) & I_NEW;
->  	if (is_new_inode) {
-> diff --git a/fs/gfs2/inode.c b/fs/gfs2/inode.c
-> index 75fb1a0c9142..fefc6b914e7e 100644
-> --- a/fs/gfs2/inode.c
-> +++ b/fs/gfs2/inode.c
-> @@ -136,8 +136,8 @@ struct inode *gfs2_inode_lookup(struct super_block *sb, unsigned int type,
->  
->  	gfs2_holder_mark_uninitialized(&i_gh);
->  	inode = iget5_locked(sb, no_addr, iget_test, iget_set, &no_addr);
-> -	if (!inode)
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
-> +		return inode;
->  
->  	ip = GFS2_I(inode);
->  
-> diff --git a/fs/hfs/btree.c b/fs/hfs/btree.c
-> index 4f0ddc76e8c5..012f29f2e92a 100644
-> --- a/fs/hfs/btree.c
-> +++ b/fs/hfs/btree.c
-> @@ -156,7 +156,7 @@ struct hfs_btree *hfs_btree_open(struct super_block *sb, u32 id, btree_keycmp ke
->  	tree->keycmp = keycmp;
->  
->  	tree->inode = iget_locked(sb, id);
-> -	if (!tree->inode)
-> +	if (IS_ERR(tree->inode))
->  		goto free_tree;
->  	BUG_ON(!(inode_state_read_once(tree->inode) & I_NEW));
->  	{
-> diff --git a/fs/hfs/inode.c b/fs/hfs/inode.c
-> index b836b2f8d544..152d5f566adf 100644
-> --- a/fs/hfs/inode.c
-> +++ b/fs/hfs/inode.c
-> @@ -454,8 +454,8 @@ struct inode *hfs_iget(struct super_block *sb, struct hfs_cat_key *key, hfs_cat_
->  		return ERR_PTR(-EIO);
->  	}
->  	inode = iget5_locked(sb, cnid, hfs_test_inode, hfs_read_inode, &data);
-> -	if (!inode)
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
-> +		return inode;
->  	if (inode_state_read_once(inode) & I_NEW)
->  		unlock_new_inode(inode);
->  	return inode;
-> diff --git a/fs/hfsplus/super.c b/fs/hfsplus/super.c
-> index 532f23502df3..ba13a3e6a4ce 100644
-> --- a/fs/hfsplus/super.c
-> +++ b/fs/hfsplus/super.c
-> @@ -69,8 +69,8 @@ struct inode *hfsplus_iget(struct super_block *sb, unsigned long ino)
->  	int err;
->  
->  	inode = iget_locked(sb, ino);
-> -	if (!inode)
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
-> +		return inode;
->  	if (!(inode_state_read_once(inode) & I_NEW))
->  		return inode;
->  
-> diff --git a/fs/hostfs/hostfs_kern.c b/fs/hostfs/hostfs_kern.c
-> index 613146e76dec..8e9eef568916 100644
-> --- a/fs/hostfs/hostfs_kern.c
-> +++ b/fs/hostfs/hostfs_kern.c
-> @@ -578,8 +578,8 @@ static struct inode *hostfs_iget(struct super_block *sb, char *name)
->  
->  	inode = iget5_locked(sb, st.ino, hostfs_inode_test, hostfs_inode_set,
->  			     &st);
-> -	if (!inode)
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
-> +		return inode;
->  
->  	if (inode_state_read_once(inode) & I_NEW) {
->  		unlock_new_inode(inode);
-> diff --git a/fs/hpfs/dir.c b/fs/hpfs/dir.c
-> index a82c06635b89..add849cdc429 100644
-> --- a/fs/hpfs/dir.c
-> +++ b/fs/hpfs/dir.c
-> @@ -242,9 +242,8 @@ struct dentry *hpfs_lookup(struct inode *dir, struct dentry *dentry, unsigned in
->  	 */
->  
->  	result = iget_locked(dir->i_sb, ino);
-> -	if (!result) {
-> +	if (IS_ERR(result)) {
->  		hpfs_error(dir->i_sb, "hpfs_lookup: can't get inode");
-> -		result = ERR_PTR(-ENOMEM);
->  		goto bail1;
->  	}
->  	if (inode_state_read_once(result) & I_NEW) {
-> diff --git a/fs/hpfs/inode.c b/fs/hpfs/inode.c
-> index 396773d0b669..9dac9cae5eb8 100644
-> --- a/fs/hpfs/inode.c
-> +++ b/fs/hpfs/inode.c
-> @@ -194,7 +194,7 @@ void hpfs_write_inode(struct inode *i)
->  		return;
->  	}
->  	parent = iget_locked(i->i_sb, hpfs_inode->i_parent_dir);
-> -	if (parent) {
-> +	if (!IS_ERR(parent)) {
->  		hpfs_inode->i_dirty = 0;
->  		if (inode_state_read_once(parent) & I_NEW) {
->  			hpfs_init_inode(parent);
-> diff --git a/fs/hpfs/super.c b/fs/hpfs/super.c
-> index a9e26ae2e375..97a851e046d2 100644
-> --- a/fs/hpfs/super.c
-> +++ b/fs/hpfs/super.c
-> @@ -653,7 +653,7 @@ static int hpfs_fill_super(struct super_block *s, struct fs_context *fc)
->  	brelse(bh0);
->  
->  	root = iget_locked(s, sbi->sb_root);
-> -	if (!root)
-> +	if (IS_ERR(root))
->  		goto bail0;
->  	hpfs_init_inode(root);
->  	hpfs_read_inode(root);
-> diff --git a/fs/inode.c b/fs/inode.c
-> index bf9403c32188..b3b903cdeb56 100644
-> --- a/fs/inode.c
-> +++ b/fs/inode.c
-> @@ -1313,7 +1313,10 @@ EXPORT_SYMBOL(unlock_two_nondirectories);
->   * to fill it in before unlocking it via unlock_new_inode().
->   *
->   * Note that both @test and @set are called with the inode_hash_lock held, so
-> - * they can't sleep.
-> + * they can't sleep. @set returns 0 or a negative errno.
-> + *
-> + * Return: the inode, or ERR_PTR(-ESTALE) if a matching inode is being
-> + * created, or the ERR_PTR() of the error returned by @set.
->   */
->  struct inode *inode_insert5(struct inode *inode, u64 hashval,
->  			    int (*test)(struct inode *, void *),
-> @@ -1322,6 +1325,7 @@ struct inode *inode_insert5(struct inode *inode, u64 hashval,
->  	struct hlist_head *head = inode_hashtable + hash(inode->i_sb, hashval);
->  	struct inode *old;
->  	bool isnew;
-> +	int err;
->  
->  	might_sleep();
->  
-> @@ -1335,7 +1339,7 @@ struct inode *inode_insert5(struct inode *inode, u64 hashval,
->  		 */
->  		spin_unlock(&inode_hash_lock);
->  		if (IS_ERR(old))
-> -			return NULL;
-> +			return old;
->  		if (unlikely(isnew))
->  			wait_on_new_inode(old);
->  		if (unlikely(inode_unhashed(old))) {
-> @@ -1345,9 +1349,12 @@ struct inode *inode_insert5(struct inode *inode, u64 hashval,
->  		return old;
->  	}
->  
-> -	if (set && unlikely(set(inode, data))) {
-> -		spin_unlock(&inode_hash_lock);
-> -		return NULL;
-> +	if (set) {
-> +		err = set(inode, data);
-> +		if (unlikely(err)) {
-> +			spin_unlock(&inode_hash_lock);
-> +			return ERR_PTR(err);
-> +		}
->  	}
->  
->  	/*
-> @@ -1390,7 +1397,10 @@ EXPORT_SYMBOL(inode_insert5);
->   * gets to fill it in before unlocking it via unlock_new_inode().
->   *
->   * Note that both @test and @set are called with the inode_hash_lock held, so
-> - * they can't sleep.
-> + * they can't sleep. @set returns 0 or a negative errno.
-> + *
-> + * Return: the inode, or ERR_PTR(-ENOMEM) if no inode could be allocated,
-> + * or an error from inode_insert5().
->   */
->  struct inode *iget5_locked(struct super_block *sb, u64 hashval,
->  		int (*test)(struct inode *, void *),
-> @@ -1401,11 +1411,11 @@ struct inode *iget5_locked(struct super_block *sb, u64 hashval,
->  	if (!inode) {
->  		struct inode *new = alloc_inode(sb);
->  
-> -		if (new) {
-> -			inode = inode_insert5(new, hashval, test, set, data);
-> -			if (unlikely(inode != new))
-> -				destroy_inode(new);
-> -		}
-> +		if (!new)
-> +			return ERR_PTR(-ENOMEM);
-> +		inode = inode_insert5(new, hashval, test, set, data);
-> +		if (unlikely(inode != new))
-> +			destroy_inode(new);
->  	}
->  	return inode;
->  }
-> @@ -1421,6 +1431,10 @@ EXPORT_SYMBOL(iget5_locked);
->   *
->   * This is equivalent to iget5_locked, except the @test callback must
->   * tolerate the inode not being stable, including being mid-teardown.
-> + *
-> + * Return: the inode, or ERR_PTR(-ENOMEM) if no inode could be allocated,
-> + * or ERR_PTR(-ESTALE) if a matching inode is being created, or an error
-> + * from inode_insert5().
->   */
->  struct inode *iget5_locked_rcu(struct super_block *sb, u64 hashval,
->  		int (*test)(struct inode *, void *),
-> @@ -1436,7 +1450,7 @@ struct inode *iget5_locked_rcu(struct super_block *sb, u64 hashval,
->  	inode = find_inode(sb, head, test, data, false, &isnew);
->  	if (inode) {
->  		if (IS_ERR(inode))
-> -			return NULL;
-> +			return inode;
->  		if (unlikely(isnew))
->  			wait_on_new_inode(inode);
->  		if (unlikely(inode_unhashed(inode))) {
-> @@ -1447,11 +1461,11 @@ struct inode *iget5_locked_rcu(struct super_block *sb, u64 hashval,
->  	}
->  
->  	new = alloc_inode(sb);
-> -	if (new) {
-> -		inode = inode_insert5(new, hashval, test, set, data);
-> -		if (unlikely(inode != new))
-> -			destroy_inode(new);
-> -	}
-> +	if (!new)
-> +		return ERR_PTR(-ENOMEM);
-> +	inode = inode_insert5(new, hashval, test, set, data);
-> +	if (unlikely(inode != new))
-> +		destroy_inode(new);
->  	return inode;
->  }
->  EXPORT_SYMBOL_GPL(iget5_locked_rcu);
-> @@ -1468,11 +1482,14 @@ EXPORT_SYMBOL_GPL(iget5_locked_rcu);
->   * If the inode is not in cache, allocate a new inode and return it locked,
->   * hashed, and with the I_NEW flag set.  The file system gets to fill it in
->   * before unlocking it via unlock_new_inode().
-> + *
-> + * Return: the inode, or ERR_PTR(-ENOMEM) if no inode could be allocated,
-> + * or ERR_PTR(-ESTALE) if the inode is being created.
->   */
->  struct inode *iget_locked(struct super_block *sb, u64 ino)
->  {
->  	struct hlist_head *head = inode_hashtable + hash(sb, ino);
-> -	struct inode *inode;
-> +	struct inode *inode, *old;
->  	bool isnew;
->  
->  	might_sleep();
-> @@ -1481,7 +1498,7 @@ struct inode *iget_locked(struct super_block *sb, u64 ino)
->  	inode = find_inode_fast(sb, head, ino, false, &isnew);
->  	if (inode) {
->  		if (IS_ERR(inode))
-> -			return NULL;
-> +			return inode;
->  		if (unlikely(isnew))
->  			wait_on_new_inode(inode);
->  		if (unlikely(inode_unhashed(inode))) {
-> @@ -1492,45 +1509,43 @@ struct inode *iget_locked(struct super_block *sb, u64 ino)
->  	}
->  
->  	inode = alloc_inode(sb);
-> -	if (inode) {
-> -		struct inode *old;
-> -
-> -		spin_lock(&inode_hash_lock);
-> -		/* We released the lock, so.. */
-> -		old = find_inode_fast(sb, head, ino, true, &isnew);
-> -		if (!old) {
-> -			inode->i_ino = ino;
-> -			spin_lock(&inode->i_lock);
-> -			inode_state_assign(inode, I_NEW);
-> -			hlist_add_head_rcu(&inode->i_hash, head);
-> -			spin_unlock(&inode->i_lock);
-> -			spin_unlock(&inode_hash_lock);
-> -			inode_sb_list_add(inode);
-> +	if (!inode)
-> +		return ERR_PTR(-ENOMEM);
->  
-> -			/* Return the locked inode with I_NEW set, the
-> -			 * caller is responsible for filling in the contents
-> -			 */
-> -			return inode;
-> -		}
-> +	spin_lock(&inode_hash_lock);
-> +	/* We released the lock, so.. */
-> +	old = find_inode_fast(sb, head, ino, true, &isnew);
-> +	if (!old) {
-> +		inode->i_ino = ino;
-> +		spin_lock(&inode->i_lock);
-> +		inode_state_assign(inode, I_NEW);
-> +		hlist_add_head_rcu(&inode->i_hash, head);
-> +		spin_unlock(&inode->i_lock);
-> +		spin_unlock(&inode_hash_lock);
-> +		inode_sb_list_add(inode);
->  
-> -		/*
-> -		 * Uhhuh, somebody else created the same inode under
-> -		 * us. Use the old inode instead of the one we just
-> -		 * allocated.
-> +		/* Return the locked inode with I_NEW set, the
-> +		 * caller is responsible for filling in the contents
->  		 */
-> -		spin_unlock(&inode_hash_lock);
-> -		destroy_inode(inode);
-> -		if (IS_ERR(old))
-> -			return NULL;
-> -		inode = old;
-> -		if (unlikely(isnew))
-> -			wait_on_new_inode(inode);
-> -		if (unlikely(inode_unhashed(inode))) {
-> -			iput(inode);
-> -			goto again;
-> -		}
-> +		return inode;
->  	}
-> -	return inode;
-> +
-> +	/*
-> +	 * Uhhuh, somebody else created the same inode under
-> +	 * us. Use the old inode instead of the one we just
-> +	 * allocated.
-> +	 */
-> +	spin_unlock(&inode_hash_lock);
-> +	destroy_inode(inode);
-> +	if (IS_ERR(old))
-> +		return old;
-> +	if (unlikely(isnew))
-> +		wait_on_new_inode(old);
-> +	if (unlikely(inode_unhashed(old))) {
-> +		iput(old);
-> +		goto again;
-> +	}
-> +	return old;
->  }
->  EXPORT_SYMBOL(iget_locked);
->  
-> @@ -1965,7 +1980,8 @@ int insert_inode_locked4(struct inode *inode, u64 hashval,
->  	old = inode_insert5(inode, hashval, test, NULL, data);
->  
->  	if (old != inode) {
-> -		iput(old);
-> +		if (!IS_ERR(old))
-> +			iput(old);
->  		return -EBUSY;
->  	}
->  	return 0;
-> diff --git a/fs/isofs/inode.c b/fs/isofs/inode.c
-> index 4824e42995cc..47212eed8269 100644
-> --- a/fs/isofs/inode.c
-> +++ b/fs/isofs/inode.c
-> @@ -1504,8 +1504,8 @@ struct inode *__isofs_iget(struct super_block *sb,
->  	inode = iget5_locked(sb, hashval, &isofs_iget5_test,
->  				&isofs_iget5_set, &data);
->  
-> -	if (!inode)
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
-> +		return inode;
->  
->  	if (inode_state_read_once(inode) & I_NEW) {
->  		ret = isofs_read_inode(inode, relocated);
-> diff --git a/fs/jffs2/fs.c b/fs/jffs2/fs.c
-> index 05cf860307c7..20f6b86a3cc6 100644
-> --- a/fs/jffs2/fs.c
-> +++ b/fs/jffs2/fs.c
-> @@ -263,8 +263,8 @@ struct inode *jffs2_iget(struct super_block *sb, unsigned long ino)
->  	jffs2_dbg(1, "%s(): ino == %lu\n", __func__, ino);
->  
->  	inode = iget_locked(sb, ino);
-> -	if (!inode)
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
-> +		return inode;
->  	if (!(inode_state_read_once(inode) & I_NEW))
->  		return inode;
->  
-> diff --git a/fs/jfs/inode.c b/fs/jfs/inode.c
-> index 2f9d6d311de9..6ba8a8ce194e 100644
-> --- a/fs/jfs/inode.c
-> +++ b/fs/jfs/inode.c
-> @@ -27,8 +27,8 @@ struct inode *jfs_iget(struct super_block *sb, unsigned long ino)
->  	int ret;
->  
->  	inode = iget_locked(sb, ino);
-> -	if (!inode)
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
-> +		return inode;
->  	if (!(inode_state_read_once(inode) & I_NEW))
->  		return inode;
->  
-> diff --git a/fs/kernfs/inode.c b/fs/kernfs/inode.c
-> index 580095e0fad9..30d1bf473930 100644
-> --- a/fs/kernfs/inode.c
-> +++ b/fs/kernfs/inode.c
-> @@ -331,14 +331,14 @@ static void kernfs_init_inode(struct kernfs_node *kn, struct inode *inode)
->   *	sets up their inodes itself, with kernfs_rwsem held.
->   *
->   *	Return:
-> - *	Pointer to allocated inode on success, %NULL on failure.
-> + *	Pointer to allocated inode on success, ERR_PTR() on failure.
->   */
->  struct inode *kernfs_get_inode(struct super_block *sb, struct kernfs_node *kn)
->  {
->  	struct inode *inode;
->  
->  	inode = iget_locked(sb, kernfs_ino(kn));
-> -	if (inode && (inode_state_read_once(inode) & I_NEW))
-> +	if (!IS_ERR(inode) && (inode_state_read_once(inode) & I_NEW))
->  		kernfs_init_inode(kn, inode);
->  
->  	return inode;
-> @@ -362,8 +362,8 @@ static int kernfs_inode_test(struct inode *inode, void *data)
->   * allocation can block in reclaim and hold up other users of the lock.
->   *
->   * Returns the inode now attached to @kn, which is @inode unless one was
-> - * already hashed for it (e.g. by a file handle decode), or NULL if @kn
-> - * is no longer active.
-> + * already hashed for it (e.g. by a file handle decode), NULL if @kn
-> + * is no longer active, or the ERR_PTR() returned by inode_insert5().
->   */
->  struct inode *kernfs_get_inode_locked(struct inode *inode,
->  				      struct kernfs_node *kn)
-> diff --git a/fs/kernfs/mount.c b/fs/kernfs/mount.c
-> index 9691ad4218e1..f2e485606d31 100644
-> --- a/fs/kernfs/mount.c
-> +++ b/fs/kernfs/mount.c
-> @@ -327,9 +327,9 @@ static int kernfs_fill_super(struct super_block *sb, struct kernfs_fs_context *k
->  	down_read(&kf_root->kernfs_rwsem);
->  	inode = kernfs_get_inode_locked(new, info->root->kn);
->  	up_read(&kf_root->kernfs_rwsem);
-> -	if (!inode) {
-> +	if (IS_ERR_OR_NULL(inode)) {
->  		pr_debug("kernfs: could not get root inode\n");
-> -		return -ENOMEM;
-> +		return inode ? PTR_ERR(inode) : -ENOMEM;
->  	}
->  
->  	/* instantiate and link root dentry */
-> diff --git a/fs/minix/inode.c b/fs/minix/inode.c
-> index 9fb938ec5868..ce4707df57f7 100644
-> --- a/fs/minix/inode.c
-> +++ b/fs/minix/inode.c
-> @@ -617,8 +617,8 @@ struct inode *minix_iget(struct super_block *sb, unsigned long ino)
->  	struct inode *inode;
->  
->  	inode = iget_locked(sb, ino);
-> -	if (!inode)
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
-> +		return inode;
->  	if (!(inode_state_read_once(inode) & I_NEW))
->  		return inode;
->  
-> diff --git a/fs/nfs/inode.c b/fs/nfs/inode.c
-> index 5a682f74d7d1..de6c70c47c64 100644
-> --- a/fs/nfs/inode.c
-> +++ b/fs/nfs/inode.c
-> @@ -455,10 +455,8 @@ nfs_fhget(struct super_block *sb, struct nfs_fh *fh, struct nfs_fattr *fattr)
->  	hash = fattr->fileid;
->  
->  	inode = iget5_locked(sb, hash, nfs_find_actor, nfs_init_locked, &desc);
-> -	if (inode == NULL) {
-> -		inode = ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
->  		goto out_no_inode;
-> -	}
->  
->  	if (inode_state_read_once(inode) & I_NEW) {
->  		struct nfs_inode *nfsi = NFS_I(inode);
-> diff --git a/fs/nilfs2/cpfile.c b/fs/nilfs2/cpfile.c
-> index d3349fa58abe..a2484fbfdb68 100644
-> --- a/fs/nilfs2/cpfile.c
-> +++ b/fs/nilfs2/cpfile.c
-> @@ -1158,8 +1158,8 @@ int nilfs_cpfile_read(struct super_block *sb, size_t cpsize,
->  	}
->  
->  	cpfile = nilfs_iget_locked(sb, NULL, NILFS_CPFILE_INO);
-> -	if (unlikely(!cpfile))
-> -		return -ENOMEM;
-> +	if (IS_ERR(cpfile))
-> +		return PTR_ERR(cpfile);
->  	if (!(inode_state_read_once(cpfile) & I_NEW))
->  		goto out;
->  
-> diff --git a/fs/nilfs2/dat.c b/fs/nilfs2/dat.c
-> index 888dc1831c86..366a8a608266 100644
-> --- a/fs/nilfs2/dat.c
-> +++ b/fs/nilfs2/dat.c
-> @@ -504,8 +504,8 @@ int nilfs_dat_read(struct super_block *sb, size_t entry_size,
->  	}
->  
->  	dat = nilfs_iget_locked(sb, NULL, NILFS_DAT_INO);
-> -	if (unlikely(!dat))
-> -		return -ENOMEM;
-> +	if (IS_ERR(dat))
-> +		return PTR_ERR(dat);
->  	if (!(inode_state_read_once(dat) & I_NEW))
->  		goto out;
->  
-> diff --git a/fs/nilfs2/ifile.c b/fs/nilfs2/ifile.c
-> index c99e1e6356ae..b25b74e2ee40 100644
-> --- a/fs/nilfs2/ifile.c
-> +++ b/fs/nilfs2/ifile.c
-> @@ -185,8 +185,8 @@ int nilfs_ifile_read(struct super_block *sb, struct nilfs_root *root,
->  	int err;
->  
->  	ifile = nilfs_iget_locked(sb, root, NILFS_IFILE_INO);
-> -	if (unlikely(!ifile))
-> -		return -ENOMEM;
-> +	if (IS_ERR(ifile))
-> +		return PTR_ERR(ifile);
->  	if (!(inode_state_read_once(ifile) & I_NEW))
->  		goto out;
->  
-> diff --git a/fs/nilfs2/inode.c b/fs/nilfs2/inode.c
-> index 1e336af4a471..9522f4e1404c 100644
-> --- a/fs/nilfs2/inode.c
-> +++ b/fs/nilfs2/inode.c
-> @@ -538,8 +538,8 @@ struct inode *nilfs_iget(struct super_block *sb, struct nilfs_root *root,
->  	int err;
->  
->  	inode = nilfs_iget_locked(sb, root, ino);
-> -	if (unlikely(!inode))
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
-> +		return inode;
->  
->  	if (!(inode_state_read_once(inode) & I_NEW)) {
->  		if (!inode->i_nlink) {
-> @@ -567,8 +567,8 @@ struct inode *nilfs_iget_for_gc(struct super_block *sb, u64 ino, __u64 cno)
->  	int err;
->  
->  	inode = iget5_locked(sb, ino, nilfs_iget_test, nilfs_iget_set, &args);
-> -	if (unlikely(!inode))
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
-> +		return inode;
->  	if (!(inode_state_read_once(inode) & I_NEW))
->  		return inode;
->  
-> @@ -607,8 +607,8 @@ int nilfs_attach_btree_node_cache(struct inode *inode)
->  
->  	btnc_inode = iget5_locked(inode->i_sb, inode->i_ino, nilfs_iget_test,
->  				  nilfs_iget_set, &args);
-> -	if (unlikely(!btnc_inode))
-> -		return -ENOMEM;
-> +	if (IS_ERR(btnc_inode))
-> +		return PTR_ERR(btnc_inode);
->  	if (inode_state_read_once(btnc_inode) & I_NEW) {
->  		nilfs_init_btnc_inode(btnc_inode);
->  		unlock_new_inode(btnc_inode);
-> @@ -662,8 +662,8 @@ struct inode *nilfs_iget_for_shadow(struct inode *inode)
->  
->  	s_inode = iget5_locked(inode->i_sb, inode->i_ino, nilfs_iget_test,
->  			       nilfs_iget_set, &args);
-> -	if (unlikely(!s_inode))
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(s_inode))
-> +		return s_inode;
->  	if (!(inode_state_read_once(s_inode) & I_NEW))
->  		return inode;
->  
-> diff --git a/fs/nilfs2/sufile.c b/fs/nilfs2/sufile.c
-> index fec5af70c6dd..6bf6b20522f2 100644
-> --- a/fs/nilfs2/sufile.c
-> +++ b/fs/nilfs2/sufile.c
-> @@ -1232,8 +1232,8 @@ int nilfs_sufile_read(struct super_block *sb, size_t susize,
->  	}
->  
->  	sufile = nilfs_iget_locked(sb, NULL, NILFS_SUFILE_INO);
-> -	if (unlikely(!sufile))
-> -		return -ENOMEM;
-> +	if (IS_ERR(sufile))
-> +		return PTR_ERR(sufile);
->  	if (!(inode_state_read_once(sufile) & I_NEW))
->  		goto out;
->  
-> diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-> index 48ec7a0c98b9..ae145ae8456c 100644
-> --- a/fs/ntfs/inode.c
-> +++ b/fs/ntfs/inode.c
-> @@ -200,8 +200,8 @@ struct inode *ntfs_iget(struct super_block *sb, u64 mft_no)
->  
->  	vi = iget5_locked(sb, mft_no, ntfs_test_inode,
->  			ntfs_init_locked_inode, &na);
-> -	if (unlikely(!vi))
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(vi))
-> +		return vi;
->  
->  	err = 0;
->  
-> @@ -264,8 +264,8 @@ struct inode *ntfs_attr_iget(struct inode *base_vi, __le32 type,
->  
->  	vi = iget5_locked(base_vi->i_sb, na.mft_no, ntfs_test_inode,
->  			ntfs_init_locked_inode, &na);
-> -	if (unlikely(!vi))
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(vi))
-> +		return vi;
->  	err = 0;
->  
->  	/* If this is a freshly allocated inode, need to read it now. */
-> @@ -320,8 +320,8 @@ struct inode *ntfs_index_iget(struct inode *base_vi, __le16 *name,
->  
->  	vi = iget5_locked(base_vi->i_sb, na.mft_no, ntfs_test_inode,
->  			ntfs_init_locked_inode, &na);
-> -	if (unlikely(!vi))
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(vi))
-> +		return vi;
->  
->  	err = 0;
->  
-> diff --git a/fs/ntfs3/inode.c b/fs/ntfs3/inode.c
-> index 45f894d182dd..832744c27ba4 100644
-> --- a/fs/ntfs3/inode.c
-> +++ b/fs/ntfs3/inode.c
-> @@ -708,8 +708,8 @@ struct inode *ntfs_iget5_flags(struct super_block *sb,
->  	}
->  
->  	inode = iget5_locked(sb, ino, ntfs_test_inode, ntfs_set_inode, &ig5);
-> -	if (unlikely(!inode)) {
-> -		err = -ENOMEM;
-> +	if (IS_ERR(inode)) {
-> +		err = PTR_ERR(inode);
->  		goto out;
->  	}
->  
-> diff --git a/fs/ocfs2/inode.c b/fs/ocfs2/inode.c
-> index e225a96d3753..eb3dbb6eb7f1 100644
-> --- a/fs/ocfs2/inode.c
-> +++ b/fs/ocfs2/inode.c
-> @@ -181,8 +181,7 @@ struct inode *ocfs2_iget(struct ocfs2_super *osb, u64 blkno, unsigned flags,
->  	/* inode was *not* in the inode cache. 2.6.x requires
->  	 * us to do our own read_inode call and unlock it
->  	 * afterwards. */
-> -	if (inode == NULL) {
-> -		inode = ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode)) {
->  		mlog_errno(PTR_ERR(inode));
->  		goto bail;
->  	}
-> diff --git a/fs/openpromfs/inode.c b/fs/openpromfs/inode.c
-> index 6cd02d456bac..308635a0e62d 100644
-> --- a/fs/openpromfs/inode.c
-> +++ b/fs/openpromfs/inode.c
-> @@ -350,10 +350,7 @@ static void openprom_free_inode(struct inode *inode)
->  
->  static struct inode *openprom_iget(struct super_block *sb, ino_t ino)
->  {
-> -	struct inode *inode = iget_locked(sb, ino);
-> -	if (!inode)
-> -		inode = ERR_PTR(-ENOMEM);
-> -	return inode;
-> +	return iget_locked(sb, ino);
->  }
->  
->  static int openpromfs_reconfigure(struct fs_context *fc)
-> diff --git a/fs/orangefs/inode.c b/fs/orangefs/inode.c
-> index b1fed1c81a4d..111a314d6258 100644
-> --- a/fs/orangefs/inode.c
-> +++ b/fs/orangefs/inode.c
-> @@ -1082,8 +1082,8 @@ struct inode *orangefs_iget(struct super_block *sb,
->  			orangefs_set_inode,
->  			ref);
->  
-> -	if (!inode)
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
-> +		return inode;
->  
->  	if (!(inode_state_read_once(inode) & I_NEW))
->  		return inode;
-> diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
-> index f1c6df39d0ae..0b87c5a50e55 100644
-> --- a/fs/overlayfs/inode.c
-> +++ b/fs/overlayfs/inode.c
-> @@ -1163,8 +1163,8 @@ struct inode *ovl_get_trap_inode(struct super_block *sb, struct dentry *dir)
->  
->  	trap = iget5_locked(sb, (unsigned long) key, ovl_inode_test,
->  			    ovl_inode_set, key);
-> -	if (!trap)
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(trap))
-> +		return trap;
->  
->  	if (!(inode_state_read_once(trap) & I_NEW)) {
->  		/* Conflicting layer roots? */
-> @@ -1239,7 +1239,7 @@ struct inode *ovl_get_inode(struct super_block *sb,
->  	int fsid = bylower ? lowerpath->layer->fsid : 0;
->  	bool is_dir;
->  	unsigned long ino = 0;
-> -	int err = oip->newinode ? -EEXIST : -ENOMEM;
-> +	int err;
->  
->  	if (!realinode)
->  		realinode = d_inode(lowerdentry);
-> @@ -1255,8 +1255,10 @@ struct inode *ovl_get_inode(struct super_block *sb,
->  		unsigned int nlink = is_dir ? 1 : realinode->i_nlink;
->  
->  		inode = ovl_iget5(sb, oip->newinode, key);
-> -		if (!inode)
-> +		if (IS_ERR(inode)) {
-> +			err = oip->newinode ? -EEXIST : PTR_ERR(inode);
->  			goto out_err;
-> +		}
->  		if (!(inode_state_read_once(inode) & I_NEW)) {
->  			/*
->  			 * Verify that the underlying files stored in the inode
-> diff --git a/fs/qnx4/inode.c b/fs/qnx4/inode.c
-> index 42fcd500fad2..a527cfd3e0f5 100644
-> --- a/fs/qnx4/inode.c
-> +++ b/fs/qnx4/inode.c
-> @@ -289,8 +289,8 @@ struct inode *qnx4_iget(struct super_block *sb, unsigned long ino)
->  	struct inode *inode;
->  
->  	inode = iget_locked(sb, ino);
-> -	if (!inode)
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
-> +		return inode;
->  	if (!(inode_state_read_once(inode) & I_NEW))
->  		return inode;
->  
-> diff --git a/fs/qnx6/inode.c b/fs/qnx6/inode.c
-> index 7df3eed5142d..ee350b158d92 100644
-> --- a/fs/qnx6/inode.c
-> +++ b/fs/qnx6/inode.c
-> @@ -519,8 +519,8 @@ struct inode *qnx6_iget(struct super_block *sb, unsigned ino)
->  	u32 n, offs;
->  
->  	inode = iget_locked(sb, ino);
-> -	if (!inode)
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
-> +		return inode;
->  	if (!(inode_state_read_once(inode) & I_NEW))
->  		return inode;
->  
-> diff --git a/fs/romfs/super.c b/fs/romfs/super.c
-> index 7f783d6173e8..45bf252d16bb 100644
-> --- a/fs/romfs/super.c
-> +++ b/fs/romfs/super.c
-> @@ -307,8 +307,8 @@ static struct inode *romfs_iget(struct super_block *sb, unsigned long pos)
->  
->  	/* get an inode for this image position */
->  	i = iget_locked(sb, pos);
-> -	if (!i)
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(i))
-> +		return i;
->  
->  	if (!(inode_state_read_once(i) & I_NEW))
->  		return i;
-> diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-> index d272320436b3..ab35a214583a 100644
-> --- a/fs/smb/client/file.c
-> +++ b/fs/smb/client/file.c
-> @@ -979,8 +979,9 @@ int cifs_posix_open(const char *full_path, struct inode **pinode,
->  	if (*pinode == NULL) {
->  		cifs_fill_uniqueid(sb, &fattr);
->  		*pinode = cifs_iget(sb, &fattr);
-> -		if (!*pinode) {
-> -			rc = -ENOMEM;
-> +		if (IS_ERR(*pinode)) {
-> +			rc = PTR_ERR(*pinode);
-> +			*pinode = NULL;
->  			goto posix_open_ret;
->  		}
->  	} else {
-> diff --git a/fs/smb/client/inode.c b/fs/smb/client/inode.c
-> index 31f9a9ea5ec8..8a42160ef7ba 100644
-> --- a/fs/smb/client/inode.c
-> +++ b/fs/smb/client/inode.c
-> @@ -393,8 +393,10 @@ static int update_inode_info(struct super_block *sb,
->  
->  	if (!*inode) {
->  		*inode = cifs_iget(sb, fattr);
-> -		if (!*inode)
-> -			rc = -ENOMEM;
-> +		if (IS_ERR(*inode)) {
-> +			rc = PTR_ERR(*inode);
-> +			*inode = NULL;
-> +		}
->  		return rc;
->  	}
->  	/* We already have inode, update it.
-> @@ -1652,7 +1654,7 @@ cifs_iget(struct super_block *sb, struct cifs_fattr *fattr)
->  	hash = cifs_uniqueid_to_ino_t(fattr->cf_uniqueid);
->  
->  	inode = iget5_locked(sb, hash, cifs_find_inode, cifs_init_inode, fattr);
-> -	if (inode) {
-> +	if (!IS_ERR(inode)) {
->  		/* was there a potentially problematic inode collision? */
->  		if (fattr->cf_flags & CIFS_FATTR_INO_COLLISION) {
->  			fattr->cf_flags &= ~CIFS_FATTR_INO_COLLISION;
-> @@ -1729,6 +1731,8 @@ struct inode *cifs_root_iget(struct super_block *sb)
->  			cifs_autodisable_serverino(cifs_sb, "Cannot retrieve attributes for junction point", rc);
->  		}
->  		inode = cifs_iget(sb, &fattr);
-> +		if (IS_ERR(inode))
-> +			goto out;
->  	}
->  
->  	if (!inode) {
-> @@ -2273,7 +2277,7 @@ cifs_posix_mkdir(struct inode *inode, struct dentry *dentry, umode_t mode,
->  	cifs_unix_basic_to_fattr(&fattr, info, cifs_sb);
->  	cifs_fill_uniqueid(inode->i_sb, &fattr);
->  	newinode = cifs_iget(inode->i_sb, &fattr);
-> -	if (!newinode)
-> +	if (IS_ERR(newinode))
->  		goto posix_mkdir_get_info;
->  
->  	d_instantiate(dentry, newinode);
-> diff --git a/fs/smb/client/readdir.c b/fs/smb/client/readdir.c
-> index 85ed65241ece..cbcfe387dbd8 100644
-> --- a/fs/smb/client/readdir.c
-> +++ b/fs/smb/client/readdir.c
-> @@ -159,8 +159,6 @@ cifs_prime_dcache(struct dentry *parent, struct qstr *name,
->  		goto retry;
->  	} else {
->  		inode = cifs_iget(sb, fattr);
-> -		if (!inode)
-> -			inode = ERR_PTR(-ENOMEM);
->  		alias = d_splice_alias(inode, dentry);
->  		d_lookup_done(dentry);
->  		if (alias && !IS_ERR(alias))
-> diff --git a/fs/squashfs/inode.c b/fs/squashfs/inode.c
-> index 82b687414e65..b415975ac97b 100644
-> --- a/fs/squashfs/inode.c
-> +++ b/fs/squashfs/inode.c
-> @@ -84,8 +84,8 @@ struct inode *squashfs_iget(struct super_block *sb, long long ino,
->  
->  	TRACE("Entered squashfs_iget\n");
->  
-> -	if (!inode)
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
-> +		return inode;
->  	if (!(inode_state_read_once(inode) & I_NEW))
->  		return inode;
->  
-> diff --git a/fs/ubifs/super.c b/fs/ubifs/super.c
-> index a441bd2ddf83..174ce9ee501d 100644
-> --- a/fs/ubifs/super.c
-> +++ b/fs/ubifs/super.c
-> @@ -112,8 +112,8 @@ struct inode *ubifs_iget(struct super_block *sb, unsigned long inum)
->  	dbg_gen("inode %lu", inum);
->  
->  	inode = iget_locked(sb, inum);
-> -	if (!inode)
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
-> +		return inode;
->  	if (!(inode_state_read_once(inode) & I_NEW))
->  		return inode;
->  	ui = ubifs_inode(inode);
-> diff --git a/fs/udf/inode.c b/fs/udf/inode.c
-> index 29900065673c..f51a939ea2b6 100644
-> --- a/fs/udf/inode.c
-> +++ b/fs/udf/inode.c
-> @@ -2015,8 +2015,8 @@ struct inode *__udf_iget(struct super_block *sb, struct kernel_lb_addr *ino,
->  	struct inode *inode = iget_locked(sb, block);
->  	int err;
->  
-> -	if (!inode)
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
-> +		return inode;
->  
->  	if (!(inode_state_read_once(inode) & I_NEW)) {
->  		if (UDF_I(inode)->i_hidden != hidden_inode) {
-> diff --git a/fs/ufs/inode.c b/fs/ufs/inode.c
-> index fec701330d67..9d00e75c8fab 100644
-> --- a/fs/ufs/inode.c
-> +++ b/fs/ufs/inode.c
-> @@ -653,8 +653,8 @@ struct inode *ufs_iget(struct super_block *sb, unsigned long ino)
->  	}
->  
->  	inode = iget_locked(sb, ino);
-> -	if (!inode)
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
-> +		return inode;
->  	if (!(inode_state_read_once(inode) & I_NEW))
->  		return inode;
->  
-> diff --git a/fs/vboxsf/super.c b/fs/vboxsf/super.c
-> index 190b76f04d4f..edd5e8e2584b 100644
-> --- a/fs/vboxsf/super.c
-> +++ b/fs/vboxsf/super.c
-> @@ -200,8 +200,8 @@ static int vboxsf_fill_super(struct super_block *sb, struct fs_context *fc)
->  	set_default_d_op(sb, &vboxsf_dentry_ops);
->  
->  	iroot = iget_locked(sb, 0);
-> -	if (!iroot) {
-> -		err = -ENOMEM;
-> +	if (IS_ERR(iroot)) {
-> +		err = PTR_ERR(iroot);
->  		goto fail_unmap;
->  	}
->  	vboxsf_init_inode(sbi, iroot, &sbi->root_info, false);
-> diff --git a/fs/zonefs/super.c b/fs/zonefs/super.c
-> index d843e6148227..92b0a3c29cbe 100644
-> --- a/fs/zonefs/super.c
-> +++ b/fs/zonefs/super.c
-> @@ -657,8 +657,8 @@ static struct inode *zonefs_get_file_inode(struct inode *dir,
->  	z = &zgroup->g_zones[fno];
->  	ino = z->z_sector >> sbi->s_zone_sectors_shift;
->  	inode = iget_locked(sb, ino);
-> -	if (!inode)
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
-> +		return inode;
->  	if (!(inode_state_read_once(inode) & I_NEW)) {
->  		WARN_ON_ONCE(inode->i_private != z);
->  		return inode;
-> @@ -696,8 +696,8 @@ static struct inode *zonefs_get_zgroup_inode(struct super_block *sb,
->  	ino_t ino = bdev_nr_zones(sb->s_bdev) + ztype + 1;
->  
->  	inode = iget_locked(sb, ino);
-> -	if (!inode)
-> -		return ERR_PTR(-ENOMEM);
-> +	if (IS_ERR(inode))
-> +		return inode;
->  	if (!(inode_state_read_once(inode) & I_NEW))
->  		return inode;
->  
-> diff --git a/include/linux/kernfs.h b/include/linux/kernfs.h
-> index 803294a67e47..582a19e2c995 100644
-> --- a/include/linux/kernfs.h
-> +++ b/include/linux/kernfs.h
-> @@ -529,7 +529,7 @@ static inline struct kernfs_root *kernfs_root_from_sb(struct super_block *sb)
->  
->  static inline struct inode *
->  kernfs_get_inode(struct super_block *sb, struct kernfs_node *kn)
-> -{ return NULL; }
-> +{ return ERR_PTR(-ENODEV); }
->  
->  static inline struct kernfs_root *
->  kernfs_create_root(struct kernfs_syscall_ops *scops, unsigned int flags,
-> diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
-> index 32479c0f77af..3774aebf2fa6 100644
-> --- a/kernel/cgroup/cgroup.c
-> +++ b/kernel/cgroup/cgroup.c
-> @@ -5434,8 +5434,8 @@ static int cgroup_may_write(const struct cgroup *cgrp, struct super_block *sb)
->  	lockdep_assert_held(&cgroup_mutex);
->  
->  	inode = kernfs_get_inode(sb, cgrp->procs_file.kn);
-> -	if (!inode)
-> -		return -ENOMEM;
-> +	if (IS_ERR(inode))
-> +		return PTR_ERR(inode);
->  
->  	ret = inode_permission(&nop_mnt_idmap, inode, MAY_WRITE);
->  	iput(inode);
-> -- 
-> 2.56.1
-> 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+I've verified it works as expected. No writes occur until the first=20
+write to an NTFS partition.
+
+Regards,
+Artem
+
+--------------9wClTL900qAeGXOC2b6YGrPo
+Content-Type: text/x-patch; charset=UTF-8;
+ name="ntfs3-defer-clean-logfile-reset-rfc.patch"
+Content-Disposition: attachment;
+ filename="ntfs3-defer-clean-logfile-reset-rfc.patch"
+Content-Transfer-Encoding: base64
+
+bnRmczM6IGRlZmVyIGNsZWFuICRMb2dGaWxlIHJlc2V0IHVudGlsIHRoZSBmaXJzdCB3cml0
+ZQoKTW91bnRpbmcgYW4gTlRGUyB2b2x1bWUgcmVhZC13cml0ZSBjYW4gZ2VuZXJhdGUgNjcs
+MTE3LDA1NiBieXRlcyBvZgp3cml0ZXMgYmVmb3JlIGFueSBhcHBsaWNhdGlvbiBtb2RpZmll
+cyBhIGZpbGUuIFRoZSBtb3VudCBwYXRoIHByb3ZpZGVzCmFuIGV4YWN0IG1hdGNoIGZvciB0
+aGF0IGNvdW50LiBXaGVuIGxvZyBhbmFseXNpcyByZWFjaGVzIGVuZF9yZXBsYXksCmxvZ19y
+ZXBsYXkoKSBjYW4gd3JpdGUgdHdvIDQgS2lCIHJlc3RhcnQgcGFnZXMuIEl0cyBjYWxsZXIg
+dGhlbiBmbHVzaGVzCnRob3NlIHdyaXRlcyBhbmQgZmlsbHMgZXZlcnkgYWxsb2NhdGVkIGV4
+dGVudCBvZiBhbiBpbml0aWFsaXplZAokTG9nRmlsZSB3aXRoIDB4ZmYuIEZvciBhIDY0IE1p
+QiBqb3VybmFsLCB0aGUgdG90YWwgaXMgNjQgTWlCICsgOCBLaUIuClRoZSBub2F0aW1lIG1v
+dW50IG9wdGlvbiBoYXMgbm8gYmVhcmluZyBvbiBlaXRoZXIgb3BlcmF0aW9uLgoKSW5zcGVj
+dGluZyB0aGUgam91cm5hbCBhdCBtb3VudCBpcyBuZWNlc3NhcnkuIEl0IGVzdGFibGlzaGVz
+IHdoZXRoZXIKdGhlIHZvbHVtZSBuZWVkcyByZWNvdmVyeSBiZWZvcmUgaXRzIG1ldGFkYXRh
+IGNhbiBiZSB1c2VkLiBDbGVhcmluZyBhCmNsZWFuIGpvdXJuYWwgc2VydmVzIGEgZGlmZmVy
+ZW50IHB1cnBvc2U6IG9uY2UgTGludXggc3RhcnRzIG1vZGlmeWluZwp0aGUgdm9sdW1lLCBh
+IGxhdGVyIG1vdW50IG11c3Qgbm90IHJlcGxheSBzdGFsZSByZWNvcmRzIGFnYWluc3QgdGhl
+Cm5ldyBtZXRhZGF0YS4gQSBzZXNzaW9uIHRoYXQgb25seSByZWFkcyB0aGUgdm9sdW1lIGNh
+biBsZWF2ZSB0aGF0CmpvdXJuYWwgaW50YWN0LgoKRGVmZXIgdGhlIHJlc2V0IHdoZW4gdGhl
+IHByaW1hcnkgYm9vdCBzZWN0b3IgaXMgdXNhYmxlLCB0aGUgdm9sdW1lCndhcyBjbGVhbiBv
+biBlbnRyeSBhbmQgbG9nIGFuYWx5c2lzIGZpbmRzIG5vIHdvcmsgcmVxdWlyaW5nIGltbWVk
+aWF0ZQpyZWNvdmVyeS4gS2VlcCB0aGUgZXhpc3RpbmcgbW91bnQtdGltZSBoYW5kbGluZyBm
+b3IgZGlydHkgdm9sdW1lcywKQ0hLRFNLIHJlc3RhcnQgcGFnZXMsIGluY29tcGxldGUgbG9n
+IHRyYW5zZmVycyBhbmQgdHJhbnNhY3Rpb24gcmVwbGF5LgpJbiBwYXJ0aWN1bGFyLCBsYXN0
+X2xvZ19sc24oKSBjYW4gcmVwYWlyIGEgbG9nIHRhaWwgYmVmb3JlIHRoZSBkaXJ0eQpwYWdl
+IGFuZCB0cmFuc2FjdGlvbiB0YWJsZXMgYXJlIGV4YW1pbmVkLiBBbiBlbXB0eSBwYWlyIG9m
+IHRhYmxlcwphbG9uZSBpcyB0aGVyZWZvcmUgaW5zdWZmaWNpZW50IGdyb3VuZHMgZm9yIGRl
+ZmVycmFsLgoKRm9yIGFuIGVsaWdpYmxlIGluaXRpYWxpemVkIGpvdXJuYWwsIHZhbGlkYXRl
+IGl0cyBleHRlbnRzIGFuZCBzYXZlIGEKcHJpdmF0ZSBjb3B5IG9mIHRoZSBydW5saXN0IGlu
+IHRoZSBzdXBlcmJsb2NrLiBJZiBsb2dfcmVwbGF5KCkgd291bGQKd3JpdGUgcmVzdGFydCBw
+YWdlcywgcmV0YWluIHRoZSBwcmVwYXJlZCBwYWdlIGluIG1lbW9yeS4gUHVibGlzaCB0aGUK
+cGVuZGluZyByZXNldCBvbmx5IGFmdGVyIGl0cyBzdGF0ZSBpcyBjb21wbGV0ZS4gVW5tb3Vu
+dCBjYW4gdGhlbiBmcmVlCnRoYXQgc3RhdGUgd2l0aG91dCB3cml0aW5nIHRoZSBqb3VybmFs
+IGlmIG5vIG9wZXJhdGlvbiByZXF1aXJlZCBpdC4KCkFkZCBudGZzX3ByZXBhcmVfd3JpdGUo
+KSBhdCB0aGUgcG9pbnRzIHdoZXJlIE5URlMzIGNhbiBiZWdpbiBtb2RpZnlpbmcKZmlsZSBk
+YXRhIG9yIG1ldGFkYXRhLiBUaGVzZSBpbmNsdWRlIG9yZGluYXJ5IHdyaXRlcywgc2hhcmVk
+IHdyaXRhYmxlCnBhZ2UgZmF1bHRzLCBhbGxvY2F0aW9uIGFuZCBiaXRtYXAgY2hhbmdlcywg
+bmFtZXNwYWNlIG9wZXJhdGlvbnMsCmF0dHJpYnV0ZSB1cGRhdGVzIGFuZCBtZXRhZGF0YSB3
+cml0ZWJhY2suIENoZWNraW5nIHdyaXRlX2l0ZXIgYWxvbmUKd291bGQgbWlzcyBhIHJlbmFt
+ZSBvciBhIHN0b3JlIHRocm91Z2ggYSBzaGFyZWQgbWFwcGluZy4gQ29udmVyc2VseSwKY2xv
+c2luZyBhbiB1bnVzZWQgd3JpdGFibGUgZmlsZSBkZXNjcmlwdG9yIGNhbiBlbnRlciB0aGUg
+cHJlYWxsb2NhdGlvbgp0cmltIHBhdGggZXZlbiB3aGVuIHRoZXJlIGlzIG5vdGhpbmcgdG8g
+dHJpbS4gQ2hlY2sgdGhlIGV4aXN0aW5nCmF0dHJpYnV0ZSBzaXplIGFuZCBhbGxvY2F0aW9u
+IGJlZm9yZSB0cmlnZ2VyaW5nIHRoZSByZXNldCB0aGVyZS4KClNlcmlhbGl6ZSB0aGUgZmly
+c3Qgd3JpdGVycyB3aXRoIGEgcGVyLXN1cGVyYmxvY2sgbXV0ZXguIFdyaXRlIGJvdGgKcmVz
+dGFydCBwYWdlcyBhbmQgZmx1c2ggdGhlbSBpZiBhIHNhdmVkIHBhZ2UgaXMgcHJlc2VudC4g
+VGhlbiB3YWxrIHRoZQpzYXZlZCBqb3VybmFsIGV4dGVudHMgdGhyb3VnaCB0aGUgYmxvY2st
+ZGV2aWNlIGJ1ZmZlciBjYWNoZSwgc2tpcApibG9ja3MgYWxyZWFkeSBmaWxsZWQgd2l0aCAw
+eGZmIGFuZCBzeW5jaHJvbm91c2x5IHdyaXRlIGVhY2ggY2hhbmdlZApibG9jay4gRmx1c2gg
+dGhlIGRldmljZSBiZWZvcmUgY2xlYXJpbmcgdGhlIHBlbmRpbmcgZmxhZy4gQSByZXNldCBJ
+L08KZXJyb3Igc3RheXMgcmVjb3JkZWQgZm9yIHRoZSBsaWZldGltZSBvZiB0aGUgbW91bnQg
+c28gYSBsYXRlciB3cml0ZXIKY2Fubm90IHByb2NlZWQgYWZ0ZXIgYSBwYXJ0aWFsIHJlc2V0
+LiBBbiBJT0NCX05PV0FJVCB3cml0ZSBlbmNvdW50ZXJpbmcKYSBwZW5kaW5nIHJlc2V0IHJl
+dHVybnMgLUVBR0FJTi4KClRoaXMgc2hpZnRzIHRoZSBqb3VybmFsIHNjYW4gYW5kIGFueSBy
+ZXF1aXJlZCBjbGVhcmluZyB0byB0aGUgZmlyc3QKbW9kaWZpY2F0aW9uLiBBIHJlYWQtb25s
+eSB3b3JrbG9hZCBvbiBhbiBlbGlnaWJsZSByZWFkLXdyaXRlIG1vdW50CmF2b2lkcyBib3Ro
+IGNvc3RzLiBBIGpvdXJuYWwgZnVsbCBvZiBvbGQgcmVjb3JkcyBjYW4gc3RpbGwgcmVxdWly
+ZSBhCmZ1bGwgcmV3cml0ZSwgYW5kIHRoZSBmaXJzdCB3cml0ZXIgcGF5cyB0aGUgbGF0ZW5j
+eSBvZiB0aGUgc3luY2hyb25vdXMKYmxvY2sgd3JpdGVzLgoKUmVwb3J0ZWQtYnk6IEFydGVt
+IFMuIFRhc2hraW5vdiA8YXJvc0BnbXguY29tPgpUZXN0ZWQtYnk6IEFydGVtIFMuIFRhc2hr
+aW5vdiA8YXJvc0BnbXguY29tPgpBc3Npc3RlZC1ieTogTExNCgpkaWZmIC0tZ2l0IGEvZnMv
+bnRmczMvYXR0cmliLmMgYi9mcy9udGZzMy9hdHRyaWIuYwppbmRleCA4MDVhY2MzLi5hNGE1
+Njg5IDEwMDY0NAotLS0gYS9mcy9udGZzMy9hdHRyaWIuYworKysgYi9mcy9udGZzMy9hdHRy
+aWIuYwpAQCAtMTIxNCw2ICsxMjE0LDEwIEBAIGFnYWluOgogCWlmICh2Y24gKyB0b19hbGxv
+YyA+IGFzaXplKQogCQl0b19hbGxvYyA9IGFzaXplIC0gdmNuOwogCisJZXJyID0gbnRmc19w
+cmVwYXJlX3dyaXRlKHNiaSk7CisJaWYgKGVycikKKwkJZ290byBvdXQ7CisKIAlpZiAoZGEp
+IHsKIAkJQ0xTVCBybGVuMSwgcmxlbjI7CiAJCWlmICghbnRmc19jaGVja19mcmVlX3NwYWNl
+KHNiaSwgdG9fYWxsb2MsIDAsIHRydWUpKSB7CmRpZmYgLS1naXQgYS9mcy9udGZzMy9iaXRt
+YXAuYyBiL2ZzL250ZnMzL2JpdG1hcC5jCmluZGV4IDUyZmViMzUuLjU4YTRkZDAgMTAwNjQ0
+Ci0tLSBhL2ZzL250ZnMzL2JpdG1hcC5jCisrKyBiL2ZzL250ZnMzL2JpdG1hcC5jCkBAIC03
+MzMsNiArNzMzLDEwIEBAIGludCB3bmRfc2V0X2ZyZWUoc3RydWN0IHduZF9iaXRtYXAgKndu
+ZCwgc2l6ZV90IGJpdCwgc2l6ZV90IGJpdHMpCiAJc3RydWN0IGJ1ZmZlcl9oZWFkICpiaDsK
+IAl1MzIgb3A7CiAKKwllcnIgPSBudGZzX3ByZXBhcmVfd3JpdGUobnRmc19zYihzYikpOwor
+CWlmIChlcnIpCisJCXJldHVybiBlcnI7CisKIAlmb3IgKDsgaXcgPCB3bmQtPm53bmQgJiYg
+Yml0czsgaXcrKywgYml0ICs9IG9wLCBiaXRzIC09IG9wLCB3Yml0ID0gMCkgewogCQlpZiAo
+aXcgKyAxID09IHduZC0+bnduZCkKIAkJCXdiaXRzID0gd25kLT5iaXRzX2xhc3Q7CkBAIC03
+NzUsNiArNzc5LDEwIEBAIGludCB3bmRfc2V0X3VzZWQoc3RydWN0IHduZF9iaXRtYXAgKndu
+ZCwgc2l6ZV90IGJpdCwgc2l6ZV90IGJpdHMpCiAJc3RydWN0IGJ1ZmZlcl9oZWFkICpiaDsK
+IAl1MzIgb3A7CiAKKwllcnIgPSBudGZzX3ByZXBhcmVfd3JpdGUobnRmc19zYihzYikpOwor
+CWlmIChlcnIpCisJCXJldHVybiBlcnI7CisKIAlmb3IgKDsgaXcgPCB3bmQtPm53bmQgJiYg
+Yml0czsgaXcrKywgYml0ICs9IG9wLCBiaXRzIC09IG9wLCB3Yml0ID0gMCkgewogCQlpZiAo
+dW5saWtlbHkoaXcgKyAxID09IHduZC0+bnduZCkpCiAJCQl3Yml0cyA9IHduZC0+Yml0c19s
+YXN0OwpAQCAtMTMzNSw2ICsxMzQzLDEwIEBAIGludCB3bmRfZXh0ZW5kKHN0cnVjdCB3bmRf
+Yml0bWFwICp3bmQsIHNpemVfdCBuZXdfYml0cykKIAlpZiAobmV3X2JpdHMgPD0gb2xkX2Jp
+dHMpCiAJCXJldHVybiAtRUlOVkFMOwogCisJZXJyID0gbnRmc19wcmVwYXJlX3dyaXRlKHNi
+aSk7CisJaWYgKGVycikKKwkJcmV0dXJuIGVycjsKKwogCS8qIEFsaWduIHRvIDggYnl0ZSBi
+b3VuZGFyeS4gKi8KIAluZXdfd25kID0gYnl0ZXNfdG9fYmxvY2soc2IsIG50ZnMzX2JpdG1h
+cF9zaXplKG5ld19iaXRzKSk7CiAJbmV3X2xhc3QgPSBuZXdfYml0cyAmICh3Yml0cyAtIDEp
+OwpkaWZmIC0tZ2l0IGEvZnMvbnRmczMvZmlsZS5jIGIvZnMvbnRmczMvZmlsZS5jCmluZGV4
+IDZjODRhM2UuLmVjNTBmYTggMTAwNjQ0Ci0tLSBhL2ZzL250ZnMzL2ZpbGUuYworKysgYi9m
+cy9udGZzMy9maWxlLmMKQEAgLTEzNyw2ICsxMzcsNyBAQCBpbnQgbnRmc19maWxlYXR0cl9z
+ZXQoY29uc3Qgc3RydWN0IG1udF9pZG1hcCAqaWRtYXAsIHN0cnVjdCBkZW50cnkgKmRlbnRy
+eSwKIAlzdHJ1Y3QgbnRmc19pbm9kZSAqbmkgPSBudGZzX2koaW5vZGUpOwogCXUzMiBmbGFn
+cyA9IGZhLT5mbGFnczsKIAl1bnNpZ25lZCBpbnQgbmV3X2ZsID0gMDsKKwlpbnQgZXJyOwog
+CiAJLyogQXZvaWQgYW55IG9wZXJhdGlvbiBpZiBpbm9kZSBpcyBiYWQuICovCiAJaWYgKHVu
+bGlrZWx5KGlzX2JhZF9uaShuaSkpKQpAQCAtMTU0LDYgKzE1NSwxMCBAQCBpbnQgbnRmc19m
+aWxlYXR0cl9zZXQoY29uc3Qgc3RydWN0IG1udF9pZG1hcCAqaWRtYXAsIHN0cnVjdCBkZW50
+cnkgKmRlbnRyeSwKIAlpZiAoZmxhZ3MgJiBGU19BUFBFTkRfRkwpCiAJCW5ld19mbCB8PSBT
+X0FQUEVORDsKIAorCWVyciA9IG50ZnNfcHJlcGFyZV93cml0ZShuaS0+bWkuc2JpKTsKKwlp
+ZiAoZXJyKQorCQlyZXR1cm4gZXJyOworCiAJaW5vZGVfc2V0X2ZsYWdzKGlub2RlLCBuZXdf
+ZmwsIFNfSU1NVVRBQkxFIHwgU19BUFBFTkQpOwogCiAJLyogU2F2ZSBub2R1bXAgZmxhZyB0
+byByZXR1cm4gaW4gbnRmc19nZXRhdHRyLiAqLwpAQCAtMzcxLDEyICszNzYsMjkgQEAgc3Rh
+dGljIHZvaWQgbnRmc19maWxlbWFwX2Nsb3NlKHN0cnVjdCB2bV9hcmVhX3N0cnVjdCAqdm1h
+KQogCW50ZnNfemVyb190YWlsKGlub2RlLT5pX21hcHBpbmcsIG5pLT5pX3ZhbGlkKTsKIH0K
+IAorc3RhdGljIHZtX2ZhdWx0X3QgbnRmc19wYWdlX21rd3JpdGUoc3RydWN0IHZtX2ZhdWx0
+ICp2bWYpCit7CisJc3RydWN0IGlub2RlICppbm9kZSA9IGZpbGVfaW5vZGUodm1mLT52bWEt
+PnZtX2ZpbGUpOworCWludCBlcnIgPSBudGZzX3ByZXBhcmVfd3JpdGUobnRmc19zYihpbm9k
+ZS0+aV9zYikpOworCisJaWYgKGVycikKKwkJcmV0dXJuIHZtZl9lcnJvcihlcnIpOworCXJl
+dHVybiBmaWxlbWFwX3BhZ2VfbWt3cml0ZSh2bWYpOworfQorCisvKiBBbiBpbml0aWFsbHkg
+cmVhZC1vbmx5IHNoYXJlZCBtYXBwaW5nIGNhbiBiZWNvbWUgd3JpdGFibGUgdmlhIG1wcm90
+ZWN0LiAqLworc3RhdGljIGNvbnN0IHN0cnVjdCB2bV9vcGVyYXRpb25zX3N0cnVjdCBudGZz
+X3JlYWRfdm1fb3BzID0geworCS5mYXVsdCA9IGZpbGVtYXBfZmF1bHQsCisJLm1hcF9wYWdl
+cyA9IGZpbGVtYXBfbWFwX3BhZ2VzLAorCS5wYWdlX21rd3JpdGUgPSBudGZzX3BhZ2VfbWt3
+cml0ZSwKK307CisKIC8qIENvcHkgb2YgZ2VuZXJpY19maWxlX3ZtX29wcy4gKi8KIHN0YXRp
+YyBjb25zdCBzdHJ1Y3Qgdm1fb3BlcmF0aW9uc19zdHJ1Y3QgbnRmc19maWxlX3ZtX29wcyA9
+IHsKIAkuY2xvc2UgPSBudGZzX2ZpbGVtYXBfY2xvc2UsCiAJLmZhdWx0ID0gZmlsZW1hcF9m
+YXVsdCwKIAkubWFwX3BhZ2VzID0gZmlsZW1hcF9tYXBfcGFnZXMsCi0JLnBhZ2VfbWt3cml0
+ZSA9IGZpbGVtYXBfcGFnZV9ta3dyaXRlLAorCS5wYWdlX21rd3JpdGUgPSBudGZzX3BhZ2Vf
+bWt3cml0ZSwKIH07CiAKIC8qCkBAIC00NDQsNyArNDY2LDkgQEAgc3RhdGljIGludCBudGZz
+X2ZpbGVfbW1hcF9wcmVwYXJlKHN0cnVjdCB2bV9hcmVhX2Rlc2MgKmRlc2MpCiAJCQkJZXJy
+ID0gLUVBR0FJTjsKIAkJCQlnb3RvIG91dDsKIAkJCX0KLQkJCWVyciA9IG50ZnNfZXh0ZW5k
+X2luaXRpYWxpemVkX3NpemUoZmlsZSwgbmksIHRvKTsKKwkJCWVyciA9IG50ZnNfcHJlcGFy
+ZV93cml0ZShuaS0+bWkuc2JpKTsKKwkJCWlmICghZXJyKQorCQkJCWVyciA9IG50ZnNfZXh0
+ZW5kX2luaXRpYWxpemVkX3NpemUoZmlsZSwgbmksIHRvKTsKIAkJCWlub2RlX3VubG9jayhp
+bm9kZSk7CiAJCQlpZiAoZXJyKQogCQkJCWdvdG8gb3V0OwpAQCAtNDUyLDggKzQ3Niw4IEBA
+IHN0YXRpYyBpbnQgbnRmc19maWxlX21tYXBfcHJlcGFyZShzdHJ1Y3Qgdm1fYXJlYV9kZXNj
+ICpkZXNjKQogCX0KIAogCWVyciA9IGdlbmVyaWNfZmlsZV9tbWFwX3ByZXBhcmUoZGVzYyk7
+Ci0JaWYgKCFlcnIgJiYgcncpCi0JCWRlc2MtPnZtX29wcyA9ICZudGZzX2ZpbGVfdm1fb3Bz
+OworCWlmICghZXJyKQorCQlkZXNjLT52bV9vcHMgPSBydyA/ICZudGZzX2ZpbGVfdm1fb3Bz
+IDogJm50ZnNfcmVhZF92bV9vcHM7CiBvdXQ6CiAJcmV0dXJuIGVycjsKIH0KQEAgLTUwNSw2
+ICs1MjksMTAgQEAgc3RhdGljIGxvbmcgbnRmc19mYWxsb2NhdGUoc3RydWN0IGZpbGUgKmZp
+bGUsIGludCBtb2RlLCBsb2ZmX3QgdmJvLCBsb2ZmX3QgbGVuKQogCQlyZXR1cm4gLUVPUE5P
+VFNVUFA7CiAJfQogCisJZXJyID0gbnRmc19wcmVwYXJlX3dyaXRlKHNiaSk7CisJaWYgKGVy
+cikKKwkJcmV0dXJuIGVycjsKKwogCW50ZnNfc2V0X3N0YXRlKHNiaSwgTlRGU19ESVJUWV9E
+SVJUWSk7CiAKIAlpbm9kZV9sb2NrKGlub2RlKTsKQEAgLTcyNyw2ICs3NTUsMTAgQEAgaW50
+IG50ZnNfc2V0YXR0cihjb25zdCBzdHJ1Y3QgbW50X2lkbWFwICppZG1hcCwgc3RydWN0IGRl
+bnRyeSAqZGVudHJ5LAogCWlmIChlcnIpCiAJCWdvdG8gb3V0OwogCisJZXJyID0gbnRmc19w
+cmVwYXJlX3dyaXRlKG5pLT5taS5zYmkpOworCWlmIChlcnIpCisJCXJldHVybiBlcnI7CisK
+IAlpZiAoaWFfdmFsaWQgJiBBVFRSX1NJWkUpIHsKIAkJbG9mZl90IG5ld3NpemUsIG9sZHNp
+emU7CiAKQEAgLTEyNzIsNiArMTMwNCwxNSBAQCBzdGF0aWMgc3NpemVfdCBudGZzX2ZpbGVf
+d3JpdGVfaXRlcihzdHJ1Y3Qga2lvY2IgKmlvY2IsIHN0cnVjdCBpb3ZfaXRlciAqZnJvbSkK
+IAlpZiAocmV0IDw9IDApCiAJCWdvdG8gb3V0OwogCisJaWYgKChpb2NiLT5raV9mbGFncyAm
+IElPQ0JfTk9XQUlUKSAmJgorCSAgICBSRUFEX09OQ0UobmktPm1pLnNiaS0+bG9nX3BlbmRp
+bmcpKSB7CisJCXJldCA9IC1FQUdBSU47CisJCWdvdG8gb3V0OworCX0KKwlyZXQgPSBudGZz
+X3ByZXBhcmVfd3JpdGUobmktPm1pLnNiaSk7CisJaWYgKHJldCkKKwkJZ290byBvdXQ7CisK
+IAllcnIgPSBmaWxlX21vZGlmaWVkKGlvY2ItPmtpX2ZpbHApOwogCWlmIChlcnIpIHsKIAkJ
+cmV0ID0gZXJyOwpAQCAtMTQxNiw2ICsxNDU3LDQxIEBAIGludCBudGZzX2ZpbGVfb3Blbihz
+dHJ1Y3QgaW5vZGUgKmlub2RlLCBzdHJ1Y3QgZmlsZSAqZmlsZSkKIAlyZXR1cm4gZ2VuZXJp
+Y19maWxlX29wZW4oaW5vZGUsIGZpbGUpOwogfQogCisvKiBUaGUgY2FsbGVyIGhvbGRzIG5p
+X2xvY2sgYW5kIHRoZSBydW5saXN0IHdyaXRlIGxvY2suICovCitzdGF0aWMgaW50IG50ZnNf
+dHJpbV9wcmVhbGxvYyhzdHJ1Y3QgbnRmc19pbm9kZSAqbmkpCit7CisJc3RydWN0IG50ZnNf
+c2JfaW5mbyAqc2JpID0gbmktPm1pLnNiaTsKKwl1NjQgc2l6ZSA9IGlfc2l6ZV9yZWFkKCZu
+aS0+dmZzX2lub2RlKTsKKworCWlmICh1bmxpa2VseShzbXBfbG9hZF9hY3F1aXJlKCZzYmkt
+PmxvZ19wZW5kaW5nKSkpIHsKKwkJc3RydWN0IEFUVFJJQiAqYTsKKwkJdTY0IHVuaXQgPSBz
+YmktPmNsdXN0ZXJfc2l6ZTsKKwkJaW50IGVycjsKKworCQlhID0gbmlfZmluZF9hdHRyKG5p
+LCBOVUxMLCBOVUxMLCBBVFRSX0RBVEEsIG5pLT5maWxlLmFkcy5uYW1lLAorCQkJCSBuaS0+
+ZmlsZS5hZHMubGVuLCBOVUxMLCBOVUxMKTsKKwkJaWYgKCFhKQorCQkJcmV0dXJuIC1FTk9F
+TlQ7CisJCWlmICghYS0+bm9uX3JlcyAmJiBsZTMyX3RvX2NwdShhLT5yZXMuZGF0YV9zaXpl
+KSA9PSBzaXplKQorCQkJcmV0dXJuIDA7CisJCWlmIChhLT5ub25fcmVzKSB7CisJCQlpZiAo
+aXNfYXR0cl9leHQoYSkpCisJCQkJdW5pdCA8PD0gYS0+bnJlcy5jX3VuaXQ7CisJCQlpZiAo
+bGU2NF90b19jcHUoYS0+bnJlcy5kYXRhX3NpemUpID09IHNpemUgJiYKKwkJCSAgICBsZTY0
+X3RvX2NwdShhLT5ucmVzLnZhbGlkX3NpemUpID09IG5pLT5pX3ZhbGlkICYmCisJCQkgICAg
+bGU2NF90b19jcHUoYS0+bnJlcy5hbGxvY19zaXplKSA9PSByb3VuZF91cChzaXplLCB1bml0
+KSkKKwkJCQlyZXR1cm4gMDsKKwkJfQorCQllcnIgPSBudGZzX3ByZXBhcmVfd3JpdGUoc2Jp
+KTsKKwkJaWYgKGVycikKKwkJCXJldHVybiBlcnI7CisJfQorCisJcmV0dXJuIGF0dHJfc2V0
+X3NpemVfZXgobmksIEFUVFJfREFUQSwgbmktPmZpbGUuYWRzLm5hbWUsCisJCQkJbmktPmZp
+bGUuYWRzLmxlbiwgJm5pLT5maWxlLnJ1biwgc2l6ZSwKKwkJCQkmbmktPmlfdmFsaWQsIGZh
+bHNlLCBOVUxMLCB0cnVlKTsKK30KKwogLyoKICAqIG50ZnNfZmlsZV9yZWxlYXNlIC0gZmls
+ZV9vcGVyYXRpb25zOjpyZWxlYXNlCiAgKgpAQCAtMTQ0NywxMCArMTUyMyw3IEBAIHN0YXRp
+YyBpbnQgbnRmc19maWxlX3JlbGVhc2Uoc3RydWN0IGlub2RlICppbm9kZSwgc3RydWN0IGZp
+bGUgKmZpbGUpCiAJCWRvd25fd3JpdGUoJm5pLT5maWxlLnJ1bl9sb2NrKTsKIAogCQkvKiBE
+ZWFsbG9jYXRlIHByZWFsbG9jYXRlZC4gKi8KLQkJZXJyID0gYXR0cl9zZXRfc2l6ZV9leChu
+aSwgQVRUUl9EQVRBLCBuaS0+ZmlsZS5hZHMubmFtZSwKLQkJCQkgICAgICAgbmktPmZpbGUu
+YWRzLmxlbiwgJm5pLT5maWxlLnJ1biwKLQkJCQkgICAgICAgaW5vZGUtPmlfc2l6ZSwgJm5p
+LT5pX3ZhbGlkLCBmYWxzZSwgTlVMTCwKLQkJCQkgICAgICAgdHJ1ZSk7CisJCWVyciA9IG50
+ZnNfdHJpbV9wcmVhbGxvYyhuaSk7CiAKIAkJdXBfd3JpdGUoJm5pLT5maWxlLnJ1bl9sb2Nr
+KTsKIAkJbmlfdW5sb2NrKG5pKTsKZGlmZiAtLWdpdCBhL2ZzL250ZnMzL2ZyZWNvcmQuYyBi
+L2ZzL250ZnMzL2ZyZWNvcmQuYwppbmRleCAxNmFjODQ3Li5iY2VjNzBkIDEwMDY0NAotLS0g
+YS9mcy9udGZzMy9mcmVjb3JkLmMKKysrIGIvZnMvbnRmczMvZnJlY29yZC5jCkBAIC0zMjQ2
+LDYgKzMyNDYsMTMgQEAgaW50IG5pX3dyaXRlX2lub2RlKHN0cnVjdCBpbm9kZSAqaW5vZGUs
+IGludCBzeW5jLCBjb25zdCBjaGFyICpoaW50KQogCQlpZiAobW9kaWZpZWQpCiAJCQluaS0+
+bWkuZGlydHkgPSB0cnVlOwogCisJCWlmICh1bmxpa2VseShzbXBfbG9hZF9hY3F1aXJlKCZz
+YmktPmxvZ19wZW5kaW5nKSkgJiYKKwkJICAgIChtb2RpZmllZCB8fCBuaV9pc19kaXJ0eShp
+bm9kZSkpKSB7CisJCQllcnIgPSBudGZzX3ByZXBhcmVfd3JpdGUoc2JpKTsKKwkJCWlmIChl
+cnIpCisJCQkJZ290byBvdXQ7CisJCX0KKwogCQlpZiAoIW50ZnNfaXNfbWV0YV9maWxlKHNi
+aSwgaW5vZGUtPmlfaW5vKSAmJgogCQkgICAgKG1vZGlmaWVkIHx8IChuaS0+bmlfZmxhZ3Mg
+JiBOSV9GTEFHX1VQREFURV9QQVJFTlQpKQogCQkgICAgLyogQXZvaWQgX193YWl0X29uX2Zy
+ZWVpbmdfaW5vZGUoaW5vZGUpLiAqLwpkaWZmIC0tZ2l0IGEvZnMvbnRmczMvZnNsb2cuYyBi
+L2ZzL250ZnMzL2ZzbG9nLmMKaW5kZXggYmI4ZDQwYi4uZDFiMWIwMyAxMDA2NDQKLS0tIGEv
+ZnMvbnRmczMvZnNsb2cuYworKysgYi9mcy9udGZzMy9mc2xvZy5jCkBAIC0xNjMzLDcgKzE2
+MzMsNyBAQCBzdGF0aWMgYm9vbCBjaGVja19zdWJzZXFfbG9nX3BhZ2Uoc3RydWN0IG50ZnNf
+bG9nICpsb2csCiAgKiBXYWxrcyB0aHJvdWdoIHRoZSBsb2cgcGFnZXMgZm9yIGEgZmlsZSwg
+c2VhcmNoaW5nIGZvciB0aGUKICAqIGxhc3QgbG9nIHBhZ2Ugd3JpdHRlbiB0byB0aGUgZmls
+ZS4KICAqLwotc3RhdGljIGludCBsYXN0X2xvZ19sc24oc3RydWN0IG50ZnNfbG9nICpsb2cp
+CitzdGF0aWMgaW50IGxhc3RfbG9nX2xzbihzdHJ1Y3QgbnRmc19sb2cgKmxvZywgYm9vbCAq
+ZGVmZXIpCiB7CiAJaW50IGVycjsKIAlib29sIHVzYV9lcnJvciA9IGZhbHNlOwpAQCAtMjIw
+Nyw2ICsyMjA3LDggQEAgZmlsZV9pc192YWxpZDoKIAlpZiAocGFnZV9vZmYxIHx8IHRhaWxf
+cGFnZSkgewogCQlzdHJ1Y3QgUkVDT1JEX1BBR0VfSERSICp0bXBfcGFnZTsKIAorCQkqZGVm
+ZXIgPSBmYWxzZTsKKwogCQlpZiAoc2JfcmRvbmx5KGxvZy0+bmktPm1pLnNiaS0+c2IpKSB7
+CiAJCQllcnIgPSAtRVJPRlM7CiAJCQlnb3RvIG91dDsKQEAgLTIyNjYsNiArMjI2OCw3IEBA
+IGZpbGVfaXNfdmFsaWQ6CiAJfQogCiAJaWYgKHBhcnRfaW9fY291bnQpIHsKKwkJKmRlZmVy
+ID0gZmFsc2U7CiAJCWlmIChzYl9yZG9ubHkobG9nLT5uaS0+bWkuc2JpLT5zYikpIHsKIAkJ
+CWVyciA9IC1FUk9GUzsKIAkJCWdvdG8gb3V0OwpAQCAtMzg2MSw3ICszODY0LDcgQEAgZGly
+dHlfdm9sOgogICogSXQgcmVwbGF5cyBsb2cgYW5kIGVtcHRpZXMgaXQuCiAgKiBJbml0aWFs
+aXplZCBpcyBzZXQgZmFsc2UgaWYgbG9nZmlsZSBjb250YWlucyAnLTEnLgogICovCi1pbnQg
+bG9nX3JlcGxheShzdHJ1Y3QgbnRmc19pbm9kZSAqbmksIGJvb2wgKmluaXRpYWxpemVkKQor
+aW50IGxvZ19yZXBsYXkoc3RydWN0IG50ZnNfaW5vZGUgKm5pLCBib29sICppbml0aWFsaXpl
+ZCwgYm9vbCAqZGVmZXIpCiB7CiAJaW50IGVycjsKIAlzdHJ1Y3QgbnRmc19zYl9pbmZvICpz
+YmkgPSBuaS0+bWkuc2JpOwpAQCAtMzk5Nyw2ICs0MDAwLDkgQEAgdXNlX2ZpcnN0X3BhZ2U6
+CiAJa2ZyZWUobG9nLT5yc3RfaW5mbzIucl9wYWdlKTsKIAogY2hlY2tfcmVzdGFydF9hcmVh
+OgorCWlmIChsb2ctPnJzdF9pbmZvLmNoa2Rza193YXNfcnVuKQorCQkqZGVmZXIgPSBmYWxz
+ZTsKKwogCS8qCiAJICogSWYgdGhlIHJlc3RhcnQgYXJlYSBpcyBhdCBvZmZzZXQgMCwgd2Ug
+d2FudAogCSAqIHRvIHdyaXRlIHRoZSBzZWNvbmQgcmVzdGFydCBhcmVhIGZpcnN0LgpAQCAt
+NDE5MSw3ICs0MTk3LDcgQEAgZmluZF9vbGRlc3Q6CiAJbGUzMl9hZGRfY3B1KCZyYS0+b3Bl
+bl9sb2dfY291bnQsIDEpOwogCiAJLyogTm93IHdlIG5lZWQgdG8gd2FsayB0aHJvdWdoIGxv
+b2tpbmcgZm9yIHRoZSBsYXN0IGxzbi4gKi8KLQllcnIgPSBsYXN0X2xvZ19sc24obG9nKTsK
+KwllcnIgPSBsYXN0X2xvZ19sc24obG9nLCBkZWZlcik7CiAJaWYgKGVycikKIAkJZ290byBv
+dXQ7CiAKQEAgLTQ4OTAsNiArNDg5Niw3IEBAIGVuZF9sb2dfcmVjb3Jkc19lbnVtZXJhdGU6
+CiAJaWYgKCghZHB0YmwgfHwgIWRwdGJsLT50b3RhbCkgJiYgKCF0cnRibCB8fCAhdHJ0Ymwt
+PnRvdGFsKSkKIAkJZ290byBlbmRfcmVwbGF5OwogCisJKmRlZmVyID0gZmFsc2U7CiAJc2Jp
+LT5mbGFncyB8PSBOVEZTX0ZMQUdTX05FRURfUkVQTEFZOwogCWlmIChpc19ybykKIAkJZ290
+byBvdXQ7CkBAIC01MzI3LDcgKzUzMzQsNyBAQCB1bmRvX2FjdGlvbl9kb25lOgogZW5kX3Jl
+cGxheToKIAogCWVyciA9IDA7Ci0JaWYgKGlzX3JvKQorCWlmIChpc19ybyAmJiAhKmRlZmVy
+KQogCQlnb3RvIG91dDsKIAogCXJoID0ga3phbGxvYyhsb2ctPnBhZ2Vfc2l6ZSwgR0ZQX05P
+RlMpOwpAQCAtNTM2MCw2ICs1MzY3LDE2IEBAIGVuZF9yZXBsYXk6CiAKIAludGZzX2ZpeF9w
+cmVfd3JpdGUoJnJoLT5yaGRyLCBsb2ctPnBhZ2Vfc2l6ZSk7CiAKKwlpZiAoKmRlZmVyICYm
+ICppbml0aWFsaXplZCAmJiAhbG9nLT5zZXRfZGlydHkpIHsKKwkJc2JpLT5yZXN0YXJ0X3Bh
+Z2UgPSByaDsKKwkJc2JpLT5yZXN0YXJ0X3NpemUgPSBsb2ctPnBhZ2Vfc2l6ZTsKKwkJZ290
+byBvdXQ7CisJfQorCWlmIChpc19ybykgeworCQlrZnJlZShyaCk7CisJCWdvdG8gb3V0Owor
+CX0KKwogCWVyciA9IG50ZnNfc2Jfd3JpdGVfcnVuKHNiaSwgJm5pLT5maWxlLnJ1biwgMCwg
+cmgsIGxvZy0+cGFnZV9zaXplLCAwKTsKIAlpZiAoIWVycikKIAkJZXJyID0gbnRmc19zYl93
+cml0ZV9ydW4oc2JpLCAmbG9nLT5uaS0+ZmlsZS5ydW4sIGxvZy0+cGFnZV9zaXplLApAQCAt
+NTQxNiw4ICs1NDMzLDEwIEBAIG91dDoKIAogCWlmIChlcnIgPT0gLUVST0ZTKQogCQllcnIg
+PSAwOwotCWVsc2UgaWYgKGxvZy0+c2V0X2RpcnR5KQorCWVsc2UgaWYgKGxvZy0+c2V0X2Rp
+cnR5KSB7CisJCSpkZWZlciA9IGZhbHNlOwogCQludGZzX3NldF9zdGF0ZShzYmksIE5URlNf
+RElSVFlfRVJST1IpOworCX0KIAogCXRyYWNlX250ZnMzX2xvZ19yZXBsYXkoJm5pLT52ZnNf
+aW5vZGUsICppbml0aWFsaXplZCwgZXJyKTsKIApkaWZmIC0tZ2l0IGEvZnMvbnRmczMvZnNu
+dGZzLmMgYi9mcy9udGZzMy9mc250ZnMuYwppbmRleCBiNTUzMTFjLi44MTVjNzg1IDEwMDY0
+NAotLS0gYS9mcy9udGZzMy9mc250ZnMuYworKysgYi9mcy9udGZzMy9mc250ZnMuYwpAQCAt
+MTAsNiArMTAsNyBAQAogI2luY2x1ZGUgPGxpbnV4L2ZzLmg+CiAjaW5jbHVkZSA8bGludXgv
+a2VybmVsLmg+CiAjaW5jbHVkZSA8bGludXgvbmxzLmg+CisjaW5jbHVkZSA8bGludXgvc2No
+ZWQvbW0uaD4KIAogI2luY2x1ZGUgImRlYnVnLmgiCiAjaW5jbHVkZSAibnRmcy5oIgpAQCAt
+Mjc5LDcgKzI4MCw5NyBAQCBvdXQ6CiAJcmV0dXJuIGVycjsKIH0KIAotaW50IG50ZnNfbG9h
+ZGxvZ19hbmRfcmVwbGF5KHN0cnVjdCBudGZzX2lub2RlICpuaSwgc3RydWN0IG50ZnNfc2Jf
+aW5mbyAqc2JpKQorLyogVXNlIHRoZSBidWZmZXIgY2FjaGUgc28gcHJldmlvdXNseSByZWFk
+IGpvdXJuYWwgYmxvY2tzIHN0YXkgY29oZXJlbnQuICovCitzdGF0aWMgaW50IG50ZnNfY2xl
+YXJfbG9nX2Jsb2NrcyhzdHJ1Y3QgbnRmc19zYl9pbmZvICpzYmksCisJCQkJIGNvbnN0IHN0
+cnVjdCBydW5zX3RyZWUgKnJ1bikKK3sKKwlzdHJ1Y3Qgc3VwZXJfYmxvY2sgKnNiID0gc2Jp
+LT5zYjsKKwlzaXplX3QgaWR4ID0gMDsKKwlDTFNUIGxjbiwgbGVuOworCisJd2hpbGUgKHJ1
+bl9nZXRfZW50cnkocnVuLCBpZHgrKywgTlVMTCwgJmxjbiwgJmxlbikpIHsKKwkJdTY0IGJs
+b2NrID0gKHU2NClsY24gKiBzYmktPmJsb2Nrc19wZXJfY2x1c3RlcjsKKwkJdTY0IGNvdW50
+ID0gKHU2NClsZW4gKiBzYmktPmJsb2Nrc19wZXJfY2x1c3RlcjsKKworCQl3aGlsZSAoY291
+bnQtLSkgeworCQkJc3RydWN0IGJ1ZmZlcl9oZWFkICpiaCA9IG50ZnNfYnJlYWQoc2IsIGJs
+b2NrKyspOworCQkJaW50IGVycjsKKworCQkJaWYgKCFiaCkKKwkJCQlyZXR1cm4gLUVJTzsK
+KwkJCWxvY2tfYnVmZmVyKGJoKTsKKwkJCWlmICghbWVtY2hyX2ludihiaC0+Yl9kYXRhLCAw
+eGZmLCBiaC0+Yl9zaXplKSkgeworCQkJCXVubG9ja19idWZmZXIoYmgpOworCQkJCXB1dF9i
+aChiaCk7CisJCQkJY29udGludWU7CisJCQl9CisJCQltZW1zZXQoYmgtPmJfZGF0YSwgMHhm
+ZiwgYmgtPmJfc2l6ZSk7CisJCQltYXJrX2J1ZmZlcl9kaXJ0eShiaCk7CisJCQl1bmxvY2tf
+YnVmZmVyKGJoKTsKKwkJCWVyciA9IHN5bmNfZGlydHlfYnVmZmVyKGJoKTsKKwkJCXB1dF9i
+aChiaCk7CisJCQlpZiAoZXJyKQorCQkJCXJldHVybiBlcnI7CisJCX0KKwl9CisJcmV0dXJu
+IDA7Cit9CisKKy8qCisgKiBBbGwgZmlyc3Qgd3JpdGVycyB3YWl0IGZvciB0aGUgc2FtZSBy
+ZXNldC4gT25seSB0YWtlIGJsb2NrLWRldmljZSBidWZmZXIKKyAqIGxvY2tzIGhlcmU6IGNh
+bGxlcnMgbWF5IGFscmVhZHkgaG9sZCBOVEZTIGlub2RlIG9yIGFsbG9jYXRpb24gbG9ja3Mu
+CisgKi8KK2ludCBudGZzX3Jlc2V0X3BlbmRpbmdfbG9nKHN0cnVjdCBudGZzX3NiX2luZm8g
+KnNiaSkKK3sKKwljb25zdCBzdHJ1Y3QgcnVuc190cmVlICpydW47CisJc3RydWN0IHN1cGVy
+X2Jsb2NrICpzYiA9IHNiaS0+c2I7CisJdW5zaWduZWQgaW50IG5vZnM7CisJaW50IGVycjsK
+KworCW11dGV4X2xvY2soJnNiaS0+bG9nX211dGV4KTsKKwllcnIgPSBzYmktPmxvZ19lcnJv
+cjsKKwlpZiAoIXNiaS0+bG9nX3BlbmRpbmcgfHwgZXJyKQorCQlnb3RvIHVubG9jazsKKwlp
+ZiAoc2JfcmRvbmx5KHNiKSkgeworCQllcnIgPSAtRVJPRlM7CisJCWdvdG8gdW5sb2NrOwor
+CX0KKworCW5vZnMgPSBtZW1hbGxvY19ub2ZzX3NhdmUoKTsKKwlydW4gPSAmc2JpLT5sb2df
+cnVuOworCWlmIChzYmktPnJlc3RhcnRfcGFnZSkgeworCQl1MzIgbGVuID0gc2JpLT5yZXN0
+YXJ0X3NpemU7CisKKwkJZXJyID0gbnRmc19zYl93cml0ZV9ydW4oc2JpLCBydW4sIDAsIHNi
+aS0+cmVzdGFydF9wYWdlLCBsZW4sIDEpOworCQlpZiAoIWVycikKKwkJCWVyciA9IG50ZnNf
+c2Jfd3JpdGVfcnVuKHNiaSwgcnVuLCBsZW4sIHNiaS0+cmVzdGFydF9wYWdlLAorCQkJCQkJ
+bGVuLCAxKTsKKwkJaWYgKCFlcnIpCisJCQllcnIgPSBibGtkZXZfaXNzdWVfZmx1c2goc2It
+PnNfYmRldik7CisJfQorCisJaWYgKCFlcnIpCisJCWVyciA9IG50ZnNfY2xlYXJfbG9nX2Js
+b2NrcyhzYmksIHJ1bik7CisJaWYgKCFlcnIpCisJCWVyciA9IGJsa2Rldl9pc3N1ZV9mbHVz
+aChzYi0+c19iZGV2KTsKKwltZW1hbGxvY19ub2ZzX3Jlc3RvcmUobm9mcyk7CisKKwlpZiAo
+ZXJyKSB7CisJCVdSSVRFX09OQ0Uoc2JpLT5sb2dfZXJyb3IsIGVycik7CisJCW50ZnNfZXJy
+KHNiLCAiZmFpbGVkIHRvIHJlc2V0ICRMb2dGaWxlICglZCkiLCBlcnIpOworCX0gZWxzZSB7
+CisJCXJ1bl9jbG9zZSgmc2JpLT5sb2dfcnVuKTsKKwkJa2ZyZWUoc2JpLT5yZXN0YXJ0X3Bh
+Z2UpOworCQlzYmktPnJlc3RhcnRfcGFnZSA9IE5VTEw7CisJCXNtcF9zdG9yZV9yZWxlYXNl
+KCZzYmktPmxvZ19wZW5kaW5nLCBmYWxzZSk7CisJfQordW5sb2NrOgorCW11dGV4X3VubG9j
+aygmc2JpLT5sb2dfbXV0ZXgpOworCXJldHVybiBlcnI7Cit9CisKK2ludCBudGZzX2xvYWRs
+b2dfYW5kX3JlcGxheShzdHJ1Y3QgbnRmc19pbm9kZSAqbmksIHN0cnVjdCBudGZzX3NiX2lu
+Zm8gKnNiaSwKKwkJCSAgICBib29sIGRlZmVyKQogewogCWludCBlcnIgPSAwOwogCXN0cnVj
+dCBzdXBlcl9ibG9jayAqc2IgPSBzYmktPnNiOwpAQCAtMzI3LDcgKzQxOCw3IEBAIGludCBu
+dGZzX2xvYWRsb2dfYW5kX3JlcGxheShzdHJ1Y3QgbnRmc19pbm9kZSAqbmksIHN0cnVjdCBu
+dGZzX3NiX2luZm8gKnNiaSkKIAkvKiBMb2dGaWxlIHNob3VsZCBub3QgY29udGFpbnMgYXR0
+cmlidXRlIGxpc3QuICovCiAJZXJyID0gbmlfbG9hZF9hbGxfbWkoc2JpLT5tZnQubmkpOwog
+CWlmICghZXJyKQotCQllcnIgPSBsb2dfcmVwbGF5KG5pLCAmaW5pdGlhbGl6ZWQpOworCQll
+cnIgPSBsb2dfcmVwbGF5KG5pLCAmaW5pdGlhbGl6ZWQsICZkZWZlcik7CiAKIAlpcHV0KGlu
+b2RlKTsKIAlzYmktPm1mdC5uaSA9IE5VTEw7CkBAIC0zNDAsNyArNDMxLDM1IEBAIGludCBu
+dGZzX2xvYWRsb2dfYW5kX3JlcGxheShzdHJ1Y3QgbnRmc19pbm9kZSAqbmksIHN0cnVjdCBu
+dGZzX3NiX2luZm8gKnNiaSkKIAkJZ290byBvdXQ7CiAJfQogCi0JaWYgKHNiX3Jkb25seShz
+YikgfHwgIWluaXRpYWxpemVkKQorCWlmIChlcnIgfHwgIWluaXRpYWxpemVkKQorCQlnb3Rv
+IG91dDsKKworCWlmIChkZWZlcikgeworCQlDTFNUIHZjbiwgbGNuLCBsZW47CisJCXNpemVf
+dCBpZHggPSAwOworCQl1NjQgbmV4dCA9IDA7CisKKwkJd2hpbGUgKHJ1bl9nZXRfZW50cnko
+Jm5pLT5maWxlLnJ1biwgaWR4KyssICZ2Y24sICZsY24sICZsZW4pKSB7CisJCQlpZiAodmNu
+ICE9IG5leHQgfHwgIWxlbiB8fCBsY24gPT0gU1BBUlNFX0xDTiB8fAorCQkJICAgIGxjbiA+
+PSBzYmktPnVzZWQuYml0bWFwLm5iaXRzIHx8CisJCQkgICAgbGVuID4gc2JpLT51c2VkLmJp
+dG1hcC5uYml0cyAtIGxjbikgeworCQkJCWVyciA9IC1FSU5WQUw7CisJCQkJZ290byBvdXQ7
+CisJCQl9CisJCQluZXh0ICs9IGxlbjsKKwkJfQorCQlpZiAobmV4dCA8IGJ5dGVzX3RvX2Ns
+dXN0ZXIoc2JpLCBpX3NpemVfcmVhZCgmbmktPnZmc19pbm9kZSkpKSB7CisJCQllcnIgPSAt
+RUlOVkFMOworCQkJZ290byBvdXQ7CisJCX0KKwkJZXJyID0gcnVuX2Nsb25lKCZuaS0+Zmls
+ZS5ydW4sICZzYmktPmxvZ19ydW4pOworCQlpZiAoZXJyKQorCQkJZ290byBvdXQ7CisJCXNt
+cF9zdG9yZV9yZWxlYXNlKCZzYmktPmxvZ19wZW5kaW5nLCB0cnVlKTsKKwkJZ290byBvdXQ7
+CisJfQorCisJaWYgKHNiX3Jkb25seShzYikpCiAJCWdvdG8gb3V0OwogCiAJLyogRmlsbCBM
+b2dGaWxlIGJ5ICctMScgaWYgaXQgaXMgaW5pdGlhbGl6ZWQuICovCkBAIC05NjksNiArMTA4
+OCwxMCBAQCBpbnQgbnRmc19zZXRfc3RhdGUoc3RydWN0IG50ZnNfc2JfaW5mbyAqc2JpLCBl
+bnVtIE5URlNfRElSVFlfRkxBR1MgZGlydHkpCiAJICAgIChzYmktPnZvbHVtZS5mbGFncyAm
+IFZPTFVNRV9GTEFHX0RJUlRZKSkKIAkJcmV0dXJuIDA7CiAKKwllcnIgPSBudGZzX3ByZXBh
+cmVfd3JpdGUoc2JpKTsKKwlpZiAoZXJyKQorCQlyZXR1cm4gZXJyOworCiAJbmkgPSBzYmkt
+PnZvbHVtZS5uaTsKIAlpZiAoIW5pKQogCQlyZXR1cm4gLUVJTlZBTDsKQEAgLTE0NTQsNiAr
+MTU3NywxMCBAQCBpbnQgbnRmc193cml0ZV9iaChzdHJ1Y3QgbnRmc19zYl9pbmZvICpzYmks
+IHN0cnVjdCBOVEZTX1JFQ09SRF9IRUFERVIgKnJoZHIsCiAJCXJldHVybiAtRUlOVkFMOwog
+CX0KIAorCWVyciA9IG50ZnNfcHJlcGFyZV93cml0ZShzYmkpOworCWlmIChlcnIpCisJCXJl
+dHVybiBlcnI7CisKIAlmb3IgKGlkeCA9IDA7IGJ5dGVzICYmIGlkeCA8IG5iLT5uYnVmczsg
+aWR4ICs9IDEsIG9mZiA9IDApIHsKIAkJdTMyIG9wID0gYmxvY2tfc2l6ZSAtIG9mZjsKIAkJ
+Y2hhciAqYmhfZGF0YTsKQEAgLTI2ODgsNiArMjgxNSwxMCBAQCBpbnQgbnRmc19zZXRfbGFi
+ZWwoc3RydWN0IG50ZnNfc2JfaW5mbyAqc2JpLCB1OCAqbGFiZWwsIGludCBsZW4pCiAJCWdv
+dG8gb3V0OwogCX0KIAorCWVyciA9IG50ZnNfcHJlcGFyZV93cml0ZShzYmkpOworCWlmIChl
+cnIpCisJCWdvdG8gb3V0OworCiAJbmlfbG9jayhuaSk7CiAKIAkvKiBJZ25vcmUgYW55IGVy
+cm9ycy4gKi8KZGlmZiAtLWdpdCBhL2ZzL250ZnMzL2lub2RlLmMgYi9mcy9udGZzMy9pbm9k
+ZS5jCmluZGV4IDQ1Zjg5NGQuLmM5MTc5YTcgMTAwNjQ0Ci0tLSBhL2ZzL250ZnMzL2lub2Rl
+LmMKKysrIGIvZnMvbnRmczMvaW5vZGUuYwpAQCAtMTQzMiw2ICsxNDMyLDEwIEBAIGludCBu
+dGZzX2NyZWF0ZV9pbm9kZShjb25zdCBzdHJ1Y3QgbW50X2lkbWFwICppZG1hcCwgc3RydWN0
+IGlub2RlICpkaXIsCiAKIAl0cmFjZV9udGZzM19jcmVhdGVfaW5vZGUoZGlyLCBkZW50cnkp
+OwogCisJZXJyID0gbnRmc19wcmVwYXJlX3dyaXRlKHNiaSk7CisJaWYgKGVycikKKwkJcmV0
+dXJuIGVycjsKKwogCWlmICghZm5kKQogCQluaV9sb2NrX2RpcihkaXJfbmkpOwogCkBAIC0x
+OTg0LDYgKzE5ODgsMTAgQEAgaW50IG50ZnNfdW5saW5rX2lub2RlKHN0cnVjdCBpbm9kZSAq
+ZGlyLCBjb25zdCBzdHJ1Y3QgZGVudHJ5ICpkZW50cnkpCiAJaWYgKG50ZnNfaXNfbWV0YV9m
+aWxlKHNiaSwgbmktPm1pLnJubykpCiAJCXJldHVybiAtRUlOVkFMOwogCisJZXJyID0gbnRm
+c19wcmVwYXJlX3dyaXRlKHNiaSk7CisJaWYgKGVycikKKwkJcmV0dXJuIGVycjsKKwogCWRl
+ID0ga3phbGxvYyhQQVRIX01BWCwgR0ZQX0tFUk5FTCk7CiAJaWYgKCFkZSkKIAkJcmV0dXJu
+IC1FTk9NRU07CmRpZmYgLS1naXQgYS9mcy9udGZzMy9uYW1laS5jIGIvZnMvbnRmczMvbmFt
+ZWkuYwppbmRleCBmNDI4NmM2Li41YjBhMmI4IDEwMDY0NAotLS0gYS9mcy9udGZzMy9uYW1l
+aS5jCisrKyBiL2ZzL250ZnMzL25hbWVpLmMKQEAgLTE0Niw2ICsxNDYsMTAgQEAgc3RhdGlj
+IGludCBudGZzX2xpbmsoc3RydWN0IGRlbnRyeSAqb2RlLCBzdHJ1Y3QgaW5vZGUgKmRpciwg
+c3RydWN0IGRlbnRyeSAqZGUpCiAJaWYgKGlub2RlLT5pX25saW5rID49IE5URlNfTElOS19N
+QVgpCiAJCXJldHVybiAtRU1MSU5LOwogCisJZXJyID0gbnRmc19wcmVwYXJlX3dyaXRlKG50
+ZnNfc2IoZGlyLT5pX3NiKSk7CisJaWYgKGVycikKKwkJcmV0dXJuIGVycjsKKwogCW5pX2xv
+Y2tfZGlyKG50ZnNfaShkaXIpKTsKIAlpZiAoaW5vZGUgIT0gZGlyKQogCQluaV9sb2NrKG5p
+KTsKQEAgLTE5Niw2ICsyMDAsOSBAQCBzdGF0aWMgaW50IG50ZnNfdW5saW5rKHN0cnVjdCBp
+bm9kZSAqZGlyLCBzdHJ1Y3QgZGVudHJ5ICpkZW50cnkpCiAJCWVyciA9IG50ZnNfdW5saW5r
+X2lub2RlKGRpciwgZGVudHJ5KTsKIAkJbmlfdW5sb2NrKGRpcl9uaSk7CiAJfSBlbHNlIHsK
+KwkJZXJyID0gbnRmc19wcmVwYXJlX3dyaXRlKG5pLT5taS5zYmkpOworCQlpZiAoZXJyKQor
+CQkJcmV0dXJuIGVycjsKIAkJbmlfbG9jayhuaSk7CiAJCS8qIFJlbW92ZSBBRFMuICovCiAJ
+CWVyciA9IG5pX3JlbW92ZV9hdHRyKG5pLCBBVFRSX0RBVEEsIG5pLT5maWxlLmFkcy5uYW1l
+LApAQCAtMzIxLDYgKzMyOCwxMCBAQCBzdGF0aWMgaW50IG50ZnNfcmVuYW1lKGNvbnN0IHN0
+cnVjdCBtbnRfaWRtYXAgKmlkbWFwLCBzdHJ1Y3QgaW5vZGUgKmRpciwKIAkJcmV0dXJuIC1F
+SU5WQUw7CiAJfQogCisJZXJyID0gbnRmc19wcmVwYXJlX3dyaXRlKHNiaSk7CisJaWYgKGVy
+cikKKwkJcmV0dXJuIGVycjsKKwogCWlmIChuZXdfaW5vZGUpIHsKIAkJLyogVGFyZ2V0IG5h
+bWUgZXhpc3RzLiBVbmxpbmsgaXQuICovCiAJCWRnZXQobmV3X2RlbnRyeSk7CmRpZmYgLS1n
+aXQgYS9mcy9udGZzMy9udGZzX2ZzLmggYi9mcy9udGZzMy9udGZzX2ZzLmgKaW5kZXggMTZl
+N2VhYi4uNDM0ZjMwMSAxMDA2NDQKLS0tIGEvZnMvbnRmczMvbnRmc19mcy5oCisrKyBiL2Zz
+L250ZnMzL250ZnNfZnMuaApAQCAtMjE0LDYgKzIxNCwxNCBAQCBzdHJ1Y3QgbnRmc19pbmRl
+eCB7CiAKIC8qIE50ZnMgZmlsZSBzeXN0ZW0gaW4tY29yZSBzdXBlcmJsb2NrIGRhdGEuICov
+CiBzdHJ1Y3QgbnRmc19zYl9pbmZvIHsKKwkvKiBBIHByaXZhdGUgY29weSBvZiB0aGUgY2xl
+YW4gam91cm5hbCBtYXBwaW5nIGZvciB0aGUgZmlyc3Qgd3JpdGVyLiAqLworCXN0cnVjdCBt
+dXRleCBsb2dfbXV0ZXg7CisJc3RydWN0IHJ1bnNfdHJlZSBsb2dfcnVuOworCXZvaWQgKnJl
+c3RhcnRfcGFnZTsKKwl1MzIgcmVzdGFydF9zaXplOworCWJvb2wgbG9nX3BlbmRpbmc7CisJ
+aW50IGxvZ19lcnJvcjsKKwogCXN0cnVjdCBzdXBlcl9ibG9jayAqc2I7CiAJc3RydWN0IHJj
+dV9oZWFkIHJjdTsKIApAQCAtNjQ5LDcgKzY1Nyw3IEBAIHNzaXplX3QgbmlfcXVlcnlfYWRz
+KHN0cnVjdCBudGZzX2lub2RlICpuaSwgbG9mZl90ICpwb3MsIHN0cnVjdCBpb3ZfaXRlciAq
+aXRlcik7CiAKIC8qIEdsb2JhbHMgZnJvbSBmc2xvZy5jICovCiBib29sIGNoZWNrX2luZGV4
+X2hlYWRlcihjb25zdCBzdHJ1Y3QgSU5ERVhfSERSICpoZHIsIHNpemVfdCBieXRlcyk7Ci1p
+bnQgbG9nX3JlcGxheShzdHJ1Y3QgbnRmc19pbm9kZSAqbmksIGJvb2wgKmluaXRpYWxpemVk
+KTsKK2ludCBsb2dfcmVwbGF5KHN0cnVjdCBudGZzX2lub2RlICpuaSwgYm9vbCAqaW5pdGlh
+bGl6ZWQsIGJvb2wgKmRlZmVyKTsKIAogLyogR2xvYmFscyBmcm9tIGZzbnRmcy5jICovCiBz
+dHJ1Y3QgYnVmZmVyX2hlYWQgKm50ZnNfYnJlYWQoc3RydWN0IHN1cGVyX2Jsb2NrICpzYiwg
+c2VjdG9yX3QgYmxvY2spOwpAQCAtNjU3LDcgKzY2NSwxNyBAQCBib29sIG50ZnNfZml4X3By
+ZV93cml0ZShzdHJ1Y3QgTlRGU19SRUNPUkRfSEVBREVSICpyaGRyLCBzaXplX3QgYnl0ZXMp
+OwogaW50IG50ZnNfZml4X3Bvc3RfcmVhZChzdHJ1Y3QgTlRGU19SRUNPUkRfSEVBREVSICpy
+aGRyLCBzaXplX3QgYnl0ZXMsCiAJCSAgICAgICBib29sIHNpbXBsZSk7CiBpbnQgbnRmc19l
+eHRlbmRfaW5pdChzdHJ1Y3QgbnRmc19zYl9pbmZvICpzYmkpOwotaW50IG50ZnNfbG9hZGxv
+Z19hbmRfcmVwbGF5KHN0cnVjdCBudGZzX2lub2RlICpuaSwgc3RydWN0IG50ZnNfc2JfaW5m
+byAqc2JpKTsKK2ludCBudGZzX3Jlc2V0X3BlbmRpbmdfbG9nKHN0cnVjdCBudGZzX3NiX2lu
+Zm8gKnNiaSk7CisKK3N0YXRpYyBpbmxpbmUgaW50IG50ZnNfcHJlcGFyZV93cml0ZShzdHJ1
+Y3QgbnRmc19zYl9pbmZvICpzYmkpCit7CisJaWYgKHVubGlrZWx5KHNtcF9sb2FkX2FjcXVp
+cmUoJnNiaS0+bG9nX3BlbmRpbmcpKSkKKwkJcmV0dXJuIG50ZnNfcmVzZXRfcGVuZGluZ19s
+b2coc2JpKTsKKwlyZXR1cm4gMDsKK30KKworaW50IG50ZnNfbG9hZGxvZ19hbmRfcmVwbGF5
+KHN0cnVjdCBudGZzX2lub2RlICpuaSwgc3RydWN0IG50ZnNfc2JfaW5mbyAqc2JpLAorCQkJ
+ICAgIGJvb2wgZGVmZXIpOwogaW50IG50ZnNfbG9va19mb3JfZnJlZV9zcGFjZShzdHJ1Y3Qg
+bnRmc19zYl9pbmZvICpzYmksIENMU1QgbGNuLCBDTFNUIGxlbiwKIAkJCSAgICAgQ0xTVCAq
+bmV3X2xjbiwgQ0xTVCAqbmV3X2xlbiwKIAkJCSAgICAgZW51bSBBTExPQ0FURV9PUFQgb3B0
+KTsKZGlmZiAtLWdpdCBhL2ZzL250ZnMzL3N1cGVyLmMgYi9mcy9udGZzMy9zdXBlci5jCmlu
+ZGV4IDI5YWFiZGMuLjYzZjE2MTEgMTAwNjQ0Ci0tLSBhL2ZzL250ZnMzL3N1cGVyLmMKKysr
+IGIvZnMvbnRmczMvc3VwZXIuYwpAQCAtNzM4LDYgKzczOCwxMCBAQCBzdGF0aWMgbm9pbmxp
+bmUgdm9pZCBudGZzM19wdXRfc2JpKHN0cnVjdCBudGZzX3NiX2luZm8gKnNiaSkKIAogCW50
+ZnNfdXBkYXRlX21mdG1pcnIoc2JpKTsKIAorCXJ1bl9jbG9zZSgmc2JpLT5sb2dfcnVuKTsK
+KwlrZnJlZShzYmktPnJlc3RhcnRfcGFnZSk7CisJc2JpLT5yZXN0YXJ0X3BhZ2UgPSBOVUxM
+OworCiAJaW5keF9jbGVhcigmc2JpLT5zZWN1cml0eS5pbmRleF9zaWkpOwogCWluZHhfY2xl
+YXIoJnNiaS0+c2VjdXJpdHkuaW5kZXhfc2RoKTsKIAlpbmR4X2NsZWFyKCZzYmktPnJlcGFy
+c2UuaW5kZXhfcik7CkBAIC04NzUsNiArODc5LDEwIEBAIHN0YXRpYyBpbnQgbnRmc19zeW5j
+X2ZzKHN0cnVjdCBzdXBlcl9ibG9jayAqc2IsIGludCB3YWl0KQogCWlmICh1bmxpa2VseShu
+dGZzM19mb3JjZWRfc2h1dGRvd24oc2IpKSkKIAkJcmV0dXJuIC1FSU87CiAKKwllcnIgPSBS
+RUFEX09OQ0Uoc2JpLT5sb2dfZXJyb3IpOworCWlmIChlcnIpCisJCXJldHVybiBlcnI7CisK
+IAluaSA9IHNiaS0+c2VjdXJpdHkubmk7CiAJaWYgKG5pKSB7CiAJCWlub2RlID0gJm5pLT52
+ZnNfaW5vZGU7CkBAIC0xNDY3LDcgKzE0NzUsNyBAQCBzdGF0aWMgaW50IG50ZnNfZmlsbF9z
+dXBlcihzdHJ1Y3Qgc3VwZXJfYmxvY2sgKnNiLCBzdHJ1Y3QgZnNfY29udGV4dCAqZmMpCiAK
+IAluaSA9IG50ZnNfaShpbm9kZSk7CiAKLQllcnIgPSBudGZzX2xvYWRsb2dfYW5kX3JlcGxh
+eShuaSwgc2JpKTsKKwllcnIgPSBudGZzX2xvYWRsb2dfYW5kX3JlcGxheShuaSwgc2JpLCAh
+Ym9vdDIgJiYgIXNiaS0+dm9sdW1lLnJlYWxfZGlydHkpOwogCWlmIChlcnIpCiAJCWdvdG8g
+cHV0X2lub2RlX291dDsKIApAQCAtMTg4Niw2ICsxODk0LDEwIEBAIGludCBudGZzX2Rpc2Nh
+cmQoc3RydWN0IG50ZnNfc2JfaW5mbyAqc2JpLCBDTFNUIGxjbiwgQ0xTVCBsZW4pCiAJaWYg
+KHN0YXJ0ID49IGVuZCkKIAkJcmV0dXJuIDA7CiAKKwllcnIgPSBudGZzX3ByZXBhcmVfd3Jp
+dGUoc2JpKTsKKwlpZiAoZXJyKQorCQlyZXR1cm4gZXJyOworCiAJZXJyID0gYmxrZGV2X2lz
+c3VlX2Rpc2NhcmQoc2ItPnNfYmRldiwgc3RhcnQgPj4gOSwgKGVuZCAtIHN0YXJ0KSA+PiA5
+LAogCQkJCSAgIEdGUF9OT0ZTKTsKIApAQCAtMTk3MSw2ICsxOTgzLDcgQEAgc3RhdGljIGlu
+dCBudGZzX2luaXRfZnNfY29udGV4dChzdHJ1Y3QgZnNfY29udGV4dCAqZmMpCiAJcmF0ZWxp
+bWl0X3N0YXRlX2luaXQoJnNiaS0+bXNnX3JhdGVsaW1pdCwgREVGQVVMVF9SQVRFTElNSVRf
+SU5URVJWQUwsCiAJCQkgICAgIERFRkFVTFRfUkFURUxJTUlUX0JVUlNUKTsKIAorCW11dGV4
+X2luaXQoJnNiaS0+bG9nX211dGV4KTsKIAltdXRleF9pbml0KCZzYmktPmNvbXByZXNzLm10
+eF9sem50KTsKICNpZmRlZiBDT05GSUdfTlRGUzNfTFpYX1hQUkVTUwogCW11dGV4X2luaXQo
+JnNiaS0+Y29tcHJlc3MubXR4X3hwcmVzcyk7CmRpZmYgLS1naXQgYS9mcy9udGZzMy94YXR0
+ci5jIGIvZnMvbnRmczMveGF0dHIuYwppbmRleCA3YTEzOGU3Li41MDA0NWY0IDEwMDY0NAot
+LS0gYS9mcy9udGZzMy94YXR0ci5jCisrKyBiL2ZzL250ZnMzL3hhdHRyLmMKQEAgLTYxNiw2
+ICs2MTYsMTAgQEAgc3RhdGljIG5vaW5saW5lIGludCBudGZzX3NldF9hY2xfZXgoY29uc3Qg
+c3RydWN0IG1udF9pZG1hcCAqaWRtYXAsCiAJaWYgKFNfSVNMTksoaW5vZGUtPmlfbW9kZSkp
+CiAJCXJldHVybiAtRU9QTk9UU1VQUDsKIAorCWVyciA9IG50ZnNfcHJlcGFyZV93cml0ZShu
+dGZzX3NiKGlub2RlLT5pX3NiKSk7CisJaWYgKGVycikKKwkJcmV0dXJuIGVycjsKKwogCW1v
+ZGUgPSBpbm9kZS0+aV9tb2RlOwogCXN3aXRjaCAodHlwZSkgewogCWNhc2UgQUNMX1RZUEVf
+QUNDRVNTOgpAQCAtODc0LDYgKzg3OCwxMCBAQCBzdGF0aWMgbm9pbmxpbmUgaW50IG50ZnNf
+c2V0eGF0dHIoY29uc3Qgc3RydWN0IHhhdHRyX2hhbmRsZXIgKmhhbmRsZXIsCiAJc3RydWN0
+IG50ZnNfaW5vZGUgKm5pID0gbnRmc19pKGlub2RlKTsKIAllbnVtIEZJTEVfQVRUUklCVVRF
+IG5ld19mYTsKIAorCWVyciA9IG50ZnNfcHJlcGFyZV93cml0ZShuaS0+bWkuc2JpKTsKKwlp
+ZiAoZXJyKQorCQlyZXR1cm4gZXJyOworCiAJLyogRGlzcGF0Y2ggcmVxdWVzdC4gKi8KIAlp
+ZiAoIXN0cmNtcChuYW1lLCBTWVNURU1fRE9TX0FUVFJJQikpIHsKIAkJaWYgKHNpemVvZih1
+OCkgIT0gc2l6ZSkK
+
+--------------9wClTL900qAeGXOC2b6YGrPo--
