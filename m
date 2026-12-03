@@ -1,54 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.121
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796281084;
-	b=j0VqDo87iw+s8wqWSr0A9hl0fKyRs7RFagopIoQpTUlAhGFHWliHtdsgrhQy411PspLD
-	 4yHArSSfMF832CuArQw3aHzmaFhsb0AaGNNC7zBYKxEyZOb3Mvsr8+tVM3+zVAVX98uF1
-	 aUoO0c22SGhmQz02Dc+U+TsQBeTGBktChHiCeOOMkv0AxChye141Ym7TNP8pxOusRutvP
-	 ac76QRl0ic9ajsxEjUwF5ata8rrqnPI7/wu+OG65kMPxajHgrh36umEriWBjKqTlJwdYc
-	 LHef3WnB56NJ6Y2WtXzXGjtH3OyJhaPIBQrKZRbWdPDvL2QExI96aV42CxaEVUEGhNw==
+	t=1796289150;
+	b=huthpwJK3bAXIGIVCxYeK6NNn3ZECoUnw2Wkxe0KHrCTt60ozeREl/nDvjLC4XJ/uHbH
+	 e9Ih8vXJDsNd94b5qqChKHn9LRMxD8wgiYIqpH++ot1DhJisdSUIJFABsY2TiEL7KDi86
+	 bINugpxFr6dv2FyCpkUMIH0oz4hE5RoiRgYAB0qSY1lZWfFfpX9d8hUXldNdQm9h25O0H
+	 z/KBVyIF2lNvJiqK46ePoJJgVdGtOUwtatp7ismvwlFREeqLzGaae9ZoRnUZS2sEjGhFj
+	 UxtFW4aLCjbraf2ifweARarGaqSroEG1IffCRDz1btTJedEfB4zZzg5sDzBjzl9/HoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796281084;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=bfKTL5klFBh6/xuTR5xhgnbjKQNFfyXgrVyw3d5rx70=;
-	b=Af2w/EqFdYQRhkPTvEdWIUvmfiGk3BFge6fVEWkjVdSkddOT9d+q5QLXWS8+aUdNO/vK
-	 k+VSrmp0tYTdPBwPx3muw0l5M4W/rCb1tBO4KnGyjd8oB0nbk4ccePva9k4EYTVuoYs3x
-	 z0BOqR9SKrZG6iNntV3dodNB3mny76kUGTcc0lzUSCJ60kYrycoLL1Y1aZH3gJC4LpbTc
-	 q4i8o++eoGv9Wj6odEH+JOHZAeHjt8MFQQX4ef/jHZHGOmdjd3fmWP923BeEYVt1Mykmd
-	 /xeFr+4n0tJCR0SjOAxMyJQlMPxe5xTp2gBdO1F5y8/EuPwKMZ76/oF4lV9heA0JEEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796289150;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=2rfDwD/d/DWPcUqLWSLi4MvP+I/+ltgcj9y6WBgsBVI=;
+	b=ph5fF2p3p+9EngUg8JgJXIby7qtHXxZhrTwPPCZBPbfqgzVq74yliO81cLQzbkq32IKP
+	 i/IFNQ+vGzFshk14FaMfV9zRo8EsVePqVhPCNJK2fSqFUn3awUpRmsq9pwbOaA6geYsDz
+	 MREgVXIVQn3wR4mWLgjNWN2PVJ3tG53eXF951A2TWxSAL2LTGEEK14O4bNNjQOLXVtf6k
+	 qR4reQD0ALrQdH5r5D1c+77utx9XSPfIbL8jS/jUv5KSBKSqc5Rl9hWPhfgcO/HCpKoXj
+	 saci5yIDW3pnpy9boeWgXXpSIW3cXA3BdUdr+khOZJk+bgwl5WINqOsk/pD0RS/+ITA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.161.69
-Received: from mail-oo1-f69.google.com (mail-oo1-f69.google.com [209.85.161.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=pm.me;
+	spf=pass smtp.mailfrom=pm.me;
+	dkim=pass header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=IkrUhW++;
+	arc=none smtp.remote-ip=109.224.244.121
+Received: from mail-244121.protonmail.ch (mail-244121.protonmail.ch [109.224.244.121])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60858606A32F
-	for <ntfs3@lists.linux.dev>; Thu,  3 Dec 2026 06:58:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60858606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oo1-f69.google.com with SMTP id 006d021491bc7-6e1fc036608so7051813eaf.0
-        for <ntfs3@lists.linux.dev>; Wed, 02 Dec 2026 22:58:03 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796281082; x=1796885882;
-        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=bfKTL5klFBh6/xuTR5xhgnbjKQNFfyXgrVyw3d5rx70=;
-        b=TNMXtCtq/YfXxRI6ImjDmymyRsIRRu32baL4EVn6mpk2be6sTWSufgnijd7okGq2pP
-         oqWae73WkofgB6MLjW0F7c94bJby9/wzpxVp+CXVbhfAUN7hc4fQVh3Sv7yvAvXjNMrM
-         M8RpfvBlyyuVKFAJOG3Gx0qjsS/s+/anNqhJPmuxA+JwFRA81rdJ3qxRfdIcFf4nda2m
-         jMQrFcgFWboe1rKKU9l1enRi1eA6Z0a4l1lJYUndExBEGrFB48OvbYpkXRHKb8DcSZ/A
-         H+p0zAv+S/UldAv/XbjEdEH0MRWdc46TrPhDxtbkfxlkILuYhCMu9ecM7o3iZZR1cRFL
-         mv8Q==
-X-Forwarded-Encrypted: i=1; AL+hErFnt5fo4tJnm8e+ClLn1KnXBxkuMW/55admjIvWnKtj9CoRN4NCjWByRW0qmXXk4QqnITNbZA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8z+MGw3J3Ol+RpIn0gpuVY2p3skeA8lTmuo9/gfTHWTjpGvYuy
-	jS2IWtY9Nk9scCgrqeqxE38hAWRwCivQJQMtx1H1H8aX4BfyGarptETlQruZ3rX94dkx/H7ngPm
-	aIpLjgSLMJzHmabuvHmeS2WjzzL69vaK2XhY2hZvgljvHOqwi+5o5gWvjCN0=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4CD1606A322
+	for <ntfs3@lists.linux.dev>; Thu,  3 Dec 2026 09:12:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4CD1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pm.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pm.me
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=IkrUhW++
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pm.me;
+	s=protonmail3; t=1796289147; x=1796548347;
+	bh=2rfDwD/d/DWPcUqLWSLi4MvP+I/+ltgcj9y6WBgsBVI=;
+	h=Date:To:From:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=IkrUhW++WlWKqViPBDYcfQHwyTlPO2v4bAl2cGWNQrREckHwVIkSDDfCGlBCuHzv4
+	 534gH+HrVfLke4aoWSyjMAlJWFC0clImgkFWczgKLR9yX4LxOQpDacKT0T41Wv8bG6
+	 czn9koosrWfN9YEfqDFokyfycS3VeRmBe9qgudl14cXAUUAq7DLef6xJhNh9Eg4NW4
+	 sIffqlatOLw9lQ5qC87M20w/UnpUGnLxAWnA5vdx+VkME3DAbWUZYFPr1s1O2P5M8g
+	 9J9ICmA8Cl5VzexR/NlbS34LpuVB+5N/5ewTC4aYtS0M/5fH6pw7TufeWZ3TLSSeep
+	 vT5wsHV/C0Ung==
+Date: Thu, 03 Dec 2026 09:12:23 +0000
+To: "ntfs3@lists.linux.dev" <ntfs3@lists.linux.dev>
+From: synonym <20000l@pm.me>
+Subject: [BUG] ntfs3 refuses mounts as dirty across multiple NTFS volumes
+Message-ID: <PW-X3MVgl0yruKCXk-jJsTZeJa_QCngu9we4gzSUF6Kfn5q2L9gR3LqCuOWtr4smECU46RMB_fEfzt7MgAfWUst2kduDKAX7sMp1CwOryNM=@pm.me>
+Feedback-ID: 220343413:user:proton
+X-Pm-Message-ID: 689859f5aa31fdb8a520c2da2a62dff8e70a0b54
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -58,96 +60,38 @@ List-Unsubscribe: <mailto:ntfs3+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6820:a781:10b0:71a:e4a8:bebf with SMTP id
- 006d021491bc7-71b395bb303mr24083937eaf.90.1796281082466; Wed, 02 Dec 2026
- 22:58:02 -0800 (PST)
-Date: Wed, 02 Dec 2026 22:58:02 -0800
-In-Reply-To: <20261126-fix-krn-ntfs3-inline-read-v1-1-30d32e60a4f5@windriver.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b1112fa.8e3793c5.1bab8b.1374.GAE@google.com>
-Subject: [syzbot ci] Re: fs/ntfs3: serialize size changes with mapping->invalidate_lock
-From: syzbot ci <syzbot+ci33500ef5eb641d2c@syzkaller.appspotmail.com>
-To: almaz.alexandrovich@paragon-software.com, devnull@kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	mostafa.amin@windriver.com, ntfs3@lists.linux.dev, stable@vger.kernel.org, 
-	syzbot@syzkaller.appspotmail.com
-Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-syzbot ci has tested the following series
+Hi,
+I've hit the same ntfs3 mount error on multiple NTFS volumes across 3 stora=
+ge devices and three computers. On each computer, ntfs-3g mounts
+affected volumes without issues. I get the same ntfs3 error on the regular
+Linux kernel and on Zen.
 
-[v1] fs/ntfs3: serialize size changes with mapping->invalidate_lock
-https://lore.kernel.org/all/20261126-fix-krn-ntfs3-inline-read-v1-1-30d32e60a4f5@windriver.com
-* [PATCH] fs/ntfs3: serialize size changes with mapping->invalidate_lock
+Windows checks found no filesystem or partitioning problems. I ran
+chkdsk /f and other repair options several times. The same
+Linux mount error persisted.
 
-and found the following issue:
-WARNING in pagecache_isize_extended
+Here is one occurrence I have logs for:
 
-Full report is available here:
-https://ci.syzbot.org/series/c16040ba-3e2a-4031-91a3-340e5cd61789
+  Arch Linux, x86_64
+  Kernel: 7.3.6-zen1-2-zen (linux-zen 7.3.6.zen1-2)
+  Kernel taint: 0
+  Device: SanDisk 3.2Gen1 USB drive, 57.3 GiB NTFS partition at /dev/sda1
 
-***
+With the partition unmounted, I ran:
 
-WARNING in pagecache_isize_extended
+  sudo mount /dev/sda1 /mnt
 
-tree:      axboe
-URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/axboe/linux.git
-base:      b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-arch:      amd64
-compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-config:    https://ci.syzbot.org/builds/fe45e83c-56f0-4dc1-8f7a-8ff7cc57d73a/config
-syz repro: https://ci.syzbot.org/findings/ca80e5b5-60f4-449e-97dc-a1df732fb72e/syz_repro
+The mount failed and the kernel logged these lines on four attempts:
 
-ntfs3(loop0): Failed to load $Extend (-22).
-ntfs3(loop0): Failed to initialize $Extend.
-------------[ cut here ]------------
-to > inode->i_size
-WARNING: mm/truncate.c:902 at pagecache_isize_extended+0x42f/0x500 mm/truncate.c:902, CPU#1: syz.0.17/5880
-Modules linked in:
-CPU: 1 UID: 0 PID: 5880 Comm: syz.0.17 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
-RIP: 0010:pagecache_isize_extended+0x42f/0x500 mm/truncate.c:902
-Code: 5d 41 5e 41 5f 5d e9 20 77 fe ff e8 cb 15 b3 ff 48 83 c4 18 5b 41 5c 41 5d 41 5e 41 5f 5d c3 cc cc cc cc cc e8 b2 15 b3 ff 90 <0f> 0b 90 e9 64 fc ff ff 44 89 e1 80 e1 07 38 c1 0f 8c ff fb ff ff
-RSP: 0018:ffffc9000375fad0 EFLAGS: 00010293
-RAX: ffffffff82161b7e RBX: 000000000003f000 RCX: ffff8881605e5a00
-RDX: 0000000000000000 RSI: 000000000007e000 RDI: 000000000008fff5
-RBP: dffffc0000000000 R08: ffffc9000375fa67 R09: 1ffff920006ebf4c
-R10: dffffc0000000000 R11: fffff520006ebf4d R12: 000000000000000c
-R13: 000000000007e000 R14: 000000000008fff5 R15: ffff8881b8bab3c0
-FS:  00007fd5818c86c0(0000) GS:ffff8882a77fc000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 0000001b2de63fff CR3: 000000010d756000 CR4: 00000000000006f0
-Call Trace:
- <TASK>
- ntfs_setattr+0x357/0x660 fs/ntfs3/file.c:745
- notify_change+0xbba/0xea0 fs/attr.c:556
- do_truncate+0x1c2/0x250 fs/open.c:68
- vfs_truncate+0x4b7/0x540 fs/open.c:118
- ksys_truncate+0xf3/0x1c0 fs/open.c:142
- __do_sys_truncate fs/open.c:154 [inline]
- __se_sys_truncate fs/open.c:152 [inline]
- __x64_sys_truncate+0x5b/0x70 fs/open.c:152
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7fd5809a9b59
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007fd5818c8028 EFLAGS: 00000246 ORIG_RAX: 000000000000004c
-RAX: ffffffffffffffda RBX: 00007fd580c35fa0 RCX: 00007fd5809a9b59
-RDX: 0000000000000000 RSI: 000000000008fff5 RDI: 0000200000022400
-RBP: 00007fd580a3a18b R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007fd580c36038 R14: 00007fd580c35fa0 R15: 00007fffd021e188
- </TASK>
+  ntfs3(sda1): volume is dirty and "force" flag is not set!
+  ntfs3(sda1): It is recommended to use chkdsk.
 
+What read-only diagnostics would help determine whether ntfs3 is reading
+an on-disk dirty flag or encountering a problem during mount?=20
+Is this something known? Did I possibly make a mistake when trying to mount=
+ these volumes?
 
-***
-
-If these findings have caused you to resend the series or submit a
-separate fix, please add the following tag to your commit message:
-  Tested-by: syzbot@syzkaller.appspotmail.com
-
----
-This report is generated by a bot. It may contain errors.
-syzbot ci engineers can be reached at syzkaller@googlegroups.com.
+Thanks
