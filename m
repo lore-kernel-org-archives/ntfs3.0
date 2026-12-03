@@ -1,56 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.121
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.83.148.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796289150;
-	b=huthpwJK3bAXIGIVCxYeK6NNn3ZECoUnw2Wkxe0KHrCTt60ozeREl/nDvjLC4XJ/uHbH
-	 e9Ih8vXJDsNd94b5qqChKHn9LRMxD8wgiYIqpH++ot1DhJisdSUIJFABsY2TiEL7KDi86
-	 bINugpxFr6dv2FyCpkUMIH0oz4hE5RoiRgYAB0qSY1lZWfFfpX9d8hUXldNdQm9h25O0H
-	 z/KBVyIF2lNvJiqK46ePoJJgVdGtOUwtatp7ismvwlFREeqLzGaae9ZoRnUZS2sEjGhFj
-	 UxtFW4aLCjbraf2ifweARarGaqSroEG1IffCRDz1btTJedEfB4zZzg5sDzBjzl9/HoQ==
+	t=1796292875;
+	b=Gd51adfFHdY6yaSfhOiKUSj8n+/35kHZNWIID/k0Yzo6hRaH0rIkcCCtpOt/O5/r5duA
+	 QdJsxJCOjwseoT9KRHQy0PQBcePDxP/lPEAJBrxmeyryAQrmFBNcNYmlNWb6GRHA6l1Az
+	 W0OOqVp6hPJx7aPAa/T3M0ISs6+FF6WWJamv9uTCPhAbaW57tArAE9J4t0O1tsIw/2FwU
+	 Fh7ZHPetPeR0WXGFX6pjtvKKallFdkSlp8OzQ4hI1jLZV4CLaClmad7MbdUNByrMSRQ2R
+	 YfjC+3GL6eG89CZPg2gWsWc1SzOFh1EOx04yy69nPi+5Rv9ZV8keeaiGy4vHM2E7bUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796289150;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796292875;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:X-Originating-IP:X-ClientProxiedBy:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=2rfDwD/d/DWPcUqLWSLi4MvP+I/+ltgcj9y6WBgsBVI=;
-	b=ph5fF2p3p+9EngUg8JgJXIby7qtHXxZhrTwPPCZBPbfqgzVq74yliO81cLQzbkq32IKP
-	 i/IFNQ+vGzFshk14FaMfV9zRo8EsVePqVhPCNJK2fSqFUn3awUpRmsq9pwbOaA6geYsDz
-	 MREgVXIVQn3wR4mWLgjNWN2PVJ3tG53eXF951A2TWxSAL2LTGEEK14O4bNNjQOLXVtf6k
-	 qR4reQD0ALrQdH5r5D1c+77utx9XSPfIbL8jS/jUv5KSBKSqc5Rl9hWPhfgcO/HCpKoXj
-	 saci5yIDW3pnpy9boeWgXXpSIW3cXA3BdUdr+khOZJk+bgwl5WINqOsk/pD0RS/+ITA==
+	bh=1jtFTpZ/L7WYZ/I3mHgw6LoYGTPCC2fWFXFsZ3A2Skk=;
+	b=pjmE/qJswAiKu1BJQupvMn/c6cDlJhT1uVvRrm5UsSqSxMk/toqBLy6x5GDUSLSCgZkf
+	 vVWCzmYBoGSIxill+G60vjl3YwwjuJRcuyNqn/A3PL3CiV2e8Srm21KTAS1arXuVy+xIi
+	 URi3il1+WZv+h3RbemnqtrsMiNxVow3uKNM9ueqz00fwdzIao0DfkcAyeEX7eYo5x36Uw
+	 T+v05qPSWLXbhD4KM0yCIOeBBnt9lrDccZCMf1bczv9p5kMqsoFDBv1d7OPB8+inrFIhd
+	 ocruPSE0v9M8Gt+3PcCu7yzz+psHysU0eXmnL1pqhfh/6PHiSQelQ3CRe+UtJWcPIbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pm.me;
-	spf=pass smtp.mailfrom=pm.me;
-	dkim=pass header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=IkrUhW++;
-	arc=none smtp.remote-ip=109.224.244.121
-Received: from mail-244121.protonmail.ch (mail-244121.protonmail.ch [109.224.244.121])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.it;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=lqC0j2YJ;
+	arc=none smtp.remote-ip=35.83.148.184
+Received: from pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.83.148.184])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4CD1606A322
-	for <ntfs3@lists.linux.dev>; Thu,  3 Dec 2026 09:12:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4CD1606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pm.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pm.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEDA960A2614;
+	Thu,  3 Dec 2026 10:14:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEDA960A2614
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=IkrUhW++
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pm.me;
-	s=protonmail3; t=1796289147; x=1796548347;
-	bh=2rfDwD/d/DWPcUqLWSLi4MvP+I/+ltgcj9y6WBgsBVI=;
-	h=Date:To:From:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=IkrUhW++WlWKqViPBDYcfQHwyTlPO2v4bAl2cGWNQrREckHwVIkSDDfCGlBCuHzv4
-	 534gH+HrVfLke4aoWSyjMAlJWFC0clImgkFWczgKLR9yX4LxOQpDacKT0T41Wv8bG6
-	 czn9koosrWfN9YEfqDFokyfycS3VeRmBe9qgudl14cXAUUAq7DLef6xJhNh9Eg4NW4
-	 sIffqlatOLw9lQ5qC87M20w/UnpUGnLxAWnA5vdx+VkME3DAbWUZYFPr1s1O2P5M8g
-	 9J9ICmA8Cl5VzexR/NlbS34LpuVB+5N/5ewTC4aYtS0M/5fH6pw7TufeWZ3TLSSeep
-	 vT5wsHV/C0Ung==
-Date: Thu, 03 Dec 2026 09:12:23 +0000
-To: "ntfs3@lists.linux.dev" <ntfs3@lists.linux.dev>
-From: synonym <20000l@pm.me>
-Subject: [BUG] ntfs3 refuses mounts as dirty across multiple NTFS volumes
-Message-ID: <PW-X3MVgl0yruKCXk-jJsTZeJa_QCngu9we4gzSUF6Kfn5q2L9gR3LqCuOWtr4smECU46RMB_fEfzt7MgAfWUst2kduDKAX7sMp1CwOryNM=@pm.me>
-Feedback-ID: 220343413:user:proton
-X-Pm-Message-ID: 689859f5aa31fdb8a520c2da2a62dff8e70a0b54
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=lqC0j2YJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1796292872; x=1827828872;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=1jtFTpZ/L7WYZ/I3mHgw6LoYGTPCC2fWFXFsZ3A2Skk=;
+  b=lqC0j2YJ6KqBmM5/uaCwnrNMRjrZGYAPYLfuaV6Ihgz0PHlhPdv/3TRd
+   hlb/Nm6bgunnfVeIofLDX78kqzysCgnWXyYVhyk1A31e/x0DKFuGlZrfY
+   aWgVgfJeDZfXIyWDlbLg+g3VSWQgQjmI1p5V31LVXQJkzBrtCykQH5MV4
+   A4MUwDh9h97xHPmgCKJvnTE5WwFoO2O8ASc26qK5SNTzyag1bErCeqhVp
+   pHeAe4iXES7ZB8PQMZc/T97FsaKIqcoifIjgAB4hYtv5skS0ulWqTv0mR
+   nEImcBBevbyWpHHraKUDhOxrGQMpEr/Twd62twdQYXY55UGHwr72P4N99
+   w==;
+X-CSE-ConnectionGUID: wuCsT05sTcGaDFZ8EFmylQ==
+X-CSE-MsgGUID: X1dxy3eGTiKaii4tMeF4iQ==
+X-IronPort-AV: E=Sophos;i="6.27,248,1787011200"; 
+   d="scan'208";a="35597619"
+Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
+  by internal-pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 10:14:28 +0000
+Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:13496]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.11.100:2525] with esmtp (Farcaster)
+ id 3d1a0b1d-87df-4611-bd97-096c699b2920; Thu, 3 Dec 2026 10:14:27 +0000 (UTC)
+X-Farcaster-Flow-ID: 3d1a0b1d-87df-4611-bd97-096c699b2920
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 3 Dec 2026 10:14:27 +0000
+Received: from dev-dsk-dipiets-1b-77b833da.eu-west-1.amazon.com
+ (10.253.66.177) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Thu, 3 Dec 2026
+ 10:14:20 +0000
+From: Salvatore Dipietro <dipiets@amazon.com>
+To: <pfalcato@suse.de>
+CC: <abuehaze@amazon.com>, <agruenba@redhat.com>, <akpm@linux-foundation.org>,
+	<alisaidi@amazon.com>, <almaz.alexandrovich@paragon-software.com>,
+	<apopple@nvidia.com>, <blakgeof@amazon.com>, <brauner@kernel.org>,
+	<byungchul@sk.com>, <cem@kernel.org>, <david@kernel.org>, <dgc@kernel.org>,
+	<dipietro.salvatore@gmail.com>, <dipiets@amazon.com>, <dipiets@amazon.it>,
+	<djwong@kernel.org>, <dlemoal@kernel.org>, <exfat@lists.linux.dev>,
+	<fuse-devel@lists.linux.dev>, <gfs2@lists.linux.dev>, <gourry@gourry.net>,
+	<hyc.lee@gmail.com>, <jack@suse.cz>, <joshua.hahnjy@gmail.com>,
+	<jth@kernel.org>, <kirill@shutemov.name>, <liam@infradead.org>,
+	<linkinjeon@kernel.org>, <linux-fsdevel@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-mm@kvack.org>,
+	<linux-xfs@vger.kernel.org>, <ljs@kernel.org>, <matthew.brost@intel.com>,
+	<mhocko@suse.com>, <miklos@szeredi.hu>, <naohiro.aota@wdc.com>,
+	<ntfs3@lists.linux.dev>, <ntfs@lists.linux.dev>, <rakie.kim@sk.com>,
+	<ritesh.list@gmail.com>, <rppt@kernel.org>, <rvvandan@amazon.com>,
+	<ryan.roberts@arm.com>, <sj1557.seo@samsung.com>, <surenb@google.com>,
+	<vbabka@kernel.org>, <viro@zeniv.linux.org.uk>, <willy@infradead.org>,
+	<ying.huang@linux.alibaba.com>, <yuezhang.mo@sony.com>, <ziy@nvidia.com>
+Subject: Re: [PATCH 0/2] mm, iomap: account dirty at page granularity for per-block dirty folios
+Date: Thu, 3 Dec 2026 10:14:00 +0000
+Message-ID: <20261203101400.257462-1-dipiets@amazon.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <avdg_Q08T-ilyNmK@pedro-suse.tail5790ac.ts.net>
+References: <avdg_Q08T-ilyNmK@pedro-suse.tail5790ac.ts.net>
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -60,38 +101,33 @@ List-Unsubscribe: <mailto:ntfs3+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: EX19D031UWC002.ant.amazon.com (10.13.139.212) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 
-Hi,
-I've hit the same ntfs3 mount error on multiple NTFS volumes across 3 stora=
-ge devices and three computers. On each computer, ntfs-3g mounts
-affected volumes without issues. I get the same ntfs3 error on the regular
-Linux kernel and on Zen.
+On Fri, Nov 13, 2026 at 07:13 PM, Pedro Falcato wrote:
+> I think you'll face strong resistance to any of these options.
 
-Windows checks found no filesystem or partitioning problems. I ran
-chkdsk /f and other repair options several times. The same
-Linux mount error persisted.
+That's fair, and I'm not pushing any of them.  They are just some
+tests we ran to understand the problem, not a proposal.
 
-Here is one occurrence I have logs for:
+I'd like ideas from the community on how this should be fixed.  In
+the fio test the regression cuts write throughput by 59% (from 9,984
+to 4,061 IOPS), and anything that reads files sequentially and then
+rewrites them in place with small writes can hit it.  
+The fio reproducer is in [1].
 
-  Arch Linux, x86_64
-  Kernel: 7.3.6-zen1-2-zen (linux-zen 7.3.6.zen1-2)
-  Kernel taint: 0
-  Device: SanDisk 3.2Gen1 USB drive, 57.3 GiB NTFS partition at /dev/sda1
+What approach would you suggest to fix this?
 
-With the partition unmounted, I ran:
+Thanks,
+Salvatore
 
-  sudo mount /dev/sda1 /mnt
+[1] https://lore.kernel.org/linux-mm/20261027112702.3747009-1-dipiets@amazon.it/T/#m3e489f6e0f25f3499b1e95f36eecd4e346324342
 
-The mount failed and the kernel logged these lines on four attempts:
 
-  ntfs3(sda1): volume is dirty and "force" flag is not set!
-  ntfs3(sda1): It is recommended to use chkdsk.
 
-What read-only diagnostics would help determine whether ntfs3 is reading
-an on-disk dirty flag or encountering a problem during mount?=20
-Is this something known? Did I possibly make a mistake when trying to mount=
- these volumes?
+AMAZON DEVELOPMENT CENTER ITALY SRL, viale Monte Grappa 3/5, 20124 Milano, Italia, Registro delle Imprese di Milano Monza Brianza Lodi REA n. 2504859, Capitale Sociale: 10.000 EUR i.v., Cod. Fisc. e P.IVA 10100050961, Societa con Socio Unico
 
-Thanks
+
+
