@@ -1,99 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.133
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.139
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796368366;
-	b=SMzlsnaBvZpK7wsse/WVDZxTSNmo+hX0Kc2gns2VfyZCpjn0mpPuH1YE6ue/w0woAzs9
-	 doQuPxazXTBjJ53zgLaqdhJWF6adBkYxEJ47XZXUwInmn1plhgH5lvVUNTmPjQAMbcjYR
-	 TqBllp7QgJ27+wMtRpIV7I66akJ/0FxlVJtPcIalhVRLgF7otZhjgHYqtwcRm4oclzmD0
-	 z3Q0rgpk7PbZoBU5Ci8LgA5SaRjxIjKI+qSzuE/o5SbDik2DZUlFN+1lip0sMQlVFvCHz
-	 pe8G6cD8RVHnJaEGav2NbJkcvPgJk//LDa57jh676a6sZ485eJe3JK3zbY1qnlS4k2w==
+	t=1796368499;
+	b=cJVmLy31wauzrnmeMgd6qdFp1Rhyj1MEV/Ak5LWsH6iOxh1dkUJv7mQEG5OiUml2vuFb
+	 kIDshNa7aqvMBbR0+rYfAgkhIjh5JaRHUEV/MQETicRIapsxtU67eayYt/w/8SnVXPSDr
+	 GwRgNlzkcmEGoLpGwlpWGFINf9167Mm5RIRFXUO28XH5zHCAaUG8swTAFUhwkMdViZQGs
+	 aQoXLn4VxiOVh7cWjkon7PxcWuO6mUlHAbvTAYNDvw5psU9YGcJThjkl51XwiLmV89VZ5
+	 mADzfAfVAxxE9TQPefWzUUbouBrgjCVWr1f/H27MUyXOkm7Nnup6j2Il4owCjlkqnGg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796368366;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796368499;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type;
-	bh=2nWoywqnN0wMdJXQe03DQ7Wm00jKkuyf9g9A/h4iNaw=;
-	b=sixQ1FTEg3ot/3fDVdhvvTkfI210KSxC4CUhrVnJHtfrvPjrPQWSG6oAK0u1rsyXYoaA
-	 lVkmwOQmYoXkPyaXZG8r1Oni5EgzUnxWyXIrFHc3gmsCGNYPIZMrq9JhH04mIIBsmsphr
-	 HmWp5XqSGknEmOJ6gAZBmM5uY3miJ4Lvm51Z79Pnl0PPPqPLeLUUr9W3v1bPCynk1da3x
-	 MCRLLaKE9f0oA+NVm/VFpXjt3H8m0SohiD2aXtRYX+sOzZPnjvRpaWtXMKBb2S8mTzBpd
-	 TYj6ifCIe4yvkRsDKptV9a7Hv3xyDoI7doHwtmsoxqc8oeUxvXrPE3XY7BeJZ5lXuhg==
+	bh=e7p0E2MabSbnxi9flBGCgZa6sVAbe+1mmfzQ6U/rvgE=;
+	b=id4ih/0PzuY5A7kLyqpfi3wm5HFJZYMPdb2ETtWXGkOfqrOjpmBR+vV0O0807cwzJUTr
+	 LoR2cuTp0T4oaGP++j4DbPJmcmKa6lQDOMPx5r9hNN+qwaOzUL59b89r/f7+oY2nZjkPX
+	 InHv1ZmFHfKNeOX0uV8H/9LbmOqJnYqZU1Ev/rpllad+O5PgMp1+tZ2cY74MDveo4iacU
+	 4fWnujtbTeIAb4tKwYBgIRqBA7/rQ8xR53rU4Yshv544qdTbIzREW1m6epV6I4KI7TxE1
+	 n/9fFL/sCf30CTo5yQXDqOAbqCHraoQSH4NmCPeBWNeiivUzfK6cDBUQtXDK8DbvKBQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=urzPqI1b;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.133
-Received: from mail-oo2-f5.google.com (mail-oo2-f5.google.com [74.125.231.133])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vBlUdzWL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.139
+Received: from mail-oo2-f11.google.com (mail-oo2-f11.google.com [74.125.231.139])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BBAC606A32F
-	for <ntfs3@lists.linux.dev>; Fri,  4 Dec 2026 07:12:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BBAC606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DBCD606A322
+	for <ntfs3@lists.linux.dev>; Fri,  4 Dec 2026 07:14:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DBCD606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=urzPqI1b
-Received: by mail-oo2-f5.google.com with SMTP id 46e09a7af769-862a1dbb516so142671a34.0
-        for <ntfs3@lists.linux.dev>; Thu, 03 Dec 2026 23:12:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796368364; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vBlUdzWL
+Received: by mail-oo2-f11.google.com with SMTP id 006d021491bc7-71b9fb2b4beso139105eaf.1
+        for <ntfs3@lists.linux.dev>; Thu, 03 Dec 2026 23:14:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796368498; cv=none;
         d=google.com; s=arc-20260327;
-        b=Ygi81wJTFPricUO+pwZGlFaAxEsUqkDCbw/0vaBSNViXSg3BUFbNF6oxUY4o5yl6MX
-         +pYHN7/VX0xhqvKuyyjYmIe4quYEz9x62XeOEguaGvsCFdrQ7JJZPBDOM/x3m0vXTIOb
-         OuEKIAHPBbYD2HfvN07DO2FCfQsDTcnkJuWWbUWg/j6WqGkkR1GeSxnYp8Q8AU3uJYfi
-         7+D3SDzJTP30tTjveqNH4tDGGIRLIzz/xpIUs0S6x18i1YxTAAaUvSQ2qQfZGzxPONjY
-         G82f/oT4c9iUB3AYoI2dOXb0R1S1VyB3o2Qn7Lz8X9rqZADYX6owbq+XpgGsz3u4bA74
-         j7ug==
+        b=VSe+lGOW9P6AfONcAlTtRTXfMtjewqQhm6wE1g1ICNPZi6ACiLTAj4I6ZM/IkcsAQA
+         Yp+nEFmyBNrZ8ztHNVO4/FG/fM/JYyFEWL85fF562PVMnB/pwgburWLUNBl2nHRiZN9U
+         nsL44P1hEM+Nd/QUrfjFCOg+DAVjYFlnVGSgTVNSlh0xTQN2uzZ3reZmUOqmNnTmgTGU
+         fJjTbzljC7e6UjLYdarV5LTz5LohsGLGlVbOFuszwYQveOvkiWiePv85s9jDpVurjY3S
+         yrSFgv4gpzz0tuOMjm2jCRNlv51Yvk+eIoOj7wsszrN/1JTOD2vMl/txFI0/2nym/BQ2
+         Uppg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=2nWoywqnN0wMdJXQe03DQ7Wm00jKkuyf9g9A/h4iNaw=;
-        fh=8Mxx1paKBLL0xykYasOtZrCa9fkGidddz5kTCkBWAqo=;
-        b=R3eVHURDGmy1NEfmKkYT4wWirKQN6LaXbkgZXNIEoSoRuds9iRCcb+S22djPPd0yZ/
-         xtWPxg9/Yj//N16oYb/tvx8hDkispeamnSsE5FLiMd2oSXjl69xHis9pT19Q5zQpTVAS
-         o9MjRTx/d+LhwMTjPzurT3rwcAY4yBuIC0m1+qyYm4QBNan4MVvN5vVJauC2U9eyFoYg
-         w6aDuXDzd1ycbw9mleuZkYhFanOZoA1bjoP/VSAtet6Z3Z/VaqZNzkNL5xzxFTmwIyEh
-         df4qDcNfUZMB8wgndQ4GhGphrOnyk22CIlrK8/1kBOX6UaTrbS4JnWz/dHhrbBUV8XAH
-         qRDA==;
+        bh=e7p0E2MabSbnxi9flBGCgZa6sVAbe+1mmfzQ6U/rvgE=;
+        fh=tNXEW6YozKxy9tLJua71yNZm2+HscjvOLtSpgVB+wQM=;
+        b=oNTGwMgWj8v776aSypXQ02f4cTozaJRzVvCw5TA5l20Ybv40rBoSB8IGFaRGGlrPhD
+         BAvjMOLdb7T/Bags02BO2keZCg4I+H78UHtzF9ekQMEtfj3I2TVNOR6BMhJSCIAfTmMv
+         ecUmNgzKSIr+AXk/vK9aEdhjHCMnP7mU5XfW62xX4LEEYgO/BUruJx4SwpaXM//YDGJr
+         ASdnjxy+xvE0ZLwaZqCbGZIev8Mb2CqHq/JNnn2dtLPU22vuMCUM59mTUoRR9XZ5sNyl
+         XcISwsRmXBmG+FDm/RpKxiiGqx6gh7l8pM4OaDpRP/ARnqJ4rgBKjVWZ0VSBu895KCp8
+         hPug==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796368364; x=1796973164; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796368498; x=1796973298; darn=lists.linux.dev;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=2nWoywqnN0wMdJXQe03DQ7Wm00jKkuyf9g9A/h4iNaw=;
-        b=urzPqI1bt3zWhVUc3dBwS3vmQ7SA9sdxy9oeAYvKgJBzzSss8032HGPGoPpX7aWJ4f
-         bu51iPeyZ1dwErp4G4Xc/CCjpjU0GjxtB9r6h47l2wEqk1rmJNJk0tcIHTOtl4ARWJwd
-         0PmH0ceLXVa7h/FOu2UDwRUwrnvJAWzOGOTlpIvVnF38JLMMVVf49AFCDtffMAx2dYwn
-         mCzL0ZLQiFfT7ifLcAc3nnRduG/kl+8Hr145l/0S5omrNtS30eWzMKYGAq3Lb7NVMGvr
-         9NO3FvbhH5+Co+6JlKfuPMffylD26gg+Rn+n2Myz7KnYQRakkdKeYVmEW7dwsMM0NUhC
-         ISGg==
+        bh=e7p0E2MabSbnxi9flBGCgZa6sVAbe+1mmfzQ6U/rvgE=;
+        b=vBlUdzWLODfWBo2Xe12xf2UFdtd6d7Bp0c9uBLTbtPDn40aLrwqOKDazokDxUa5/Ys
+         cdQJpPIvcB0EP5PiyzAclcMid6hsBwDoTzmrT4QdhVAALiBN1Yb70FiGLM1ogZxPY2nG
+         +4Sipq6/A3/CwKOUUO75nxdgMTdH2hD1VbX3Dx8FeVTvfyaZazOcAVcWHoYx7TyxuGRs
+         GQKPoVHSh6fZqfjierpsAvzW11Xcljm/e1FKZyu9p1sSy/An7xsvI84UiMrR8VOssjjI
+         rsSTZdKjCl33bIEkK5Vq4wnRai7UtLD97pOzr3a9411CPhBQvMxJigOMUw+K8S8iG8OW
+         QxAg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796368364; x=1796973164;
+        d=1e100.net; s=20260707; t=1796368498; x=1796973298;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=2nWoywqnN0wMdJXQe03DQ7Wm00jKkuyf9g9A/h4iNaw=;
-        b=ppxmVzPdCitxy3tnpUllsUpPmSny/8V+cUQPLOieNfMrjxDcBBWKcuQqZiBbjWRSeh
-         AbtE4ypOuogGT2GTjxx4pt4mglmH42zhsS6HBiSoxvKXkbny4IkL6qL6DHtlyePxl0Cs
-         FFIEmsQsaZC4/yPux4NHE1K9uBf7hqo95064VipkeaqkmhDMTF2tCoyKPd25zq1MT2uH
-         BXmnxSy+Vwof/ioQXlwOOC/zrXelKJpT32KjqrqEwBScKhTIoiES0WkHPEAznoKSaOwr
-         r9AmKthhyLZ0vXhnoI1c2wpFwy3noCMaqscqR4Je6FyB3GTFhNPMZGDiUlF/3oJzqac1
-         pmAQ==
-X-Gm-Message-State: APuU4Z+isjjhuGf/Ppaoza6PtS8RGr6tozKhBY99NtdP1QTHAvYKnNuk
-	GrgGPf3VxGcFk4oMEZFW4kGCKstuAv+DtaCxxuX+Rq2SeFdJfTII8XoJmldbm8C9048+GicNUpA
-	JAkWfl+umukGhWToitGZNJG+4R75pWWBdZxD0UMU=
-X-Gm-Gg: AZFdTZe0YF9ItP31/Bz9aRJJCOr5QcO4NhHapYAZl4Fw/LxVZmUlTGXPPi9xAQkLie4
-	KLolJe55iYpuQ14u07ZqGLUAIQ2xKTIahgOXRSMDZ78iW6jFXMvP8Gsz+yuO5wic++/pMbpVtSE
-	6i4Zx7gTWjsAfW7taWtc8umR3W+lW4t2MapV7gdm2X5gEn4+MhS8OaJ4eHalrQHbA9a6ycXmtxa
-	qkUf6Mi8BGlqglKb+QrfLWiROQuQvhXwlXFunABgiQe+hqCgm/osEgMgNzIvfahjY0iWbdxbg/Z
-	voGqmlyl2S0sWxLCSfB/l9wSESqDh3bd0JuYL0SrYwkZ0PCwGxNFzE0thPuoJzGZDbqK0GSCyDY
-	JF+FHPTubsDNfDgM0rtiNeI4p2l23OtihmGZR7hmAB4hUd/WBSeNZS0BOOGMuUeeu4IWG8N+oy/
-	txoBa6CNCYMqizZlv2/oIrA+zoaxnmtT8wnfE8LdeuhsiGYjSHiBvH
-X-Received: by 2002:a05:6820:1502:b0:6dc:a915:335f with SMTP id
- 006d021491bc7-71bf21ac210mr829815eaf.88.1796368364488; Thu, 03 Dec 2026
- 23:12:44 -0800 (PST)
+        bh=e7p0E2MabSbnxi9flBGCgZa6sVAbe+1mmfzQ6U/rvgE=;
+        b=p1CUft/TKHSuSvFzIHxV9HMRUGNgSgh/ZJ5zkYy48JuBlL34ZpkIDElRzwBvWLLU+f
+         94P5kS2db1NXs7Sg1SnlN2euyrIAtDt+Y0zAeIA+5To7sPvavvlOKKNd5If4oU4WGJXI
+         /mHHWH9xErzVyahY5e/+qCYluvIJblg7IqBnLHD/Zw+pGP6PSTiHKNgh0VE8vvxeXuYj
+         9lEYg0uNYEsUUGyEXMP9Iw7VCDNygbL23maneUsILcSCminTo3WJvtlmNheThfMPvsWx
+         2U/F0bNb4Cl6+Gr3sJUzeUqt+/QaQp1/T48CJ44E69L40X1u+5xhlpuATX24H3wxh1fd
+         mVQg==
+X-Gm-Message-State: APuU4Z8klUr83FrGTqcU85Jc54A5Q0Hjm7KMDjVHY4fjzPqARHFdSsfL
+	Be1PJSLXcIMc1yh9vgZJW+1VNp/6HWau+3dLcwsUHpBbk6/E634GQXrC2IDu0IrnUuh7fUmrZ6T
+	EAS7eU/SQhra3TFJyvv2+Z2dK79SrQus=
+X-Gm-Gg: AZFdTZe+VnObRGiwq4Ci+NqGPLWL+sHXjpNjJVGVa2AR93C5AE8hBsd5EIURMLFZtUD
+	v03Mo+1R5EH44sWq9oj3tE2u9qnTtJeiMxM4gSSGLfXLA0DeJC02yskYVO/F7AVCkJ8IXnOhPRL
+	qlf07P1n0jWYBBR5MGBRFSSjR39L9hrjD0kl889HJhtFNjHbTdHx62QMbOzErdQSsJgiBf77YBN
+	3uTQjuIEu2M8EtwS6GJC74phSNxS6U0TdM7p1kltdS+utdP1tpWrYoXfxzeMp3tg0YTXn9hQbsz
+	izML9kCuZ3PjJl0vHBImtFmvwVPCWRi3AMaUiWtxNfdScQoer3Wnvs3rh9wvxuNOdV5funyPLy5
+	jw/hNQdEZ4zQ56ofLxnsCkU83Q3lXhhOj9LPa4CXYVPM/yjNC5Gm/O42HiHcGwTwmyvwV6s9Z8x
+	DOEKpDwrA6DHv1oD+eiCxcsgCVy/fzxNKQFmLiD4OIg1hajLZdlBUS
+X-Received: by 2002:a05:6820:1396:b0:71b:d67f:89fb with SMTP id
+ 006d021491bc7-71bf21bdd03mr1064619eaf.73.1796368493429; Thu, 03 Dec 2026
+ 23:14:53 -0800 (PST)
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -103,27 +103,22 @@ List-Unsubscribe: <mailto:ntfs3+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261103060556.55571-1-dennylin0707@gmail.com>
-In-Reply-To: <20261103060556.55571-1-dennylin0707@gmail.com>
+References: <20261103010437.55455-1-dennylin0707@gmail.com>
+In-Reply-To: <20261103010437.55455-1-dennylin0707@gmail.com>
 From: Hungyu Lin <dennylin0707@gmail.com>
-Date: Thu, 3 Dec 2026 23:12:32 -0800
-X-Gm-Features: Aa3M54ogOkgmgCjaYQgnKT4GT5FMosqMIHPp_QKyO4piu6Ogr46Cv_mWpT7KJ5s
-Message-ID: <CAGEkeHd1Ov2KHrhemcJbjAvcdkjNkcUEkjrs4f-wsK7o8z=qWA@mail.gmail.com>
-Subject: Re: [PATCH] fs/ntfs3: end trim runs at fully allocated bitmap windows
-To: almaz.alexandrovich@paragon-software.com
+Date: Thu, 3 Dec 2026 23:14:42 -0800
+X-Gm-Features: Aa3M54q9DBnPvHj3_cofhbN1cQmqY2hSCGvHITkUWggJWOIAWORDSJuZjoYtNLo
+Message-ID: <CAGEkeHc3cSd3607eTOW-YKVqUft=GVb9kf7WfNtjHkb09soQ9Q@mail.gmail.com>
+Subject: Re: [PATCH] fs/ntfs3: advertise nodump in the statx attributes mask
+To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Cc: ntfs3@lists.linux.dev, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Nov 2, 2026 at 10:05 PM Hungyu Lin <dennylin0707@gmail.com> wrote:
-> ntfs_trim_fs() keeps a free run pending across bitmap windows. When
-> the cached free-bit count of a window is zero, the loop skips it without
-> ending the pending run. Free clusters at the start of a later window
-> are then added to the old length despite the allocated gap.
->
-> For example, two eight-cluster holes separated by fully allocated bitmap
-> windows can be submitted as one sixteen-cluster discard starting at the
-> first hole. This discards allocated clusters while leaving the actual
-> second hole untrimmed.
+On Mon, Nov 2, 2026 at 5:04 PM Hungyu Lin <dennylin0707@gmail.com> wrote:
+> ntfs_getattr() reports STATX_ATTR_NODUMP when ni->nodump is set, but
+> omits the bit from attributes_mask. The returned mask therefore tells
+> statx callers that the flag is unsupported even when attributes contains
+> it. Callers that check both fields cannot recognize the nodump state.
 
 Gentle ping. Could this be picked up?
 
