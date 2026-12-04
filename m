@@ -1,94 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.162
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796372518;
-	b=ePzxHiTDYmplJvo6Xca4GieqTdVsTNG1dQeLN9pD2jn89hCpwQ3jSCmuLX/H0nt8oFzk
-	 pB1YRQm+TIk6ndmnhyJYR2TD89UTL1xDitNF0vepxmnO8QSSqyn2dcMtZwhDI3/CzS6Mi
-	 KGJLZNQSR4kq0TYlofehQM/Hb7skGzmIb1aDAx+QLErMOKx9fmF/AkaYfjg70h5sjC/PF
-	 Ji1RsqzDAkFJqy8ofCELENuyZjmUMqWIS6NsiOs4P0GLj4/CjOCB4bVXc75N/guuL0vrh
-	 Y7+Iui/77NXL3ZiUy+JSIVPoD7NAysFFIhNR6Qs2Hl681+6aGfcuYEswZ8iaK4ZqGYQ==
+	t=1796383582;
+	b=LG3TMN5xXWWFBl6tQjG0FwtYDPxmykna8OmnmTFmmsvCYL1xpfade6VkQ5RBIka/wesR
+	 VSgOZhg40HxNXWCGN4733yQ27Syx8XQ9+TgRzip6VJx9yx+/RhVjuf5IwuzN58JDfXf0f
+	 0KSO3c6ibtYyV1zBt0Z7b1lfdoCwctfI9Fgo93JF5piGO60QsbRJDtYG8vclzdlnIRO15
+	 ufVMsHbtCNd99VcufDo9HFAwlhnMbe7bh+hVGtNafFkuLu5isl/69UhvAYNR9cmoLDEE6
+	 214Yd4JCxRhDYZXdvXXT5kE3si5RE791xz3OnI4ezCdMOIeHqgWuyiDZ3E2XLtey7/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796372518;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Cz1jSJXEM9LNGz9uIox/TaMqDTPzBLDO4CP04/M2kPk=;
-	b=3hD8pOAvCX5ZaptYZr2bddqL0KLUPjzQZyy25HuvO/+4ns75Iu1zZBcf6Q0SGX4x6QZQ
-	 Dty2OdjlLocSYcd1K0YW6M4ezTvbWY/PM9ugfdYQT52DwSR7a2TFB1uUPN5FwOpapQAGo
-	 uoNDJ2eW8GceeXHmimCue4wcc/3XGAXY7MLEm+dkW7NCy0/nw40sajod6TK9q+PHkXAxX
-	 UTj56gKeP8e27GaXuDCYbJaC4/uMBVd92fm8E0bDaVNFwUVlBVAuevNrgZ8MumdYeq+pd
-	 mnIWtyb3G9DoA8IChqnWsoQDzwQ5VgYOaoNqkcIFfhExEbNMRsUuWQjNx0RDnpkDDeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383582;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:From:
+	 Content-Language:Subject:To:Cc:Content-Type:Content-Transfer-Encoding:
+	 X-PPP-Message-ID:X-Rspamd-Server:X-Rspamd-Queue-Id:X-NC-CID;
+	bh=vP8MZAQfuYsh7SJq5Eo4m9OoyoeZLD7X7KbM0Go6wt0=;
+	b=0gKWLSkisTABAHh85tDB4SXVW3YJyMCmcRe3iahdk7F4QC3Ecboo6NGvhnYE7nirvCGt
+	 l5ovhWfyhuL2vCWHqAc+OJiYpHrxLwzg8nCtAVQqSq2/g8Ich+kyUgx7VLM3sJCbFR/40
+	 t7UA8DnE3AsXJ90wxo22VaxJOWSvelLK9eXhlVEdPojUqilsKpMEVdmaMjBszVbuIdKT4
+	 SmOG8JgnKsuncBIzggTWemVNF+9IPjZD0INpF4/20rrjGydJeX4Fkzc2aoCKjct9Kse09
+	 61dtGG0szDtTtnyR6I0eLVvC5I6rXoth7dmQSNH43dWX7mjRUwyLhuQTJqPp9VdGRlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z98YmsrD;
-	arc=none smtp.remote-ip=74.125.227.136
-Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=AlxAun3Q;
+	arc=none smtp.remote-ip=188.68.63.162
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.162])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 372D3606A32F
-	for <ntfs3@lists.linux.dev>; Fri,  4 Dec 2026 08:21:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 372D3606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93BA3606A32D;
+	Fri,  4 Dec 2026 11:26:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93BA3606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z98YmsrD
-Received: by mail-pj2-f8.google.com with SMTP id 98e67ed59e1d1-3b40283c001so185788a91.0
-        for <ntfs3@lists.linux.dev>; Fri, 04 Dec 2026 00:21:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796372517; x=1796977317; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Cz1jSJXEM9LNGz9uIox/TaMqDTPzBLDO4CP04/M2kPk=;
-        b=Z98YmsrDD6PzxoMuZc6cGXw0Fgdr7nZtT4kVucblFhuqo8j7UPy1QkhpFMzgJrAkof
-         XhHqgWw6bsugOh3EZ+l/GJ7kAEXIhhUc0imzWN6CQHVrT0l2Awzh3r3tUFf2o9fXNpAu
-         hHDzMK5c5AcyQyRy58NNXjycO9YfjfqEkIhZlMxogO8WVMzqs5s6aAASuDH5T6DAQzyj
-         +zIAgJMJIwPblVKZg0aa48l3Kr3XLTAS2UYMWNBTp90pWBCmmGzki6onhd2lluAooR4A
-         ad5LWsMD9mES/U41XKlvxTnb2J0c8Iy+mSzp1imEFZNwLc+5amS3fQbwk7+zDaIQ5JXQ
-         mPqw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796372517; x=1796977317;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Cz1jSJXEM9LNGz9uIox/TaMqDTPzBLDO4CP04/M2kPk=;
-        b=PcGl40c2oGx/8SKCC0QD9dW3YzSkEmaGxVQAq1xD4DlcHSFcD0BqUvhDr8U49p6/Vt
-         PmaajjNYahc9DQ8EoMcJj1AUhyagc68jdDgyxAt2OpFj3QW9JJK0tjgPVncdZK7upfhO
-         Nn081sPqiJXQN3r5J2l948mqaTVW+iDZJAwmavBOkwEJh+3DG8DxMQYy6XthNmue9Hc2
-         dep19MQR+OoSvUxx98J8JZTEYrisgluxXvHkIM4fbW0U2puQu3/B0yXT3qr2qIuiViIU
-         VPj95CGRBluTGNaZK5ul3C6dH+yALYrqcEXjz+qqLDoMxOVfm6jBdOkjFvi01y0549vM
-         Vetw==
-X-Gm-Message-State: APuU4Z+/70xQ58W7wfQ4nm9I9Z/s03WkkYadWpZhyAZbS0WO+o7ZjR8i
-	GU/g89DJh4yCa1QU5QhdnrKK8jitZhrY0VWoP6uevhip44vymsjCgM5n
-X-Gm-Gg: AZFdTZcuzZFx2ih45tK46jsV9OU7XDwQLwPCho+1uXlxY0cK0ei6Th4/BRGD+KZfJwT
-	5SbYxfC/hvIAxYig+vzBkXzUwTBNJNEpI0y34zGD54tME2+NZk1WNvEVRIQtIH4S+/hIzkaKsHp
-	/Jwu3xfRDDDw1lEu3h8Add/EyYITEVJhegeogHzmu3xDc6IaOctGg3jiLgMnbJT3/g+nnq6hSy1
-	kcTlJCzgB/D5XqgA2SPWq8+UgKE/G8K0tyaUTrbiJAfNH5VN4QzYmH6NU4NgAQEWt1GhszZ/i52
-	nTnJh4BQdYHYRARAUs9hVnm08wf8PHemmzp2seOGrfZ9UmmOEqH7l9UGxCBxHmHbxDc28dyK6lj
-	YjfVKhFSDScsHOgIWKHozWEOxdbA3pBna46FF+bxO3mwLM/z6TtgsLDowZ1wKw5ZHkdlUaSrjXJ
-	bkx5HH+JXnlTyPDmRohicgD1VsUVNt29ndQyoNAoP65F6K+1TGJExxAk8Y3zvNzVjycVSVmiHQ4
-	Q50BaZy5kb9Iec5hJbJcnFgj7nL2uIY9Q68CtBtQ4Ur6hkyCQM75BfCCSRjVVf773MCA9qLobD/
-	1rtWzCmZ73qp01G5NhdwMBcpxP6JzXKrZRl/flF9VVfV0zVZ96MoYSak+Ss4aNa5PO56RFB0dQo
-	i53rKZnk3uPxaTGOckiYlcpcTpEUY28RNTmQY8hLj
-X-Received: by 2002:a17:90b:3990:b0:3b3:b858:cc92 with SMTP id 98e67ed59e1d1-3b5e0687e3cmr1144444a91.63.1796372517252;
-        Fri, 04 Dec 2026 00:21:57 -0800 (PST)
-Received: from localhost.localdomain ([76.33.234.50])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de13393cc5sm1012504b3a.42.2026.12.04.00.21.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 00:21:56 -0800 (PST)
-From: Hungyu Lin <dennylin0707@gmail.com>
-To: almaz.alexandrovich@paragon-software.com
-Cc: ntfs3@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	cel@kernel.org,
-	liubaolin@kylinos.cn,
-	dennylin0707@gmail.com,
-	stable@vger.kernel.org
-Subject: [PATCH v2] fs/ntfs3: accept unchanged read-only fileattr flags
-Date: Fri,  4 Dec 2026 08:21:33 +0000
-Message-ID: <20261204082133.58562-1-dennylin0707@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=AlxAun3Q
+Received: from mors-relay-8201.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jgq0k3BbSz47WT;
+	Fri,  4 Dec 2026 12:25:10 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1796383510;
+	bh=vP8MZAQfuYsh7SJq5Eo4m9OoyoeZLD7X7KbM0Go6wt0=;
+	h=Date:From:Subject:To:Cc:From;
+	b=AlxAun3Qdir++3BumHcA/dve4XuEcHu8DcIgXpJf/NNmBzqIwv4HoBaZwbviM/6Z8
+	 dr/A0+mAwZYKF1cm8Fv/Age3noKbK82wuDmuR5DgCImBssZR1yytRk8QGU62x6R6nj
+	 zeRVJJ0FiL+Df32lw235bREWUrGnLVakk3nsC6pdTttTFp/DImUnlQeKw3tFFT3iuM
+	 lu2F1CPEaWyGRG7yRnNQ7dGlAehJAfJANPdzFgIF+Rqh4xfX3oZ70hFmvt6yla840l
+	 8erkt6lW/ax13XL0dpA2OCBFyvlFizjpobvSoKsrlTzBqUiFMDOsWKth4L2LHXr5gc
+	 4vUOj2qs0hvgw==
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jgq0k2JLlz44Bp;
+	Fri,  4 Dec 2026 12:25:10 +0100 (CET)
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jgq0j2dGYz8sZd;
+	Fri,  4 Dec 2026 12:25:09 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 2C35D5FBAF;
+	Fri,  4 Dec 2026 12:24:29 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <43983966-5807-4267-a81d-02e9fea2d7fc@leemhuis.info>
+Date: Fri, 4 Dec 2026 12:24:26 +0100
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -98,68 +73,44 @@ List-Unsubscribe: <mailto:ntfs3+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+Subject: [regression] WOF compressed files broken in ntfs3 since 7.0-rc1;
+ fixes exists, but are ignored
+To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+ Linus Torvalds <torvalds@linux-foundation.org>
+Cc: ntfs3@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Marcin Mennemann <marcin@mennemann.net>,
+ Linux-fsdevel <linux-fsdevel@vger.kernel.org>,
+ Linux kernel regressions list <regressions@lists.linux.dev>,
+ Christian Brauner <brauner@kernel.org>, Senjin <senjin@hatchling.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: <179638346964.1296748.9907760202132058737@mxe9fb.netcup.net>
+X-Rspamd-Server: rspamd-worker-8404
+X-Rspamd-Queue-Id: 2C35D5FBAF
+X-NC-CID: 887GUvVTrKLOSeqttzcns/YSmgFwGNd5xYwE0Z9tvqFeYKEKC3E=
 
-ntfs_fileattr_get() reports FS_CASEFOLD_FL on nocase mounts and
-FS_COMPR_FL or FS_ENCRYPT_FL on compressed or encrypted files, but
-ntfs_fileattr_set() only accepts FS_IMMUTABLE_FL, FS_APPEND_FL and
-FS_NODUMP_FL.
+Hi Linus!
 
-chattr reads the flags, changes one bit and writes them all back, so
-chattr +d, -d, +i, -i, +a and -a all fail with EOPNOTSUPP on a nocase
-mount and on compressed or encrypted files. FS_IOC_FSSETXATTR fails
-there even when nothing changes, because vfs_fileattr_set() adds the
-reported flags back before calling ntfs_fileattr_set().
+SEEK_DATA/SEEK_HOLE is apparently broken in ntfs3 for WOF compressed and
+dedup files since c6132696772839 ("fs/ntfs3: implement llseek
+SEEK_DATA/SEEK_HOLE by scanning data runs") [v7.0-rc1]. Marcin Mennemann
+and Senjin (both CCed) both reported this in October and provided fixes:
+https://lore.kernel.org/all/20261005223318.19303-1-marcin@mennemann.net/
+https://lore.kernel.org/ntfs3/6adc95fc26efdd1658b01fc5@mailersend.net/
 
-Fix this by also accepting these flags when ntfs_fileattr_get() would
-report them, as hfsplus does for FS_CASEFOLD_FL. They are not changed,
-and setting one that is not already reported still fails with
-EOPNOTSUPP.
+Neither afaics got a reply from the maintainer Konstantin Komarov -- who
+should have seen it, as Konstantin added a bunch of changes to next
+during November. A prodding from Marcin didn't help either:
+https://lore.kernel.org/ntfs3/20261122144302.32486-1-marcin@mennemann.net/
 
-Fixes: 33f29fc7c67e ("fs/ntfs3: add fileattr support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
----
-v2: Describe the full impact, and build an allowed mask the way hfsplus
-    does instead of calling ntfs_fileattr_get() from ntfs_fileattr_set().
-v1: https://lore.kernel.org/all/20261029220203.80532-1-dennylin0707@gmail.com/
+It's been broken a few months now, so it's not totally urgent; but OTOH
+it's not an ancient regression, and users tend to be somewhat upset when
+a file they expect to find data in is shown as empty. So I thought I'd
+at least tell you about this, maybe some prodding from your side might
+help -- or maybe you (or Christian, who's CCed) might know somebody who
+can evaluate if those changes are safe to merge.
 
- fs/ntfs3/file.c | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
-
-diff --git a/fs/ntfs3/file.c b/fs/ntfs3/file.c
-index a02244e3b532..54d02684f420 100644
---- a/fs/ntfs3/file.c
-+++ b/fs/ntfs3/file.c
-@@ -134,8 +134,10 @@ int ntfs_fileattr_set(const struct mnt_idmap *idmap, struct dentry *dentry,
- 		      struct file_kattr *fa)
- {
- 	struct inode *inode = d_inode(dentry);
-+	struct ntfs_sb_info *sbi = inode->i_sb->s_fs_info;
- 	struct ntfs_inode *ni = ntfs_i(inode);
- 	u32 flags = fa->flags;
-+	u32 allowed = FS_IMMUTABLE_FL | FS_APPEND_FL | FS_NODUMP_FL;
- 	unsigned int new_fl = 0;
- 
- 	/* Avoid any operation if inode is bad. */
-@@ -145,7 +147,16 @@ int ntfs_fileattr_set(const struct mnt_idmap *idmap, struct dentry *dentry,
- 	if (fileattr_has_fsx(fa))
- 		return -EOPNOTSUPP;
- 
--	if (flags & ~(FS_IMMUTABLE_FL | FS_APPEND_FL | FS_NODUMP_FL))
-+	if (sbi->options->nocase)
-+		allowed |= FS_CASEFOLD_FL;
-+
-+	if (is_compressed(ni))
-+		allowed |= FS_COMPR_FL;
-+
-+	if (is_encrypted(ni))
-+		allowed |= FS_ENCRYPT_FL;
-+
-+	if (flags & ~allowed)
- 		return -EOPNOTSUPP;
- 
- 	if (flags & FS_IMMUTABLE_FL)
--- 
-2.43.0
-
+Ciao, Thorsten
