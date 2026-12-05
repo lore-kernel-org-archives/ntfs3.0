@@ -1,79 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796495236;
-	b=C/bWSNo5o5Iouhi07uY+8chPlM9RRObv00TH09ZBzeRwhNYomLmkDFFGgFkjM8edhn1r
-	 lqxRc9HoHMiGYkLT9iNy8W5Jt0Zwv9qnk1tElS8Nk4yQVH+zbBcET+DOWnnjhHqJvjPdA
-	 AuIdgtDzGJj948853NEi6t769aOCGHiRXiLIShV8ox1SE6yvcRPBHzaK+sr1EI73RX9g/
-	 hT7y992oasqfImckuoImn03SPAgiEnf9UXq429puqEiJ5u+K0XqsEhwEQiKmoqyGScljH
-	 8i/g9SqbOdeCJRSR77r9eA2QILE4ge/Dl/WTj7Aaqd/LcFXTz2bEX2VOjFhdoD06Y+w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796495236;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5tv2HVKqPUWuZvazmWBiAapRLAPbopdt1SUBNrjcxOM=;
-	b=RZKQU9a+7V5DAg4nH2T3NeFcUfZHKNAIzlWMVxxYb1YS0VNv6x6WzKWvPzD6mM30Eevw
-	 gaEgZZQBwCkwY2SXx+09AbE2Yq2T2IiJGE+J5J6vw432qDWBjaA+q6e3ohwBkUmHTaVkL
-	 G6sXj1gXcmqEuKAw3Nck3GcFv9TycbVAbgQmgE+80DXSUTziStnJDZlkCVz4ms0YA1dl+
-	 5wrKJSI/iqSWif9KgXGd2ceqM5pgfP8nrzyMzyZizgf/ZxEobXoXtRNrNbmF17l9UbE39
-	 k9J3SU5FtIzek5VqCV9ymASClrdj+7mbTgdeO3PQ7suqWhK3p9MvSXA1WqGQFCDuzBQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJZI0dcs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D3AD606A337;
-	Sat,  5 Dec 2026 18:27:16 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJZI0dcs
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796495236;
-	b=sXCsM0NdriB/bu26TbI00t599ToFJyd1LMCSYDK7P9f6yYrQI1LinkW6IQtRvKtgLh/R
-	 7MKo+m6ExGTutMMv5COONGAqdfYiELjoX7xj8O8vA+aa08KpMpHZJfMwoqmYEFEE9JbMP
-	 Us84Nh6uKEgGMpSekbmzhPSo7F+a/ukSVVmG9yVP1YAtnNV135mLtpsU8tE+v6rT1IHmk
-	 ObPHLiiCsrGTyy91qb2GK9hEIv1A6AksptHsDhrEoOseyF+Cl8n0t9d1GPT7qhuBzodJD
-	 QfDfKgb5I1o1uuO+tqLAAWVRgzSVPuqxGM5X8awY85Coe71MR/I/GIaLlYv+tsLuzoA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796495236;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5tv2HVKqPUWuZvazmWBiAapRLAPbopdt1SUBNrjcxOM=;
-	b=WulRdTeuVBSUmHne9CRPgxK7YkNOg8bTNtbU492XUEILzNkeFJtD0GErFMpCJZoIYdOU
-	 Xn5r+YZaSdKJlZkh0H188sQGCQUa37DIhfhGkM57wkxCGJrA4tkhnnpoYEsZUnqhgxe2+
-	 r/cQSCzhTmu0y3Dps1Uj1ZLOGC++MYmvn9OB0lWgnPDTvD1eogf1Gq4W7Bq9yVAzUrAWA
-	 2pCteGm0V3iLvmVAse8zbtYliW67SpqyO3j8pE3V3fcLKZ6OYFm2GJYczh6mJpddP9Hn5
-	 /qB2zel/AJUO5B4IkBqyZ4b1eIFNA+5yPRHor1KdP0gvxK1bXHdLGKRn8NLcIWQj+WQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.11.79.128
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796511224;
+	b=aMNnUK9rTnVBEZdk93csSHVchVd0CA935ZXqlP2MIuGr/YMo3+BF0jdGyssdq3Uoyw36
+	 250pQIN0LwuKWUDUHh7ZdZMOULBUwGQr8dWTVEU+xrYzufaJryyFueeA5d+WxGXpA1U//
+	 zVF//POt1n344FcQeZAmXAxNXQPjuZoQvtIVkwJpC3RhQHGUhK9fVK8N4bQEIXEBN7Nch
+	 uPTQtU3akBfZAxswl1XQ7zTY3rRa3Xr6lkaN5UBTfzxcycKnGVKJRUXviKXI6tGoWb5j7
+	 USgbp4mirsFBFcHpUnFCv4KYcZ3gwe0FO1u3ZOwv1eC2qRltRbCM06oqalwuGEi6zuA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796511224;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-Mailer-Info:Subject:
+	 From:To:Cc:Date:Received:Message-ID:X-MailerSend-RecipientID:
+	 Feedback-ID:X-MailerSend-MessageID:In-Reply-To:References:Reply-To:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=OB9Zm28BTwYIaQSsGGmc9ugCM75XWsn8YyMfqSY6GoA=;
+	b=f5sw0FjP7AXc4FZ0Ic1PmJl9/6Jx88q/VhT2If9TTtOM5yS2A3t38BBy7T7Pi2SkqkLJ
+	 7cO0pRbk1bbpji+Qm5acTlClbbFdCOF3VNfQn/h4UpOWlxSIidVLV1iMo4In2sQkEz+in
+	 JaCmuPSQMrzOtPamZmWatl+ce/JCyu71JbqBNhm5erW2wdfzlwmO/aVE8ciOCRxl835Ji
+	 6MTPm3LQJlndTGtpaFOJYrpw/KES+hLhB57p+dCd7o2f2k7cJv5i7zEnR56Pg93OE6HN/
+	 E8Sua/DIB8GCITs/3FkgfRNy/P+r6VHXylRKMFjgRPAMAUL4H8nhnP+Aq/TdYFsQRiw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hatchling.org;
+	spf=pass smtp.mailfrom=mta.hatchling.org;
+	dkim=pass header.d=hatchling.org header.i=@hatchling.org header.a=rsa-sha256 header.s=mlsend2 header.b=EvdTncq4;
+	dkim=pass header.d=mailersend.net header.i=@mailersend.net header.a=rsa-sha256 header.s=ms1 header.b=P2rTf6eq;
+	arc=none smtp.remote-ip=212.11.79.128
+Received: from mail128.mailersend.net (mail128.mailersend.net [212.11.79.128])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A75351F00A11;
-	Sat,  5 Dec 2026 18:27:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796495236;
-	bh=5tv2HVKqPUWuZvazmWBiAapRLAPbopdt1SUBNrjcxOM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=oJZI0dcsbmAvCEPVlJixRW6hdrRoZZNCPUncPnSdP+taTRDip2iKh5RkEcV+VgOce
-	 aoaGPHE+vvzKxzCUC0K91PLeX7ogdFp8ehg/4rH0hKr/Ynn31WiiwmiDbOn/aqBhEY
-	 6FIDMVosqXvExrTleiuiSw+/MWXJoRM1eRJm8J4oQfQpMLiQ54p+HLUV16RBNhjFpa
-	 ECPSjHfjqyfPxle7eyYyXKLT+6MKHwGQekjgFyO40w+CDg1K1WWPVmv0oUU3JSR0DX
-	 6z9iCuGTDtzC4EI4mzELReh7gC6vy31EWRcl6IQyhzEF8T7RpkE5Q9PxFoRUbVPKn9
-	 SiTNC28TBlI1Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3687A50435;
-	Sat,  5 Dec 2026 18:27:15 +0000 (UTC)
-From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Sat, 05 Dec 2026 19:27:15 +0100
-Subject: [PATCH v2 3/3] fs/ntfs3: do not require compression unit 0 in
- later attribute segments
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42AA4606A336
+	for <ntfs3@lists.linux.dev>; Sat,  5 Dec 2026 22:53:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42AA4606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hatchling.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mta.hatchling.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=hatchling.org header.i=@hatchling.org header.a=rsa-sha256 header.s=mlsend2 header.b=EvdTncq4;
+	dkim=pass (2048-bit key) header.d=mailersend.net header.i=@mailersend.net header.a=rsa-sha256 header.s=ms1 header.b=P2rTf6eq
+DKIM-Signature: a=rsa-sha256; bh=OB9Zm28BTwYIaQSsGGmc9ugCM75XWsn8YyMfqSY6GoA=;
+ c=relaxed/relaxed; d=hatchling.org;
+ h=DKIM-Signature:X-Mailer-Info:Subject:From:To:Cc:Date:Received:Message-ID:X-MailerSend-RecipientID:Feedback-ID:X-MailerSend-MessageID:In-Reply-To:References:Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding;
+ s=mlsend2; t=1796511215; v=1;
+ b=EvdTncq4O1zgMtFytYRwIM/pg4btMh/mIrZ7yGAFhRw7PBxNjLv4Bs4qIEu5QwysTCnpcpMg
+ 3gn4AMwkQLZiK29XJ7mXXAXv6j6OcOC1eUtLGUcWXOpFgUtPUlqYG/yJkBa8GdGBlMIDjWEMJxU
+ QBy/OaIjGuRtGzZkKncW+AJM=
+DKIM-Signature: a=rsa-sha256; bh=OB9Zm28BTwYIaQSsGGmc9ugCM75XWsn8YyMfqSY6GoA=;
+ c=relaxed/relaxed; d=mailersend.net;
+ h=X-Mailer-Info:Subject:From:To:Cc:Date:Received:Message-ID:X-MailerSend-RecipientID:Feedback-ID:X-MailerSend-MessageID:In-Reply-To:References:Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding;
+ s=ms1; t=1796511215; v=1;
+ b=P2rTf6eqn5Gk7Ggzfn1dNP7VzK12EItdJp3Ysh/C9oL0R107ZR8eOD8kLi6umQwvXEs+Yk1n
+ q+J4rDTj0mVcT9j9ZKamfXzdZ+QxHKSC6j3iy9T1tuL/jhevlqGnm9SDRYM5eSylwZkk2i4CwLv
+ tA4W93VDr2vh712Brnx1VtSLTxpEy77gZpnHqZEYe9WNpzSZiFCYVvaI3FhYNzMtRxxvGOC/3xo
+ kqem2TKfORvw8TqrHKpeOia49TMSXF1nxdKY1nBSJrTFk3Wik1CRqOCvOF75UmhJyy7trYy/D/Y
+ K3PQ3ql269D7m8Zd7SIszJLojc+cASW3zMk6kFuxMK/kA==
+X-Mailer-Info: 10.AZlZWY1xGd.AZlZWY1xGd0MTN5UzN.uRnZzNDQsl2c0NnLslmb1hnLkVmd.
+ gNhJDOmFWM0IGOmZjYhVzY2MmYjVDO4gzK0MTN5UzN....
+Subject: Re: [regression] WOF compressed files broken in ntfs3 since 7.0-rc1;
+ fixes exists, but are ignored
+From: Senjin <senjin@hatchling.org>
+To: Thorsten Leemhuis <regressions@leemhuis.info>
+Cc: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+ Linus Torvalds <torvalds@linux-foundation.org>,
+ ntfs3@lists.linux.dev,
+ linux-kernel@vger.kernel.org,
+ Marcin Mennemann <marcin@mennemann.net>,
+ linux-fsdevel@vger.kernel.org,
+ regressions@lists.linux.dev,
+ Christian Brauner <brauner@kernel.org>
+Date: 05 Dec 2026 22:53:35 -0000
+Received: from 10.8.6.187 by 10.132.0.99 with http; 05 Dec 2026 22:53:35 +0000
+Message-ID: <6b1495ef8bfbc9860c571d92@mailersend.net>
+X-MailerSend-RecipientID: 6b1495ef8bfbc9860c571d92;6a28fa14b8f6ba5c6cbc5888;r9084zv9678gw63d
+Feedback-ID: r9084zv9678gw63d:MailerSend
+X-MailerSend-MessageID: 6b1495efb64cfe4a8189b502
+In-Reply-To: <43983966-5807-4267-a81d-02e9fea2d7fc@leemhuis.info>
+References: <43983966-5807-4267-a81d-02e9fea2d7fc@leemhuis.info>
+Reply-To: senjin@hatchling.org
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -83,86 +84,30 @@ List-Unsubscribe: <mailto:ntfs3+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261205-b4-ntfs3-extent-checks-v2-3-dc320696db6a@proton.me>
-References: <20261205-b4-ntfs3-extent-checks-v2-0-dc320696db6a@proton.me>
-In-Reply-To: <20261205-b4-ntfs3-extent-checks-v2-0-dc320696db6a@proton.me>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: Zhan Xusheng <zhanxusheng1024@gmail.com>, 
- Joas Antonio dos Santos <joasantonio108@gmail.com>, ntfs3@lists.linux.dev, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Ernest Borowski <ernest.borowski.git@proton.me>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2143;
- i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=xNRKFHy9pfUErH3/4kbcMCf7k3oAwwGKN2MkgLLl1dE=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyR8Eah3+fjLLwcjRMOn0gSamcX1I1I1Ck5Z3V71W7zg
- Kl9vqs6SlkYxLgYZMUUWTr+3wjxCfn2aVmcVh/MHFYmkCEMXJwCMBHTqYwMvxP3hW8RiDE/9UMv
- ZPadyuScpv4Ha37MybloKzPfYH/veYb/lTt+TEtpMfN0NG/eIDh/s9f0l49cny3Ic+36pholvmM
- fKwA=
-X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
- fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
-X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
- with auth_id=1589
-X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Reply-To: ernest.borowski.git@proton.me
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Ernest Borowski <ernest.borowski.git@proton.me>
+(Resending as plain text, my first reply was rejected by the lists
+for containing HTML. Sorry for the duplicate.)
 
-mi_enum_attr() requires the compression unit of every non-resident
-attribute segment except the first one of a sparse or compressed
-attribute to be 0. ntfs-3g (libntfs ntfs_non_resident_attr_record_add())
-writes the standard compression unit (4) into every segment of a
-compressed attribute, so a compressed file whose runs no longer fit in
-one MFT record cannot be read by ntfs3:
+Hi Thorsten, all,
 
-  ntfs3(loop0): ino=7011, mi_enum_attr
+Thanks for picking this up. Marcin's patch is the better fix of the
+two: it is smaller, handles the case in ntfs_llseek() by falling back
+to generic_file_llseek_size() as before the regression, and also
+covers deduplicated files, which mine does not. Please consider my
+patch [1] superseded by his.
 
-and every read returns -EINVAL, while ntfs-3g, the ntfs driver and
-ntfsck read and check the file fine. The segment was silently skipped
-instead before
-commit 2afd4d267e6d ("fs/ntfs3: Mark inode as bad as soon as error detected in mi_enum_attr()").
+I tested it on 7.3.7 against WOF compressed files on an NTFS data
+volume: without a fix SEEK_DATA returns -ENXIO and cp produces
+all-zero copies; with Marcin's patch SEEK_DATA/SEEK_HOLE return 0 and
+i_size, and cp copies match a plain read byte for byte. A regular
+uncompressed file behaves the same either way.
 
-ntfs3 never uses the compression unit of a later segment.
-attr_is_frame_compressed() and the other users take it from the first
-segment, and since the previous patch a later segment is never taken
-for the first one, also in a record without an attribute list. Check it
-only in the first segment of an attribute that is neither sparse nor
-compressed.
+Tested-by: Senjin <senjin@hatchling.org>
 
-Reproduced on a 64 MiB volume with 512-byte clusters and fragmented free
-space: ntfs-3g writes a 3 MB compressible file into a compressed
-directory; its $DATA takes three MFT records, all with compression unit
-4.
+[1] https://lore.kernel.org/ntfs3/6adc95fc26efdd1658b01fc5@mailersend.ne=
+t/
 
-Fixes: 4342306f0f0d ("fs/ntfs3: Add file operations and implementation")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
----
- fs/ntfs3/record.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/fs/ntfs3/record.c b/fs/ntfs3/record.c
-index 050af1b0019..b24a7cccc78 100644
---- a/fs/ntfs3/record.c
-+++ b/fs/ntfs3/record.c
-@@ -381,7 +381,12 @@ struct ATTRIB *mi_enum_attr(struct ntfs_inode *ni, struct mft_inode *mi,
- 		if (tot_size > alloc_size)
- 			goto out;
- 	} else {
--		if (attr->nres.c_unit)
-+		/*
-+		 * Only the compression unit of the first segment is used.
-+		 * ntfs-3g also stores it in the later segments of a compressed
-+		 * attribute, so do not insist on 0 there.
-+		 */
-+		if (!svcn && attr->nres.c_unit)
- 			goto out;
- 
- 		if (alloc_size > mi->sbi->volume.size)
-
--- 
-2.56.1
-
-
+Thanks,
+Senjin
