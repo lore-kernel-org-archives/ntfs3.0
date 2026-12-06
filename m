@@ -1,64 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796553236;
-	b=dgc8D5uCNP7btlOzKxqtZSgFSciuDtN74BdFjdj199hQ+Ral2h9Iw3W+t221jSQ5g0x6
-	 6WVwnlmao88fZ+oIFNfy8ov5CFsv38Y5p92JXHuFdMhUjotBsHn61+l2lN+jZL/Jv3lF3
-	 PlUZKqd9zDgv5ipDOVClCOSnxJWHVLN4DaYOFtD3hoOLek8JToLAUwicjbG7ncBdI2WF6
-	 vw7tDMO0xCzg6lOCiwYO+1vTrvAHwwhecCS4QwgY4FY8/wGTduJ9b9oMtkPSJYSOQupuJ
-	 tdQiljW1QFWw3FlUc/s75Jq72eJ/QkOwNhMFRvn7SIydcvDeDCmJCIhYyhnExOwIO8g==
+	t=1796591197;
+	b=vFj/Do5RThJER/uyf5qItFOUU9EnC7zpzOeqD3HLxH2h4VHzxu6r1YjEx/tc5l+XLfer
+	 cYJNLUiSuATID46CIHzpW8TZsv39OW7GqycxDAI+sIspJI5BEz83DkE/OTeDil9bJider
+	 ZuJKCrZPHuR3L6ToUAU9MICA604Bnm48SIdqatoHTOZh7aI7gj4chSCy3NMV1fx6dOp4t
+	 Z105NEuje3LXKPPDXCamSKqhL35t0kJb8U0Up9LKRVVfRgh5A8eg6Gez011teXmi14JnZ
+	 cbBQZiY/a9p73y5HrbFMMtu71iNHmpAOI2t3a/kxjUUCK4IelDgKHmg6lmortAQeI0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796553236;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-XMRINFO:X-QQ-XMAILINFO:From:To:Cc:
-	 Subject:Mime-Version:Content-Type:Content-Transfer-Encoding:Date:
-	 X-Priority:Message-ID:X-QQ-MIME:X-Mailer:X-QQ-Mailer:References:
-	 In-Reply-To:X-QQ-mid;
-	bh=d/Oje3eSEfYzPduiSkPdgmo3XjVFRfMDG1vovJPyAZI=;
-	b=5Fwz4zeh/nuBZ5VAmylAKzVsmTRlMXmTsDBEp6HXsoiqGgW3heSdH/qbCy4EOJJhb2eR
-	 ydqN6+RAPyimq4BAJRyePJ96iEhh19KFMJMIT88TGFfpXD3S+8GggpgiUbUi3x6i3C9ZR
-	 CkLpaFo6jvnzWhEnFxMg197FsJ/Dc6j4ad9nBtM4Q3NIPszyaAl3alUQQxf+8CGdY9GiO
-	 HTl9RXHNo+axMomZwUjK4b5qRiYX6/axF6s4fKw+BXxn0HOnnEiWNJ2uL4s3mTdBclEhj
-	 KhFhwB2Hw6+XchQTd9E3I46t/Nay/m7emnNSH9SF/eEG8nFS67x6lvZ0flpnFftI9Pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796591197;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=Ef3Gmtg9cWCxmxLM2EYwN4lAhqliP0NN9zDOMW86Awk=;
+	b=YvdgVlqI17LtSSjj1Xf6gYa87dHmqqKTRSgqv5E1L0jbWdHmYwIVJAYNsPGOgplJ2hC2
+	 6BkBmkKqpOrim+lBrdGfVXcTwKS6IQ6gbYVyg7LCH06F9hDjN9tD395xoBUos1TiUUtfd
+	 gaoh1wovJQhvAe706gVMDOMiKi8hIHV3JJ9NXMHOu/S/ZWSA6XaddAhZY5SJqYF0T6B/8
+	 wcy8UPqTXVh6mdiyWu998oaeUTjsyAd9azmU8nQrBhtXMoMsIfFj+wXcy2nOSKoX5SzRA
+	 44T1BiziGmV67WY4azTJb/Oy2XsoDpTxYW/vfZmIvB7D7iBcvInyjHvFUfkgo5FkYcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Dmdk6Yqx;
-	arc=none smtp.remote-ip=203.205.221.149
-Received: from out203-205-221-149.mail.qq.com (out203-205-221-149.mail.qq.com [203.205.221.149])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=19cfg1CP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3AEF606A31F;
-	Sun,  6 Dec 2026 10:33:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3AEF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4380606A31F;
+	Sun,  6 Dec 2026 21:06:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Dmdk6Yqx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796553232; bh=d/Oje3eSEfYzPduiSkPdgmo3XjVFRfMDG1vovJPyAZI=;
-	h=From:To:Cc:Subject:Date:References:In-Reply-To;
-	b=Dmdk6YqxONKsX9ijM06uXyMFNw+tj7SNZyLuppSWsj7GcuUMcH4Zwx18mSRLFAQRy
-	 R+dK+86ygEMwDXkZSQjnIs5B6bok8fILJwQxXhOVpe+DW04E510BQu+LqVzzz5LqlD
-	 NINA0VGpm56O+o9DW4UIeqXQdC10A9fHJmlipILM=
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
-X-QQ-XMAILINFO: NcaYPc/ymW283S5mbBEISC3o48kDRnOwkj5jT9Oh9M3yhL/tEiZIRvPEONmbAD
-	 Fq4QJw/jRB5CTozvBd4mrqloinBofYB52JXuXztnEZCQzTMov4/V3z42vvwPkb9FeCgaTeVyfUECh
-	 Sc2yoJnSj8k9qFP7Pu0QdsuD4Dh1urKJEC26Pr5BX+nbziKQhTm0VAdJvvFH/Q8wgBygqueHWyqkk
-	 eOxNZE0My0L1ZMsm0YSgJLKTm3g7pFIB1gXlk7UgFh+jc88uvPwfdrOqs245ZtF80iwm8lK0hpQxD
-	 KLTASK7/ktJvztAJmO3uko2vsYIlo++TQ+s+15JKu4QXlOgZxTlc/qXVXAM7uoQqgAv8pYxEOlv3O
-	 PKmLS6UwnJQhviSG9885cow73irhq4WBrkD8SSD5GpXbezc2mvCeHMLnXMIHh87LfS9frJEEczsoW
-	 kFi4RZphkCUxUieuZIFOHL1DBbugB5G8Pg5QvyD4+QahpI/Mm8ijLosO9Xiz7rw632wDdCr+nBkl5
-	 zaBUJ+4HsDMFBjEJ+oSKm61xGWNvW5lTgJukzL8BdcbjW+XK0oQdR5o6/Q4nE/xPoeqimflwaYBZM
-	 9aKN/s4397rToUnsIwkhfr+8GbId4wSQuupiZuMt3GyeFAdCK0XaIxZzEN7ysZYcrsdqheyI0QvVb
-	 Lz7CnYvS0eBgWL/cC7xi06VgAGVB8XfylD6QOegGmX/TfnB+RYXYA6+DUssvJbNCue7rhyQWQIaGU
-	 ve7UCpRSPz2pNgsdEu/i1EHhWamy8y0XBWtVpQqXNlJjvZJ0kbKOwizazwZ5TGeQOffRt7SZSsF/j
-	 YCi5RxKIXAaReBaosGiVO2a2fTmKWFio2skFh7yDzTz1eRpAqrDVvlOZyqKpUjfJswmxpCC3u7YRd
-	 sUyVTvaDVIUlxWilO9BbLip13tRcY5ih7Nf2cEsIFcXcTnk+wC15QJ/HvxdQpdIL4CoiKFiLVKZ+p
-	 5lv0Yh8xH1Nn74JWuLfFhd0o0IX5ueLC0y+z/a/9kWH/Aph66kS8QZrS8eNNsncIV+wlgreK4GHL4
-	 pfHAwoFyVUsfz+h3c7fmtEVovwFxEkSWbJHnOxgntO+7U/7q51B2H+sV8wUF4Exb7h99J
-From: "=?utf-8?B?44G+44Gg5pil44KS5b6F44Gk?=" <1691565877@qq.com>
-To: "=?utf-8?B?YWxtYXouYWxleGFuZHJvdmljaA==?=" <almaz.alexandrovich@paragon-software.com>, "=?utf-8?B?bnRmczM=?=" <ntfs3@lists.linux.dev>
-Cc: "=?utf-8?B?bGludXgta2VybmVs?=" <linux-kernel@vger.kernel.org>, "=?utf-8?B?c3RhYmxl?=" <stable@vger.kernel.org>, "=?utf-8?B?cmVncmVzc2lvbnM=?=" <regressions@lists.linux.dev>
-Subject: Re: [REGRESSION] ntfs3: delalloc support reintroduces infinite loop in ntfs_compress_write
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=19cfg1CP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE9031F0093B;
+	Sun,  6 Dec 2026 21:06:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796591197;
+	bh=Ef3Gmtg9cWCxmxLM2EYwN4lAhqliP0NN9zDOMW86Awk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=19cfg1CPTJZI6QMJq1RyvgWhKajjOuovS5ZCDs7IDB/R51Pwh9BSbLRSBjaDUAJS0
+	 KstlvlENGce08pcxccXxlBxkWrNoyTsbF9md1gLevkkb16Zzuby1urgcZaNFgb0/tI
+	 C6QEB/jVVlPkzamB2CKcHLd4Jr9q8HlgbCwzbgcQ=
+Date: Mon, 7 Dec 2026 06:06:32 +0900
+From: Greg KH <gregkh@linuxfoundation.org>
+To: =?utf-8?B?44G+44Gg5pil44KS5b6F44Gk?= <1691565877@qq.com>
+Cc: stable <stable@vger.kernel.org>,
+	"almaz.alexandrovich" <almaz.alexandrovich@paragon-software.com>,
+	ntfs3 <ntfs3@lists.linux.dev>,
+	linux-kernel <linux-kernel@vger.kernel.org>
+Subject: Re: [BACKPORT 6.18.y] ntfs3: fix OOB write in attr_wof_frame_info()
+Message-ID: <2026120713-goldsmith-series-5b7f@gregkh>
+References: <tencent_67C566122EF5FC0064BEA77899BB87B04908@qq.com>
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -67,32 +55,39 @@ List-Subscribe: <mailto:ntfs3+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:ntfs3+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain;
-	charset="utf-8"
-Content-Transfer-Encoding: base64
-Date: Sun, 6 Dec 2026 18:33:48 +0800
-X-Priority: 3
-Message-ID: <tencent_F31E96AE584E62A61E12C0C2B708EF777705@qq.com>
-X-QQ-MIME: TCMime 1.0 by Tencent
-X-Mailer: QQMail 2.x
-X-QQ-Mailer: QQMail 2.x
-References: <tencent_A3771C56A07857C2A65E1D20D15702CF6605@qq.com>
-In-Reply-To: <tencent_A3771C56A07857C2A65E1D20D15702CF6605@qq.com>
-X-QQ-mid: xmseub15-2t1796553228t9wlq2zgx
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <tencent_67C566122EF5FC0064BEA77899BB87B04908@qq.com>
 
-SGkgS29uc3RhbnRpbiwKCkEgY29ycmVjdGlvbiB0byBteSBlYXJsaWVyIHJlcG9ydDogdGhl
-IG9yaWdpbmFsIHN5emJvdCBoYW5nCmJjZjllMTg2OGMxYTBjN2UwNGYxIHdhcyBhc3NpZ25l
-ZCBDVkUtMjAyNi00NTg2NCBhbmQgZml4ZWQgYnkKMjdiNzVjYTRlNTFlLiBUaGUgdjcuMy43
-IGlzc3VlIGlzIGEgcmVncmVzc2lvbi9yZWludHJvZHVjdGlvbiBvZiB0aGF0CmZpeCwgbm90
-IGFuIHVuYXNzaWduZWQgbmV3IGJ1Zy4KClRoZSBjdWxwcml0IGlzIHN0aWxsIDEwZDdjOTVh
-ZjA0MyAoImZzL250ZnMzOiBhZGQgZGVsYXllZC1hbGxvY2F0aW9uCihkZWxhbGxvYykgc3Vw
-cG9ydCIpLCB3aGljaCBkcm9wcGVkIHRoZSBpX3ZhbGlkIHByb2dyZXNzIGd1YXJkLiBBIGZp
-eApzaG91bGQgY2Fycnk6CgpGaXhlczogMTBkN2M5NWFmMDQzICgiZnMvbnRmczM6IGFkZCBk
-ZWxheWVkLWFsbG9jYXRpb24gKGRlbGFsbG9jKSBzdXBwb3J0IikKCiNyZWd6Ym90IGludHJv
-ZHVjZWQ6IDEwZDdjOTVhZjA0M2I0NWE4NWRjNzM4YzMyNzFiZjc2MGZmMzU3N2UKI3JlZ3pi
-b3QgdGl0bGU6IG50ZnMzOiBkZWxhbGxvYyBzdXBwb3J0IHJlaW50cm9kdWNlcyBDVkUtMjAy
-Ni00NTg2NCBpbmZpbml0ZSBsb29wIGluIG50ZnNfY29tcHJlc3Nfd3JpdGUKI3JlZ3pib3Qg
-bGluazogaHR0cHM6Ly9zeXprYWxsZXIuYXBwc3BvdC5jb20vYnVnP2V4dGlkPWJjZjllMTg2
-OGMxYTBjN2UwNGYxCgpUaGFua3MsCmtrVTE0NDQKMTY5MTU2NTg3N0BxcS5jb20K
+On Sun, Dec 06, 2026 at 05:35:26PM +0800, まだ春を待つ wrote:
+> The upstream fix 859d777646b5 ("ntfs3: fix OOB write in
+> attr_wof_frame_info()") is present in 7.1+ but not in 6.18.66/6.12.120.
+> 
+> A crafted NTFS image with WofCompressedData.nres.data_size=0xfff and a
+> file large enough to request frame 1024 (offset 0x400000) makes
+> attr_wof_frame_info() compute from=0x1000, to=0xfff.  The unsigned
+> (to - from) wraps to 0xffffffffffffffff and ntfs_read_write_run()
+> overflows the single-page offs_folio.
+> 
+> Reproduced on 6.18.66 with KASAN:
+> 
+>   BUG: KASAN: slab-use-after-free in ntfs_read_write_run+0x346/0x490
+>   Write of size 4096 at addr ffff888006a0c000 by task wof_read/976
+>   ...
+>   attr_wof_frame_info+0x65b/0x9b0
+>   ni_read_frame+0x4ea/0xcd0
+>   ksys_pread64+0x111/0x150
+> 
+> The same image on 7.3.7 returns -EIO and logs
+> "ntfs3(loop0): ino=40, \"trigger\" attr_wof_frame_info", with no KASAN.
+> 
+> Please consider backporting 859d777646b5 to 6.18.y and 6.12.y.
+> Reproducer image and static pread helper are available on request.
 
+Please provide a working backport and we will be glad to consider it.
+
+thanks,
+
+greg k-h
