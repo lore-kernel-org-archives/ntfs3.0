@@ -1,95 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.16.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796614013;
-	b=bhsE5drzdS6SL+GSTuYa1dQoSoU4t0dARXYGPNMhqJN5h0BGJN8jLAO6RH/Ne5Z1yIlQ
-	 MKJGznmF2t3u8MyESoywhzvpLFfoAUn7swQqLg6Ayhog2vSsLKOfJ8pr1vbjybzvyelqA
-	 q7Q8hAmpCscRv9AIw0eNwNlC+RLAMoNYGqHU7Cvt3UenptaqEiIgsiJAbqbUadoV/XG+0
-	 W8hhtUDPupRBDGlKmXjFVTmoTAkWc3Stw7vLYa9g7g7Ot2u5ByNulCcBMWIyq3I/xgMdu
-	 2FeZobBX0Qexg2vL4k8SzBFiTAs9m3KEreU9Cj/gwfn/giehKcjGIlOmbVCk6iD7ang==
+	t=1796624583;
+	b=aZnDyICBq0E6a+ha9iO2hxRL4r1bSKahj3Q3NWvhBWuUvvu7SqN3TrseNwF7YkI79Vem
+	 i8jdgtTqIviZnJTtsZ8Ifo8H9Bv84k1mt6OVT8I22rZm+gqb4s4jIDU6wnYj1FRbFpuGh
+	 z2PnEwf/9/JHQJVDPT84lGA4T5YsDVpDn/Ffbwi//3laevmAqshktWa3iPg3xNBtsktm0
+	 edt9X88SMPB6z3UywXWVaFpXzSSIYx1g2265Tg0goysKl3ZEWJdqpPXj08A2YGb9+SAdw
+	 p8Gv00GvxbHqT4adlb1uopfwfTsGwBzxNvpPrh/MAdW/f3KsRIJR4zbfIBZGCxXNjtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796614013;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=MqL6yoJgdaT1b9vJ6TN2eo19tLbpXZRM46e5g1M2gUI=;
-	b=FrHhZTZ5zvNxOn0GVFRCMLt4LLIXtHsNQrtvNsnmLyG01WA8gg8GZzd8WaKhigaAJPCU
-	 8v2Qpx65qVwRQQZLfnZdz5Iwz6SLMPK6B/BsEN+dfBbWgIpz6SH0urdDOfgdbE8cOzW04
-	 DBcMWeTnpsp8XSTe2ojGWEwIT6c361T4NBQA/rDZAOefXzDBHaCBakYNHHkkB3/Bq+igx
-	 nVkrvMdV1F4+8lujbb08QTNlUJqANwFWEKcWWoDFSYaD+UcX5ePYb33PtVfaIMAMF7lrj
-	 EIoV0UYN/0dy6S8a15lbxFV/gsl/1badrqv0h1sES5CqgPGorAmp1YFIDcgKa7Guj7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796624583;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=8u8RRGo2uBI/iHwk1FXgFyLuxf59i6Z/m4ijijh6PFo=;
+	b=Mg83fZnKYbxq3eByV4IKugBFfyxv0hsNNnFaDYYDyTAGkd+zvd5L6xkWZcDe1vsZ37G9
+	 rcwR6J/sIkgrUz3apihyDcB/ni4lIlptFdeYmmsAB+lci9tVAYBLmsJBB28Ju27SpRMYa
+	 O1e3EEV3olPEKvZ23AFtMHiEnH6qZtDhOoyFEEU+GdpluK91BuexWZvHeaHeTVIMpLNlQ
+	 JOC2TikIcTqKRr4KRVGHaQBB2L0kwym/YYo1aosc4M1EQIy61dncYcieSt5xJG6+Skn/t
+	 SNa88l2pFgclk1VLJFDNR5Ejx4cDohW8JcQ2vQmCKjZE+l5rap9fFFl4h60LS6osd3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cloudlinux.com;
-	spf=pass smtp.mailfrom=cloudlinux.com;
-	dkim=pass header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=e04jktec;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dmarc=pass header.from=talkjune.com;
+	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
+	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=hSIlOMKs;
+	dkim=pass header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=NoPv2yjm;
+	arc=none smtp.remote-ip=104.30.16.97
+Received: from bg-jh.cloudflare-smtp.net (bg-jh.cloudflare-smtp.net [104.30.16.97])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64BBA606A31D
-	for <ntfs3@lists.linux.dev>; Mon,  7 Dec 2026 03:26:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64BBA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cloudlinux.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudlinux.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67CCF606A334
+	for <ntfs3@lists.linux.dev>; Mon,  7 Dec 2026 06:23:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67CCF606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=e04jktec
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-49412eb1474so1503553f8f.3
-        for <ntfs3@lists.linux.dev>; Sun, 06 Dec 2026 19:26:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloudlinux.com; s=google; t=1796614011; x=1797218811; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MqL6yoJgdaT1b9vJ6TN2eo19tLbpXZRM46e5g1M2gUI=;
-        b=e04jkteco8z4+uWhiWUfKRpFqASB9t74VFjga7M5R7ZXUMumN6K+cQcubNSPdGiRdT
-         UpgdRB30rzXGPeEFTwvm61BVBTx54BpBfTT35pA/pIAOW7K5uWAnrM0NXlHYXgo+mGbW
-         mpZB4YFXSU+mNW9qxBXaL50siOzdGZtjPwR7lEOwZpvICXgEGU2sg8x1q2r+JXIpo/tI
-         6bNJqAVhOjL7CsfrdNLzuVD9mZQbeJcDlpvB0owHa2D1/EeTs0HaInCrLZ4TzL9u9ARp
-         fjGlk2r5Y/kqdDfSqlVTOcW/7emY3JIcx+oigchzSxrcn5PhbWydYSB1q8Eie1Nr1GU8
-         bnMQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796614011; x=1797218811;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MqL6yoJgdaT1b9vJ6TN2eo19tLbpXZRM46e5g1M2gUI=;
-        b=x3tjMtZ7zUdXNhYXqIhgMJT2YLMx5gGJBZPjCxY5qjuEExl16MLoZveIbFDeBxoxAw
-         K+XajgDHqoTFuEsbMV145WgmJm7MofKoa/QpKRPuNnNRl+gSRHj4Q++6BEwdXdSffa8l
-         /T7EPjlWrEy14rqa3L1Bn2SdQClF98x6sq4NBIFDzT2KenJToiAHNZ/u8PxzpuoPa1IM
-         TI750IiAjwIZCCi9+dA0lOMhavCOZwDZ32X6qXN52TquIoZhoK7SIvLhu/Jr82NL5q6Q
-         c+HxXTuAa3ybqxqEmRKKvDXYIdVdvwzqy+/q3QVWe95xlslGQ3oAnrShMLwP3v67mmTG
-         VGjQ==
-X-Gm-Message-State: AB4q+uFJRCa7PL2epsgRoAx7E0YqqfnSXGUlIA4njrmxUDUj3muUYvkH
-	igZi6McahByvsWUsSWf8Q22ocaBVAFbBCzvi0KTovuWch9Oed/3qaBY4EsJ9EMAP5F4=
-X-Gm-Gg: AZFdTZf5Zww/PvtM6nIBQTzOlsoH8SE1WnTBITvoi8+5SavWBxxL+7+5rnDy7WGl0Oz
-	tgjDYDpIFifJM8KWmnZWGAcIApXyE2OYZvXE+xWoGchFRIibuSd3aAtVQZN93j5GVgCWzz5V8A0
-	Pi16yWTyG+zhZNPTk36zyK0n5cXHvjnQTMKg2EqP0lqh0+YM3qrfPNkrhKw/qGOXqgEwa2q7lPD
-	Nx5heI9LL3Ry9k003cwrNr5VBfX0i/mG2Mr5R0HzGHdRrWuPyywsHst1Z2RuXdYX3/A5IOnXaQE
-	OATEqhPFE1KoTiKhzg3a2UauspOCLjaYOJRqrRFcZ9K1v/67LmEscrtkCWfq8XHvX8+A0M/Oon1
-	AQo3qSwDBzFrP26w88Xs1BzV/wlhma31A0YFY7+BljIn2xFMiedCZJ8tURGVjkTniqGNhiCzKk7
-	89KFpd4KXT1yzF8JziF3zg5AnHAGMj/OsDb47zf9JzSKpX07GmQ1V4wWmCE4Bt5VCVJEg6SMst+
-	NRaM+foF0Zk6+1WYVxiAAH2INR+QshkzOmDMCMUmQkgA39qVWs0whnyGzB8d5pIuuAWxlfpjDZO
-	oge0K4dYcmdmuo1+efjjcnzp
-X-Received: by 2002:a05:6000:184f:b0:48d:f470:6b3e with SMTP id ffacd0b85a97d-4d1e8dbd2efmr17399708f8f.13.1796614011117;
-        Sun, 06 Dec 2026 19:26:51 -0800 (PST)
-Received: from dev1.kernelcare.com ([2a01:4f8:172:1c85::2])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8b6fsm22184819f8f.10.2026.12.06.19.26.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 19:26:50 -0800 (PST)
-From: Andrey Misiurov <amisiurov@cloudlinux.com>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: ntfs3@lists.linux.dev,
-	ZhengYuan Huang <gality369@gmail.com>,
-	linux-kernel@vger.kernel.org,
-	Andrey Misiurov <amisiurov@cloudlinux.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 2/2] fs/ntfs3: check the next index entry header in check_index_header()
-Date: Mon,  7 Dec 2026 04:26:24 +0100
-Message-ID: <20261207032624.2697939-3-amisiurov@cloudlinux.com>
-X-Mailer: git-send-email 2.43.7
-In-Reply-To: <20261207032624.2697939-1-amisiurov@cloudlinux.com>
-References: <20261207032624.2697939-1-amisiurov@cloudlinux.com>
+	dkim=pass (2048-bit key) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=hSIlOMKs;
+	dkim=pass (2048-bit key) header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=NoPv2yjm
+DKIM2-Signature: i=1; m=1; t=1796624582; d=talkjune.com; mf=PGIxYXVqMjZh
+	YmZ0c2JueGpncW1keXg2cmZpZGphZHp1aWhxbW5yNmdrbGFlYzI0bm5yZnFAY2YtYm91bmNl
+	LnRhbGtqdW5lLmNvbT4=; rt=PG50ZnMzQGxpc3RzLmxpbnV4LmRldj4=; s=cf-bounce:
+	rsa-sha256:FF8RKO3SSAshyCDm7InOtVGcV8kLCq3HaYsvydO6Hog1gX/4EEz1WehNmKSql9LE
+	qwzKjIdtD0h3OP61G3Mu4pVFeaO2FYK44s0MUHnDdONSCXnob9tYEqws84h1W254yKyOsQhi
+	pT1ojtubjV6bop5DzLUhC6Ka8KHyK7CAOm7cwKka8xrP2FoDp4yXfUXaDTEFGlYdNmDV0Kh1
+	L7gWSpISnGyAVSoPjAHgF4uMUxZM95i+1kNaLIisUNNTOW3xdmlg8e0ySi6pMSEMjCRaph1p
+	Tp9/JgmPSwE1xqZgRh8ysd1qupYd3Gk2mUV2UiWkDd8NjZT/73kMNUnfDA64Kg==;
+Message-Instance: m=1; h=sha256:hDkGZELBSnzV3RFchyorLXulqHCAyLrKXycmAGBR
+	TRI=:8f76ySQM1VxSZcLpX6FMMn0LKtYesTEjNcxfsebPnZU=;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
+	h=To:Subject:Date:From:Feedback-ID:from:reply-to:cc:resent-date
+	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796624582; x=1797229382; bh=
+	8u8RRGo2uBI/iHwk1FXgFyLuxf59i6Z/m4ijijh6PFo=; b=hSIlOMKsc91qZnvP8atJUsZWeEZ
+	sTK/tK5XdVyJjQScrE1ugfLm9n+D0kpwVWunU5NwCLOubaLdewErfgXct0uJSKlXD9pyDoxIjsV
+	00yVnNQ0uPOZb8asKUNwL8RyW+ySPJmmT5CpGVZHZ7GjaoZvREt/wScREDm83rOz7neGXh1UjOR
+	89UtSsajbLQ4hTvzrSyOUktHE/FqStoHJTH7W0WeU5k7PPUma67Wth//6neOUfy1yspey+TIoAi
+	fTizUTUc9Y+qSdfqv/uJYB7WwuUzwMeRcxzAYqbFMfeCyVdsaI6WehmpiJ+ewdP0XVAtZjH5BTw
+	gSfhvfCW6y+LkZA==;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-smtp.net; c=relaxed/relaxed;
+	h=To:Subject:Date:From:Feedback-ID:from:reply-to:cc:resent-date
+	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796624582; x=1797229382; bh=
+	8u8RRGo2uBI/iHwk1FXgFyLuxf59i6Z/m4ijijh6PFo=; b=NoPv2yjm3QiaKcxPB56SwBv80mu
+	8eH5H8FteWcEuTNlSzgErEj+M32dt1xM8Bh0rRlOTZ6hPE8gjfYyqfzhtA4SH/teYhzMU24i9DA
+	J7fUjwF/60RegPkTP/ju9iwSpFHfo/FwoQrVwS6F1fXsvrBHpBkvniqBO3H4q+mVBYDDd9tJgvE
+	2YfUvhCitCfB6HiyDAamNdapVmjz5caLijHUxy5zk1aVaVKvwBQKsMvt70OXHULuvpnx7YuuVGp
+	XrCagkTV+uUmCBZzBqlShdP58cSocifsqR98CBbLxw8FY3oAoXHf1T2tGsZgU/VMXU80tvJ23Yq
+	1cIhDiQF1BMPfZA==;
+Feedback-ID: talkjune.com:5:5:Cloudflare
+From: "Mar Dominguez" <mar@talkjune.com>
+Message-ID: <9ROauMEaWamI9pkChU3rnKhgV10ghDdQwDvE@talkjune.com>
+Date: Mon, 07 Dec 2026 06:22:51 +0000
+Subject: [PATCH 0/3] fs/ntfs3: bounds fixes for attribute and index log
+ replay
+To: "Konstantin Komarov" <almaz.alexandrovich@paragon-software.com>, ntfs3@lists.linux.dev, linux-kernel@vger.kernel.org
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -99,40 +83,49 @@ List-Unsubscribe: <mailto:ntfs3+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
 
-check_index_header() walks the index entries and checks that the
-current entry ends inside hdr->used. After moving to the next entry it
-reads that header without checking that it fits. If a non-last entry
-ends exactly at hdr->used and hdr->used equals bytes, the next
-iteration reads past the end of the buffer.
+These patches fix out-of-bounds accesses in do_action() during $LogFile
+replay at mount time.
 
-Check that the next entry header fits inside hdr->used before reading
-it.
+Patch 1 is the main fix.  UpdateResidentValue, UpdateMappingPairs and
+SetNewAttributeSizes accept a record_off that points at the ATTR_END
+marker and then write past the 1 KiB MFT record buffer.  For
+UpdateResidentValue both the offset and the data written come from the
+log record.  Patch 2 stops SetNewAttributeSizes from storing total_size
+into a non-resident header that has no room for it.  Patch 3 moves a
+read of e->size in DeleteIndexEntryAllocation after the validation.
 
-Fixes: b46acd6a6a62 ("fs/ntfs3: Add NTFS journal")
-Cc: stable@vger.kernel.org
-Signed-off-by: Andrey Misiurov <amisiurov@cloudlinux.com>
----
-Found by code inspection next to patch 1. Not reproduced: this path
-runs only during journal replay. Build-tested only.
+Each case was reproduced by mounting a crafted image: an mkntfs volume
+whose $LogFile holds one transaction updating one MFT record (or one
+index buffer).  The kernels were KASAN builds of ntfs3 master
+(6ad211033e), x86_64 under QEMU and UML, plus 7.4-rc6 under UML.  With
+the series applied, the same images are rejected during replay and
+KASAN reports nothing.  A control image that replays an in-bounds
+UpdateResidentValue still mounts with the update applied.  I have not
+tested against logs written by Windows.
 
- fs/ntfs3/fslog.c | 2 ++
- 1 file changed, 2 insertions(+)
+The series applies on ntfs3 master.  It does not overlap the log replay
+patches already on the list (target_attr and redo/undo range checks),
+except that patch 1 edits the same SetNewAttributeSizes condition as
+"fs/ntfs3: validate SetNewAttributeSizes payload length", so whichever
+goes second needs a trivial rebase.
 
-diff --git a/fs/ntfs3/fslog.c b/fs/ntfs3/fslog.c
-index bb8d40b..80af6e3 100644
---- a/fs/ntfs3/fslog.c
-+++ b/fs/ntfs3/fslog.c
-@@ -2692,6 +2692,8 @@ bool check_index_header(const struct INDEX_HDR *hdr, size_t bytes)
- 			return false;
- 
- 		de_off += esize;
-+		if (size_add(de_off, min_de) > used)
-+			return false;
- 	}
- 
- 	return true;
+Found and written with an LLM coding assistant.
+
+Mar Dominguez (3):
+  fs/ntfs3: don't replay attribute updates onto the ATTR_END marker
+  fs/ntfs3: write total_size in SetNewAttributeSizes replay only if
+    present
+  fs/ntfs3: read DeleteIndexEntryAllocation entry size after validation
+
+ fs/ntfs3/fslog.c | 31 ++++++++++++++++++++++++++-----
+ 1 file changed, 26 insertions(+), 5 deletions(-)
+
+
+base-commit: 6ad211033e3e31dbbc8c6c1b8a0949adc7ddf2e9
 -- 
-2.43.7
+2.53.0
+
 
