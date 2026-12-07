@@ -1,88 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796661090;
-	b=RhQAfsHbVQ4Xa3MGsHDhVX0P0fxEOB1ja9qYq9fhZlyzejTDGcyOCzx0aNTsS7aUTX2r
-	 G/CyqqqGqWjBBaDY3Ran/0ZR1Flx5oD2KQHCmXdzc3H7UU81dVRznDJdPEP33zfTEJbdl
-	 dP95zWYHR/RgkMgLCk5rLzo1xm+TzNdIs8DfWgjb3PUHLlsa7ftP4OpyPQmdyvDD4Ao4I
-	 TuiDTsFarFr2PVbbXODovRTKJb1kLRXT3uZVRQ01jn+O6DftIeMA943FQtFPUHFIRtsoF
-	 08aAe5pROV5nBvlV9KAJ41zzZxRDHzmi2JqEQUWjPLQ0qQyII8idZLAD6nuzWD+WBGg==
+	t=1796661176;
+	b=P0CA0/6Wx7FutjRc/LiE5e3x3+kEp8Rnr3wL2EYGgK7PItiLagbqpyud6JZCGYLMcrc0
+	 0j9q8J1F896hXjhPrGFRhZAw1auhwNqGldtslaaIo14meGZrxIKt8cXdZRpyWA5/5obqN
+	 oPmyR4AuxG8brDB7Pz8ZcafncQcx1siYBdJvc6OlfMmrPWYmjXaLyAOl4/UPakCDdARqs
+	 c97KnxJULKRfXI2xqsC6A/HsvmgTJIkeQQgh+PlwgsIHZsGY0R1Nb+ErF+WqUlZFVjcI+
+	 qISjgPGLDV/gVI5ZQDKJOvbzLwDnoKosm0UreZOCBvOPi9b0M2WCmO14JZkiCpeWsmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796661090;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796661176;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=rQPIV86k2C4fAGrBff3TJ27szWx8zZ0GsN0WL+rpvW8=;
-	b=wzwjvHFfsED8L60+AMk0CW7sd7kYADO9G6c5YE7JxrYSQkdoSoJh+PreYL38RLIv1y7V
-	 YJyXEv9Iy/YdEovEqKtpgr9hOrSlwRhaoFqpleLVhonedFVAuWCNxY/7LPoopnV7ikOlk
-	 n5XsO+AbrOe1gV2e0aM0hvMmEnQ01mn6Kt8Sqjpubjt6+yRQ2GqrIl+JYKPMX3oI+f49I
-	 1UULxZx/OkpVAKtfBlpAG9B3r9a1UTNDbeKYQpFp3+Nh97VnYzDOKhUJkY3+lkVMUF64W
-	 U0VqdVP7RLiGLzo0tzbtyoylaudVkhGy11rOsq8FcsKSljlzex57FLmorm5XL8V+eEw==
+	bh=RB96TPa6wIuqipzbG57rZMqVqRTTSgNyef9tO6sbQf8=;
+	b=y2pLG5qlm0APNo+qIupABUFlM4uh6XHjBkYmKggB9tcTJ43aV+v/X1D68HRWpBbr9lfA
+	 sqnLfYgE+J7dTF+/Y4ttLbxgdCKktes87zOIqfgRht/slEH8k08by9Oe7T4pUwjZeOv7x
+	 4176G32s3uJu+QpTm/PogVK9fQsSls5b9XnHOmxH5igqmuDuLkqKHwYrmoMmhU4Kvl9S5
+	 oMgrkPmJF5VwVyShs/lUz2wVu5d/RaFD/rmLzR2/2bhmvR8vnP5n2Nxfsbvi8f9ZgYRSz
+	 +W/4HfNHpXD0o7Q+xHj5jyU8UXkmrasZIxK8GqXN88cQsjvj6NA9ZIku0ClMhdVf8yQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=iiitd.ac.in;
 	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=QBRaKdBq;
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b="W/nj+8o4";
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82D5F606A326
-	for <ntfs3@lists.linux.dev>; Mon,  7 Dec 2026 16:31:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82D5F606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AC3C606A31D
+	for <ntfs3@lists.linux.dev>; Mon,  7 Dec 2026 16:32:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AC3C606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=QBRaKdBq
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5d60183f9so4196599c88.1
-        for <ntfs3@lists.linux.dev>; Mon, 07 Dec 2026 08:31:29 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=W/nj+8o4
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so3893098c88.1
+        for <ntfs3@lists.linux.dev>; Mon, 07 Dec 2026 08:32:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1796661088; x=1797265888; darn=lists.linux.dev;
+        d=iiitd.ac.in; s=google; t=1796661175; x=1797265975; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rQPIV86k2C4fAGrBff3TJ27szWx8zZ0GsN0WL+rpvW8=;
-        b=QBRaKdBq882h6qmAf+B9GvYxRztkMlMU1zWMt7pvpQsSNWxrfDl2oVOE5mByuCzFok
-         6jrBAKdodT2ih2sGCElJuReWoTxV/lVn9Owj5h4hP4rM/0Xdho9OKh0verOXQZkUyQ3w
-         JixqDwoIF6DfuFr95WaVM/8FhccUNlBaqGBGU=
+        bh=RB96TPa6wIuqipzbG57rZMqVqRTTSgNyef9tO6sbQf8=;
+        b=W/nj+8o4XXQyqr7RnkZ1shS9XloOuahkBY9wD1hJQWpJcNuTa3rFsrwSLjaOAtC6qK
+         o9LNdR3HcwZkOJ2Q5fqqqn7Hr2rixnvaArVjueBvBjST8Pi5qJI+U8PW/gyQfQnD3s2j
+         0ZqxQAtRzoAicOIddXHJv/MqmRSnTIpsOzm7Q=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796661088; x=1797265888;
+        d=1e100.net; s=20260707; t=1796661175; x=1797265975;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rQPIV86k2C4fAGrBff3TJ27szWx8zZ0GsN0WL+rpvW8=;
-        b=Xma+XpCLQOtXSTFTAh0CGDJJjPoWIrZ5SyT9HccCdrueb29vzn/a0T3eH//Z/U1Lo1
-         3WNRY91Wv0ado7ukQvRsW3uar01X6WyqmFTU9ErVqhx54ApR3qJ82S0q97KIst5gllsv
-         KOAovFHXnRqdvkHzfHo0uqa1ypfSGwYHvftXMCjDkoNhqqLApyNta3fWxlrRVPoKXaXN
-         XW0I30AGQ/od9+WsJzTyPv0pYYJm6G2W3YR5an0n54dgJr0PeGZZ+uuFf22r/Q27gtgM
-         VbHZBrJvFBHOPgsA/SxwiM8CwkhCQO9CjXfbGj97wOcOrt7NHF6Dk2e/J/5HDYZtycLs
-         ttTA==
-X-Forwarded-Encrypted: i=1; AL+hErGHxJ+bjXuntn4pWa7a6BriUkayr4WXZqcLpvTEG2shtpbJ2Nk2Z7xRE/b5ksHPXBnReR1UwA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGvAGJeRj4Lg+0NEe+2qpl9utM3tY0OzztmIL0/6QYvoN1gFF37
-	cMP/11gdQatNkLrs+ArfVptB17qbrlE/R0bO2wIq7pL7Yzug7IhMa11iVaEHYWHwPS0=
-X-Gm-Gg: AZFdTZcRxtxidfjWPGjoe1H4eQSyxsCHPRpn2orV5i0IFNK99mtZHAU/MfAaV60SkQp
-	QtnuzzuVe0eZZzAG+9x19tDBnR9b5RxFDtafLLbNxqZqOK2EdQCOpDLR9vhqMMar4yY8CZwXklF
-	OzAGpEQb5GNjDAXH7YsPKYI0wlft9bzlhqrn1oX/1lq6/1oR5vz28+p83Lu47dzA2Nev+OZsof1
-	BJoPvQ936R4p37748tTTrHF789IqLBmfIsCPCSJM4i24MVuiEdLicfVUqbpl8YS9AS3zuvt8Kwo
-	+dFy8rBHNzC49xV7DMC7T437aaea5gicGC+h9mO5tiTkhxcB7uUFVUca02VSZL3ayCwDIgdOOaX
-	cR3o/5cly7Ul/Yc3n1FyymIm4UvbCyqS0A3jks7I7Yh2YOHtNSFtc71vOLT+YMGQjS2ApQAy8ms
-	PqfmaAt2wxbbpSG/FO36/512Gvch5ORpVqKyMV4c/fn0aHPxhFqxgYsZ95mZEuYD7bvOcEbvn3a
-	8HTQNVdmH65pWeVeklntO0IkYltBXt//gSRLXietb8FdLVi2HBDPj74wnLCfmbf8f6B8jWwERoA
-	MC813a31L/j0NmKzqwoHH8ZD2RxPjJ3GK9QA9M/4z72DhsHVoZXNzZeGdW3TQI1U984fFOe8VSi
-	jYBOx6IBWWvbACvNVbiMCijmZStYpn4tbZ/vl1n8wC+fN4QJEKpjHa+cZmFSd+sSi
-X-Received: by 2002:a05:693c:4153:10b0:389:147a:fc4d with SMTP id 5a478bee46e88-389147b0693mr5557616eec.39.1796661088240;
-        Mon, 07 Dec 2026 08:31:28 -0800 (PST)
+        bh=RB96TPa6wIuqipzbG57rZMqVqRTTSgNyef9tO6sbQf8=;
+        b=PJULFwuBdc3rzAQa2JgqXOHCR6CAdOPqoUufnaZfIzZ+7bX6AHRgbhMXa1UfHe9F9f
+         nIgsE+lzFUcwRqdoo+tlqik5WcFaTYyhch6CqaDUWnJMSFvSFVbYyLVQaruBsdCACQoe
+         14uHofToq9eT61Q02+6U2HaMtuaZa1YloKbEzvqmIaGei1bFzYUg0gSRTzK//Yk0/nKY
+         oUwVtZsh8NEthghx06obCB84T1OHL7HPIgzHKHSnGubugpYI8CT6LrloHOED7AiMXimO
+         7hirAJWqR60Gd2CfiReORR73DNblox7h94eVI9Bqgj3lApJNiMoh/LYfCNCCDRKMyZF+
+         aCpw==
+X-Forwarded-Encrypted: i=1; AL+hErFDE6MEMOG5Judzv1HfhwnJMmaDOf3SzrxfB85VmaLNq/IrfyY+eRAiDxEfWnapXW9n3h6otw==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8YZgh6eW+oDUbwYC0IDjHdmE0ZKQlyOKrgY5jQbQBod/NQ/TgG
+	84xeuIVmD116j85YxGrrMne19MeHzKHsEQwIGwHfysYm/3+6yuSIkpdPF4bfZwjn1zwL1r/tpWe
+	XvTKPAn8pZw==
+X-Gm-Gg: AZFdTZdaopZqkjJRdU++5zSYBTT5JEPl/+JHhaC0gjRYitU2Emfe/ntZ623jLC52Kr5
+	q2Om/ubKlup8ZaDF47GxkvECmLY6jJi9fXrhe2mIRZuj7UPdl42222RvyyO1EdmmflIrDcclSxH
+	AMELIVQy7raeyKGDuAZOJbGtVrmH68v8+FGEhQA376gxS1897KOjyNM+tPrYzfBor1icFGE0vvQ
+	qsbSq3IXlNp3iqU367wt2ZooPujk8bHrzzY/DVIkusWR6lMWFQdK85LwGh0/grVhZRVHZ2kZh+j
+	Ho8T0QIHIhXIhabrsKG+zbhOAVkE/XGLf0sZ4zQNlglLQ2ZW9f0Y5rwjSZDwfLngUveBGWcBZ5Y
+	o6vQ+McxU5N/noU2enx9SsZWJS1sQmtAk9m7/MV7UDLocCAyCBZK45khuqnpg+hnkuDgHoG5TfD
+	7LX/CyJJmTY3kKFGoga/LtPyqRivSs99CYm/dqoQG/ZYRjV51UOBCRbDLXzNfoHGfgcBduTDIH2
+	PkLFx2ZhoYj6eoT/ZZ97ZS5/GmKjG/g5uVEM10A3p/1+4TbVRIrCu3E0kV42lUMmQWFpvRwSkAi
+	2rOlA/0yQ25jT5RflC5H2tw3HJtCXaFnDmCfwALhI4j7KjLqcVbXkKVDjbtdp3sASj8Uy4QY1bM
+	MBvl8oshF7dGallDK++GtzTXWSUyNVCNPAaAOmkmaCZJxaRHdL6BuOM5yBgJwsJpxppxm139Qv2
+	lZcm3cwHibRxU=
+X-Received: by 2002:a05:701a:ccd6:20b0:1b5:595f:4236 with SMTP id a92af1059eb24-1b5d7234687mr9691831c88.35.1796661173834;
+        Mon, 07 Dec 2026 08:32:53 -0800 (PST)
 Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bc9fsm41702940eec.6.2026.12.07.08.31.26
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6323d8esm42512956c88.0.2026.12.07.08.32.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 08:31:27 -0800 (PST)
+        Mon, 07 Dec 2026 08:32:53 -0800 (PST)
 From: Piyus Kedia <piyus@iiitd.ac.in>
 To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
 	ntfs3@lists.linux.dev
 Cc: linux-kernel@vger.kernel.org,
 	Kapil Vaswani <kapil@presceralabs.ai>
-Subject: [PATCH] fs/ntfs3: bound OpenNonresidentAttribute data by the log record
-Date: Mon,  7 Dec 2026 22:01:23 +0530
-Message-Id: <20261207163123.2851113-1-piyus@iiitd.ac.in>
+Subject: [PATCH] fs/ntfs3: check that a restart table header fits in its log record
+Date: Mon,  7 Dec 2026 22:02:49 +0530
+Message-Id: <20261207163249.2853014-1-piyus@iiitd.ac.in>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
@@ -95,27 +97,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The analysis pass of log_replay() fills an open attribute entry from an
-OpenNonresidentAttribute log record: bytes_per_attr_entry bytes from
-its redo data and undo_len bytes of attribute name from its undo data.
-check_log_rec() only checks that redo_off and undo_off are 8-byte
-aligned, so mounting a crafted image whose $LogFile has such a record
-with undo_off + undo_len past client_data_len reads past the record:
+log_replay() takes the transaction, dirty page and open attribute
+tables from log records, as rt = lrh + redo_off with rec_len - redo_off
+bytes.  check_log_rec() only checks that redo_off is 8-byte aligned,
+and check_rstbl() reads the 24-byte table header before it compares
+anything with that size.  Mounting a crafted image whose table record
+has redo_off at or past client_data_len reads past the record, and past
+the end the u32 size wraps around:
 
-  BUG: KASAN: slab-out-of-bounds in log_replay+0x8bf4/0x8c30
-  Read of size 16 at addr ffff888019b448d0 by task x/9435
-   log_replay (fs/ntfs3/fslog.c:4806)
+  BUG: KASAN: slab-out-of-bounds in check_rstbl+0x24/0x330
+  Read of size 2 at addr ffff888021f27970 by task poc/9493
+   check_rstbl (fs/ntfs3/fslog.c:743)
+   log_replay (fs/ntfs3/fslog.c:4464)
    ntfs_loadlog_and_replay (fs/ntfs3/fsntfs.c:330)
    ntfs_fill_super (fs/ntfs3/super.c:1470)
-   get_tree_bdev_flags (fs/super.c:1821)
-  The buggy address is located 80 bytes inside of
-   allocated 88-byte region (find_log_rec, fs/ntfs3/fslog.c:2472)
+  The buggy address is located 8 bytes to the right of
+   allocated 104-byte region (find_log_rec, fs/ntfs3/fslog.c:2472)
 
-A redo_off near the end of the record does the same to the entry copy
-(Read of size 40 at fs/ntfs3/fslog.c:4795).
+The transaction and dirty page tables fault the same way, from
+fslog.c:4298 and fslog.c:4338.
 
-Fail the replay before the open attribute table is touched if either
-copy would go past the end of the record.
+Fail the replay unless the whole header lies within the record, at all
+three places, before any of it is read.
 
 This was found with syzkaller driven by an AI agent; the fix and this
 changelog were drafted with Claude Code and reviewed and tested by us.
@@ -126,37 +129,53 @@ Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
 Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
 ---
 Needs a crafted image.  Tested with KASAN on d70570cf8003, whose fs/ntfs3
-is identical to mainline c3500c5ef648: undo_len past the record hit this
-in 7 of 7 mounts before and 0 of 8 after, redo_off near the end in 3 of 3
-before and 0 of 4 after; the rw mount now fails with EINVAL.  The image
-without the corruption mounts on both kernels.  Reproducer available on
-request.
+is identical to mainline c3500c5ef648: redo_off 0x68 or 0x70 in a 0x68-byte
+table record hit this in 13 of 13 mounts before (all three tables) and 0
+of 16 after; the rw mount fails with EINVAL on both kernels, and the image
+without the corruption mounts on both.  The hunt's redo_off 0x58 (header
+partly inside) faulted at fslog.c:745 on our 7.4-rc5 build, not on this
+one.  Reproducer available on request.
 
- fs/ntfs3/fslog.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ fs/ntfs3/fslog.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/fs/ntfs3/fslog.c b/fs/ntfs3/fslog.c
-index bb8d40bb5869..54b49a6f514c 100644
+index bb8d40bb5869..3986b4b1a4db 100644
 --- a/fs/ntfs3/fslog.c
 +++ b/fs/ntfs3/fslog.c
-@@ -4753,6 +4753,17 @@ int log_replay(struct ntfs_inode *ni, bool *initialized)
+@@ -4290,6 +4290,10 @@ int log_replay(struct ntfs_inode *ni, bool *initialized)
  	}
  
- 	case OpenNonresidentAttribute:
-+		/*
-+		 * The entry is copied from the redo data and the attribute name
-+		 * from the undo data: both must lie within the log record.
-+		 */
-+		t16 = le16_to_cpu(lrh->undo_len);
-+		if (le16_to_cpu(lrh->redo_off) + bytes_per_attr_entry > rec_len ||
-+		    (t16 && le16_to_cpu(lrh->undo_off) + t16 > rec_len)) {
-+			err = -EINVAL;
-+			goto out;
-+		}
-+
- 		t16 = le16_to_cpu(lrh->target_attr);
- 		if (t16 >= bytes_per_rt(oatbl)) {
- 			/*
+ 	t16 = le16_to_cpu(lrh->redo_off);
++	if (t16 + sizeof(struct RESTART_TABLE) > rec_len) {
++		err = -EINVAL;
++		goto out;
++	}
+ 
+ 	rt = Add2Ptr(lrh, t16);
+ 	t32 = rec_len - t16;
+@@ -4330,6 +4334,10 @@ int log_replay(struct ntfs_inode *ni, bool *initialized)
+ 	}
+ 
+ 	t16 = le16_to_cpu(lrh->redo_off);
++	if (t16 + sizeof(struct RESTART_TABLE) > rec_len) {
++		err = -EINVAL;
++		goto out;
++	}
+ 
+ 	rt = Add2Ptr(lrh, t16);
+ 	t32 = rec_len - t16;
+@@ -4457,6 +4465,10 @@ int log_replay(struct ntfs_inode *ni, bool *initialized)
+ 	}
+ 
+ 	t16 = le16_to_cpu(lrh->redo_off);
++	if (t16 + sizeof(struct RESTART_TABLE) > rec_len) {
++		err = -EINVAL;
++		goto out;
++	}
+ 
+ 	rt = Add2Ptr(lrh, t16);
+ 	oatbl_bytes = rec_len - t16;
 -- 
 2.34.1
 
