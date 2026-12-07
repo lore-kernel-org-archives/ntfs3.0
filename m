@@ -1,54 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646817;
-	b=OFk48BB1WDD23tpBS/0vO/DrKP5n18av2LcuAdIguwv5tPi/6h+Z/WA/5hgp9vGwrhY7
-	 g+5oa9Ma11WiBbVomOvBNVk+0CzjjS+2tsytGWKsHZv57avkfF6WY1vBdGPPn1oKzKc3c
-	 Jb/Exi9L1vHcQ8GogEyFFGfHr9Q99Aekn2eFCYkxSV9M3TVeiZZe7ABn4z/az06SB/fyg
-	 wtLMbqRhva9I4j+s5EjHWvFbD4sdaWHPsucDNByyMj0t5dFzL1dlnC8jtWOGXNjWKQKKE
-	 V0CuzW2QQLdRjnWdD/qlS9DIQ/NAgmlQTtgoGFCse1Zd6xyIQcXP2O6Hii7EnHn+qIg==
+	t=1796653826;
+	b=yVV8KPIyeeg39SOzNO4Ia27ISdEhChD+l/tUdjXClFiAWoWbDIu76KJAvQQtP6rEJoeC
+	 4+CMmxvSs5KCUXS9t9pzKC1UXt3ErwOam7OZoPYbsaC/Sc8ZJxkbbwncx44clEg8/La8+
+	 86sm5ldInTkukQ7rKhhPxFI/AQ02XXGo04ra6/4O0LRK8D8tz+hgap7ss0ggjgrscU6FT
+	 b4UCnEX99rOOQsw9wuTDhP5zXzVOWWA/jx7/W+7RJMn8tpJM0YtuppUzBrnIdJ5jyHoV4
+	 4hCMr6wylGpOz3m/m0kKr8W7p/Wy1UVsVxSi4Nf0R3OiNbpFnYqG/3yljbKR0xk1ydQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646817;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=okrX5MXmbE7NS6YKvSikkHlf13lHnxQ77oz/k+JiBUw=;
-	b=cHLcLIi8Oa2MPk9TuKNDMcBNG2tJ5+eLtsukw6J601dPrXXfwjRfdzQ+Pu5gUs3ckMln
-	 gH5qVbjPG9kkaQmw/b6msU0trZcKJu9G0qSXS1K6Pbc0NflRFRdGsibaqdc4mRulza2kW
-	 vXs5Xn9l8oONmPayKBUKb+Mep+BigY3vOb2OpAo8+2QXXzFQbBC0Koe15iVMASKXxHg2z
-	 mTLLsQLUos/m3zbRtt3NSXXLJTrauq7uLp/wuCDhJo+YwGuZ2Cddoeb2EfqQhWSW/Vf9O
-	 WEhkXEP+4DkuL8/DmnbPK6dKjVXKp+dCl/X27FN20rSY2idLzBeWJg0hZqpwMT4Sy8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796653826;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Fr0t/m0NFxRDbeKODoJXGHpEeRQObVVr7a0GpYUVhJ8=;
+	b=nI74CCj4+LMRLiDYfM2UcZVC3ljwWoEA5THG4T/9Om8fYIlfGGbyYp9RCtXe3GhWyX3Q
+	 nXWEiR217ibPRK0VyRrIpABwFtbVqKARPlx67DbTrwYk7tE0oxrUdZYEvAn6gVYDCS0V8
+	 R5kLBZK91PIUQDXCgWdwTYD8Hgxte4FXwQAYwe8o4ip2mwff4SpHhNR2jiROrURf5uAUb
+	 WWb65LHbZGyXPRzFmBa2loQDw5cPJ7GTddEZyRp9f5P2Nh36UnKlqXWC3g3AZZ0NZ7j+2
+	 8+omJ8BeaXHZ5jBaVOPE/nLnd/0uFElx915atvcsJQJsIDIo0lK2FyZxBbe3dS1ECCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	dmarc=none header.from=iiitd.ac.in;
+	spf=pass smtp.mailfrom=iiitd.ac.in;
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=PjAqnlLz;
+	arc=none smtp.remote-ip=209.85.216.41
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 077FC606A330
-	for <ntfs3@lists.linux.dev>; Mon,  7 Dec 2026 12:33:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 077FC606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4fb73e868aaso3758743b6e.0
-        for <ntfs3@lists.linux.dev>; Mon, 07 Dec 2026 04:33:36 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E7B0606A31D
+	for <ntfs3@lists.linux.dev>; Mon,  7 Dec 2026 14:30:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E7B0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=PjAqnlLz
+Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b421e8d111so2078813a91.3
+        for <ntfs3@lists.linux.dev>; Mon, 07 Dec 2026 06:30:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=iiitd.ac.in; s=google; t=1796653825; x=1797258625; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Fr0t/m0NFxRDbeKODoJXGHpEeRQObVVr7a0GpYUVhJ8=;
+        b=PjAqnlLztgq+OQICWv7gUUVLGZudw8j2iYKwoDZITwApGlFdC97iz2tbCdq65Vo7av
+         KVIowLUzWqsRZw5WGRT87PT30SAVvLVZsk66tuRrOV87OzwW9aOB8XWs3dYo9mBzdlSl
+         aee/VL32KkUFyeXOIzJtyoOfcUIMi5CPgeEJQ=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796646816; x=1797251616;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=okrX5MXmbE7NS6YKvSikkHlf13lHnxQ77oz/k+JiBUw=;
-        b=faUZC00h1Uo7RQiZ+gNiVCjbjgrXtAsagQrpKd8/Cthk2jgPRjAWX+cYxJXuyiAxUo
-         f1iyPlI0CEyJ92oTErx/x2OEXyQpcMaoQan+djbYimw1H/vy6jVET9RusiVYtmxf7yM1
-         oEwzz4dxRYuOCpCyrIIbrpnd8ob8u0bDbjKYron/9L9iJfCLZ4hQuhtlIWehBoTLpTa4
-         Hh52f4/qQmSRfEUtL+Ux+XZhuBoVnF+QB8WWwe6YBxkEKuHJMc0Dx4tsdIRdcGSVl5G6
-         xwhU2N3wzPc4dn/Imyo+esspLo0YYHKOUBWzsZM0OxalWFdcEvf/w+/25mn5ebfqt579
-         CQVg==
-X-Forwarded-Encrypted: i=1; AL+hErFxLGT+yTL6CRFeoRsY9A0fByi6V9R29QGKPJA45SenUONTAD2OtAWLGBIjnwrGfIn1/o4tWg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+KD7h1ub/wZVRAIq2r4O/VbF8ELXRtHBQ5s/zJIthoAgiu2C0Z
-	lkvTFsj0mUPg0Tewa1/Kykt8C+q+jaHOzaw+uwuCz6ZJpbpm4dsuvxxzNTphakrfN9T/PCGrxsx
-	7uFuwx4cTUxVe69jkp+PQw9DW2g+Uug9h9E0uVwEzOdjtlqVhxho6XOh6I8k=
+        d=1e100.net; s=20260707; t=1796653825; x=1797258625;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Fr0t/m0NFxRDbeKODoJXGHpEeRQObVVr7a0GpYUVhJ8=;
+        b=TH5wO3Vn63DXBtpt9vUQCxHJ9u3Tbw5W5K/p1oveNn10ftjqIPyR2AsHrql7FbDj9F
+         i/xgg3In3dUPPFqmYibGrPQTAH7roucd0QpjK3iSkXKpM0tc0yV7cvbrC/ZGaxr9+sEO
+         nOGWs1Y2xmgc3U6Dz0YS6EeJUgX1ekrlgzcfLY/OtojwoVWVCGQLsySGVtoUjs4lG2L+
+         IzCi7KyztgbqQmUxdytqFcAffjhwsd26xfblAhBSKpFqH5xPxIT+RBo3vZ2EcDy5Qozp
+         i22XxDMwF+4FgoG86xnsIa5O7LyIfMLeYOS6TUZhPSjGlxcy8BXOVoweJIEi0RNeLJBy
+         nY+Q==
+X-Forwarded-Encrypted: i=1; AL+hErE68N6ZHnmDENEAb1eIXmSnpJPP2BT31ZUz8ewByzF102j7LCIy2Q1wBnMI4IY0vJPXERZCgQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHnOS9VbqTI106v/j71kT4orH8lnCVErAgejTtyzxa5AM8fqp/8
+	XRoO7sCa1hREze3wtYGLS1k3QzKXJaTLPclNljkQkK+ntCHinZx75uZjpTUuT+ZMdjY=
+X-Gm-Gg: AZFdTZff6cmEMmqpGGicZ24/1Yu9WWMDRsEcfp0L5nQhyQwYu9CwH7MR7ZkllVXI519
+	5d8IWWEnCuQ9ya6khZ8BlSNaCseTZWR859kZAzGU347XxKv5ewyWwPL9PXRw8dsu0uqjC6Lh0bm
+	N6U2tjj8JgSKofY+7dL+0HBoLtEZSw6zCO3LUxA9hSBVWpjuKZZLB3Y75dHOkFoAFmRfDEWYjJ/
+	gp7OtFY4eaxg0ZZKED01TEmtAxc4hppWETtxsH0NZv+GqxLShpsGyrS0sWCc7gZBThmzpHlWinn
+	sjp+bEdZ4wZj0nmJUH9TWOMop04ScdCUonAdqIS/HhsH6BjPIUfwb/zhAPMcVhT2NBu0X7/RU7I
+	9QtNFoS3uNmVrQSNFdRXlcpQ5j6TJ2NMxeKN2LkbvJsOPNbOdiyJNiVGsYR/xEKA8tER+dl8hHX
+	6IRJkeobTGz7aXRRJM8G3zDOS16162yyDah4TmMLUjzVugpaOzDJaWkkTF/nbnc8HrRRMyDyB8v
+	jLdnhHQt0zFOyJWOYaPxqhC7SJBsHW0P5+GKYjGkSKpuLCwTI5QGO0OM+TtTea/f/KA2zXWNiMU
+	GHUytQCcXwWrhaJrhkRkWPM3UNcJF29Oc9JvbfOcmMB00JgWpCRPufhbgNOff8r5GaY4Kd4A/rH
+	wtm8Vhw27wfjrsdM6RsctL41tvckuerbGhk83kGvxGp0gMZWnJROdIjH24uQcvRLR
+X-Received: by 2002:a17:90b:394c:b0:3b3:c4dd:5437 with SMTP id 98e67ed59e1d1-3b5e0554149mr10523955a91.5.1796653824582;
+        Mon, 07 Dec 2026 06:30:24 -0800 (PST)
+Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc732b1sm17311374a91.16.2026.12.07.06.30.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 06:30:24 -0800 (PST)
+From: Piyus Kedia <piyus@iiitd.ac.in>
+To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+	ntfs3@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org,
+	Kapil Vaswani <kapil@presceralabs.ai>
+Subject: [PATCH] fs/ntfs3: stop ni_query_ads() at a short copy to user space
+Date: Mon,  7 Dec 2026 20:00:19 +0530
+Message-Id: <20261207143019.2691260-1-piyus@iiitd.ac.in>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -58,48 +93,75 @@ List-Unsubscribe: <mailto:ntfs3+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1a2a:b0:573:2f45:6441 with SMTP id
- 5614622812f47-57f203ed1d2mr8617933b6e.5.1796646816174; Mon, 07 Dec 2026
- 04:33:36 -0800 (PST)
-Date: Mon, 07 Dec 2026 04:33:36 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b16a7a0.fe9f304b.d2479.019d.GAE@google.com>
-Subject: [syzbot] Monthly ntfs3 report (Dec 2026)
-From: syzbot <syzbot+listb6693818bc082ab7e69d@syzkaller.appspotmail.com>
-To: almaz.alexandrovich@paragon-software.com, linux-kernel@vger.kernel.org, 
-	ntfs3@lists.linux.dev, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hello ntfs3 maintainers/developers,
+Reading "file:query_streams" returns the names of the file's streams
+through ni_query_ads().  When copy_to_iter() copies less than asked,
+because the user buffer faults, the loop still advances vbo by the
+whole name while *pos moves only by what was copied.  For the next
+stream off = *pos - vbo is negative, and the name is copied from before
+the start of buf.  No crafted image is needed: a read(2) of
+file:query_streams into a buffer that faults part way, on a file with
+two streams, does it:
 
-This is a 31-day syzbot report for the ntfs3 subsystem.
-All related reports/information can be found at:
-https://syzkaller.appspot.com/upstream/s/ntfs3
+  BUG: KASAN: slab-out-of-bounds in _copy_to_iter+0x292/0xf10
+  Read of size 74 at addr ffff888022bb5ffd by task h/9449
+   _copy_to_iter (lib/iov_iter.c:197)
+   ni_query_ads (include/linux/uio.h:228 fs/ntfs3/frecord.c:3438)
+   ntfs_file_read_iter (fs/ntfs3/file.c:851)
+   vfs_read (fs/read_write.c:554)
+   ksys_read (fs/read_write.c:696)
 
-During the period, 3 new issues were detected and 0 were fixed.
-In total, 12 issues are still open and 85 have already been fixed.
-There are also 4 low-priority issues.
+There 2 of the 5 bytes of "aaaa\n" were copied, so the next copy
+started 3 bytes before buf.  With hardened_usercopy=1 the same read
+hits the BUG() in usercopy_abort() instead.
 
-Some of the still happening issues:
+Stop at a short copy and return what was copied, or -EFAULT if
+nothing was, as other read paths do.
 
-Ref Crashes Repro Title
-<1> 704     Yes   possible deadlock in mi_read (2)
-                  https://syzkaller.appspot.com/bug?extid=17f812893d5906837f33
-<2> 21      Yes   WARNING in wnd_add_free_ext (4)
-                  https://syzkaller.appspot.com/bug?extid=323f07d372f692a127b3
-<3> 6       No    KASAN: slab-use-after-free Read in ntfs_iget5_flags
-                  https://syzkaller.appspot.com/bug?extid=62769d828b0914efeb09
+This was found with syzkaller driven by an AI agent; the fix and this
+changelog were drafted with Claude Code and reviewed and tested by us.
 
+Fixes: be310476e886 ("fs/ntfs3: Add basic support for alternative data streams")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+Tested with KASAN on d70570cf8003 (fs/ntfs3 identical to mainline
+c3500c5ef648; the patch also applies to next-20261204): the read above
+reported 15 of 15 times before, 0 of 15 after.  A read into a buffer
+that faults at its first byte now returns -EFAULT instead of 0; a read
+into a normal buffer returns the same list.  Reproducer available on
+request.
 
-To disable reminders for individual bugs, reply with the following command:
-#syz set <Ref> no-reminders
+ fs/ntfs3/frecord.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-To change bug's subsystems, reply with:
-#syz set <Ref> subsystems: new-subsystem
+diff --git a/fs/ntfs3/frecord.c b/fs/ntfs3/frecord.c
+index 16ac847de48d..d9dd05aba4bd 100644
+--- a/fs/ntfs3/frecord.c
++++ b/fs/ntfs3/frecord.c
+@@ -3438,6 +3438,7 @@ ssize_t ni_query_ads(struct ntfs_inode *ni, loff_t *pos, struct iov_iter *iter)
+ 			done = copy_to_iter(Add2Ptr(buf, off), min(used, bytes),
+ 					    iter);
+ 		} else {
++			used = 0;
+ 			done = 0;
+ 		}
+ 
+@@ -3445,6 +3446,12 @@ ssize_t ni_query_ads(struct ntfs_inode *ni, loff_t *pos, struct iov_iter *iter)
+ 		*pos += done;
+ 		if (done >= bytes)
+ 			break;
++		if (done < used) {
++			/* Short copy: *pos is now behind vbo + err. */
++			if (!ret)
++				ret = -EFAULT;
++			break;
++		}
+ 		bytes -= done;
+ 		vbo += err;
+ 	}
+-- 
+2.34.1
 
-You may send multiple commands in a single email message.
