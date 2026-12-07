@@ -1,81 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.16.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796625005;
-	b=B7375sVzKXptz3wQvFtSCpREQcu8TQIptwwfAxLdM4wGUkU/YtcHI40oEGY+ByAyr8na
-	 poNMY8J/HqJOJ9S4UsylP9poTqMpxDMif+0mceky8tCW/Ki1uwz+dh1iOJhuxiNa+YPVP
-	 KxbaQzEt10xilzSJAGulMFBFGEMkGtiXHnbF6fyfcthkdcVnpRFc8PhMs+1YJqDcNBbTY
-	 ilJLY0eHLe+ZYWI7W1XxXxwhUKP4yUoRgzzLAoHea9UrseZkKGW4Hh6H6aErXv85fmK3u
-	 WU5qX+RuAtuSRdYFndaH71ptGNUW2S1WD3PZOFFov0h8G02StRBNUFnit05qM8Q90KA==
+	t=1796646817;
+	b=OFk48BB1WDD23tpBS/0vO/DrKP5n18av2LcuAdIguwv5tPi/6h+Z/WA/5hgp9vGwrhY7
+	 g+5oa9Ma11WiBbVomOvBNVk+0CzjjS+2tsytGWKsHZv57avkfF6WY1vBdGPPn1oKzKc3c
+	 Jb/Exi9L1vHcQ8GogEyFFGfHr9Q99Aekn2eFCYkxSV9M3TVeiZZe7ABn4z/az06SB/fyg
+	 wtLMbqRhva9I4j+s5EjHWvFbD4sdaWHPsucDNByyMj0t5dFzL1dlnC8jtWOGXNjWKQKKE
+	 V0CuzW2QQLdRjnWdD/qlS9DIQ/NAgmlQTtgoGFCse1Zd6xyIQcXP2O6Hii7EnHn+qIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796625005;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:References:
-	 In-Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=FINh2OomA6jDl5Gcdpz1ltLhbe2i2XKizhXXdv/xxjI=;
-	b=TYnCPV2iqx2KMlfzcsqQCgkU0rth35tg8pt553UBRclsuoK06i9BdToD1jbrlRbvhn79
-	 qLl4jZvQo05v4wGmSGJztB88nHUi++WNcOusEPOD8ZMkV9iO3bfNO2boFBjmBNuIOSCGU
-	 2P+t8tGtBlle0k27IwV/n5aNOZNeuPllAv0GZX2D3lvSnXzQUjYnAPAhrK6eXNq7Tgw3/
-	 lffYPVF4XKBl6CANNKMEODYN0I8Qv7d9py6gwg3E2TXMTnbR21I+HajB0N+lcpzFWsvf4
-	 ovkkTrg7mkNSqSQ0ht7zLrpsb0whXvJsMSlF6WJkT3JgGxowhy0PxVmIGDMNLQC3hNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646817;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=okrX5MXmbE7NS6YKvSikkHlf13lHnxQ77oz/k+JiBUw=;
+	b=cHLcLIi8Oa2MPk9TuKNDMcBNG2tJ5+eLtsukw6J601dPrXXfwjRfdzQ+Pu5gUs3ckMln
+	 gH5qVbjPG9kkaQmw/b6msU0trZcKJu9G0qSXS1K6Pbc0NflRFRdGsibaqdc4mRulza2kW
+	 vXs5Xn9l8oONmPayKBUKb+Mep+BigY3vOb2OpAo8+2QXXzFQbBC0Koe15iVMASKXxHg2z
+	 mTLLsQLUos/m3zbRtt3NSXXLJTrauq7uLp/wuCDhJo+YwGuZ2Cddoeb2EfqQhWSW/Vf9O
+	 WEhkXEP+4DkuL8/DmnbPK6dKjVXKp+dCl/X27FN20rSY2idLzBeWJg0hZqpwMT4Sy8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=talkjune.com;
-	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
-	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b="U/YuNjIi";
-	dkim=pass header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=HsmxPaH0;
-	arc=none smtp.remote-ip=104.30.16.97
-Received: from bg-jh.cloudflare-smtp.net (bg-jh.cloudflare-smtp.net [104.30.16.97])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.197
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0A1D606A336
-	for <ntfs3@lists.linux.dev>; Mon,  7 Dec 2026 06:30:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0A1D606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=U/YuNjIi;
-	dkim=pass (2048-bit key) header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=HsmxPaH0
-DKIM2-Signature: i=1; m=1; t=1796625003; d=talkjune.com; mf=PGIxYXVqMmty
-	d2N6MmFraWF5cGVydXBuYjZiZ21nYWJ1bm1uNGw0Z3p0Z3Z1azJqem5menFAY2YtYm91bmNl
-	LnRhbGtqdW5lLmNvbT4=; rt=PG50ZnMzQGxpc3RzLmxpbnV4LmRldj4=; s=cf-bounce:
-	rsa-sha256:PP68+hL931Od4xUtZuB5aJlTDs0BKvDP2qnHtCwWQ22kQR4vMXm+mUSWWiGgNnwY
-	642Sdr432nXaZRKxHCR2PMr7OWRDYaTZW3GEN+D0b44HWzXLNUmXSj5AHFJ3CbwnSkDrCNVj
-	tprdolKadZEwPGMm5OuMmu9fg1Qs9UUnMVCBrZ/+EdaxKj2ESnzGFeDeoc9cObCvI40n12ni
-	ld01k9zTWs6/aUdACTeNgZWTUgztKeNbBwc0+Z+HyCuxbnCs7LEKJ7I+Wh2/YeZl2mrBR+52
-	gNIJabbb660OLlrv93QhDgJujl2C/KrBV+kryffmwZiGWiNQAmo+eMQSKs+qnw==;
-Message-Instance: m=1; h=sha256:rZcHObGdpWwDWIKfA43DCCh5Q16JzWrOrDB5saed
-	7fc=:Bfv+9h8Ij6A7J6pPhmmiONn/As+/arDDgrNoUFLnCOc=;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
-	h=In-Reply-To:References:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796625003; x=1797229803; bh=
-	FINh2OomA6jDl5Gcdpz1ltLhbe2i2XKizhXXdv/xxjI=; b=U/YuNjIiUPwJWa8EIES/tPUq8BA
-	AZKW98544r7JdPsI3Sk5mh2qC/t8JcBJuH8PDuoPF3xdUGFJjgD3ylPq2+fIsml076tffyuKVUR
-	Ic5rBEtnOmvtQGz52Lq6PXUIlRIkQ/rwpZCblf6JJ4Mtr77hTHEPsOcqDC53KQM50f1wBO6kZUC
-	GWF4pCXkRGtfcn4AQtUBI2YngLHQ3cEpkdCFbLD2EXcwyz97RLTrpuKQLL9L/+MdpLi2Vkf/7GT
-	OLORzTxOZy0mE2xXPSmFwyCLNXSGNXpFmM0H8TCzHqZUJR9cRBQW2W7r1oTQGkoHHlCT7wIh4H6
-	URF89XZnTU7Ta0g==;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-smtp.net; c=relaxed/relaxed;
-	h=In-Reply-To:References:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796625003; x=1797229803; bh=
-	FINh2OomA6jDl5Gcdpz1ltLhbe2i2XKizhXXdv/xxjI=; b=HsmxPaH0bajxFawCPLEUYrow876
-	0Zve20rqOAJ2WtctMei4XqsLKH//pAgcs+OloS1yS57R5t6CVeHgqbiYVCSKXyTpCUb8LBKGRwW
-	hfVikM195yNlDcf+IAOTymc5R6kRC0FjhgSqHHO6Efw92I6Qn1EqkFD8Nm3jmlSsyz+1n8EijP4
-	fMnyEo67z/abLlRIkGO3RXm319/a0zNqt7I/Y+Yc9H6qyXAzhlYryHN+7EzHJWo7LEp80mAyeaO
-	2SoW5bJjS0X8PtbqO6sEp2mXqMFgKwdFnYQPXznyBFg31h/2/lJ1DJ+GUqAVjuHSoVbJuRMBbQ6
-	Lj/cBDzMdPpHLuA==;
-Feedback-ID: talkjune.com:5:5:Cloudflare
-From: "Mar Dominguez" <mar@talkjune.com>
-Message-ID: <uAPqNHSkRPp2oPkctZywgqO0ciCzxaZxUShu@talkjune.com>
-Date: Mon, 07 Dec 2026 06:29:59 +0000
-Subject: [PATCH 3/3] fs/ntfs3: read DeleteIndexEntryAllocation entry size
- after validation
-To: "Konstantin Komarov" <almaz.alexandrovich@paragon-software.com>, ntfs3@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <9ROauMEaWamI9pkChU3rnKhgV10ghDdQwDvE@talkjune.com>
-In-Reply-To: <9ROauMEaWamI9pkChU3rnKhgV10ghDdQwDvE@talkjune.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 077FC606A330
+	for <ntfs3@lists.linux.dev>; Mon,  7 Dec 2026 12:33:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 077FC606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4fb73e868aaso3758743b6e.0
+        for <ntfs3@lists.linux.dev>; Mon, 07 Dec 2026 04:33:36 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796646816; x=1797251616;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=okrX5MXmbE7NS6YKvSikkHlf13lHnxQ77oz/k+JiBUw=;
+        b=faUZC00h1Uo7RQiZ+gNiVCjbjgrXtAsagQrpKd8/Cthk2jgPRjAWX+cYxJXuyiAxUo
+         f1iyPlI0CEyJ92oTErx/x2OEXyQpcMaoQan+djbYimw1H/vy6jVET9RusiVYtmxf7yM1
+         oEwzz4dxRYuOCpCyrIIbrpnd8ob8u0bDbjKYron/9L9iJfCLZ4hQuhtlIWehBoTLpTa4
+         Hh52f4/qQmSRfEUtL+Ux+XZhuBoVnF+QB8WWwe6YBxkEKuHJMc0Dx4tsdIRdcGSVl5G6
+         xwhU2N3wzPc4dn/Imyo+esspLo0YYHKOUBWzsZM0OxalWFdcEvf/w+/25mn5ebfqt579
+         CQVg==
+X-Forwarded-Encrypted: i=1; AL+hErFxLGT+yTL6CRFeoRsY9A0fByi6V9R29QGKPJA45SenUONTAD2OtAWLGBIjnwrGfIn1/o4tWg==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+KD7h1ub/wZVRAIq2r4O/VbF8ELXRtHBQ5s/zJIthoAgiu2C0Z
+	lkvTFsj0mUPg0Tewa1/Kykt8C+q+jaHOzaw+uwuCz6ZJpbpm4dsuvxxzNTphakrfN9T/PCGrxsx
+	7uFuwx4cTUxVe69jkp+PQw9DW2g+Uug9h9E0uVwEzOdjtlqVhxho6XOh6I8k=
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -85,59 +58,48 @@ List-Unsubscribe: <mailto:ntfs3+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+X-Received: by 2002:a05:6808:1a2a:b0:573:2f45:6441 with SMTP id
+ 5614622812f47-57f203ed1d2mr8617933b6e.5.1796646816174; Mon, 07 Dec 2026
+ 04:33:36 -0800 (PST)
+Date: Mon, 07 Dec 2026 04:33:36 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b16a7a0.fe9f304b.d2479.019d.GAE@google.com>
+Subject: [syzbot] Monthly ntfs3 report (Dec 2026)
+From: syzbot <syzbot+listb6693818bc082ab7e69d@syzkaller.appspotmail.com>
+To: almaz.alexandrovich@paragon-software.com, linux-kernel@vger.kernel.org, 
+	ntfs3@lists.linux.dev, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-DeleteIndexEntryAllocation reads e->size at ib + attr_off before
-check_index_buffer() and check_if_alloc_index() have validated
-attr_off.  attr_off comes from the log record, so the read can land up
-to 64 KiB past the index buffer that was read for the operation:
+Hello ntfs3 maintainers/developers,
 
-  BUG: KASAN: slab-out-of-bounds in do_action.isra.0+0x7633/0x9a60
-  Read of size 2 at addr ffff888003dfb010 by task init/1
-  Call Trace:
-   do_action.isra.0+0x7633/0x9a60
-   log_replay+0xcf97/0xd9a0
-   ntfs_loadlog_and_replay+0x3f3/0x510
-   ntfs_fill_super+0x122f/0x45d0
-  The buggy address is located 16 bytes to the right of
-   allocated 4096-byte region [ffff888003dfa000, ffff888003dfb000)
+This is a 31-day syzbot report for the ntfs3 subsystem.
+All related reports/information can be found at:
+https://syzkaller.appspot.com/upstream/s/ntfs3
 
-Read the size only after the entry has been validated, as
-DeleteIndexEntryRoot does.
+During the period, 3 new issues were detected and 0 were fixed.
+In total, 12 issues are still open and 85 have already been fixed.
+There are also 4 low-priority issues.
 
-Found and written with an LLM coding assistant.
+Some of the still happening issues:
 
-Fixes: b46acd6a6a62 ("fs/ntfs3: Add NTFS journal")
-Cc: stable@vger.kernel.org
-Signed-off-by: Mar Dominguez <mar@talkjune.com>
+Ref Crashes Repro Title
+<1> 704     Yes   possible deadlock in mi_read (2)
+                  https://syzkaller.appspot.com/bug?extid=17f812893d5906837f33
+<2> 21      Yes   WARNING in wnd_add_free_ext (4)
+                  https://syzkaller.appspot.com/bug?extid=323f07d372f692a127b3
+<3> 6       No    KASAN: slab-use-after-free Read in ntfs_iget5_flags
+                  https://syzkaller.appspot.com/bug?extid=62769d828b0914efeb09
+
 ---
- fs/ntfs3/fslog.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-diff --git a/fs/ntfs3/fslog.c b/fs/ntfs3/fslog.c
-index f2859d0872..10ac25f840 100644
---- a/fs/ntfs3/fslog.c
-+++ b/fs/ntfs3/fslog.c
-@@ -3773,7 +3773,6 @@ static int do_action(struct ntfs_log *log, struct OPE=
-N_ATTR_ENRTY *oe,
- 		ib =3D Add2Ptr(buffer_le, roff);
- 		hdr =3D &ib->ihdr;
- 		e =3D Add2Ptr(ib, aoff);
--		esize =3D le16_to_cpu(e->size);
-=20
- 		if (is_baad(&ib->rhdr))
- 			goto dirty_vol;
-@@ -3785,6 +3784,7 @@ static int do_action(struct ntfs_log *log, struct OPE=
-N_ATTR_ENRTY *oe,
- 			goto dirty_vol;
- 		}
-=20
-+		esize =3D le16_to_cpu(e->size);
- 		e1 =3D Add2Ptr(e, esize);
- 		used =3D le32_to_cpu(hdr->used);
-=20
---=20
-2.53.0
+To disable reminders for individual bugs, reply with the following command:
+#syz set <Ref> no-reminders
 
+To change bug's subsystems, reply with:
+#syz set <Ref> subsystems: new-subsystem
 
+You may send multiple commands in a single email message.
