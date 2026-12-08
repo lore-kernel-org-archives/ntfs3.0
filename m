@@ -1,89 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796719531;
-	b=JF8NAX1N2t1rplY28n6gyLMtW1GTblNkqxpDgQIU6qkQeVKxrvnt4AQSiQh0rR+9/9ev
-	 9QTLQejCT+AY08R69oxDCxZE0jvsvJ/M0tpFawPXIb16RuCH64ayZ6saj5YQmuv+51ru5
-	 Wj3Y7hXcVZCt/dTt1H3g7PLJqFfNtMSIe3BB08Y4IJl83ySpF/nJ88vdyKwQEuDZ4PfsH
-	 krKeNlcXrpbwLln80y+7tH47TQPFdJodnnLH1bss1FiXwQDjhULP5moikT4tHHlVw1qH6
-	 yq/qE0hIu09aWZO7axGlgrXYaFp8sEnuUUr9GQW1c92recwrPLTU3Sx0N/jvRr9JR7A==
+	t=1796733021;
+	b=A8m+bAe4Lyb+YpXsbIUCrtLHSf0GII7TjnZ4X9LVU6gYB4r+OXMwSC1UbG8NVbSlPHA2
+	 taCnOEZWz9QM2IqSAurWc15vc3VL6USzIW1rw/7MTKtjlemd7tbULo3otzDtMiilvEw3B
+	 vGvuvx7pjHdnQN0Itas/gWnXAUZlG03i2PCr7v3AEZt29VBBARBtAofLOngSh4PTJc7bh
+	 PX5GUofiIF2U53x1RMYozaHnh39oESsVJ/9KMNw+d1DvAugWXBlxTgbB3Qwspmbs3rkUk
+	 09+JqaYOabLk7FurOZXsG7xIDbpAUokvnzVBlyiGE7jPK/fzR/Nhpz+dgBdjt6UTP9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796719531;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Mno3BkotpxLK9RANpqW6DvNayiUOPsirqO0w+a8FHzo=;
-	b=GOumWdPN+MP4IhwacgsKgukFeo0/CU3rwLDFfQj/nOF4GnlZka0cDI+LmYvB5OgoTJ+A
-	 +USCtlMgvKLy5m+iVM2sct0sNWPhA8Fl9atPRtSo4f9h6PermA88XEkIR4yZLVdgctURZ
-	 0smau1NcSbe0XzABFLe5opOs/DTlcGbKmlgskr1L9omWhbDjp4Zh/9OLpy7IQD7Vd56uu
-	 YuOtHuDypemx80wc8UkagFOyXrw/T0Z0gMMpgmXNugpSLoOOtkAL/X1F3dffznMsny83G
-	 zcUrrRkZWSUL0FedgvrGI796yFvjHRhbiczzGZy380VCYbVqXmXdrM9OKaT/z3hdUdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796733021;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=TRDQeVtIhA6uzyo6Sl3zv+zNqM8msyWXQNPZ0Ivkoi4=;
+	b=YxFrRzKwx0BY2DvXguH/iYt/TAw+lLFvGyJZ09ETXoDgKtP8YLfp623FtSLc28hl6jwB
+	 rpRz5LrfjTlfIOhU4c/XuXVal+QUNzvpPydq09UEBwc0zcL8UskM1h66s0wVYsxF+B7xH
+	 T70OqF37qlryVfrqCSKKvT0kHa25CkBv8Yb5tpLTfs4Cs9VGWGQLT2fxx9XZ4J518Ow/8
+	 GDoVQkj7kF5vwrc03OuBJ1VyPtoVzR1XJc/wxzAhz0K399qnfmZAJtYJv/ZATrRXK+yrF
+	 wgAGSI1gL6JG4a0Hk8bnSD7jVGNz+LaOhTmZB5j2UyzQ+ZPhMk8ulT44qIP1OSkI5Rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iiitd.ac.in;
-	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=exZTTKlF;
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=X2BLuOE1;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8605D606A330
-	for <ntfs3@lists.linux.dev>; Tue,  8 Dec 2026 08:45:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8605D606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4B49606A336
+	for <ntfs3@lists.linux.dev>; Tue,  8 Dec 2026 12:30:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4B49606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=exZTTKlF
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8e0fb8ca55aso1253960b3a.3
-        for <ntfs3@lists.linux.dev>; Tue, 08 Dec 2026 00:45:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1796719530; x=1797324330; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Mno3BkotpxLK9RANpqW6DvNayiUOPsirqO0w+a8FHzo=;
-        b=exZTTKlFVHKCojLZAyePfY6NC4B1fM8CcXIZ5SDl6z/4tj2HFgi6Kwt+F8EmVGIE5S
-         ZDjvLlzis2c8QA/GPhDGFAmWRokFSrs5i4HZvTSlm/mv5G7TJSh/lC46Wjhexvm3L8pr
-         XOUCpiB/sMX/7NC3mkmgQa1sgMDLME30CI6Ns=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796719530; x=1797324330;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Mno3BkotpxLK9RANpqW6DvNayiUOPsirqO0w+a8FHzo=;
-        b=bJcHfwHYoRD01koa5usScxeemmuUAccEs1Zyszzwm0ztaiLe8bt759qYv6UfLdIbXj
-         M7nQhZNdd/HrBcpczn2Ix8Ttg8ryg1U8L440TOA53byEi3ey+ipdAtwv+Yv5npTFbBFq
-         dx2oht4CvXo5ClgHGyXMBxXmaCXtEbqZWeXZ/5MQ6OXYjY6b/raAzcGGXX450YaMAUHi
-         5SSpyC5Kz+izJv5JrAyi/EM+g3KrXgBXy5D07A54ASvsXUeMPTYlYgiyuJVnk27z0a3O
-         sdFFyQNKNYZCE5hYdR+nULj9GsWsYE+3RYvAWbtorjuHRvMCk5YNtIHdwHuybZ9I98kP
-         w3Gw==
-X-Forwarded-Encrypted: i=1; AL+hErFpPjqwjwCl3AFRyj4gP7qSDFI1uNAdX2DpvA2jDmhSnuwXlFCsK69oV1Yi3WawDYFTRCwOAw==@lists.linux.dev
-X-Gm-Message-State: APuU4Z9kISxcOKUNAORqY+kvzz7wHVPysmNE4pJDK7iq6Q2wAxd1aE/H
-	L7CCXMbQEcfPE7d00w3g5WHsyCN8PGz2J/8qBYbGG+3Xbsz8X50Iy2RqLHhTRV4Wu50=
-X-Gm-Gg: AZFdTZeOk9sz4vzVOJMushH1Whu69ChqEbvjlbm2HCxHPL+A1CvzIMe0IThqTQbX26d
-	y8+gDPja3vZ2ke12VqtP0tro/DMrfTp84GmAPQgOO5ih7JW3fk5JU2SOf4pcwScc0x6eEGK+O0J
-	MO/p61dBOefK4GrhVZwP8sV8Kra0IA7wEbaJK6HNBiDkrGZ2XszPQvD2fy0/GongBdcYUdKYAad
-	KxS/+ndPXO1myVkVjja37Pxabl2jG32l0cs065hc/k66Awvg0Fx+GLft4dm6nk5qRwTMqcDexKu
-	Rm3EvXQp5xt22lh4eE8yENhgmuXaPcyLiYUIG7c6AMxpR96rjHT4+H8XauUOflv7xmi0Xp++GPn
-	UajLq/D8bMRm2hj+D9sUmGvCcz38UcnkThiGSVoDvg4q9kwTRFgsMpv6u73Zd5ZuT+cGh03Bqz6
-	CWvxDwguCDTxnIxOrwP+gY5ZDcBySXhEALFc5Wcc/XEsXgyXWgLBurnBr64op6vJ0b1zXceeuc6
-	YGI73LqQoP54YS697pr6D/Q8ZjxLeoWXPZQgs1DWenzaQVTHD4jrtzrxTBKhuzT3bgXOZmWsdFN
-	v/G97PfUSstq0KW/hm+DqJUTFa6x9KUxazscRejH6yU/Du92pr2wsXNQhHZTaJG8CbY8cYegh8v
-	HGoebxKmq5Y1RizAZWB1igmiiLFZAJtBlDrSFfyWjGVIvSnYf2W5s8tTaoqLCPgKPOYnaw/Huc2
-	69EZ5IMRaxNA==
-X-Received: by 2002:a05:6a00:158c:b0:8e2:4cfb:d156 with SMTP id d2e1a72fcca58-8e24cfbd66dmr4076115b3a.31.1796719529868;
-        Tue, 08 Dec 2026 00:45:29 -0800 (PST)
-Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de13882c8asm7350190b3a.52.2026.12.08.00.45.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 00:45:29 -0800 (PST)
-From: Piyus Kedia <piyus@iiitd.ac.in>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
-	ntfs3@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org,
-	Kapil Vaswani <kapil@presceralabs.ai>
-Subject: [PATCH] fs/ntfs3: clear an open attribute's name_len when it has no name
-Date: Tue,  8 Dec 2026 14:15:25 +0530
-Message-Id: <20261208084525.3879597-1-piyus@iiitd.ac.in>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=X2BLuOE1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=TR
+	DQeVtIhA6uzyo6Sl3zv+zNqM8msyWXQNPZ0Ivkoi4=; b=X2BLuOE1+zVN8QwvhK
+	YPzBaLAPud2IYSYmP9+ektZ8CBgUAAMtSyPRxZGz2UDrFd3PJZfkzSKvuGb6KQEC
+	kPGBtYQ8RogZsuAxIS9D/IfAURRY/PZkX24qpp2+armrQ8TkTQWF+w+czm0CpUZR
+	tVodxpwjb8IRNFgwo3cY5rheE=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wDXn89Y+BdrdZIPNA--.60779S2;
+	Tue, 08 Dec 2026 20:30:17 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: almaz.alexandrovich@paragon-software.com
+Cc: ntfs3@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ntfs3: mark the base inode dirty after ADS unlink
+Date: Tue,  8 Dec 2026 12:30:16 +0000
+Message-Id: <20261208123016.2067982-1-shawnq1@163.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
@@ -95,71 +60,75 @@ List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDXn89Y+BdrdZIPNA--.60779S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxXr1kAF18WF4DZF4kGFykXwb_yoW5trWrpF
+	9Iy34rtrWUtF4Yyr1qgF47X3WY9ws2vay5Jry7uw4xAFZ0qa4SkF4Iy3yxZF43JFykWay2
+	yry0qw40q3sYqr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UAuciUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbCzxn0A2sX+FnsKAAA34
 
-log_replay() keeps the name of an open attribute in oe->ptr and its
-length in oe->name_len.  For a version 1 log it takes the entries as
-they are in the log, name_len included, and sets ptr to NULL: for the
-open attribute table and for an OpenNonresidentAttribute record without
-undo data.  Only the version 0 conversion clears name_len as well.
-Unless the attribute names dump gives the entry a name, the loop that
-reopens the attributes then passes the NULL name and the name_len from
-the log to ni_find_attr() and attr_create_nonres_log().  Mounting a
-crafted image whose OpenNonresidentAttribute record has name_len 4 and
-no undo data:
+Hello,
 
-  BUG: KASAN: null-ptr-deref in log_replay+0x779e/0x8c30
-  Read of size 8 at addr 0000000000000000 by task hunt/9470
-   __asan_memcpy (mm/kasan/shadow.c:105)
-   attr_create_nonres_log (fs/ntfs3/fslog.c:3091)
-   log_replay (fs/ntfs3/fslog.c:4926)
-   ntfs_loadlog_and_replay (fs/ntfs3/fsntfs.c:330)
-   ntfs_fill_super (fs/ntfs3/super.c:1470)
+Unlinking an alternate data stream removes its $DATA attribute from the
+base MFT record, but the ADS inode is not written back by ni_write_inode().
+The base VFS inode remains clean, so a clean unmount and remount can
+restore the removed stream from the unchanged on-disk record.
 
-If the file has an attribute of that type and name length,
-mi_find_attr() calls memcmp() on the NULL name first and the mount
-oopses.
+After a successful ADS removal, mark the base inode dirty. The PoC creates
+and syncs two streams, unlinks both, and performs a clean unmount/remount.
+On the unpatched kernel the stream whose base inode was left clean
+reappeared, while the explicitly dirtied control remained absent. I tested
+this patch by itself, without the separate al_destroy() change present in
+the earlier combined control patch. With this change, both streams stayed
+absent after remount.
 
-Clear name_len together with ptr.
+Source version: Linux 7.4.0-rc5
+The linked reproduction instructions pin the exact source commit.
+compiler:       gcc 11.4.0, GNU ld 2.38
+QEMU:           qemu-system-x86_64 6.2.0
 
-This was found with syzkaller driven by an AI agent; the fix and this
-changelog were drafted with Claude Code and reviewed and tested by us.
+Console output (unpatched kernel):
+https://gist.githubusercontent.com/shaos26/4cd066ec45c6b4f263f45949333c6a72/raw/b24fec4f4bf407f377216ca8e993783a5e49255e/unpatched-console-output.txt
+Fixed-kernel control output:
+https://gist.githubusercontent.com/shaos26/4cd066ec45c6b4f263f45949333c6a72/raw/b24fec4f4bf407f377216ca8e993783a5e49255e/fixed-kernel-console-output.txt
+Kernel config:
+https://gist.githubusercontent.com/shaos26/4cd066ec45c6b4f263f45949333c6a72/raw/b24fec4f4bf407f377216ca8e993783a5e49255e/kernel-config.txt
+PoC:
+https://gist.githubusercontent.com/shaos26/4cd066ec45c6b4f263f45949333c6a72/raw/b24fec4f4bf407f377216ca8e993783a5e49255e/poc.c
+Fixed-kernel control PoC:
+https://gist.githubusercontent.com/shaos26/4cd066ec45c6b4f263f45949333c6a72/raw/b24fec4f4bf407f377216ca8e993783a5e49255e/fixed-control-poc.c
+Initramfs init:
+https://gist.githubusercontent.com/shaos26/4cd066ec45c6b4f263f45949333c6a72/raw/b24fec4f4bf407f377216ca8e993783a5e49255e/init
+Initramfs builder:
+https://gist.githubusercontent.com/shaos26/4cd066ec45c6b4f263f45949333c6a72/raw/b24fec4f4bf407f377216ca8e993783a5e49255e/build-initramfs.sh
+QEMU runner and full build instructions:
+https://gist.githubusercontent.com/shaos26/4cd066ec45c6b4f263f45949333c6a72/raw/b24fec4f4bf407f377216ca8e993783a5e49255e/README.txt
+https://gist.githubusercontent.com/shaos26/4cd066ec45c6b4f263f45949333c6a72/raw/b24fec4f4bf407f377216ca8e993783a5e49255e/run-qemu.sh
+Proposed patch:
+https://gist.githubusercontent.com/shaos26/4cd066ec45c6b4f263f45949333c6a72/raw/b24fec4f4bf407f377216ca8e993783a5e49255e/patch.patch
 
-Fixes: b46acd6a6a62 ("fs/ntfs3: Add NTFS journal")
-Cc: stable@vger.kernel.org
-Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
+Fixes: be310476e886 ("fs/ntfs3: Add basic support for alternative data streams")
+Signed-off-by: Shawn Shao <shawnq1@163.com>
 ---
-Needs a crafted image.  Tested with KASAN on d70570cf8003 (fs/ntfs3 as in
-mainline c3500c5ef648) and with next-20261204's fslog.c on it.  Before,
-on each: this report from the image above (3 of 3, 2 of 2) and from one
-with name_len 4 in the open attribute table (1 of 1), and the memcmp()
-oops from one that opens the root directory's $INDEX_ALLOCATION (1 of 1).
-After: 0 of 14 and 0 of 7, all mounts succeed.  With name_len 0 the image
-mounts on every kernel.  Reproducer available on request.
+ fs/ntfs3/namei.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
- fs/ntfs3/fslog.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/fs/ntfs3/fslog.c b/fs/ntfs3/fslog.c
-index bb8d40bb5869..0136f3d5a05b 100644
---- a/fs/ntfs3/fslog.c
-+++ b/fs/ntfs3/fslog.c
-@@ -4492,6 +4492,7 @@ int log_replay(struct ntfs_inode *ni, bool *initialized)
- 		}
+diff --git a/fs/ntfs3/namei.c b/fs/ntfs3/namei.c
+index f4286c642752b..b48c4965e8b81 100644
+--- a/fs/ntfs3/namei.c
++++ b/fs/ntfs3/namei.c
+@@ -202,8 +202,10 @@ static int ntfs_unlink(struct inode *dir, struct dentry *dentry)
+ 				     ni->file.ads.len, false, NULL);
+ 		ni_unlock(ni);
  
- 		oe->is_attr_name = 0;
-+		oe->name_len = 0;
- 		oe->ptr = NULL;
+-		if (!err)
++		if (!err) {
+ 			drop_nlink(inode);
++			mark_inode_dirty(&ni->base->vfs_inode);
++		}
  	}
  
-@@ -4809,6 +4810,7 @@ int log_replay(struct ntfs_inode *ni, bool *initialized)
- 		} else {
- 			oe->ptr = NULL;
- 			oe->is_attr_name = 0;
-+			oe->name_len = 0;
- 		}
- 
- 		goto next_log_record_analyze;
--- 
-2.34.1
+ 	return err;
+Thanks,
+shaos
 
