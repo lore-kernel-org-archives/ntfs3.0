@@ -1,44 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836783;
-	b=SDUIKKhI/n9iHcvfNy1K7hhXPuF70/0Vl5zniQ3Mepak/rowdpBOX7sxiQ3uoQMbHOIA
-	 yzTmHRk/tESE6kMZGFZfjww/7oHzpsAy2dxPK9i6kMlJ4QsddnalfrA6nb9tu7OZLhc8u
-	 vitClUbJ4q1pBZqJIqtEq4VMW52qC66Be0vud6vkzlDvajzXrsz24oPME+Z+Zv6I6srYc
-	 K7457Btx/ZMk7BLbNH2RELjCVhTqvXG1puOnh41EQ7O0WlTP9ZECmBRGdQv9NPPfFYphl
-	 cBO6ipWUty3cWowVXmOVhRyNd3Y/5GMzvQQOYviPN91DsJxNfxPgALMr2j2qnmQxOgg==
+	t=1796836786;
+	b=Szg3MgdoSEpFY4BTgCFo+H2Bv4fAtu9zAqx5CEpUwRer2bcRFVfpbA4Yc1y2hZz9uEUj
+	 cuUzcuHi3ICpf74swHSlVombdCAy6lhyzXlEeac8O5dag9KcMy3qrHbbI4l0dS8B9nbRL
+	 7uc21cohCsYXMa/KYpDLTNEYETuct9qJdkitG0TjWSiL25BvC9TgwNZiByjJXf4Hu1553
+	 93TGsICT6YIzaZUlo4Bj9pjbkpAzVrm6UoNG83iShTJXhk/3Hgur3HUyRUOkPJ/rs3sg7
+	 CEBcPoMrrgVmcvMkiSYjADAqFjdIhjmiD7AeOcV1h0EQHThFGudvDwgaSsi0i5jWl1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836783;
-	h=DMARC-Filter:Received:From:Date:To:Cc:Subject:Message-ID:In-Reply-To:
-	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=xbFukSmIqr8JBgfIXHaxbOS/H2a1RjjuBH1RjvytKuM=;
-	b=HfUGGos+sw76WM9Z43GUHf9RYT2ixce+u6dn/p/3udMi+gjis7bmJM7pgXt+Ymn/Uk0u
-	 MgbH4UJ4X03VoaHP5SqZhxPeCop1Sjpi000Y6PsajgajcCrZdiee/hcNT3GH4OA+6ToOU
-	 M/J51/9kyQkwEb+0bdM9aYem8unG3FORYNwR9RrcbpriqXLT7R4gvOs1BpBVSiMLXjrRX
-	 B/B+3bVjpY5KAbd+9g4id2C0j5vpFc7sZ3ZzJmfrQf/P62cz6DF/yUnfq+aFh3Cix1xtp
-	 fFDSWIFR7G09chnMvqxZWXi0modeC1lnyNm7KbsqFqPS3y4YPlhXZa+FjNxOpZtsTxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836786;
+	h=DMARC-Filter:Received:From:Date:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ZuxShInlWY/tqamrreGGOlzOIR67qYi9mc0qNlCwcDo=;
+	b=lzWnhWx4LDa/reW2WyiXy/udYQNf+JF2iA9S79WWjuM0PKBSOKew0VaQ8cNGZ8gNQJF5
+	 Ouf00NhareBNZaH+9xENVJmvxpK526vz2RPm9upl9jwnt7OC9yQCJ6La9pOg/ZbtL9IP4
+	 HAYdqLzxtReCJQsqI5lEjaWtoW/bVnceXAG66W82hcNAEJKP1WzvwCT8YQvEKnLMoK5Mx
+	 wMewkrVVkMKgnH7sLDReIN8hzkGacS1dTOEnVSxZVu4z0dib18+SvU5vgCtWhY9ipYnEl
+	 yWvPe6dvHO51fwU/TwcIq4GrlWelKbuil4u+Gu038Y9u1L+CEGpjH076tGV4XWtfEvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E1751606A69E
-	for <ntfs3@lists.linux.dev>; Wed,  9 Dec 2026 17:19:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1751606A69E
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 23429606A68E
+	for <ntfs3@lists.linux.dev>; Wed,  9 Dec 2026 17:19:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23429606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 56347C92FE; Thu, 10 Dec 2026 02:19:42 +0900 (JST)
+	id 6E81AC9331; Thu, 10 Dec 2026 02:19:44 +0900 (JST)
 From: Showta Ishizaki <zakinko@snowrabbit.org>
-Date: Thu, 10 Dec 2026 12:00:03 +0900
+Date: Thu, 10 Dec 2026 12:00:04 +0900
 To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Cc: ntfs3@lists.linux.dev,
     linux-fsdevel@vger.kernel.org,
     linux-kernel@vger.kernel.org,
     Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH 3/3] fs/ntfs3: clear the old label when caching a new one
-Message-ID: <20261210-ntfs3-label-3@snowrabbit.org>
-In-Reply-To: <20261210-ntfs3-label-0@snowrabbit.org>
-References: <20261210-ntfs3-label-0@snowrabbit.org>
+Subject: [PATCH] fs/ntfs3: create a symlink to a directory as a directory
+Message-ID: <20261210-ntfs3-dirlink@snowrabbit.org>
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -51,35 +49,188 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FS_IOC_GETFSLABEL copies all FSLABEL_MAX bytes of sbi->volume.label,
-but ntfs_set_label() only writes the new label and one NUL into it.
-After a shorter label is set, the tail of the previous one is still in
-the buffer after the NUL and is handed to user space.
+Windows opens a symlink to a directory only if the link itself has
+FILE_ATTRIBUTE_DIRECTORY, and refuses one without it with "Access is
+denied".  ntfs3 creates every symlink as a file, because looking up the
+target with kern_path() hangs: the parent directory is locked by the VFS.
 
-Pad the cached label with zeroes.
+Resolve a relative target with the index of this volume instead, walking
+up the dentries for leading "..", and create the link with an index root
+and the directory flag when the target is a directory.  The code that
+builds such a record was already there.  A target that is absolute,
+missing, or passes through another symlink still gives a file, as
+before.
 
-Fixes: e4dff9700911 ("ntfs3: add FS_IOC_GETFSLABEL ioctl")
 Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
- fs/ntfs3/fsntfs.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Tested on mainline b83b037f934e with KASAN and lock debugging.  Twelve
+links (relative, "..", trailing '/', through another link, absolute,
+missing) resolve the same on Linux before and after, also after a
+remount.  On Windows Server 2025 the four links to directories used to
+give "Access is denied" and now list the directory; chkdsk reports no
+problems.  A link whose target was replaced by a file after it was made
+gives "The directory name is invalid", as one made with mklink /D does.
 
-diff --git a/fs/ntfs3/fsntfs.c b/fs/ntfs3/fsntfs.c
-index 6b38a57c7..2fa1b75ce 100644
---- a/fs/ntfs3/fsntfs.c
-+++ b/fs/ntfs3/fsntfs.c
-@@ -2708,8 +2708,9 @@ int ntfs_set_label(struct ntfs_sb_info *sbi, u8 *label, int len)
- 	/* update cached value of current label. */
- 	if (len >= ARRAY_SIZE(sbi->volume.label))
- 		len = ARRAY_SIZE(sbi->volume.label) - 1;
--	memcpy(sbi->volume.label, label, len);
--	sbi->volume.label[len] = 0;
-+	/* FS_IOC_GETFSLABEL copies the whole array, so clear the old tail. */
-+	memcpy_and_pad(sbi->volume.label, sizeof(sbi->volume.label), label,
-+		       len, 0);
- 	mark_inode_dirty_sync(&ni->vfs_inode);
+ fs/ntfs3/inode.c | 117 ++++++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 91 insertions(+), 26 deletions(-)
+
+diff --git a/fs/ntfs3/inode.c b/fs/ntfs3/inode.c
+index 45f894d18..f23ecc6f4 100644
+--- a/fs/ntfs3/inode.c
++++ b/fs/ntfs3/inode.c
+@@ -1387,6 +1387,86 @@ out:
+ 	return ERR_PTR(err);
+ }
  
- unlock_out:
++/*
++ * ntfs_symlink_to_dir - Does a new symlink point to a directory?
++ *
++ * Windows opens a symlink to a directory only if the link itself is a
++ * directory with a reparse point, and one to a file only if it is not.
++ * Resolve a relative target inside this volume with the index alone:
++ * @dir is locked by the VFS, so a path lookup through it would hang.
++ * Leading ".." go up the dentries above @dentry.  Anything else - an
++ * absolute target, a target that is missing, a stream, or one that
++ * passes through another symlink - is taken to be a file, as before.
++ */
++static bool ntfs_symlink_to_dir(struct inode *dir, struct dentry *dentry,
++				const char *symname)
++{
++	struct ntfs_sb_info *sbi = dir->i_sb->s_fs_info;
++	struct dentry *parent = dget_parent(dentry);
++	struct inode *cur = igrab(dir);
++	struct inode *next;
++	struct cpu_str *uni;
++	const char *p = symname, *end;
++	bool down = false, ret = false;
++	int err;
++
++	uni = kmalloc(PATH_MAX, GFP_KERNEL);
++	if (!uni || !cur || *p == '/')
++		goto out;
++
++	for (; *p; p = end) {
++		while (*p == '/')
++			p++;
++		if (!*p)
++			break;
++		end = strchrnul(p, '/');
++
++		if (end - p == 1 && p[0] == '.')
++			continue;
++
++		if (end - p == 2 && p[0] == '.' && p[1] == '.') {
++			struct dentry *up;
++
++			if (down || IS_ROOT(parent))
++				goto out;
++			up = dget_parent(parent);
++			dput(parent);
++			parent = up;
++			iput(cur);
++			cur = igrab(d_inode(parent));
++			if (!cur)
++				goto out;
++			continue;
++		}
++
++		/* "name:stream" names a stream, never a directory. */
++		if (!S_ISDIR(cur->i_mode) || memchr(p, ':', end - p))
++			goto out;
++
++		err = ntfs_nls_to_utf16(sbi, p, end - p, uni, NTFS_NAME_LEN,
++					UTF16_HOST_ENDIAN);
++		if (err < 0)
++			goto out;
++
++		ni_lock_dir(ntfs_i(cur));
++		next = dir_search(cur, uni);
++		ni_unlock(ntfs_i(cur));
++		if (IS_ERR_OR_NULL(next))
++			goto out;
++
++		iput(cur);
++		cur = next;
++		down = true;
++	}
++
++	ret = S_ISDIR(cur->i_mode);
++out:
++	kfree(uni);
++	iput(cur);
++	dput(parent);
++	return ret;
++}
++
+ /*
+  * ntfs_create_inode
+  *
+@@ -1426,12 +1506,16 @@ int ntfs_create_inode(const struct mnt_idmap *idmap, struct inode *dir,
+ 	struct NTFS_DE *e, *new_de = NULL;
+ 	struct REPARSE_DATA_BUFFER *rp = NULL;
+ 	bool rp_inserted = false;
++	bool link_to_dir;
+ 
+ 	/* New file will be resident or non resident. */
+ 	const bool new_file_resident = 1;
+ 
+ 	trace_ntfs3_create_inode(dir, dentry);
+ 
++	/* Before @dir_ni is locked: this searches it. */
++	link_to_dir = S_ISLNK(mode) && ntfs_symlink_to_dir(dir, dentry, symname);
++
+ 	if (!fnd)
+ 		ni_lock_dir(dir_ni);
+ 
+@@ -1462,33 +1546,13 @@ int ntfs_create_inode(const struct mnt_idmap *idmap, struct inode *dir,
+ 		if (dir->i_ino == MFT_REC_ROOT)
+ 			fa &= ~(FILE_ATTRIBUTE_HIDDEN | FILE_ATTRIBUTE_SYSTEM);
+ 	} else if (S_ISLNK(mode)) {
+-		/* It is good idea that link should be the same type (file/dir) as target */
+-		fa = FILE_ATTRIBUTE_REPARSE_POINT;
+-
+ 		/*
+-		 * Linux: there are dir/file/symlink and so on.
+-		 * NTFS: symlinks are "dir + reparse" or "file + reparse"
+-		 * It is good idea to create:
+-		 * dir + reparse if 'symname' points to directory
+-		 * or
+-		 * file + reparse if 'symname' points to file
+-		 * Unfortunately kern_path hangs if symname contains 'dir'.
+-		 */
+-
+-		/*
+-		 *	struct path path;
+-		 *
+-		 *	if (!kern_path(symname, LOOKUP_FOLLOW, &path)){
+-		 *		struct inode *target = d_inode(path.dentry);
+-		 *
+-		 *		if (S_ISDIR(target->i_mode))
+-		 *			fa |= FILE_ATTRIBUTE_DIRECTORY;
+-		 *		// if ( target->i_sb == sb ){
+-		 *		//	use relative path?
+-		 *		// }
+-		 *		path_put(&path);
+-		 *	}
++		 * NTFS: symlinks are "dir + reparse" or "file + reparse",
++		 * the same type as the target.
+ 		 */
++		fa = FILE_ATTRIBUTE_REPARSE_POINT;
++		if (link_to_dir)
++			fa |= FILE_ATTRIBUTE_DIRECTORY;
+ 	} else if (S_ISREG(mode)) {
+ 		if (sbi->options->sparse) {
+ 			/* Sparsed regular file, cause option 'sparse'. */
+@@ -1537,7 +1601,8 @@ int ntfs_create_inode(const struct mnt_idmap *idmap, struct inode *dir,
+ 	if (err)
+ 		goto out2;
+ 
+-	ni = ntfs_new_inode(sbi, ino, S_ISDIR(mode) ? RECORD_FLAG_DIR : 0);
++	ni = ntfs_new_inode(sbi, ino,
++			    (fa & FILE_ATTRIBUTE_DIRECTORY) ? RECORD_FLAG_DIR : 0);
+ 	if (IS_ERR(ni)) {
+ 		err = PTR_ERR(ni);
+ 		ni = NULL;
 -- 
 2.54.0 (Apple Git-157)
 
