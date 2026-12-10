@@ -1,61 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796874485;
-	b=odVexdFR/zBYoAmGna3Cq5Vmb6fNHG2FMk+izVd959nnvkVz7RHHMctDXU2EyPaY/GWa
-	 leVIMGk+wOq4j6IRrp62UmRcL38Dem3ZT/mDqa0reLmoCraWNg+LQODHLM0jW4h37BXZH
-	 MHv6ppG5ptNY41UjEI5NzIl6hThd5VG4HAwfDQl5YOKDYCahNS91G4cL+n4wmwiHKNFss
-	 FbzNFgKwcuXQ+THNwmuP2bo62ITyOYorcj89tkJfldm+PjrmO0BnICERPev7Z7QjwSoV3
-	 zSxLpBOndWXhYA9jQrpeHrktiGeIbP6HnT5xNTQ89BO7ySQhx6gvm3j4ReND/4SEZXg==
+	t=1796892771;
+	b=vncGt1+4jzLQJcZqIGeJG1dxYarLuFhVDcdbb7QKXkcqrApeLjFtOWYVwTfrKonP4+0s
+	 cBXzmIlveh67uR3A+85l0O2cWAuEj8UsHEvDbvpIW/vnXrSPSqMeM0rB2d7Tszy1U+qH1
+	 fVX9zlDAZwYjIMRIC+ETeuNT5d3THy1ZsD6w+JVF/Xk7kL9Csd8vxNw4CxjlRbNKPwBvJ
+	 ulYigxqjdHAHPQO3eclSyJt8Xvw/CBbiFxgWtF+t1K909xB4Tv4H/zTRM3rrlmtta3MLE
+	 2WyqnhGtCN3uZzNx1OgK9mQQr/3SdbYmgN1MmN+fyVili4RGhIMa3VZCDH5YVw77/4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796874485;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=FtC9iheZkEWoDetgD0RsMseeAuZWllAKAyBAw+8XgDI=;
-	b=vx7o1R9JGsaGaSR+5xvD8zeDhkCAcQcwZHrcE8j39fAx6la3fAdgz7FpezeHv3ygwgFY
-	 2fmt3yMNSNJXmPtSBip2F5OVFiFxZEhRVXZG2JJ8HsAsuX458IwhgRSyoxYirvgWmdsLM
-	 loOdTqFiUARVRTpACqTAgdkYiCG+Xz18/PCWivN5WjiYAZTTVLgwX1gBlIvIDf6qT3ZE5
-	 63cgtllAPBUKo/kkstxXJc1+IeAFlw6lhjGNRVMQDLDJ3OVoET3wo7zuWAZIe1JZrCpaO
-	 HYrcrmHYtpZsjrq4dVFtQVaPm0VxUeFVJ+dn4YJH20th02Bos9XGbbTpC/Ncuj/5Ohg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892771;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=E91g7L+rsmqsM3abvkVzSoqMdc/G3guG6D8TJukretE=;
+	b=vpOfWupwk0biJCW2ebr7oOQZH328QeW1gV3NVXUrm956hfkKoqu8CnBdHD4clUqia/m5
+	 7wuV5xiEpuiiqPN2JA2jJRpOcDofqdOV2QRiZG+APKo30uboLaTt/PKcSwG7rIpk41Bnr
+	 FP8H3/meUbQwwR7TZVJ+NjzMTg6OgO9/bGbQFcD5riiPYXG9zADIdHByX8idl1NN8K61X
+	 4+vw5H4yfR4zQ5Ea2rKEoegcl/e8d1+X73TBTQpTQl3yp039G2bOhT1xNikOGfNBMWrpm
+	 8nmFdzxqAdcbXCXakpazI4bkwoBmMp/S9RdGKh9I3siqzWY+PbwMe3M7IWfmvEtZB4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=p6ZO72JT;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hh0jCjY8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4737C606A31D
-	for <ntfs3@lists.linux.dev>; Thu, 10 Dec 2026 03:48:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4737C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBEE8606A325;
+	Thu, 10 Dec 2026 08:52:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=p6ZO72JT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Ft
-	C9iheZkEWoDetgD0RsMseeAuZWllAKAyBAw+8XgDI=; b=p6ZO72JTggr/LsDkg5
-	mKP7V/nV4q4Y3Qt8ney/YX/Hp4g2Y6e9xFoZyOceLgmstbqDJWcNb8fEDJ/RYg8/
-	CbmwzKRj+52eun7KA37YLXnWL2AuNHWpvVzZ8nxJ2FA43q7HxcImQKN22FuoLDwu
-	WsULI8RBLiFUNOhaM42d7Z2vU=
-Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3H4btIBprHdudNg--.41985S5;
-	Thu, 10 Dec 2026 11:47:59 +0800 (CST)
-From: Shirong Zhao <shxzhaosr@163.com>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: ntfs3@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Shirong Zhao <shxzhaosr@163.com>
-Subject: [PATCH 3/3] fs/ntfs3: reject short redo/undo data for fixed-size operations
-Date: Thu, 10 Dec 2026 11:47:55 +0800
-Message-ID: <20261210034755.18-4-shxzhaosr@163.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261210034755.18-1-shxzhaosr@163.com>
-References: <20261210034755.18-1-shxzhaosr@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hh0jCjY8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19F8D1F00A06;
+	Thu, 10 Dec 2026 08:52:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796892771;
+	bh=E91g7L+rsmqsM3abvkVzSoqMdc/G3guG6D8TJukretE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hh0jCjY8dNPk7AfofON2VGj3qc+PlDvbf1SVG1wi+ZukEHueNkkmNma77ACZ2TatJ
+	 zb25GXWThT3fPkmu1mqh24f0lWz7Vhf11xgw+Gd6oo7L6latDbAvq7EHh57QrK+7dE
+	 0ojgf07VIie3GJvtVvOhIt2CR9pBPo2dsgWxCoxWRWlXxNSDB9sOzvDqfno+1sGg0L
+	 U/IXp9oeS5dV5+8JG3HjkPFXFY9o6OR7eDrDbXSh1iYbNaFlqA4A33yj2lGC7ktObE
+	 hW7kZQPqoToi8XypzdVUlVucvxGJbvPo8Rlt6EZ/H06K5MmRlVZY20nBKpDhi6Yq5e
+	 AJEk0Gp0vtb9A==
+Date: Thu, 10 Dec 2026 09:52:27 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Jan Kara <jack@suse.cz>, Konstantin Adzer <info@massivetech.ru>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Dan Williams <djbw@kernel.org>, 
+	Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>, 
+	Alison Schofield <alison.schofield@intel.com>, Eric Van Hensbergen <ericvh@kernel.org>, 
+	Latchesar Ionkov <lucho@ionkov.net>, Dominique Martinet <asmadeus@codewreck.org>, 
+	Christian Schoenebeck <linux_oss@crudebyte.com>, David Sterba <dsterba@suse.com>, 
+	David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>, 
+	Luis de Bethencourt <luisbg@kernel.org>, Salah Triki <salah.triki@gmail.com>, 
+	Chris Mason <mason@kernel.org>, Ilya Dryomov <idryomov@gmail.com>, 
+	Alex Markuze <amarkuze@redhat.com>, Xiubo Li <xiubo.li@clyso.com>, 
+	Viacheslav Dubeyko <slava@dubeyko.com>, Jan Harkes <jaharkes@cs.cmu.edu>, coda@cs.cmu.edu, 
+	Nicolas Pitre <nico@fluxnic.net>, Tyler Hicks <code@tyhicks.com>, Gao Xiang <xiang@kernel.org>, 
+	Chao Yu <chao@kernel.org>, Yue Hu <zbestahu@gmail.com>, Jingbo Xu <jefflexu@163.com>, 
+	Sandeep Dhavale <dhavale@google.com>, Hongbo Li <hongbohbli@tencent.com>, 
+	Chunhai Guo <guochunhai@vivo.com>, Theodore Ts'o <tytso@mit.edu>, 
+	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, 
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Zhang Yi <yi.zhang@huawei.com>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Miklos Szeredi <miklos@szeredi.hu>, Andreas Gruenbacher <agruenba@redhat.com>, 
+	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, Yangtao Li <frank.li@vivo.com>, 
+	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
+	Johannes Berg <johannes@sipsolutions.net>, Mikulas Patocka <mikulas@artax.karlin.mff.cuni.cz>, 
+	David Woodhouse <dwmw2@infradead.org>, Dave Kleikamp <shaggy@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Tejun Heo <tj@kernel.org>, Trond Myklebust <trondmy@kernel.org>, 
+	Anna Schumaker <anna@kernel.org>, Ryusuke Konishi <konishi.ryusuke@gmail.com>, 
+	Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>, 
+	Joseph Qi <joseph.qi@linux.alibaba.com>, Heming Zhao <heming.zhao@suse.com>, 
+	Mike Marshall <hubcap@omnibond.com>, Martin Brandenburg <martin@omnibond.com>, 
+	Amir Goldstein <amir73il@gmail.com>, Anders Larsen <al@alarsen.net>, 
+	Paulo Alcantara <pc@manguebit.org>, Ronnie Sahlberg <ronniesahlberg@gmail.com>, 
+	Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, 
+	Bharath SM <bharathsm@microsoft.com>, Phillip Lougher <phillip@squashfs.org.uk>, 
+	Zhihao Cheng <chengzhihao1@huawei.com>, Jori Koolstra <jkoolstra@xs4all.nl>, 
+	Damien Le Moal <dlemoal@kernel.org>, Naohiro Aota <naohiro.aota@wdc.com>, 
+	Johannes Thumshirn <jth@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, linux-doc@vger.kernel.org, nvdimm@lists.linux.dev, 
+	linux-cxl@vger.kernel.org, v9fs@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+	linux-afs@lists.infradead.org, linux-kernel@vger.kernel.org, linux-btrfs@vger.kernel.org, 
+	ceph-devel@vger.kernel.org, codalist@coda.cs.cmu.edu, ecryptfs@vger.kernel.org, 
+	linux-erofs@lists.ozlabs.org, linux-ext4@vger.kernel.org, 
+	linux-f2fs-devel@lists.sourceforge.net, fuse-devel@lists.linux.dev, gfs2@lists.linux.dev, 
+	linux-um@lists.infradead.org, linux-mtd@lists.infradead.org, 
+	jfs-discussion@lists.sourceforge.net, driver-core@lists.linux.dev, linux-nfs@vger.kernel.org, 
+	linux-nilfs@vger.kernel.org, ntfs@lists.linux.dev, ntfs3@lists.linux.dev, 
+	ocfs2-devel@lists.linux.dev, devel@lists.orangefs.org, linux-unionfs@vger.kernel.org, 
+	linux-cifs@vger.kernel.org, samba-technical@lists.samba.org, cgroups@vger.kernel.org
+Subject: Re: [PATCH 3/3] fs: return ERR_PTR() from iget_locked() and friends
+Message-ID: <20261210-kehrt-robust-unsummen-cc9d9d47c3b2@brauner>
+References: <cover.1796132090.git.info@massivetech.ru>
+ <367d7105e3efbc364ff4feb2facd723ad5ab0cc3.1796132090.git.info@massivetech.ru>
+ <lsd3en6lubxzyaflppzwrtbvauggsvtt4735hxkqle6dfvu23v@inmq34ff5a73>
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -65,152 +104,25 @@ List-Unsubscribe: <mailto:ntfs3+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H4btIBprHdudNg--.41985S5
-X-Coremail-Antispam: 1Uf129KBjvJXoWxXw1kJw47Wry7Jr4kAFWkJFb_yoWrXF1rpF
-	Z8uFW5Jr4fJw12gwn3Jws5u39a9Fn7AF1Ut34jvw12yrW3Kr1fu3s0qFyFva4jyrZ8Gwn7
-	JrWqqa17GFnxuaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UOFxbUUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7g+k4msaIO+CHQAA3G
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <lsd3en6lubxzyaflppzwrtbvauggsvtt4735hxkqle6dfvu23v@inmq34ff5a73>
 
-The first patch bounds redo_off + redo_len and undo_off + undo_len
-against the client data, but several operations in do_action() do not
-consume their data as a byte range: they read a fixed-size structure
-at the start of the redo/undo buffer and can still cross the end of
-the record when the writer supplied a short length.  For example
-SetNewAttributeSizes reads three sizes from the buffer before checking
-dlen, and UpdateFileNameRoot copies sizeof(fname->dup) bytes
-unconditionally.  A crafted $LogFile with redo_off == client_data_len
-and redo_len == 0 passes check_log_rec() and do_action() reads past
-the kmalloc()ed multi-page record buffer (or past the log page for a
-single-page record).
+On Wed, Dec 02, 2026 at 12:29:04PM +0100, Jan Kara wrote:
+> Thanks for the patch! How did you generate it? I'm just slightly worried
+> that merging this is error prone - if this patch races with anybody adding
+> new user of these converted functions, we'll get mostly silent breakage.
+> More robust would be to add a newly named function like iget5_locked_err()
+> and iget_locked_err(), convert everybody and remove old functions, and then
+> in the next release rename iget5_locked_err() and iget_locked_err() back.
+> But I'm not sure if it's really worth the hassle - we don't get that many
+> new iget users. I guess up to Christian how he feels about merging this.
 
-Reject data that is too short for the fixed-size structure that each
-operation consumes:
+That is an insane Cc/To list...
 
- - CreateAttribute: the size field (8 bytes)
- - AddIndexEntryRoot/AddIndexEntryAllocation: the NTFS_DE size field
- - SetIndexEntryVcnRoot/SetIndexEntryVcnAllocation: the 8-byte VCN
- - UpdateFileNameRoot/UpdateFileNameAllocation: sizeof(dup)
- - SetNewAttributeSizes: the three size fields; total_size stays
-   guarded by its existing check
- - SetBitsInNonresidentBitMap/ClearBitsInNonresidentBitMap:
-   struct BITMAP_RANGE
-
-The minimum for each operation matches the on-disk layout of its
-redo/undo data, so valid records are unaffected.
-
-Fixes: b46acd6a6a62 ("fs/ntfs3: Add NTFS journal")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
----
- fs/ntfs3/fslog.c | 30 ++++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
-
-diff --git a/fs/ntfs3/fslog.c b/fs/ntfs3/fslog.c
-index 3dae638..a397bbe 100644
---- a/fs/ntfs3/fslog.c
-+++ b/fs/ntfs3/fslog.c
-@@ -3326,6 +3326,9 @@ skip_load_parent:
- 		break;
- 
- 	case CreateAttribute:
-+		if (dlen < offsetof(struct ATTRIB, non_res))
-+			goto dirty_vol;
-+
- 		attr2 = (struct ATTRIB *)data;
- 		asize = le32_to_cpu(attr2->size);
- 		used = le32_to_cpu(rec->used);
-@@ -3479,6 +3482,9 @@ move_data:
- 		break;
- 
- 	case SetNewAttributeSizes:
-+		if (dlen < offsetof(struct NEW_ATTRIBUTE_SIZES, total_size))
-+			goto dirty_vol;
-+
- 		new_sz = data;
- 		if (!check_if_attr(rec, lrh) || !attr->non_res)
- 			goto dirty_vol;
-@@ -3498,6 +3504,9 @@ move_data:
- 		break;
- 
- 	case AddIndexEntryRoot:
-+		if (dlen < sizeof(e->size))
-+			goto dirty_vol;
-+
- 		e = (struct NTFS_DE *)data;
- 		esize = le16_to_cpu(e->size);
- 		root = resident_data(attr);
-@@ -3555,6 +3564,9 @@ move_data:
- 		break;
- 
- 	case SetIndexEntryVcnRoot:
-+		if (dlen < sizeof(__le64))
-+			goto dirty_vol;
-+
- 		root = resident_data(attr);
- 		hdr = &root->ihdr;
- 
-@@ -3570,6 +3582,9 @@ move_data:
- 		break;
- 
- 	case UpdateFileNameRoot:
-+		if (dlen < sizeof(fname->dup))
-+			goto dirty_vol;
-+
- 		root = resident_data(attr);
- 		hdr = &root->ihdr;
- 
-@@ -3631,6 +3646,9 @@ move_data:
- 		break;
- 
- 	case AddIndexEntryAllocation:
-+		if (dlen < sizeof(e->size))
-+			goto dirty_vol;
-+
- 		ib = Add2Ptr(buffer_le, roff);
- 		hdr = &ib->ihdr;
- 		e = data;
-@@ -3729,6 +3747,9 @@ move_data:
- 		break;
- 
- 	case SetIndexEntryVcnAllocation:
-+		if (dlen < sizeof(__le64))
-+			goto dirty_vol;
-+
- 		ib = Add2Ptr(buffer_le, roff);
- 		hdr = &ib->ihdr;
- 		e = Add2Ptr(ib, aoff);
-@@ -3750,6 +3771,9 @@ move_data:
- 		break;
- 
- 	case UpdateFileNameAllocation:
-+		if (dlen < sizeof(fname->dup))
-+			goto dirty_vol;
-+
- 		ib = Add2Ptr(buffer_le, roff);
- 		hdr = &ib->ihdr;
- 		e = Add2Ptr(ib, aoff);
-@@ -3772,6 +3796,9 @@ move_data:
- 		break;
- 
- 	case SetBitsInNonresidentBitMap:
-+		if (dlen < sizeof(struct BITMAP_RANGE))
-+			goto dirty_vol;
-+
- 		off = le32_to_cpu(((struct BITMAP_RANGE *)data)->bitmap_off);
- 		bits = le32_to_cpu(((struct BITMAP_RANGE *)data)->bits);
- 
-@@ -3785,6 +3812,9 @@ move_data:
- 		break;
- 
- 	case ClearBitsInNonresidentBitMap:
-+		if (dlen < sizeof(struct BITMAP_RANGE))
-+			goto dirty_vol;
-+
- 		off = le32_to_cpu(((struct BITMAP_RANGE *)data)->bitmap_off);
- 		bits = le32_to_cpu(((struct BITMAP_RANGE *)data)->bits);
- 
--- 
-2.53.0
-
+Whenever feasible we won't do incremental conversions anymore. Part is
+LLMs now and the other part is that the actual conversion never happens
+and we sit around with gazillion helpers. Let's just convert everyone in
+one go. We don't get many new iget users. A new caller that still checks
+for NULL is easy enough to catch in -next. I'd rather not carry *_err()
+variants and then have the pinky-promise to fix it later.
