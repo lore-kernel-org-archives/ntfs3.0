@@ -1,55 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796907968;
-	b=pkfm8KxiUClw70ETI70i0WasAcfI8gCKu8RKV9Od3ZThvUH5frUPr01972nGvfCyi4Ru
-	 Xn32prOrCQrQw3tYJqd+YhQzBHvMeVCNlMHHwVDMy1czwebbB8b5F/JZwST1JCJbqvm7P
-	 AqgDmaCJM61tRkSTu3VT/selZs4yCkzCf75QBHNlnzz+kfMjPvaALqkySLzXFHLVTuDf/
-	 sx9SdDHLOT7SE+tS5p3nCHfhuNK6ddZrkBSrW9/w+0EUOujMXOD59JECRaanunPH29ZXq
-	 2O6BsQebrpOAOLzSAiWo4alu//sBlbCwyK87sQBB/r8Kk3yEpeUjwZA/q7nQgWK2CfA==
+	t=1796916351;
+	b=hq3UZ4G6rGY7WkFzRPkDJrwHUCwekIqGtQf0qaxcRk+P+bYAogymx3ITtyzVh7coshQ1
+	 8nuiHo7t7U8oCUypmkXS4gyCk52RIjHEgdFJSMGQewgeAfaMQDb0j5Ez8x6KInOgEC0O/
+	 8ZY0GxCti6Jbd+HQu1ZCMkcawDGI5y3M7V+r41ZsHssCdJX2Kj0h+QF8HtBCnttN4FLUN
+	 X2KrvKL6pzfgcomMAx9n5MW+WN+I10VYGssLqLDsUu5uVEDphoWujcczVFv6LwlsprCH5
+	 kSZyRN2T/Gv2coUKRdnxObNQvqyOwocDZTWfvfsCtBHiZgeuVDnYYARAEriwvCb/fvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796907968;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=ImQHuOX3jSP+5Iemphtsh9OjZE56MU1eW00pZS5/YI0=;
-	b=us+t0XfutadaHHvdx4ArcXzEzk7RnxzS/NWP4TqbxtwXdSSDXvD237fAY3ZNWQyR7d/P
-	 CAqN3fsn8pc6qXfzXoaEt1MKnFFTyNR7KnlGZ8+I7qDVgNo5h9EBASyrwr1avMgsBv6Lm
-	 iVjSK+JFTKSm5iG4C39Xog9QhPLxpVMryETsIuq8jEhp9aLYsPLDQym4fCRCjIfxJZSRD
-	 H8icBzk2suyfZ6vJEJq1o3iBwYczH7ZlGJsiFwi8FR+n6cmgVVG/TX0eng8OnyV8H18Y7
-	 ufRmYaMMIho9ZLAMZJXNzGZPugELer5br/j6VxnIZ849xpgm5RMnZlGrAMZHlZFhr9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916351;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=vhdrOWm8N3g0bglw0K0lcvcKUkOL5KqS8Wl5LOTLe+k=;
+	b=BpYyD24T2Io2OVbr0iQ41zhlVZerF9du+mFqhQ6auUaZ67HDpZTo9uoIVC7Bk0u/Fyj2
+	 GEi6c/rZBYQOetFo0d+rZgWgcGEZoK8CSd4Yhqfwq6Rby07e9sI0w+x/Tpe5KOCAgWiGe
+	 q06sXEhorK0k/W1PQrWCs0IouPefGNkzWsMZ4qP3EusrM2OM+o4QrXQ9vW5LVrkmk7lxY
+	 FEL4TMDw++l8o5UOnkp6r3z3eXtI3utsbBhgUh/qeJbLq7dek6TC3qWfvqZFPaKqLP+DF
+	 abUMspgBvCo0EfiMUhL79qAgreAIyG/dqkI5ue1RgTBLjHM+NFjXKSCrm6p7G/BMP+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LhrfQcze;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="fk/gkkC+";
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 317D3606A31A;
-	Thu, 10 Dec 2026 13:06:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F139606A327;
+	Thu, 10 Dec 2026 15:25:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F139606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LhrfQcze
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 134B31F0092B;
-	Thu, 10 Dec 2026 13:06:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796907968;
-	bh=ImQHuOX3jSP+5Iemphtsh9OjZE56MU1eW00pZS5/YI0=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=LhrfQcze5gTCh/oPiejVLt/+BfF5crlTKbm/GSSvKXUSG1nbuB9FhZMlSYcyIK01Z
-	 iMmlYHKq2Y2Af+ZBfIGDBuUhs2MYK+NP0twyotrjVTUcPm0cm4esEeh/8IqTrdByr7
-	 f6EadPQuEQ4UY5CN4nSgq4ZaMoIq6eNK3GKCLO3WnBwB+tRj1xen2tc9qhY9uO0k4X
-	 5jZVkuIeqNtXYyUpWNnlvdBrlmfEPv8Xir6EyKI+5VF7DSaCpwRNongs6RMzqMEmwA
-	 g7nf1cRp1uaemxSyWYf1iJ+bBjFAtinmtTr41z9ZRpNHV4+PYuV/Owx0mZUU+2Yuk4
-	 p0sNv2pfuMGDg==
-From: Christian Brauner <brauner@kernel.org>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, 
- ntfs3@lists.linux.dev, Marcin Mennemann <marcin@mennemann.net>
-Cc: linux-kernel@vger.kernel.org
-In-Reply-To: <20261005223318.19303-1-marcin@mennemann.net>
-References: <20261005223318.19303-1-marcin@mennemann.net>
-Subject: Re: [PATCH] fs/ntfs3: fix SEEK_DATA/SEEK_HOLE for WOF compressed
- and dedup files
-Message-Id: <20261210-neuformulierung-feigling-poliklinisch-84bad55effd5@brauner>
-Date: Thu, 10 Dec 2026 14:06:05 +0100
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fk/gkkC+
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=vhdrOWm8N3g0bglw0K0lcvcKUkOL5KqS8Wl5LOTLe+k=; b=fk/gkkC+KnQvdg324WHs5OBPD+
+	5E832WmGaHXf+YJsN6zJ04vVVsm2kHj4Xy13H85uyRx6HtToZB/gmdCNU7AFfp8dlh/RlHY9I4S+B
+	nuWTqFwJSmU3AqoiXJyMSNgUqziNrDuf++3d6Ztae0QUanhDOlAFtTJVWma4wwVksyV8NC1Jph7cd
+	oz/2ncmSHDcWS1z9hxY9ZnwbEtDmgfjsUk4h2Efl02AwBUyMmnkkrdLs6fmfnQWEtRd+rXiaKWXtE
+	YIQqndJdgszJd5eYkHrlp3mQmFUkDpPK2W/cUGa0Reene6+2mq2TggcxpY3ZLImqv/J6Oz0H9FJSV
+	EpjJhnkg==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbg1e-0000000FidY-0eZE;
+	Thu, 10 Dec 2026 15:25:42 +0000
+Date: Thu, 10 Dec 2026 07:25:42 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: clusk@northecho.dev
+Cc: Christian Brauner <brauner@kernel.org>, Theodore Ts'o <tytso@mit.edu>,
+	Christoph Hellwig <hch@infradead.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>, Carlos Maiolino <cem@kernel.org>,
+	Andreas Gruenbacher <agruenba@redhat.com>,
+	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Hyunchul Lee <hyc.lee@gmail.com>,
+	Sungjong Seo <sj1557.seo@samsung.com>,
+	Yuezhang Mo <yuezhang.mo@sony.com>, linux-ext4@vger.kernel.org,
+	linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	gfs2@lists.linux.dev, ntfs3@lists.linux.dev, ntfs@lists.linux.dev,
+	exfat@lists.linux.dev
+Subject: Re: [PATCH RFC v3] iomap: don't stop zeroing for a fatal signal
+Message-ID: <axrEdoTIm1WjZWJT@infradead.org>
+References: <20261209-b4-ext4-eintr-v3-1-9257e6d3c8ef@northecho.dev>
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -59,37 +78,24 @@ List-Unsubscribe: <mailto:ntfs3+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-79e7b
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209-b4-ext4-eintr-v3-1-9257e6d3c8ef@northecho.dev>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On Tue, 06 Oct 2026 00:33:18 +0200, Marcin Mennemann wrote:
-> Since commit c61326967728 ("fs/ntfs3: implement llseek
-> SEEK_DATA/SEEK_HOLE by scanning data runs"), ntfs_llseek() finds data
-> and holes by scanning the runs of the unnamed $DATA attribute.
-> 
-> This breaks WOF compressed files. Their data is stored in the
-> WofCompressedData stream and the unnamed stream is completely sparse,
-> so SEEK_DATA returns -ENXIO and the whole file looks like a hole.
-> Deduplicated files keep their data outside the unnamed stream as well.
-> 
-> [...]
+Can you try to trim the commit log a bit, please?  It has a lot of the
+usual LLM verbosity and would benefit from a human edit to cut to the
+essentials.
 
-Applied to the vfs.fixes branch of the vfs/vfs.git tree.
-Patches in the vfs.fixes branch should appear in linux-next soon.
+> A question for Michal: commit d1908f52557b added the check so that an
+> OOM victim doing a large buffered write stops allocating page cache from
+> the memory reserves. Some zeroing is large too: ntfs3 zeroes from the
+> initialized size to the start of a write past it
+> (ntfs_extend_initialized_size()), holding i_rwsem, so the range is as
+> large as the gap the write leaves.
 
-Please report any outstanding bugs that were missed during review in a
-new review to the original patch series allowing us to drop it.
-
-It's encouraged to provide Acked-bys and Reviewed-bys even though the
-patch has now been applied. If possible patch trailers will be updated.
-
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. If in doubt, please check the listed branch.
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs.fixes
-
-[1/1] fs/ntfs3: fix SEEK_DATA/SEEK_HOLE for WOF compressed and dedup files
-      https://git.kernel.org/vfs/vfs/c/deec9960bdb4
+If that is indeed the case we might have to pass a flag for those
+callers while keeping it the default for everyone else.  Besides
+Michal I'd also love to have the ntfs maintainers chime in on this
+as well.
 
