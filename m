@@ -1,42 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836786;
-	b=Szg3MgdoSEpFY4BTgCFo+H2Bv4fAtu9zAqx5CEpUwRer2bcRFVfpbA4Yc1y2hZz9uEUj
-	 cuUzcuHi3ICpf74swHSlVombdCAy6lhyzXlEeac8O5dag9KcMy3qrHbbI4l0dS8B9nbRL
-	 7uc21cohCsYXMa/KYpDLTNEYETuct9qJdkitG0TjWSiL25BvC9TgwNZiByjJXf4Hu1553
-	 93TGsICT6YIzaZUlo4Bj9pjbkpAzVrm6UoNG83iShTJXhk/3Hgur3HUyRUOkPJ/rs3sg7
-	 CEBcPoMrrgVmcvMkiSYjADAqFjdIhjmiD7AeOcV1h0EQHThFGudvDwgaSsi0i5jWl1g==
+	t=1796874485;
+	b=inJUKZSOt1XuKrPVlWhthcC2INvJzGvabLOumQPRlkylu9k2eae9kJJDuhq7cJb5tHBj
+	 HfKP8lqD5zjsSvUlU4JSH1KR6xzMb4Vb5NAm+6MgFvk+jmjixH+CgRIx0KU22dY3rmGNW
+	 glnb+RAwQB3eVZ/FPlKDtDfk8WGcJRjAIth2wPBl7hkKmDYqC8JCuHTMg9z76AvoGYDF0
+	 K59CBsNUSGfK5amW1V4o3Gxnd2rhRamNY/vMAzXC/DRnsgghNDFpvPn+j9nBFIfOgWrgZ
+	 XzX0F/4blT0Tv/fH3mTA59Nyuv7JUvJPGmD7nj+zk5LONCAJtRiIlmo4ES8aIRGh8dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836786;
-	h=DMARC-Filter:Received:From:Date:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ZuxShInlWY/tqamrreGGOlzOIR67qYi9mc0qNlCwcDo=;
-	b=lzWnhWx4LDa/reW2WyiXy/udYQNf+JF2iA9S79WWjuM0PKBSOKew0VaQ8cNGZ8gNQJF5
-	 Ouf00NhareBNZaH+9xENVJmvxpK526vz2RPm9upl9jwnt7OC9yQCJ6La9pOg/ZbtL9IP4
-	 HAYdqLzxtReCJQsqI5lEjaWtoW/bVnceXAG66W82hcNAEJKP1WzvwCT8YQvEKnLMoK5Mx
-	 wMewkrVVkMKgnH7sLDReIN8hzkGacS1dTOEnVSxZVu4z0dib18+SvU5vgCtWhY9ipYnEl
-	 yWvPe6dvHO51fwU/TwcIq4GrlWelKbuil4u+Gu038Y9u1L+CEGpjH076tGV4XWtfEvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796874485;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=LKKm9PIW7sdFWs3ijqWHI9R2lBkjwctPRXZGrW84HHY=;
+	b=SZ0CQyGFNlsmZ/aQupRjTKzfXnD2dMNUuPBK7QDwZy2iheF0riT8QA/hQBZ9AoYkbKVT
+	 gP4hP4K2fncJ4Zz2qeCCkMDCuR8qiYKTgm84hto+VaCV3sbZUjYIX5rCFvvCl4Ab2E4Tj
+	 PfLVv/4Wq+aHemuVf+WLrATF/DUnShAg94Y5BIMwxzp1NI22cejKFMF2tdIlg29QnghgU
+	 RXx7iKeGWCGvGBqX8cJKwsQdPm0/Isof/VNv1PH06hexSC135NsM9jGFqPsqtSZVu7p2x
+	 BZiYh10pnPj2hcR+fa1mY5uuOd8w+13iwRsQnRoAF9+VdkA/LaNlOJfdTJq5Z3EA4Lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 23429606A68E
-	for <ntfs3@lists.linux.dev>; Wed,  9 Dec 2026 17:19:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23429606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 6E81AC9331; Thu, 10 Dec 2026 02:19:44 +0900 (JST)
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-Date: Thu, 10 Dec 2026 12:00:04 +0900
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DRGZXVdD;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1338606A32D
+	for <ntfs3@lists.linux.dev>; Thu, 10 Dec 2026 03:48:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1338606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DRGZXVdD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=LK
+	Km9PIW7sdFWs3ijqWHI9R2lBkjwctPRXZGrW84HHY=; b=DRGZXVdDvYvLiD0HEw
+	4Z/oAGyj7T/0M9z52oUypFnOw35LoPufHZw2Rc5A9cmz+fWD9B/BgRc1AXLs2d02
+	VnTBFPDBXdiXXbXAgsgEgpEcIJGeKsFjG8R+CFeK26SC5/dX1+yqRdLTxF1zw7ev
+	0jnD/JqXNryASHJCqZ7lypzys=
+Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3H4btIBprHdudNg--.41985S3;
+	Thu, 10 Dec 2026 11:47:58 +0800 (CST)
+From: Shirong Zhao <shxzhaosr@163.com>
 To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Cc: ntfs3@lists.linux.dev,
-    linux-fsdevel@vger.kernel.org,
-    linux-kernel@vger.kernel.org,
-    Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH] fs/ntfs3: create a symlink to a directory as a directory
-Message-ID: <20261210-ntfs3-dirlink@snowrabbit.org>
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Shirong Zhao <shxzhaosr@163.com>
+Subject: [PATCH 1/3] fs/ntfs3: validate redo/undo ranges in log records
+Date: Thu, 10 Dec 2026 11:47:53 +0800
+Message-ID: <20261210034755.18-2-shxzhaosr@163.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261210034755.18-1-shxzhaosr@163.com>
+References: <20261210034755.18-1-shxzhaosr@163.com>
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -46,191 +65,100 @@ List-Unsubscribe: <mailto:ntfs3+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3H4btIBprHdudNg--.41985S3
+X-Coremail-Antispam: 1Uf129KBjvJXoWxAry7ZFyUCw4rCFWDZF18Krg_yoW5tFW3pF
+	Zakry7JrZ5GFn7ZwsxCF4kZ3409rW5uF45Krs3J3W3u3y5try0gFyUKryY93WUXr9akr4I
+	gr45ta42kry7uaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zEpBT7UUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7g6k4msaIO6B1QAA3N
 
-Windows opens a symlink to a directory only if the link itself has
-FILE_ATTRIBUTE_DIRECTORY, and refuses one without it with "Access is
-denied".  ntfs3 creates every symlink as a file, because looking up the
-target with kern_path() hangs: the parent directory is locked by the VFS.
+check_log_rec() verifies that redo_off and undo_off are 8-byte aligned
+and that the record is large enough for the LOG_REC_HDR and the LCN
+array, but it never checks that the redo and undo descriptors fit in
+the client data.  The replay code then uses redo_off/redo_len and
+undo_off/undo_len as ranges into the client data buffer.
 
-Resolve a relative target with the index of this volume instead, walking
-up the dentries for leading "..", and create the link with an index root
-and the directory flag when the target is a directory.  The code that
-builds such a record was already there.  A target that is absolute,
-missing, or passes through another symlink still gives a file, as
-before.
+The restart table lookup in log_replay() shows the problem:
 
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+	t16 = le16_to_cpu(lrh->redo_off);
+	rt = Add2Ptr(lrh, t16);
+	t32 = rec_len - t16;
+	check_rstbl(rt, t32);
+
+A crafted $LogFile record with client_data_len == 0x28 and
+redo_off == 0xfff8 passes check_log_rec() today.  The subtraction
+wraps to 0xffff0030 and check_rstbl() reads rt->size about 64 KiB past
+the record.  For LOG_RECORD_MULTI_PAGE records lcb->log_rec is a
+kmalloc(client_data_len) buffer, so this is a slab out-of-bounds read;
+for single-page records it reads past the log page buffer.  The dirty
+page table lookup uses the same pattern.
+
+Paths that consume redo_len/undo_len bytes have the same issue:
+DeleteDirtyClusters walks LCN_RANGEs, the undo name copy in
+OpenNonresidentAttribute copies undo_len bytes, and redo/undo data is
+passed to do_action().  do_action() bounds only the destination, so
+out-of-bounds source bytes can be copied into MFT records and
+nonresident attribute data and written back to disk, leaking kernel
+memory and corrupting metadata.
+
+Reject records whose redo or undo range does not fit into the client
+data.  The sums are computed in u32 and cannot overflow, and a range
+that ends exactly at client_data_len is still accepted.  Bounding the
+offsets also makes the "rec_len - redo_off" subtraction safe.
+
+This is checked in check_log_rec(), which the analyze, redo and undo
+passes as well as the restart and dirty page table lookups call with
+bytes == client_data_len before using these fields.
+
+This patch does not cover consumers that read a fixed-size structure
+at redo_off without looking at redo_len; the follow-up patches do.
+
+Reachable by mounting a crafted NTFS image that needs log replay.
+
+Fixes: b46acd6a6a62 ("fs/ntfs3: Add NTFS journal")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
 ---
-Tested on mainline b83b037f934e with KASAN and lock debugging.  Twelve
-links (relative, "..", trailing '/', through another link, absolute,
-missing) resolve the same on Linux before and after, also after a
-remount.  On Windows Server 2025 the four links to directories used to
-give "Access is denied" and now list the directory; chkdsk reports no
-problems.  A link whose target was replaced by a file after it was made
-gives "The directory name is invalid", as one made with mklink /D does.
+ fs/ntfs3/fslog.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
- fs/ntfs3/inode.c | 117 ++++++++++++++++++++++++++++++++++++-----------
- 1 file changed, 91 insertions(+), 26 deletions(-)
-
-diff --git a/fs/ntfs3/inode.c b/fs/ntfs3/inode.c
-index 45f894d18..f23ecc6f4 100644
---- a/fs/ntfs3/inode.c
-+++ b/fs/ntfs3/inode.c
-@@ -1387,6 +1387,86 @@ out:
- 	return ERR_PTR(err);
- }
+diff --git a/fs/ntfs3/fslog.c b/fs/ntfs3/fslog.c
+index bb8d40b..7b02ed6 100644
+--- a/fs/ntfs3/fslog.c
++++ b/fs/ntfs3/fslog.c
+@@ -695,6 +695,10 @@ static inline u32 norm_file_page(u32 page_size, u32 *l_size, bool use_default)
+ static bool check_log_rec(const struct LOG_REC_HDR *lr, u32 bytes, u32 tr,
+ 			  u32 bytes_per_attr_entry)
+ {
++	u32 redo_off = le16_to_cpu(lr->redo_off);
++	u32 redo_len = le16_to_cpu(lr->redo_len);
++	u32 undo_off = le16_to_cpu(lr->undo_off);
++	u32 undo_len = le16_to_cpu(lr->undo_len);
+ 	u16 t16;
  
-+/*
-+ * ntfs_symlink_to_dir - Does a new symlink point to a directory?
-+ *
-+ * Windows opens a symlink to a directory only if the link itself is a
-+ * directory with a reparse point, and one to a file only if it is not.
-+ * Resolve a relative target inside this volume with the index alone:
-+ * @dir is locked by the VFS, so a path lookup through it would hang.
-+ * Leading ".." go up the dentries above @dentry.  Anything else - an
-+ * absolute target, a target that is missing, a stream, or one that
-+ * passes through another symlink - is taken to be a file, as before.
-+ */
-+static bool ntfs_symlink_to_dir(struct inode *dir, struct dentry *dentry,
-+				const char *symname)
-+{
-+	struct ntfs_sb_info *sbi = dir->i_sb->s_fs_info;
-+	struct dentry *parent = dget_parent(dentry);
-+	struct inode *cur = igrab(dir);
-+	struct inode *next;
-+	struct cpu_str *uni;
-+	const char *p = symname, *end;
-+	bool down = false, ret = false;
-+	int err;
-+
-+	uni = kmalloc(PATH_MAX, GFP_KERNEL);
-+	if (!uni || !cur || *p == '/')
-+		goto out;
-+
-+	for (; *p; p = end) {
-+		while (*p == '/')
-+			p++;
-+		if (!*p)
-+			break;
-+		end = strchrnul(p, '/');
-+
-+		if (end - p == 1 && p[0] == '.')
-+			continue;
-+
-+		if (end - p == 2 && p[0] == '.' && p[1] == '.') {
-+			struct dentry *up;
-+
-+			if (down || IS_ROOT(parent))
-+				goto out;
-+			up = dget_parent(parent);
-+			dput(parent);
-+			parent = up;
-+			iput(cur);
-+			cur = igrab(d_inode(parent));
-+			if (!cur)
-+				goto out;
-+			continue;
-+		}
-+
-+		/* "name:stream" names a stream, never a directory. */
-+		if (!S_ISDIR(cur->i_mode) || memchr(p, ':', end - p))
-+			goto out;
-+
-+		err = ntfs_nls_to_utf16(sbi, p, end - p, uni, NTFS_NAME_LEN,
-+					UTF16_HOST_ENDIAN);
-+		if (err < 0)
-+			goto out;
-+
-+		ni_lock_dir(ntfs_i(cur));
-+		next = dir_search(cur, uni);
-+		ni_unlock(ntfs_i(cur));
-+		if (IS_ERR_OR_NULL(next))
-+			goto out;
-+
-+		iput(cur);
-+		cur = next;
-+		down = true;
-+	}
-+
-+	ret = S_ISDIR(cur->i_mode);
-+out:
-+	kfree(uni);
-+	iput(cur);
-+	dput(parent);
-+	return ret;
-+}
-+
- /*
-  * ntfs_create_inode
-  *
-@@ -1426,12 +1506,16 @@ int ntfs_create_inode(const struct mnt_idmap *idmap, struct inode *dir,
- 	struct NTFS_DE *e, *new_de = NULL;
- 	struct REPARSE_DATA_BUFFER *rp = NULL;
- 	bool rp_inserted = false;
-+	bool link_to_dir;
+ 	if (bytes < sizeof(struct LOG_REC_HDR))
+@@ -706,10 +710,18 @@ static bool check_log_rec(const struct LOG_REC_HDR *lr, u32 bytes, u32 tr,
+ 	    sizeof(struct TRANSACTION_ENTRY))
+ 		return false;
  
- 	/* New file will be resident or non resident. */
- 	const bool new_file_resident = 1;
+-	if (le16_to_cpu(lr->redo_off) & 7)
++	if ((redo_off & 7) || (undo_off & 7))
+ 		return false;
  
- 	trace_ntfs3_create_inode(dir, dentry);
- 
-+	/* Before @dir_ni is locked: this searches it. */
-+	link_to_dir = S_ISLNK(mode) && ntfs_symlink_to_dir(dir, dentry, symname);
+-	if (le16_to_cpu(lr->undo_off) & 7)
++	/*
++	 * Redo and undo data lives in the client data area.  log_replay()
++	 * and do_action() use both as source ranges and do not bound them
++	 * against the record size again.
++	 */
++	if (redo_off + redo_len > bytes)
++		return false;
 +
- 	if (!fnd)
- 		ni_lock_dir(dir_ni);
++	if (undo_off + undo_len > bytes)
+ 		return false;
  
-@@ -1462,33 +1546,13 @@ int ntfs_create_inode(const struct mnt_idmap *idmap, struct inode *dir,
- 		if (dir->i_ino == MFT_REC_ROOT)
- 			fa &= ~(FILE_ATTRIBUTE_HIDDEN | FILE_ATTRIBUTE_SYSTEM);
- 	} else if (S_ISLNK(mode)) {
--		/* It is good idea that link should be the same type (file/dir) as target */
--		fa = FILE_ATTRIBUTE_REPARSE_POINT;
--
- 		/*
--		 * Linux: there are dir/file/symlink and so on.
--		 * NTFS: symlinks are "dir + reparse" or "file + reparse"
--		 * It is good idea to create:
--		 * dir + reparse if 'symname' points to directory
--		 * or
--		 * file + reparse if 'symname' points to file
--		 * Unfortunately kern_path hangs if symname contains 'dir'.
--		 */
--
--		/*
--		 *	struct path path;
--		 *
--		 *	if (!kern_path(symname, LOOKUP_FOLLOW, &path)){
--		 *		struct inode *target = d_inode(path.dentry);
--		 *
--		 *		if (S_ISDIR(target->i_mode))
--		 *			fa |= FILE_ATTRIBUTE_DIRECTORY;
--		 *		// if ( target->i_sb == sb ){
--		 *		//	use relative path?
--		 *		// }
--		 *		path_put(&path);
--		 *	}
-+		 * NTFS: symlinks are "dir + reparse" or "file + reparse",
-+		 * the same type as the target.
- 		 */
-+		fa = FILE_ATTRIBUTE_REPARSE_POINT;
-+		if (link_to_dir)
-+			fa |= FILE_ATTRIBUTE_DIRECTORY;
- 	} else if (S_ISREG(mode)) {
- 		if (sbi->options->sparse) {
- 			/* Sparsed regular file, cause option 'sparse'. */
-@@ -1537,7 +1601,8 @@ int ntfs_create_inode(const struct mnt_idmap *idmap, struct inode *dir,
- 	if (err)
- 		goto out2;
- 
--	ni = ntfs_new_inode(sbi, ino, S_ISDIR(mode) ? RECORD_FLAG_DIR : 0);
-+	ni = ntfs_new_inode(sbi, ino,
-+			    (fa & FILE_ATTRIBUTE_DIRECTORY) ? RECORD_FLAG_DIR : 0);
- 	if (IS_ERR(ni)) {
- 		err = PTR_ERR(ni);
- 		ni = NULL;
+ 	if (lr->target_attr)
 -- 
-2.54.0 (Apple Git-157)
+2.53.0
 
