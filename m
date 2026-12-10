@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836779;
-	b=uhp5q5FxvZDB6Kae45ZYCLJz/8DoI7MrzGCauf0y0ggTjNmiNPO5jwDEDF/BHLck/gTu
-	 WBj/kNLYWdTSeOpCipRxxb0vfxhZ6QBNEdvM5/MtNLfQSEE0hvprmFauY4wk2+TrsC7I2
-	 dgdsHRiqKYhcvC1UxpxKjl4k4yeM85/7jMzxNbRK5jkg3jXdcpSYr2wcTA23zGQ748M8q
-	 KFmf6Vqb8pqjNp15kKaQ003KV8VQ4SILmEGU7IgA72Gtn1Ix5/xCT/LGT1sBvKKa1+QIJ
-	 1wHO1aKJFP8PXUfkUU4uQaZOpTnNJb36/pDNe9InSiR6yJfuB7Z019Yknr9r5+NX5gQ==
+	t=1796836781;
+	b=4vUgRVwHQcb/jOMi7OVZ5bmTl/QvhNTsn1m7u8+mieN2Se4Ilg+9Qo/dYGUC06NE8DUP
+	 uenZBh4ecXFXtBNZp41fWohojHNq83j+9B4w5QBCiz0D+my2yzeD1Li1tNW2SGDUBIVqn
+	 1FC6gp1kuVXVLj02IhGX17pKK7aSsl+DExaNqlUXPLbJM8tRWKiz1qo2QAL79ojrtZO/v
+	 ee04wkaQwEkTuU60fAwO7qfRS07DPmXIFuHB5SfmumXNTDzf111zrSQbpx2hZX3XCBvwI
+	 ucPWd1Ckv9QoBuw+4nst+Ejlvdw7n2BcPRQUXcO0Q0ppxcl8wQSJuhHn8pMrBKIAbnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836779;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836781;
 	h=DMARC-Filter:Received:From:Date:To:Cc:Subject:Message-ID:In-Reply-To:
 	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=TupZUu6CUDPxLHFuA98boX91WkL6N00raWcwM/sjbKQ=;
-	b=5UeT//UUkEZxoYRY9qJ2LolQ/gJwiT0t2tv9cDqOPfxHf1/HLMIiFvN6efntYW6Qu8Cp
-	 /iieTAFDP6B9yigwu4bWzYIJa/s4MD0nTPL1nHZgWcAHMJEcHHVneI7YgjYYaFvsTT1ON
-	 ETdAd+vtCyfUo/1d+JMtzxM0Qw5X6eYZJzj2OCjZwL22HspQxP/GE8+Ko1Pg44uROmonW
-	 7+4KrB0FU2sb/DuQozrXOcoJi92WWIxu8inpOWhzxewFaWjOec0ph1Vtlz7ciDJKkHS8F
-	 u/2Djkt0OeaDlqZ/0vTHek2scy3w7vn+Ly/VPc3dlvMsuClBiKf85G/Itkj4Msy9Rng==
+	bh=if2Ipb1s6xFJxcQpMuyBcaAPGfNd0Eqm+ZG02KeomCM=;
+	b=yXS+f7Vn62jQ0y68wCZfWIxiRRFUtn2ADjU4vP2CSGlOhdLgJVU0Urr3J1pXcrj9zBps
+	 bIQNDeVx6dF8N7hhDNJixOeZW19tvZh13qIuIByQlbcOo5aBtOYk9Mg2LSCd7VPiKSesb
+	 Bqt9h1mVEGWbQT48NfcQ9njyNUUg2Lq6NhD/fYN2MMECUr2Sp8hP36ANI5oGFAiupCrAr
+	 TuGzfV1OsVXux1T3Nk4pnEiCSEn7Fb+DHhz+t5M7JFMKNymHimYqaYswEKdWsadzRAxYY
+	 jt5kONusrQ2aukCgkEX18yEWbvBd3mxI1yIrEk/DUEH9ZpOl+uvTMXeLbrLrPQIowqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C14B5606A330
-	for <ntfs3@lists.linux.dev>; Wed,  9 Dec 2026 17:19:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C14B5606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F3C55606A685
+	for <ntfs3@lists.linux.dev>; Wed,  9 Dec 2026 17:19:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3C55606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 2ABA4C92FE; Thu, 10 Dec 2026 02:19:38 +0900 (JST)
+	id 3EDFAC9311; Thu, 10 Dec 2026 02:19:40 +0900 (JST)
 From: Showta Ishizaki <zakinko@snowrabbit.org>
-Date: Thu, 10 Dec 2026 12:00:01 +0900
+Date: Thu, 10 Dec 2026 12:00:02 +0900
 To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Cc: ntfs3@lists.linux.dev,
     linux-fsdevel@vger.kernel.org,
     linux-kernel@vger.kernel.org,
     Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH 1/3] fs/ntfs3: do not let a long volume label wrap its length
-Message-ID: <20261210-ntfs3-label-1@snowrabbit.org>
+Subject: [PATCH 2/3] fs/ntfs3: count the stream name in d_hash and d_compare
+Message-ID: <20261210-ntfs3-label-2@snowrabbit.org>
 In-Reply-To: <20261210-ntfs3-label-0@snowrabbit.org>
 References: <20261210-ntfs3-label-0@snowrabbit.org>
 X-Mailing-List: ntfs3@lists.linux.dev
@@ -51,39 +51,62 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The lengths in struct cpu_str are u8, but ntfs_set_label() converts up
-to (PATH_MAX - 2) / 2 units and then reads the length back from
-uni->len.  A label of 256 units or more wraps: 300 characters are
-stored as a label of 44 instead of failing with -EFBIG.
+With "nocase", writing to f:é and then to f:è gives one stream, and
+both names read what was written last.  ntfs_d_hash() and
+ntfs_d_compare() fall back to ntfs_nls_to_utf16() once they meet a
+non-ASCII byte, and that cuts "file:stream" at the ':' for the lookup,
+so only "f" is hashed and compared and the second name finds the dentry
+of the first.
 
-Convert at most NTFS_LABEL_MAX_LENGTH + 1 units, which still lets the
-check below see that the label is too long.  With an iocharset the
-conversion itself now stops a long label with -ENAMETOOLONG, as it
-already did for labels longer than the old limit.
+A dentry name is the whole string, as the ASCII loops already treat it.
+Count the stream name back in before hashing and comparing.
 
-Fixes: 7832e123490a ("fs/ntfs3: Add support /proc/fs/ntfs3/<dev>/volinfo and /proc/fs/ntfs3/<dev>/label")
+Fixes: be310476e886 ("fs/ntfs3: Add basic support for alternative data streams")
 Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
- fs/ntfs3/fsntfs.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ fs/ntfs3/namei.c | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/fs/ntfs3/fsntfs.c b/fs/ntfs3/fsntfs.c
-index b55311ccd..6b38a57c7 100644
---- a/fs/ntfs3/fsntfs.c
-+++ b/fs/ntfs3/fsntfs.c
-@@ -2670,7 +2670,11 @@ int ntfs_set_label(struct ntfs_sb_info *sbi, u8 *label, int len)
- 	if (!uni)
- 		return -ENOMEM;
+diff --git a/fs/ntfs3/namei.c b/fs/ntfs3/namei.c
+index f4286c642..9d2a15047 100644
+--- a/fs/ntfs3/namei.c
++++ b/fs/ntfs3/namei.c
+@@ -403,6 +403,18 @@ struct dentry *ntfs3_get_parent(struct dentry *child)
+ 	return ERR_PTR(-ENOENT);
+ }
  
--	err = ntfs_nls_to_utf16(sbi, label, len, uni, (PATH_MAX - 2) / 2,
-+	/*
-+	 * The lengths in struct cpu_str are u8. Convert no more than one unit
-+	 * past the limit, so a longer label cannot wrap them and pass below.
-+	 */
-+	err = ntfs_nls_to_utf16(sbi, label, len, uni, NTFS_LABEL_MAX_LENGTH + 1,
- 				UTF16_LITTLE_ENDIAN);
- 	if (err < 0)
++/*
++ * ntfs_nls_to_utf16() cuts "file:stream" at the ':' (and zeroes it) for the
++ * lookup.  A dentry name is the whole string, as the ASCII loops below treat
++ * it, so count the stream name back in.  Otherwise two names that differ
++ * only in non-ASCII letters of the stream name hash and compare equal.
++ */
++static void ntfs_join_ads(struct cpu_str *uni)
++{
++	if (uni->ads_len)
++		uni->len += uni->ads_len + 1;
++}
++
+ /*
+  * dentry_operations::d_hash
+  */
+@@ -451,6 +463,7 @@ static int ntfs_d_hash(const struct dentry *dentry, struct qstr *name)
  		goto out;
+ 	}
+ 
++	ntfs_join_ads(uni);
+ 	hash = ntfs_names_hash(uni->name, uni->len, sbi->upcase,
+ 			       init_name_hash(dentry));
+ 	name->hash = end_name_hash(hash);
+@@ -523,6 +536,8 @@ static int ntfs_d_compare(const struct dentry *dentry, unsigned int len1,
+ 		goto out;
+ 	}
+ 
++	ntfs_join_ads(uni1);
++	ntfs_join_ads((struct cpu_str *)uni2);
+ 	ret = !ntfs_cmp_names_cpu(uni1, uni2, sbi->upcase, false) ? 0 : 1;
+ 
+ out:
 -- 
 2.54.0 (Apple Git-157)
 
