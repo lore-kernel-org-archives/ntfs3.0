@@ -1,71 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.192
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797089702;
-	b=WccI9ZbXK0s7spQpgof2IWqZEpgDlhKWxgTCIx7tSgKZEUXh5HkvDsUsqkcIcpeQkAzg
-	 afQzTUw6Zk8Qtr81CMAvlhRXf4pGZH0Neav4EIp2ZGC1Oy+nrno3I7bNaQszFNSwZb75x
-	 BD4a9+eqAgBzBKWTq3FjKPPyaT+FQXF4xMCegVHp99sxZPXm2Qq5vX97/sb6syhykR/pz
-	 G3IP7tLhZYU+tAWwFLYkiGFj4dcwAyhmlINuXH9YuiiumjeKN3NKwVrTPxLkJcUIyXFML
-	 22liwxMggZDgjWLdzxFsvFIhx2j/g5YnH2g7YHHLosQSIVZCxhpJ578eTyQYV5voiNw==
+	t=1797101576;
+	b=JDncBQd6AdizIU5JebkgB92Tpmd/TrH+gW8Ma7w/BHCiQ2i1SUynjCE3jZ2isghin3bt
+	 g2wkrVr8AmWMw9PnpD92X2Equl/ZbXnujLYpDSd+oaW5h6VN+mftt7uQNlWBOVWTQknSk
+	 7vnKnKU84Pdoy3zQG7ytNeskuVKA+0SVdfRrmunue++uqTDCaWoknC6beEJy1tzIEIvtG
+	 IpdOCmCHbpkjEyfYJIfnuzqQ/S70LDMILpz6WV7vgetg6OeXlAs/8vaHgC4sytEBqrd82
+	 DeisdEQzTBlEVoLnGgc15troktWFJAfhZvyE4s8u/CN9Ka3WMcmBWMXriI5i1w5imTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797089702;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=cJvK5rNs6sH9GfLyOiKqotECPNke/vdXKrbq3zAy99E=;
-	b=EtxHVL7w3dGYDugLLqn3aoaCyklNqAPgV7a1Gl65CeGRaf4lbTrb52PABuJT/WUHr7Kc
-	 4fajt7imPz/BcfbMN3MpbIq/lO9ehl1tRQuNzq+QYiH+ve7hRox0H99+8N8XmeVUYr2gD
-	 9x90nmfo6nPi8zZgTSBYUSq/L4NdOGcZJizqlcc9AFWB8cXCSDBykalaHvPdxJgdu+lOU
-	 IUj6lbpNzXy1m36q9DPAaetLkLlez0T1MI8SneGobsshWaKN+xA4TxfighpNU+HqmGw3n
-	 mj/HvaJrqISN2kb5JYmCt8beCUNoliXUbGDhSOf9jjLbDehunzjJVZONCZLWYdmooNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797101576;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=bH6ZdWfOcPipozzrAnbHaIqjK+u28dgwmpwU9U5jtRY=;
+	b=H1UJ3f19jjjzlivtPRnewaHcql0zx6WfQ8UTfid0PWNF0soamkmLCfrVflb9Xvd9Wxe+
+	 MTbneB/9V2T3yH+UZ5Zavf+ZU5TkLg+cRO3G+q3vsOPOAVePl9iZR4jtwvFj6aWL5Ca+H
+	 ydD2MS7eONNjV8K4gkAoPVD0Au8ooL+SB3CX/fQdcNOHhFPdPRvlTZnS0QP612catD1Rn
+	 M2hcAAj+T12gG1zMmaqhQ9vBZE1fD+BNY1Mz2OvDM+bX83xYKwLkhm7deVwvKUVK6HqFf
+	 V4bY4OheRNNTzxUfQC6yIkll5TlPkoSRbKgm1Q1CM+gF5HLMgY26PkroUuiIejFzhpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=CXnSv7Qn;
-	arc=none smtp.remote-ip=203.205.221.192
-Received: from out203-205-221-192.mail.qq.com (out203-205-221-192.mail.qq.com [203.205.221.192])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gpKpx5pw;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36404606A327
-	for <ntfs3@lists.linux.dev>; Sat, 12 Dec 2026 15:35:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36404606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F17C1606A325
+	for <ntfs3@lists.linux.dev>; Sat, 12 Dec 2026 18:52:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F17C1606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=CXnSv7Qn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797089698; bh=cJvK5rNs6sH9GfLyOiKqotECPNke/vdXKrbq3zAy99E=;
-	h=From:To:Cc:Subject:Date;
-	b=CXnSv7QnzIwMNiUPV+eggbH62eWeEyOY9D93X3q7WT1gNQLDLDIqFlRNLJ+l308pP
-	 uJ83bzMLzvdDIL4G7xrg08bblW/jKkQT9j4BkSbdthJ14+4OHz+cjAyHv1hwtT992a
-	 UEZDzJBNnAnHCjTegbc6MsJt1zBqWmOq5926c+hU=
-Received: from kkU1444.localdomain ([182.90.223.54])
-	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
-	id 8B81DAF8; Sat, 12 Dec 2026 23:34:56 +0800
-X-QQ-mid: xmsmtpt1797089696tv0lg5e92
-Message-ID: <tencent_998AEA7300D27CB5F1BE7673606D8BB92509@qq.com>
-X-QQ-XMAILINFO: MzNwb/pqyJTk3v8LTyckX8kGJoMo50Js5WuSoR6zk5KDP+PRnDpXNySV/hGdsV
-	 XewnpEe5boohceSBRBE8IcAUkYVOhmKu+bJ5rcy6m5M7pfhGPBauaHVfHNrQhIBhYjG59aKJ2Vx0
-	 ctw2hvwMo+C6fKDq70qN//IpU3i9yEzmR+LT1F/1tkKzmNgGok6QYRmGdwyAzZ4gwJ4D/+7VgSm3
-	 j2Z09LPQ9uv+lQEdu90iugZhUHYNHC9pTextoxJ5mn4vX0IhSv4ALbBoePmgnw8bOoT6zyuzszpZ
-	 C4V/MQt1fT3kiB+RVKMxI4WJFYjQ6f4wz4wgzELlsse+FwRvLygkUkeYdU32mVF1R/usY6QN8cWA
-	 wyX7wiZ+fxUHjbioCZ7C3pF+GWCSldneSsyaAWtTYaOph+fVaYr/+ZCBE0YGHV1h+8olUje60tTn
-	 zS6klcsq4FvscXm/Uso/NbVD24TuJMA0AZotobi3ZgFQygUvZ0E4ndqOwF3Q7B6UqrE/ZOYRWpd7
-	 PinFN1UMKSAGKkzLi42ZqNw+N7gMZ6p6GSc0xKK8Frg/EWCBkocZj1dFXoe56xgB3KSujcJBVVjI
-	 uxXVObLv/ykwjeLt4srELynqvAUZXZLR6qf7F+huXWuw16vLBwU5QfPaaMvQQeLWGgF4QuEVVxYA
-	 aihwWh/76kS3pBQKO+2Ltz4aWv6bXSK5MqrXXhgzLWSnwUZZAnI2nc5J7857JLrd2Ns1Qsya6VXY
-	 J4lj7naT3erb/J3CiVU2NopdcNDssyNJ0vaWjV+xccyl6TcGDW4aY/gwB3hkaDtbfA2JuP+U0zKG
-	 lG48A0mx8mRD67TsccKcrt7hIkIiN0gAjtuyKiUXzNXE3OpDaQJRf42q9+J2wdJ4FL++Ve9M3/5T
-	 lpdjTW4GLPaVwa9luQ/vy1dyyWHOvRVx9CU0OxVz8OtAmpz4U25Ij5uHtDlJvYuAsu8OI1GymtAN
-	 E7uI7qyY7sVfYSqaH8K7iVqXMBId8wsgLG4XG0e0I=
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-From: kkU1444 <1691565877@qq.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gpKpx5pw
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-49d05d51553so14166615e9.2
+        for <ntfs3@lists.linux.dev>; Sat, 12 Dec 2026 10:52:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797101574; x=1797706374; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bH6ZdWfOcPipozzrAnbHaIqjK+u28dgwmpwU9U5jtRY=;
+        b=gpKpx5pwKsjqlWlk82A12K4zikb804XFWxf4S/GAUQNctdob2veWP50B9KmPaXZvzZ
+         BzPIcSyOGj0FjcCOaP3MrttPLAYhfgkqYzEyjtaPp+XuPkHlg/rb/7xdDhThv2YfX6L2
+         OhNDqxdqMF10qROahIoOMH0x8NlSWgc1A8UavRvRkKPWEY00rjRIkqiqAS81ufnqen37
+         O32IUHWUwuR+P9gwVnmOyMEnd2fy2JMnn0N+ozAxI86lzxIUyGchb7+8A86RRZ6SeMT/
+         ocATEvGtgCK1quei0UB9aATuzm3Jt3pkjR/cd5rYq4l+TGXYX79ZwiBW95sXgNeY0JTe
+         4lTw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797101574; x=1797706374;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bH6ZdWfOcPipozzrAnbHaIqjK+u28dgwmpwU9U5jtRY=;
+        b=XD1COjmmQedV8++H1gsP3jcjK+XeIqFzdszuziv5nLHmIy7Z9rJPdhv58Q5rF05tWs
+         9GyslgqKYvKZjnsoddqVwIxc7/iDhwQEcxHUZwGiFoYzZsNV+Q38a3VWS8jira6xMVQN
+         CH1rIznYP/zG1DswiG/8jEWy5UFPsYlMJi5MOXlCioahYWaDpQEP12qoQ/HF+dVH33J9
+         YriWkH0T/VfTnryoPnDid72H5DQJgu3wgZNmTQ/0Fp7fp6dMZCRc8lEeQoU2KSoql6fg
+         /8tc1nvoSFIlPqH2FQJKwGnm61RdCxf5cCLLb6QJQtEqhbIcLIX1FcyZbfVvl8iEKkvA
+         jUfA==
+X-Gm-Message-State: APuU4Z/gvQHJdWUQfpeFJ7HkRC3r+n/AFuxnOs94hA35j78eWyhOcmd1
+	gt5DzA/h+F7twNwOsqgYh7S7Ar0j0DNXnyfHwNytSIO2necP02ajw6GR
+X-Gm-Gg: AZFdTZdSxkLrqa2sulT3z3eQVBQix5xzY0CxImHPQroFwBz0m8sxylGKkwX5Z3r2cMV
+	d2Zh0YjfX9Jn/BpHYDrmBmKuCzVML9wBA0gNllCWaAnHxSTzo1ZxJSgoX9u4VlwTbnwpTDJjNZl
+	95/TUWuGnk6PApEuyAk+Pml1gBVQvaIEBuMIYg4xcHMSs84vJpBPSb3AlscxPh+xgfsRMbavYeV
+	kX6Uc6GRld0Lr6WbBmzB+2slN1uPzp7IcF+stEQKcrsCuRPv3cJ4+4BCvctjt2NFDXKQac+lpzz
+	M68m1jGjkTVYosa6LoGFV22yjbb67UjitICrXfMY/EvRi+vdn58/nCmgmA/5rF+TAYsaDoTEimH
+	cx0afN84Tc4m2+Ig83HWuOyulVxt4hXKEJJbAmb67Z5BhLiM0n+z0oAkWbcnHEwUg78JU8yX8kF
+	z5c7VhetoRNGdGM06pm6jOBQ4SysLufB8a8LfltGwdJj8oY69FgqD3uzn5P5kQnuq3eA3tXt64P
+	VbZhLALUYNfnQuxynAaZ5fLvjNdSrOTHuN6fBjymZxbFGjnlxskTpcc7NZeV3foIz7lT/08epFI
+	5b3q9wNDk/7WluZsNNFkt+EXArojLGYM6WYpjw+LmHev8KI=
+X-Received: by 2002:a05:600c:c109:b0:4bc:38f2:7027 with SMTP id 5b1f17b1804b1-4bc38f27160mr14111175e9.24.1797101574213;
+        Sat, 12 Dec 2026 10:52:54 -0800 (PST)
+Received: from i-use-arch-btw ([195.131.251.46])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a469adasm149615205e9.4.2026.12.12.10.52.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 10:52:53 -0800 (PST)
+From: Svechnikov Stanislav <svechnikovstanislav8@gmail.com>
 To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: ntfs3@lists.linux.dev, linux-fsdevel@vger.kernel.org
-Subject: [PATCH] ntfs3: validate index entry bounds before updating VCN
-Date: Sat, 12 Dec 2026 23:34:55 +0800
-X-OQ-MSGID: <1797089695.3276.patch@qq.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Cc: ntfs3@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Zhan Xusheng <zhanxusheng@xiaomi.com>
+Subject: [PATCH v2] fs/ntfs3: accept $BadClus:$Bad one cluster past volume end
+Date: Sat, 12 Dec 2026 21:52:43 +0300
+Message-ID: <20261212185243.114317-1-svechnikovstanislav8@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -75,123 +94,145 @@ List-Unsubscribe: <mailto:ntfs3+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-When a log record replays SetIndexEntryVcnAllocation or
-UpdateFileNameAllocation, do_action() takes attr_off from the record,
-checks with check_if_alloc_index() that it is a boundary of the entry
-chain, and dereferences the entry at that offset.
+Windows may create a volume whose size in sectors is not a multiple of
+the cluster size.  In that case the size of the $BadClus:$Bad stream is
+taken from the sector count and its allocation is rounded up to a cluster
+boundary, so the stream legitimately ends one cluster past the last
+cluster of the volume.
 
-check_if_alloc_index() walks the entries and returns true when the walk
-ends exactly on attr_off.  That includes the end of the used region,
-which is the offset AddIndexEntryAllocation() uses to insert a new
-entry.  For the two update actions there is no entry at that offset:
-de_set_vbn_le() reads e->size from outside the used region and stores to
-e + e->size - 8, and UpdateFileNameAllocation() writes the duplicated
-information at e + 1.
+For example, a volume with 512-byte sectors and 4096-byte clusters can
+report 500101401 sectors, that is 62512675 full clusters plus one
+leftover sector.  Windows sizes $BadClus:$Bad as usual:
 
-With attr_off at the end of a 4096-byte index buffer and e->size left at
-0x20, the store in de_set_vbn_le() lands 8 bytes past the allocation:
+    Data size:        256,051,917,312  (500101401 sectors)
+    Allocated size:   256,051,920,896  (62512676 clusters)
 
-  BUG: KASAN: slab-out-of-bounds in do_action.isra.0
-  Write of size 8 at addr ffff88800b2e3008 by task mount/758
-  The buggy address is located 8 bytes to the right of
-    allocated 4096-byte region
+Such a volume is valid and both Windows and ntfs-3g mount it without
+complaints.  Two strict checks reject this stream:
 
-Reject attr_off unless it addresses a complete NTFS_DE that fits in the
-used region and is large enough for the part of the entry the action
-touches, and route such a record to dirty_vol.
+    commit c4a8ba334262 ("fs/ntfs3: Add rough attr alloc_size check")
+    commit 20fd9f64c005 ("fs/ntfs3: reject out-of-range evcn in
+                         mi_enum_attr()")
 
-Fixes: b46acd6a6a62 ("fs/ntfs3: Add NTFS journal")
-Signed-off-by: kkU1444 <1691565877@qq.com>
+so mounting fails with:
+
+    ntfs3(nvme0n1p1): ino=8, mi_enum_attr
+    ntfs3(nvme0n1p1): Mark volume as dirty due to NTFS errors
+    ntfs3(nvme0n1p1): Failed to load $BadClus (-22).
+
+chkdsk, including "chkdsk /f /b", does not change the stream: for
+Windows the volume is not corrupt.
+
+Allow the one-cluster overshoot for the $BadClus:$Bad stream only.  All
+other attributes keep the strict volume boundary checks.  The stream is
+sparse and its initialized size is zero, so no cluster outside the volume
+is ever read or written.
+
+Tested on a 256 GB volume with 500101401 sectors and 4 KiB clusters: the
+volume mounts, reads and writes work, umount/mount works, and dmesg is
+clean.
+
+Fixes: c4a8ba334262 ("fs/ntfs3: Add rough attr alloc_size check")
+Fixes: 20fd9f64c005 ("fs/ntfs3: reject out-of-range evcn in mi_enum_attr()")
+Reported-by: Jonathan Pitre <jakeld@gmail.com>
+Closes: https://lore.kernel.org/all/CADjMKxV2F-vgD6kVoo58j83p9Cc-xn1U_L6T7V5Y+FNNHaGUNQ@mail.gmail.com/
+Cc: stable@vger.kernel.org
+Signed-off-by: Svechnikov Stanislav <svechnikovstanislav8@gmail.com>
+Tested-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
 ---
-Tested on 7.3.7 with CONFIG_KASAN=y, same reproducer image and mount path
-before/after this patch:
+v2:
+- keep the original bitmap-based limit for all attributes other than
+  $BadClus:$Bad, relax it only for that stream
+- add Reported-by/Closes and Tested-by from Zhan Xusheng
+- add testing details
+- use thousands separators in the byte counts in the commit message
+- note on tooling: the analysis and drafting of this patch were
+  assisted by AI tools (OpenCode with DeepSeek V4.1 Flash, and Claude).
+  I reviewed the change and tested it on real hardware.
 
-  before: BUG: KASAN: slab-out-of-bounds in do_action+0x6fb4/0x7c90
-          Write of size 8 at addr ffff8880037c1008 by task mount/75
-          MOUNT_RC=0
-  after:  no KASAN report
-          ntfs3(vda): Mark volume as dirty due to NTFS errors
-          MOUNT_RC=0
-
-A regular NTFS volume still mounts (MOUNT_RC=0, no dirty marking).  The
-reproducer image is not included; I can send it to the maintainers on
-request.
+v1: https://lore.kernel.org/ntfs3/20261210195757.9654-1-svechnikovstanislav8@gmail.com/
 ---
- fs/ntfs3/fslog.c | 46 ++++++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 44 insertions(+), 2 deletions(-)
+ fs/ntfs3/record.c | 37 ++++++++++++++++++++++++++++++++++---
+ 1 file changed, 34 insertions(+), 3 deletions(-)
 
-diff --git a/fs/ntfs3/fslog.c b/fs/ntfs3/fslog.c
-index 2dc12e7..3c1a693 100644
---- a/fs/ntfs3/fslog.c
-+++ b/fs/ntfs3/fslog.c
-@@ -2999,6 +2999,44 @@ static inline bool check_if_alloc_index(const struct INDEX_HDR *hdr,
- 	return o == attr_off;
+diff --git a/fs/ntfs3/record.c b/fs/ntfs3/record.c
+index d7785f9e8..ee4c073c9 100644
+--- a/fs/ntfs3/record.c
++++ b/fs/ntfs3/record.c
+@@ -189,6 +189,22 @@ int mi_read(struct mft_inode *mi, bool is_mft)
+ 	return err;
  }
  
 +/*
-+ * Bytes of an allocation index entry that UpdateFileNameAllocation()
-+ * writes through a struct ATTR_FILE_NAME pointer.
++ * Windows may create a volume whose size in sectors is not a multiple of
++ * the cluster size.  The size of the $BadClus:$Bad stream is then taken
++ * from the sector count and rounded up to a cluster boundary, so the
++ * stream ends one cluster past the volume.  Windows and ntfs-3g accept
++ * such volumes, so tolerate that single-cluster overshoot for this stream.
 + */
-+#define SIZEOF_DE_FILE_NAME_DUP					\
-+	(sizeof(struct NTFS_DE) + offsetof(struct ATTR_FILE_NAME, dup) +	\
-+	 sizeof(((struct ATTR_FILE_NAME *)NULL)->dup))
-+
-+/*
-+ * check_existing_alloc_index - Check that attr_off addresses a complete
-+ * NTFS_DE inside the used region of an allocation index buffer.
-+ *
-+ * check_if_alloc_index() accepts the offset of the end of the entry chain
-+ * as well, which is what AddIndexEntryAllocation() needs for an insert.
-+ * The actions that update an existing entry must not accept it: there is
-+ * no NTFS_DE at that offset, so e->size and the destination computed from
-+ * it point past the used region.  min_size is the part of the entry the
-+ * caller is going to touch.
-+ */
-+static inline bool check_existing_alloc_index(const struct INDEX_BUFFER *ib,
-+					      const struct INDEX_HDR *hdr,
-+					      u32 attr_off, u32 min_size)
++static bool is_badclus_data(const struct mft_inode *mi,
++			    const struct ATTRIB *attr)
 +{
-+	u32 off = offsetof(struct INDEX_BUFFER, ihdr);
-+	u32 used = le32_to_cpu(hdr->used);
-+	const struct NTFS_DE *e;
-+	u32 esize;
-+
-+	if (attr_off < off || attr_off - off > used ||
-+	    used - (attr_off - off) < min_size)
-+		return false;
-+
-+	e = Add2Ptr(ib, attr_off);
-+	esize = le16_to_cpu(e->size);
-+
-+	return esize >= min_size && esize <= used - (attr_off - off);
++	return mi->rno == MFT_REC_BADCLUST &&
++	       le32_to_cpu(attr->type) == ATTR_DATA &&
++	       attr->name_len == ARRAY_SIZE(BAD_NAME) &&
++	       !memcmp(attr_name(attr), BAD_NAME, sizeof(BAD_NAME));
 +}
 +
- static inline void change_attr_size(struct MFT_REC *rec, struct ATTRIB *attr,
- 				    u32 nsize)
- {
-@@ -3729,7 +3767,9 @@ move_data:
- 		if (!check_lsn(&ib->rhdr, rlsn))
- 			goto out;
- 		if (!check_index_buffer(ib, bytes) ||
--		    !check_if_alloc_index(hdr, aoff)) {
-+		    !check_if_alloc_index(hdr, aoff) ||
-+		    !check_existing_alloc_index(ib, hdr, aoff,
-+						sizeof(struct NTFS_DE))) {
- 			goto dirty_vol;
- 		}
+ /*
+  * mi_enum_attr - start/continue attributes enumeration in record.
+  *
+@@ -202,7 +218,7 @@ struct ATTRIB *mi_enum_attr(struct ntfs_inode *ni, struct mft_inode *mi,
+ 	u32 used = le32_to_cpu(rec->used);
+ 	u32 t32, off, asize, prev_type;
+ 	u16 t16;
+-	u64 svcn, evcn, data_size, alloc_size, tot_size;
++	u64 svcn, evcn, data_size, alloc_size, tot_size, max_size, max_clst;
  
-@@ -3750,7 +3790,9 @@ move_data:
- 		if (!check_lsn(&ib->rhdr, rlsn))
+ 	if (!attr) {
+ 		u32 total = le32_to_cpu(rec->total);
+@@ -310,6 +326,21 @@ struct ATTRIB *mi_enum_attr(struct ntfs_inode *ni, struct mft_inode *mi,
+ 	if (t32 && le16_to_cpu(attr->name_off) + t32 > t16)
+ 		goto out;
+ 
++	/*
++	 * The volume size is normally the upper bound for an attribute, and
++	 * sbi->used.bitmap.nbits is the number of clusters in the volume.
++	 * $BadClus:$Bad is the exception: its size is derived from the sector
++	 * count and rounded up to a cluster boundary, so allow it to end one
++	 * cluster past the volume.
++	 */
++	max_size = mi->sbi->volume.size;
++	max_clst = mi->sbi->used.bitmap.nbits;
++
++	if (is_badclus_data(mi, attr)) {
++		max_size = ALIGN(max_size, mi->sbi->cluster_size);
++		max_clst = max_size >> mi->sbi->cluster_bits;
++	}
++
+ 	/*
+ 	 * Check start/end vcn.  svcn == 0 with evcn == -1 (U64_MAX) is the
+ 	 * sentinel for an empty non-resident attribute (no allocated
+@@ -338,7 +369,7 @@ struct ATTRIB *mi_enum_attr(struct ntfs_inode *ni, struct mft_inode *mi,
+ #endif
+ 	} else {
+ 		/* Check out of volume for normal attribute. */
+-		if (evcn != U64_MAX && evcn >= mi->sbi->used.bitmap.nbits)
++		if (evcn != U64_MAX && evcn >= max_clst)
  			goto out;
- 		if (!check_index_buffer(ib, bytes) ||
--		    !check_if_alloc_index(hdr, aoff)) {
-+		    !check_if_alloc_index(hdr, aoff) ||
-+		    !check_existing_alloc_index(ib, hdr, aoff,
-+						SIZEOF_DE_FILE_NAME_DUP)) {
- 			goto dirty_vol;
- 		}
+ 	}
+ 
+@@ -370,7 +401,7 @@ struct ATTRIB *mi_enum_attr(struct ntfs_inode *ni, struct mft_inode *mi,
+ 		if (attr->nres.c_unit)
+ 			goto out;
+ 
+-		if (alloc_size > mi->sbi->volume.size)
++		if (alloc_size > max_size)
+ 			goto out;
+ 	}
  
 -- 
-2.47.3
+2.56.1
 
