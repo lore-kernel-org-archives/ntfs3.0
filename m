@@ -1,97 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797077049;
-	b=SCgTerPWOLeKRwYLPURJZubOJi+H9KymQ3reM9RzzqregkYpqOlw8TJIVWZrlLmFvI2+
-	 SzMBBmDOaqRa6bcE4mBIzNmaxW4sFUumpK8JwXbsBMBDxdY9646M/fcU3fV8Wr/GdGyA2
-	 TWn0iH0QXQ5lvFW62Wx29sbWqcU+5TeOgnypFYPjtvuGfzqTYx4REoM3/j7HtBfi3XJYg
-	 Zz6RvgYoIzkZAzSDu5KDuLxD7e6ZPwAykxJUf62csxh3Fvb1CfB77Na0xVC9ttHCox2cb
-	 vHy921etCWtL+MBm5xggEeljJbMD15rkUQmRHY9KukCQ71LaBeerJnGLBoKYT9kafuQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797077049;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=9/JBfkkAHuHas2CenBbcLr4A9m85Op5f5X5xft3Uzao=;
-	b=s4pgnqz5eWxmEzhm1B5iLNhTqbyNvoPfMCtI+MR/g5kOZFfjoSfaslxdT+TLzdXr3pRl
-	 NJ1sR/19AGBvjudyI0/1wPBkTIFN+KoRarNOj4Yu1QFKrsxNl4OGBwo4KG+gLMCpH7l4d
-	 jGRmBBaxZpYXO1Y4fzAF+cWXVBSZOf+B8loYd4Hl3HXcB+HwYGUv5VokfoqlGsxIBgPlo
-	 btL9zqsJNdnex9YdeT34+KqcJlqAGHl2wHfLFfw55I8DRAZ/3xCfzc1WJl1IvQs8oHud4
-	 Dh0tQ0b7Xt8+SrPDlDUdfdppiXG0r4ND/X/d7y/nqYbjemjzqhdmEnHyzDQWwHrtX/A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fws8YGE5;
-	arc=none smtp.remote-ip=209.85.214.174
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797083894;
+	b=ZbykS2xWDew/WN9DXPp0aA/B53ioRO2VGGgtWGwb3rgNV0LV+kNvDc9w7mtlB/wsZ5dV
+	 U6bsyKdu8ANHzeeCPoGMcwp9o120klcbBpgW4fyFDffKB9AsAw8XHa4cQ5xIZM4lFIwnG
+	 1O7DwnazNHCaa7iXrKj/RU4EObU0QW4PcZO5g9kD4Ubq7AN8SFO0IyiEoeI8RXMPdGWhc
+	 C4SEMwJ+Ch4JXnxDJtkUn8Cwzg0zgiBFNM1CvPrjroJbbFC6FH0yAYd6uSaqddSNeled4
+	 Yc2AEnDN9CLBXpc1n/BI1OCSBbrER3gQF0Q5kSI54bKNvyzWrcjA1WWoyZzPHLPl4Gw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797083894;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=GGo8H6nAOhebNcsY+Ypepss9jFKdmlzEsdkGk7IoTWo=;
+	b=QhW3eartGp6qLuE3BnYgWyh5/6d6PLjkEOlTJl04Spm5FJKN5QRs4Ev5/2Ofl/zstqRt
+	 iulNGH1zPChLIkXetlVOhNzsrI5+h/cWGUUkLen1h+Ou8Pr6+l7HDnS/9TAGoUJOHa0YX
+	 vNgAU80ONqO8vW6kL3+aRLIv0TOR73OTL61AKjtvqssT6SZlVOZc4wpsJoxCBLYefn30E
+	 SAc5CMnkjGkKgcW0Jh3Wj8oy/1+lOgPxs9jgOi6YdzfudQH3AkE+LM99cUg0WC7N8bIBK
+	 X+kkbvdJJpECPDlGgdWGJBXvJdj4oRD+aCsMzxpVEFX7mjlEjIAJWPaMpXBpV0326lQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HFaAdpCk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B8F0606A32F;
+	Sat, 12 Dec 2026 13:58:14 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HFaAdpCk
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797083894;
+	b=tstroRS1yWW7USYAeDpCwkp+3Ll1g7s9KnMkSK/2SBhhTI+Uwjxa2FAW5xvLKl0rrDqs
+	 hR2YaIHdgPIFTbIlFYD8z9dgrruQY6s3d0Q/cO3GWawzTmRgQE1+nSS5HkJHoJcwln6gB
+	 e7iyt9LxzBuJBFOUNXi1xCoe/BVNP30NA4q2wIvh1rpTLTTMWoJTKWmFI2o7fI/fgLRzY
+	 UWM0aT+pq0qxYjmHPc7FOog9sS8ZELEs3dLf3J/192bkIZRSCcoeRqgm0tY+ZnjU2uxzE
+	 PWRKT5IpAnOwUWK/VAcEYkxsBW3DRl1F93kr+vEUsq1hIvubuor72+GCYI97V2Kc44w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797083894;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=GGo8H6nAOhebNcsY+Ypepss9jFKdmlzEsdkGk7IoTWo=;
+	b=w2WbVz7jJox0kH0d2hSggyQaUaJJHUPxRJVe7WUzu3hfVTFvKmTwAwLfK2lZmKIUOeBl
+	 Brm/jlmSIRQlHJshNixxdhLLZMjk9Ywui4BRRZH+eR5HHmZUSi9fyny28731Qz944glhA
+	 Jsc8zksGm/D/gSW/XhEbzeEVbKLGkQCwjjh5CEdKZBBzfPm+D+jJPOTEaFBnH3lPg9o6o
+	 pgkdRoVaXgSFgoufmImv82aPmR/UcxTmtLYMTXbP7nMsO9UE0QsW30h1CGgN5/YsH1pRQ
+	 up+KhDo8xz48SPIzVfnS7korQida24e3ECGXFPxE3tXP7yCyomnp7mX35PVUGP6lW9w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF20C606A325
-	for <ntfs3@lists.linux.dev>; Sat, 12 Dec 2026 12:04:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF20C606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fws8YGE5
-Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f03f3631b2so9423455ad.2
-        for <ntfs3@lists.linux.dev>; Sat, 12 Dec 2026 04:04:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797077048; x=1797681848; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9/JBfkkAHuHas2CenBbcLr4A9m85Op5f5X5xft3Uzao=;
-        b=Fws8YGE5xCB9CaQiaxB3L7VtpmB1W7jW4JYpy80RsjyF04rOlqtBwj0KQ8EIkGJ2Xb
-         Jy8lO+h7+Cq4FvBn2SVuIFrF3UW1fHzX6bNcd0+0nm3+TNgFdT8zdUHGIYhwktxgNdjP
-         mAJNPT5R3Yh/TuRkE5CxqT/4G47Lhx7xkemK4GI0iKj4snfw1TmOVrrCrIImLcf7YBNK
-         Md4zlYgchyE4c4cs212hULvls8LHAY4Z3FL2lVCp9/rNcmSyNtTWh3bGBdDvvoJKpgWy
-         iNg/+YZl0daXi86chYooPs68U3e88rnqttYTDC/fcbwvIBB1ZKyW7LK3UQQWzHH/sM0w
-         Ev5Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797077048; x=1797681848;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9/JBfkkAHuHas2CenBbcLr4A9m85Op5f5X5xft3Uzao=;
-        b=XSwrx5x5hGTFc6ymiTzj2CfDLMXPs+2/kdqiZ9gf8qieNZbeu06yVKbDmKUZ7bslMa
-         IYp3BRcUWTKaixI7+YbhEluIFxWSHQtoL19Or6QGFtHnnZCUVSaMhYxZZVW+Dh1JIWYP
-         cc0OJ/ySyppxiPyJsUebC+Lqff9b8YT2tPTH4bqkM+64NkE4wgseLm3UVUSkiBrpgbEL
-         JM+95lXNEc/3bhowjkTM2/mY0UALAfq60zRYEC2amYnYkz1hlHCWUampz02j3jGEDKHw
-         E2NwzNoQWIsciHQw7AXKgFCCALvdECqHQDDOpMGyFPwdlCpwEUEuACCIYHbqhWTdKFvy
-         IDZQ==
-X-Forwarded-Encrypted: i=1; AL+hErGLsG8SU3dgd7kb8Zvshht6LxalTg59RcMweul0GAZ8JtXfFKjbltFbGsX8xDrJjEPez5taOA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHWjSHWhD9yVyT4Vtard0qHx7eAvgOHJG3Xnlw9HG/nJP8rZ4dQ
-	6wsWQkMJothtLk7Q2kqeDQmXuwkdIt+8HtwMJ7P8S5so9djpx+kdMZnd
-X-Gm-Gg: AZFdTZcayNM7v5kmeLwUhDbXevWYHarpRrwYyXa7EnRLy99BgMXK+ZI0Z31QMw2NPzi
-	YCGLzehGmY4+oOdMeo+tNeYaOKfqvF+aNHogBgL7CrLBcwI7CIjC4LErf8Os9uxBYvTbQiVgZb2
-	Btx6109NbPKA964YH6iRTcEihiK4voqTPYYaC6nq2oaR3jDiHX64kLhwpYLEF3k+cccz4+kcvEO
-	/BGqmMH+/3NfzTEpzGv2xjEXonQMDKjll1lNs59IYC5Llcc6Xk/uXVrWVBwa7MNs0nI29V8UHTa
-	bU+pbTp6iM14Ocq2zfSXaUPl78fS1ym/TAu4iWSBVmggxpSrX3iXqUUqI+u85X+iGDlHErXA/e+
-	IvCdY3Ls9cre4XKiGSXzWHLMm/RZNg+pZ4IQo4+JlU9w5Ytbe3UeK84YckrwEq+s/q6nWtAx2up
-	ufnpoz8EL2IYQZMqy0xKo2NGogR5eRLO72l0nmoy6F0k06dzMVKNTjsPEQJp0t74CmBRaLrfiWA
-	x+w1KW/GwWWPycySO+6V7hYw/03iX601RJndbP5ncycrv/mP+IPKDH+jtR5f3KnCvX1FbQd5egP
-	J4Xcz2I1iWxiSKg6nH48zoL5N9eTttl+hMkSAM13Frcv1FAfOFgJgRoQUhbk/QoSPYQ=
-X-Received: by 2002:a17:903:160c:b0:2e9:5c55:c472 with SMTP id d9443c01a7336-2f49f558fc0mr10958635ad.42.1797077048040;
-        Sat, 12 Dec 2026 04:04:08 -0800 (PST)
-Received: from osman.mioffice.cn ([43.224.245.178])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b71b69sm1902125ad.47.2026.12.12.04.04.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 04:04:06 -0800 (PST)
-From: Zhan Xusheng <zhanxusheng1024@gmail.com>
-To: svechnikovstanislav8@gmail.com
-Cc: almaz.alexandrovich@paragon-software.com,
-	ntfs3@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	zhanxusheng@xiaomi.com,
-	Jonathan Pitre <jakeld@gmail.com>
-Subject: Re: [PATCH] fs/ntfs3: accept $BadClus:$Bad one cluster past volume end
-Date: Sat, 12 Dec 2026 20:04:01 +0800
-Message-ID: <20261212120401.2070230-1-zhanxusheng1024@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261210195757.9654-1-svechnikovstanislav8@gmail.com>
-References: <20261210195757.9654-1-svechnikovstanislav8@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 670B71F01562;
+	Sat, 12 Dec 2026 13:58:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797083894;
+	bh=GGo8H6nAOhebNcsY+Ypepss9jFKdmlzEsdkGk7IoTWo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=HFaAdpCkbRD6B4inK6GOxZgrKbq59sz63tdSF7pZ/jrGgWU78FJyKo5h76+RN68bc
+	 5qbQJtoLoiYdGaLb7/FzI3NHh74xlP2ONxr7GMPoTm6vNhiw80QhGhyh1aVnWJy3xk
+	 jWxtc+vUnkTofoNx6JmUlVESUT/uEua5j9wdGVW77QVEk+MZHABicuo2ofOsKG9caQ
+	 LdoIel4kLXVgr4DdmBB9aj6qnavGdsg9rnabb759j6sTHHgBKjrld7+fjx5WG5zGet
+	 VVbe63L/SCHSAFjhr0anm1cbM9EL6BPce+0hFUmtVE1hZEO26hIWl8JtuR62B8//My
+	 GBmeWiQ4qm+KA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E526452EE5;
+	Sat, 12 Dec 2026 13:58:12 +0000 (UTC)
+From: Christopher Lusk via B4 Relay <devnull+clusk.northecho.dev@kernel.org>
+Date: Sat, 12 Dec 2026 08:58:03 -0500
+Subject: [PATCH RFC v4 1/3] iomap: add iomap_zero_range_killable()
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -101,33 +82,155 @@ List-Unsubscribe: <mailto:ntfs3+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261212-b4-ext4-eintr-v4-1-08bf52277046@northecho.dev>
+References: <20261212-b4-ext4-eintr-v4-0-08bf52277046@northecho.dev>
+In-Reply-To: <20261212-b4-ext4-eintr-v4-0-08bf52277046@northecho.dev>
+To: Christian Brauner <brauner@kernel.org>, Theodore Ts'o <tytso@mit.edu>, 
+ Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+ Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Cc: Christoph Hellwig <hch@infradead.org>, Michal Hocko <mhocko@suse.com>, 
+ Andreas Dilger <adilger.kernel@dilger.ca>, 
+ Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
+ Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+ Zhang Yi <yi.zhang@huawei.com>, Carlos Maiolino <cem@kernel.org>, 
+ Andreas Gruenbacher <agruenba@redhat.com>, 
+ Sungjong Seo <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>, 
+ Zhan Xusheng <zhanxusheng1024@gmail.com>, linux-ext4@vger.kernel.org, 
+ linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+ linux-mm@kvack.org, gfs2@lists.linux.dev, ntfs3@lists.linux.dev, 
+ ntfs@lists.linux.dev, exfat@lists.linux.dev, 
+ Christopher Lusk <clusk@northecho.dev>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797083892; l=4148;
+ i=clusk@northecho.dev; s=20261128; h=from:subject:message-id;
+ bh=HpxsiFQnLfUnj/JFlvqWVy5Ol/U4QP4yIYaBAZ8cQbM=;
+ b=k3HbQPkcAnDO8M5Xhkf0U485LpjOelyCcGi7GlAiAkOIZKRK6n+bxMrqNWeWHjt2b+SWvvzKH
+ YLHxnupsarlCcbm3ldl5cke4R40EJ7X0sthxQlW/N2DzAVDC7VY8slB
+X-Developer-Key: i=clusk@northecho.dev; a=ed25519;
+ pk=ZM3GLuxrIQN40dt+s1cLwHjpuFeiMfiEYnQ/qyYhVGo=
+X-Endpoint-Received: by B4 Relay for clusk@northecho.dev/20261128 with
+ auth_id=1681
+X-Original-From: Christopher Lusk <clusk@northecho.dev>
+Reply-To: clusk@northecho.dev
+Content-Transfer-Encoding: 7bit
 
-Hi Stanislav,
+From: Christopher Lusk <clusk@northecho.dev>
 
-On Thu, Dec 10, 2026 at 10:57:57PM +0300, Svechnikov Stanislav wrote:
-> Allow the one-cluster overshoot for the $BadClus:$Bad stream only.  All
-> other attributes keep the strict volume boundary checks.
+Add a variant of iomap_zero_range() whose zeroing stops with -EINTR
+when a fatal signal is pending. It sets a new iter flag,
+IOMAP_KILLABLE.
 
-Jonathan Pitre reported this in [1], and I sent a fix in [2] that
-relaxes the bound for all attributes.  Yours is narrower, so I would
-rather see it applied than mine.  A v2 could carry:
+No change yet: iomap_write_begin() already stops zeroing for a fatal
+signal.
 
-Reported-by: Jonathan Pitre <jakeld@gmail.com>
-Closes: https://lore.kernel.org/all/CADjMKxV2F-vgD6kVoo58j83p9Cc-xn1U_L6T7V5Y+FNNHaGUNQ@mail.gmail.com/
+Suggested-by: Christoph Hellwig <hch@infradead.org>
+Signed-off-by: Christopher Lusk <clusk@northecho.dev>
+---
+ fs/iomap/buffered-io.c | 34 +++++++++++++++++++++++++++++-----
+ fs/iomap/trace.h       |  3 ++-
+ include/linux/iomap.h  |  4 ++++
+ 3 files changed, 35 insertions(+), 6 deletions(-)
 
-Tested on 6ad211033e3e with 64K-cluster images of 4095 whole clusters
-and $Bad forged in $MFT and $MFTMirr:
+diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
+index 25915c0f5e1c..9bf7eed9b2b8 100644
+--- a/fs/iomap/buffered-io.c
++++ b/fs/iomap/buffered-io.c
+@@ -1767,17 +1767,17 @@ iomap_fill_dirty_folios(
+ }
+ EXPORT_SYMBOL_GPL(iomap_fill_dirty_folios);
+ 
+-int
+-iomap_zero_range(struct inode *inode, loff_t pos, loff_t len, bool *did_zero,
+-		iomap_iter_next_fn next,
+-		const struct iomap_write_ops *write_ops, void *private)
++static int
++__iomap_zero_range(struct inode *inode, loff_t pos, loff_t len, bool *did_zero,
++		iomap_iter_next_fn next, const struct iomap_write_ops *write_ops,
++		void *private, unsigned int flags)
+ {
+ 	struct folio_batch fbatch;
+ 	struct iomap_iter iter = {
+ 		.inode		= inode,
+ 		.pos		= pos,
+ 		.len		= len,
+-		.flags		= IOMAP_ZERO,
++		.flags		= IOMAP_ZERO | flags,
+ 		.private	= private,
+ 		.fbatch		= &fbatch,
+ 	};
+@@ -1816,8 +1816,32 @@ iomap_zero_range(struct inode *inode, loff_t pos, loff_t len, bool *did_zero,
+ 	}
+ 	return ret;
+ }
++
++int
++iomap_zero_range(struct inode *inode, loff_t pos, loff_t len, bool *did_zero,
++		iomap_iter_next_fn next,
++		const struct iomap_write_ops *write_ops, void *private)
++{
++	return __iomap_zero_range(inode, pos, len, did_zero, next, write_ops,
++			private, 0);
++}
+ EXPORT_SYMBOL_GPL(iomap_zero_range);
+ 
++/*
++ * Like iomap_zero_range(), but a fatal signal stops the zeroing with -EINTR.
++ * For callers that zero a range as large as the user makes it, such as up to
++ * an initialized size, and that can back out when the zeroing fails.
++ */
++int
++iomap_zero_range_killable(struct inode *inode, loff_t pos, loff_t len,
++		bool *did_zero, iomap_iter_next_fn next,
++		const struct iomap_write_ops *write_ops, void *private)
++{
++	return __iomap_zero_range(inode, pos, len, did_zero, next, write_ops,
++			private, IOMAP_KILLABLE);
++}
++EXPORT_SYMBOL_GPL(iomap_zero_range_killable);
++
+ int
+ iomap_truncate_page(struct inode *inode, loff_t pos, bool *did_zero,
+ 		iomap_iter_next_fn next,
+diff --git a/fs/iomap/trace.h b/fs/iomap/trace.h
+index d36a77b854aa..9b7f8a8255bb 100644
+--- a/fs/iomap/trace.h
++++ b/fs/iomap/trace.h
+@@ -104,7 +104,8 @@ DEFINE_RANGE_EVENT(iomap_zero_iter);
+ 	{ IOMAP_UNSHARE,	"UNSHARE" }, \
+ 	{ IOMAP_DAX,		"DAX" }, \
+ 	{ IOMAP_ATOMIC,		"ATOMIC" }, \
+-	{ IOMAP_DONTCACHE,	"DONTCACHE" }
++	{ IOMAP_DONTCACHE,	"DONTCACHE" }, \
++	{ IOMAP_KILLABLE,	"KILLABLE" }
+ 
+ #define IOMAP_F_FLAGS_STRINGS \
+ 	{ IOMAP_F_NEW,		"NEW" }, \
+diff --git a/include/linux/iomap.h b/include/linux/iomap.h
+index 78a1b7603a4f..59b76b3a5481 100644
+--- a/include/linux/iomap.h
++++ b/include/linux/iomap.h
+@@ -212,6 +212,7 @@ struct iomap_write_ops {
+ #endif /* CONFIG_FS_DAX */
+ #define IOMAP_ATOMIC		(1 << 9) /* torn-write protection */
+ #define IOMAP_DONTCACHE		(1 << 10)
++#define IOMAP_KILLABLE		(1 << 11) /* zeroing stops for a fatal signal */
+ 
+ /*
+  * Return the existing mapping at pos, or reserve space starting at pos for up
+@@ -454,6 +455,9 @@ unsigned int iomap_fill_dirty_folios(struct iomap_iter *iter, loff_t *start,
+ int iomap_zero_range(struct inode *inode, loff_t pos, loff_t len,
+ 		bool *did_zero, iomap_iter_next_fn next,
+ 		const struct iomap_write_ops *write_ops, void *private);
++int iomap_zero_range_killable(struct inode *inode, loff_t pos, loff_t len,
++		bool *did_zero, iomap_iter_next_fn next,
++		const struct iomap_write_ops *write_ops, void *private);
+ int iomap_truncate_page(struct inode *inode, loff_t pos, bool *did_zero,
+ 		iomap_iter_next_fn next,
+ 		const struct iomap_write_ops *write_ops, void *private);
 
-  $Bad covers      before     after
-  4095 clusters    mounts     mounts
-  4096 clusters    -EINVAL    mounts, write and remount work
-  4097 clusters    -EINVAL    -EINVAL
+-- 
+2.56.1
 
-Tested-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
 
-[1] https://lore.kernel.org/all/CADjMKxV2F-vgD6kVoo58j83p9Cc-xn1U_L6T7V5Y+FNNHaGUNQ@mail.gmail.com/
-[2] https://lore.kernel.org/all/20261119070319.3803611-1-zhanxusheng1024@gmail.com/
-
-Thanks,
-Zhan Xusheng
