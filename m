@@ -1,99 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.173
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797175530;
-	b=TiLpNwH6HCndkiH7zRy7RAGPeL5F7wcX77lZoWBGOwrrnSRolCaQbudIKonb1otdpyg/
-	 eghxWxE6EBsQRhbv5iibiMZnZMBk0W68oYPUIuGaXVamGeNTUtEflVWldI2S64eBhGRLw
-	 +nYVUakjSKiZ5saXbcmt+/GkrUd3GLQ0E8Y84noy9IeVBH42zNPxEKWGsramugifb8TVK
-	 MLCbIM5GXybpW1Qw5vJBVFn14MGZ0lwGNoznRDmnMJr54TskWGAmwkhURD7Dme9/WqRQ4
-	 4fGkvWdIfxPmKBAs2RQOeQVHQxzvj+lBm+J62Fb30P1jRFcEIXpki0ZL8wZs2mTkNUw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797175530;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797198990;
+	b=ouotyYmQeXCI9zmmZ/WDv9R0Clucx5qk+jlapK/LpRlMPqA1yMiv1FXc21obW/PbOYcL
+	 9s5EK2Ni8BY+1VkpN+SeZ3eSMzCdYhHAVyjGOORQb3Udu/hUZIzutWkcGL58wmDYQaFK6
+	 RLlo3g2EZa571mx3749+n2PzHNB9GjHYma5qjP4y6NQCSncDOoV3gWAkysntnX6QUPU9J
+	 M6S4fGlMX+HY6BDeW5Mp7dfugjtR1Kl9LM/6RQPmkwAh3Azv1+BP4BsDYBugEgI39UzZB
+	 AjJx8BQpobw78En0pxKdnqZtUx7JeRpwMyyEDMAf76C1uD4eDkqi4fTI+1hjdeijEdg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797198990;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=OzxIcHvhJJF4UGpj3UJ2ZnPuKJNwU/PR41FuNXweyZM=;
-	b=qNt8PlT1tgfdAEhn1YyilGzrxpG6yg9O4mmM1qyHJNTIAf/1qQyvxqnfGyAM6w9Cf8uY
-	 RAs2TgZVU1681e7v6odKZP8i07a0SCVL6whWzDK5LGsGyNYh3ReRGyiFfq6n7rnII0URg
-	 CEvGe3/xcFQAvSdxhWKcGdF09Pzek8jA56PjY0k4sKysmy/7//rxIGj/So3t27zTtCUlf
-	 aw/KLxXJzjCKMfeQD8goW6Jryudhva/+N4lNS6nC4n6McrU5hPSkBhoWNpN0ezcV873o3
-	 IU5sanLxMbiWvHoCaQH0IszRAY/S212VTJs90W5YahywyQ0+SHRPGoLkjKnBqUyk2gw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=northecho.dev;
-	spf=none smtp.mailfrom=northecho.dev;
-	dkim=pass header.d=northecho-dev.20260707.gappssmtp.com header.i=@northecho-dev.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=lXrnFwZZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.173
-Received: from mail-oi1-f173.google.com (mail-oi1-f173.google.com [209.85.167.173])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ptwMK85uXiz7K9vtZBfBV7XWanh8ne3SGdI4Xc619Cw=;
+	b=eagzIaGOvP4Zr/dez9f3GmVyOk9srCGPAWEwUtTXqmvt89ReCk0iF9psJ2/ysoxnyUen
+	 oiO3J3JdSmHxGM2SNjzxO3U03piWBWjzvugFxyvKY42s4uAhMGoYlu/5q+z4/OzaH/A3j
+	 WG8toUe0HLD/p6+ljk8En5Dg9M3ezw/g7nKujp3QuzcIKRCeIWbjGPDm5wJnp+MWcCmZk
+	 5o6heBgqN2LTZ+E2NlLrokJ5Y9kQiwOBiZPjNKH8lKuOHBlWP0JfAeTdLG3q4+LLRXL/7
+	 ZWYWBRjJAZSu0whMAX2KGZBaNB0LkAN6tDJTUQAZwRl3cF43yEDZ11yIac0bxv4H+4g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fx21tWPY;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A43F7606A327
-	for <ntfs3@lists.linux.dev>; Sun, 13 Dec 2026 15:25:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A43F7606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=northecho.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=northecho.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6036C606A32C
+	for <ntfs3@lists.linux.dev>; Sun, 13 Dec 2026 21:56:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6036C606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=northecho-dev.20260707.gappssmtp.com header.i=@northecho-dev.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=lXrnFwZZ
-Received: by mail-oi1-f173.google.com with SMTP id 5614622812f47-53b7a2ec68bso180947b6e.3
-        for <ntfs3@lists.linux.dev>; Sun, 13 Dec 2026 07:25:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797175528; cv=none;
-        d=google.com; s=arc-20260327;
-        b=RSWYwMIKMnBX0VgpxHWiIA4joW2zoiPTkSnQfu6np1iA4kobDSHPM46GxF9u2xP6Ga
-         zIChbV3scYbhkiZJSrH1l9lyNuA+GW0WZlHD5E2D6WPwM23cUQcecH00m1XHZeCkxDR2
-         flUojoiSDTgZMY5iRZctI1kpLkb3N7I7xeNnrRQmNq4BccDjDpd1UQGXCYl5Qn5beGiL
-         iFLEdUy3nE66dBfyRodWvU/IVbTisuMUFHm4AilL9QWBt0Ec/YRFgni7GlRMl5qFM8Qs
-         TpuHg194LWrz1S35wmUC+5PAZKQzEXQoVxwVN6mTSXlJ5+7OYFnRuz4fy5LHBjmm0e4/
-         ph8g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=OzxIcHvhJJF4UGpj3UJ2ZnPuKJNwU/PR41FuNXweyZM=;
-        fh=7mGc8tLqJ0Civ4xzFCuu5KkKpKC/YyEuh9gUp2W72aM=;
-        b=Jbne8B48t6pCcpKXdxRxjHGKbOWMOzbg34Qq26kDQxvqt3Y7pZrbSW/5TRaRxyvrEo
-         SWaGFSDbku6b9HqCdR79CwR8EWOCUfbUVNE8//p63DwpT8sW8vjf3bBoONzrefjVi6es
-         AtpB0/kJSu42a4aHy+WTeiheZo2FezqCDYaFwQmQ2NYpWOEKVw0hWw0EHp2gOcoewjt/
-         NM6vJRIUj+r73pq824X4QTyPakg7w+AXyX83zUIblRqAemLJ5rAof3X5PWO4IOENzVhO
-         LjleR0KI5zHmEzC8cYesgQxFoQUAVMVBT8lMypShYI0coZ7nCwhsSZa+yGpbh9IrDmdn
-         SK4g==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fx21tWPY
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-498f5fa5103so1556250f8f.2
+        for <ntfs3@lists.linux.dev>; Sun, 13 Dec 2026 13:56:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=northecho-dev.20260707.gappssmtp.com; s=20260707; t=1797175528; x=1797780328; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OzxIcHvhJJF4UGpj3UJ2ZnPuKJNwU/PR41FuNXweyZM=;
-        b=lXrnFwZZzmIPSY0y/Jv7kvwBXkGfXj7tDiHBgNXw3Kfc9AJKzfLtFrycM0w2z7s5td
-         OebbAObpolwS3aDyoc/uL+fPoUDVbJ191KWJJjSxHa2maYBUzc5i9v0ZYvMpJHlcFl8/
-         EaKeG1lu8bbKwfFN89t0wKTeVr0cQpgk8lxcVS3H+0bC80vmgsTT5svwrAfHDibf7vNW
-         3UiIFg1SCzS+SxR8M7ju0UrRKPO5C1oehrKaiNZarN6iSuSq4CvzwVBUJIk+FxLcnGFI
-         yQ2/9jlQnPdPd/JAvAFVIUZfhFFJmoCZDPuSWMWRi8o81cK6m33Ac8UJnQuAIaH+VY2y
-         3TIg==
+        d=gmail.com; s=20260707; t=1797198988; x=1797803788; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ptwMK85uXiz7K9vtZBfBV7XWanh8ne3SGdI4Xc619Cw=;
+        b=Fx21tWPYDa/kZ6p8RtLF8CL5G/S3p5kuPQiju48PFeeFYAdRaI7Gfy4n5agjIkD4x+
+         TdsFbxP/NWrdQyoGaNzZtqJHsMU7BWNYanw7U6pP2bd8cXoBFBwnm+8uEwT48Bdc3yTj
+         lEREVPDXi73YeAsZuKDf9xoaNNaHQrGThHdCUqX1/Jj9RxTc7kYTp8UB7Yv3ZaV2fjjh
+         bCO+CgeaY+4FgmRlPsH3wekVmKaOgBFQbQjbc7DUhR0sTqMKmmJwgvVSSw4X3ncUhW98
+         gBXcXu9tv+povnwq3JWnBSLpFygmgbSSr71n3RHX1dc0V9ivwr3/T51S9S+scym9t9GK
+         ceog==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797175528; x=1797780328;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=OzxIcHvhJJF4UGpj3UJ2ZnPuKJNwU/PR41FuNXweyZM=;
-        b=d8M45UuXVXvi9uC8LQj4U7H84qi1zpPKjL6O+RgLo/qZGleVfFgnFaxTKMo7eEF41j
-         ILcA4QQElBffmOSo2OwP/fQpK5DWLKUJ9ktQhreD3NzvKA1+I+exRHG8SR9FSGWSiTmv
-         qWAwvKKTI+qEEvUt+0BOUSB0s2q/0hK9okowwjW+4QEHHxyRT8ch7yWQVpLjA9OMUEKZ
-         u8j1XjVHU0dd43RyVuGT8Aa5MmN/ENaDdrG67zml3vcYtF3wvP8khD+rzmMZ8Ewq/UhY
-         vVOg7JNYj2yKQO4YlXcWG5JlAtOLW1IoCF8NjHpPxHOTfvUY5BrY3ukAjWCh/uI7uB7d
-         066Q==
-X-Forwarded-Encrypted: i=1; AL+hErHwYctWJGNR3aRgmRnOYDkMiETmcoJkkzZyvAsQn/j48R4OL1n7Sy1XrSA+5z3DOTSK1OBGGA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+HVAIK5TbboR7BWgRLrl6tVX1PC14Dq8s2/aql+VNdVZ7pe0fc
-	SxukLVmUs4Km5FwK0gwUQfYsgliFcUBTQpQT+7CdX0di3Fdaz0+V6M3iL+6F4Cr4SewP8VF9Zw5
-	GQqJO99SUnMyyrAGNYjFo582dAVubMyhGCWAP72MevmM=
-X-Gm-Gg: AZFdTZfcDhSa0CriFzSrPkq+1MDCJE7Zj/F1f8VUyuaRigDVQnF2v6AaEhQJSoJ2niI
-	A5ZBdgr1LLuOlwELWmUkxF2M5zjfTAec5DeOM6IVCFFBeIOsEYVUgHvOkwkg2t+dZHi+1hfdKFZ
-	gcXNgyW5bJJyt/E/l3jCOHRtcO6+sUHbDJgbencWJVL26BkhSdtDFIdxllmGaa+SDE2Mx4qU9r+
-	Ls1FN0hcJvdTizO++4jM3d8uRpGYo4LHbXgbxoMW2F6TvtNNcpecZdQvtJ2KycStF/pAZfbYFye
-	lAYlLBxb6dq5S0bZxHykUryYf7VYAQb6BTe99LoqHHShdOPlLiX2QaKat43ovxwJO5gVKWcvYkA
-	jQtJ+HtOT1+yVh8wn/u95FO99lTNC9x9Inl0I6780y2xLHLB9fBjAPI9W
-X-Received: by 2002:a05:6808:1a08:b0:574:6f37:6720 with SMTP id
- 5614622812f47-57fe171554amr10698202b6e.2.1797175528572; Sun, 13 Dec 2026
- 07:25:28 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797198988; x=1797803788;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ptwMK85uXiz7K9vtZBfBV7XWanh8ne3SGdI4Xc619Cw=;
+        b=RuuP3JqS7C+vDgYR7N9TYTRGhyEstVMhHMOEqWTpfYve06DPux8VHLIzsTRCy0rNE9
+         xziNiTVhFYx1VD+mO+T3zp1eWVScuuNm/ByeZ6DHeuM3Y0Olp1IUlN1GZ4PaQQ6yVlqU
+         TR2PmqEet29KodVUVqHVlm41Q4Eirp3u7mYdJ9Q4o3ko5IfbBMPj66KXvDqa0zTUSDY1
+         QENbYTFolWpISaxyIXrMBxA1DNWgFG4hNp05rvh5hf/JCBmEvj6ZneQW5S0HBLV423ji
+         Xq5NwNffxNP24b/jX3VyRDn1CkJCvpB+/PzNkMdvI4Jf7UiDfOGKGJlDqZ40+s4crhSK
+         5qrg==
+X-Forwarded-Encrypted: i=1; AL+hErGqZf1m0oGVOGE5y6Gcyl7/VNGhWCWhK+oE68BjDs6m/bHxTKbSXpqwvGr5BeELN2zxrqMEtA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8BpPNwfx2bIopg7dOXPn7eyZqq42qbsQf4fdjfdb6nmJ13T2/d
+	JYCQeaGRc8xdRTkSFQ5j3YwSUxZOb7rrEfV4Xm8FlsSTx6WmFLxjxJAgkjnsoA==
+X-Gm-Gg: AZFdTZcBVXP4TfuKJGXMxOB6lyhnb7aCIMDgwQoNMPSMEjrfsjRCg45tOIRcMLrz/ez
+	4/o4PNsSpMMJWaoxY1Kha5Rxsr4WXuwPyVhd+oUL9uw4Fp5CoOKO36YLwE/9JXddQGMpxWPbyzI
+	odKkJ8vTNclFyhZFeJzaljFjKSnh2ifzYZAd9dgGtA81pFdUhKZxUjbRhJ7HfGkijPPW9VffOcV
+	RVBYEnOw+kDdoRQGepxaXeFgEMDIQp7Z04Hm+slCSQh4jwQAvaSUZgMzXUdpOClyfbRD9wihzkj
+	ME04z+JfLYvrY1VdZt/3keHvi4/o/40m6uNsru3GJt4WPBxqVIX1YVRZPBr4cp/ChwdgVcU2mk6
+	RLk30MrmWpIm39OQ0x/HeXImtX+hX3mxgRZFMg5OtpQEdrKmiAfnUGdzyIeP4yEuRnGlGi9iiMw
+	Vdm5L/OLg6L3J98ggU0sSEZr3fqbL77rz+BNUqOmv1ixMdXlu08YcKIX4YA+bv6xeA5/tTBWGft
+	TSYctEyUY9DyFinldWaL8OaI5avCEk2j2IR0alBpMIeBi2nhoLFyFQUqEyjwLNkuBd8lwDPvM7M
+	xtdpldv/Sy4P2AGYedgyQJnHNpZFG/xDQQY8dqA5hh8Tx6z+Xc4eWCjad8Z0yBczsvZKR1WeFi5
+	tp16Kg4koT9PTEQFmF6cuoQ022L0j8YCl4QgzyGA=
+X-Received: by 2002:a05:600c:4e54:b0:4bc:c059:a34b with SMTP id 5b1f17b1804b1-4bcc059a49bmr45621535e9.7.1797198987642;
+        Sun, 13 Dec 2026 13:56:27 -0800 (PST)
+Received: from MacBookPro.tailc5ff58.ts.net ([2001:16a4:13:60fb:7c67:245b:c05a:2df7])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd7f355eeesm58497415e9.2.2026.12.13.13.56.26
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 13 Dec 2026 13:56:27 -0800 (PST)
+From: Mohammed Alquraini <mohammed.saad.alquraini@gmail.com>
+To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+	ntfs3@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org,
+	Mohammed Alquraini <mohammed.saad.alquraini@gmail.com>
+Subject: [PATCH] fs/ntfs3: validate MFT record geometry on load in mi_read()
+Date: Mon, 14 Dec 2026 00:55:55 +0300
+Message-ID: <20261213215555.91837-1-mohammed.saad.alquraini@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -103,57 +96,56 @@ List-Unsubscribe: <mailto:ntfs3+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261212-b4-ext4-eintr-v4-0-08bf52277046@northecho.dev>
- <20261212-b4-ext4-eintr-v4-3-08bf52277046@northecho.dev> <sashiko-outbox-266837@kernel.org>
-In-Reply-To: <sashiko-outbox-266837@kernel.org>
-From: Christopher Lusk <clusk@northecho.dev>
-Date: Sun, 13 Dec 2026 10:25:17 -0500
-X-Gm-Features: Aa3M54o8J2O8GprsNv5T81UR7N-KstPI2ReGpYCM969Uxjv9udVlBvNwpo52zBo
-Message-ID: <CALgo1C8bp-fQrjqdJ-WUecztyA7T86N_+cuWwji1AdmzBeT3gw@mail.gmail.com>
-Subject: Re: [PATCH RFC v4 3/3] iomap: don't stop zeroing for a fatal signal
-To: sashiko-reviews@lists.linux.dev
-Cc: Christian Brauner <brauner@kernel.org>, "Theodore Ts'o" <tytso@mit.edu>, 
-	Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, 
-	Christoph Hellwig <hch@infradead.org>, Michal Hocko <mhocko@suse.com>, 
-	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, 
-	Jan Kara <jack@suse.cz>, Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, Zhang Yi <yi.zhang@huawei.com>, 
-	Carlos Maiolino <cem@kernel.org>, Andreas Gruenbacher <agruenba@redhat.com>, 
-	Sungjong Seo <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>, 
-	Zhan Xusheng <zhanxusheng1024@gmail.com>, linux-ext4@vger.kernel.org, 
-	linux-xfs@vger.kernel.org, linux-mm@kvack.org, gfs2@lists.linux.dev, 
-	ntfs@lists.linux.dev, exfat@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
-	ntfs3@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 13, 2026, sashiko-bot wrote:
-> [Severity: High]
-> Does skipping fatal_signal_pending() here regress unaligned hole punches
-> in ntfs_fallocate() into an unkillable, arbitrarily large zeroing loop?
+mi_read() checks only rec->total, not rec->used or rec->attr_off, but
+later code relies on those fields. mi_insert_attr() bounds an insert
+with "used + asize > record_size" and, when appending, derives the
+write offset from used (Add2Ptr(rec, used - 8)). A record with an
+out-of-range used makes that u32 comparison wrap, so the bound passes
+and the append writes outside the record buffer.
 
-Yes. I missed this caller. On a sparse ntfs3 file with 640 MiB
-allocated past the initialized size, a killed unaligned punch exits
-3-4 ms after the kill without the series and 152-160 ms after it with
-v4, having zeroed the whole range.
+Such a record can reach mi_insert_attr() as an extension record
+referenced from a file's $AttrList, which ni_load_all_mi() loads
+without validating its geometry.
 
-v5 will convert this call to iomap_zero_range_killable() in patch 2;
-with that change the punch exits 4-6 ms after the kill.
+Validate the geometry in mi_read(), the single point where every record
+is loaded, mirroring the header checks check_file_record() already
+applies: attr_off must lie past the fixup array and inside the record,
+and attr_off <= used <= record_size. With used bounded at load, the
+mi_insert_attr() comparison can no longer wrap.
 
-> [Severity: Medium]
-> Can this also make XFS realtime hole-punch zeroing unkillable across
-> nearly 2 GiB of pagecache on bigrtalloc files?
+Fixes: 4342306f0f0d ("fs/ntfs3: Add file operations and implementation")
+Signed-off-by: Mohammed Alquraini <mohammed.saad.alquraini@gmail.com>
+---
+ fs/ntfs3/record.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-It can, for up to two realtime extents. But xfs_free_file_space()
-zeroes after it has unmapped the full extents, so stopping there
-leaves the punch half done, like the other punch paths this series
-leaves alone.
-
-Carlos, Christoph: do you want that zeroing to stay killable?
-
-> [Severity: Low]
-> Should the Fixes tag cite d1908f52557b
-
-I'd keep 68738d77ce86. Nothing I know of hits this before ext4 started
-zeroing through iomap, and d1908f52557b would send the fix back to
-v4.10.
+diff --git a/fs/ntfs3/record.c b/fs/ntfs3/record.c
+index d7785f9e8e09..f40776f0b57c 100644
+--- a/fs/ntfs3/record.c
++++ b/fs/ntfs3/record.c
+@@ -118,6 +118,7 @@ int mi_read(struct mft_inode *mi, bool is_mft)
+ 	struct MFT_REC *rec = mi->mrec;
+ 	struct ntfs_sb_info *sbi = mi->sbi;
+ 	u32 bpr = sbi->record_size;
++	u32 used, ao;
+ 	u64 vbo = (u64)mi->rno << sbi->record_bits;
+ 	struct ntfs_inode *mft_ni = sbi->mft.ni;
+ 	struct runs_tree *run = mft_ni ? &mft_ni->file.run : NULL;
+@@ -171,8 +172,11 @@ int mi_read(struct mft_inode *mi, bool is_mft)
+ 		goto out;
+ 
+ ok:
+-	/* Check field 'total' only here. */
+-	if (le32_to_cpu(rec->total) != bpr) {
++	/* Validate record geometry; callers trust used and attr_off. */
++	used = le32_to_cpu(rec->used);
++	ao = le16_to_cpu(rec->attr_off);
++	if (le32_to_cpu(rec->total) != bpr || used > bpr || used < ao ||
++	    ao < MFTRECORD_FIXUP_OFFSET_1 || ao > bpr - SIZEOF_RESIDENT) {
+ 		err = -EINVAL;
+ 		goto out;
+ 	}
+-- 
+2.43.0
