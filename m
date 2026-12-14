@@ -1,47 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797258956;
-	b=eViJUV4VyT7dfJP61Dz9TsUbUAusYQhWJZVLV/1tVL5yFkyshbCuWy+oJgp3BkYUp+NN
-	 KtrtH+IW20fkTvgVluekensdGbGSDP53h5WSGG3112AI2aX3uQL1c9SEMnqjwaXckQGQC
-	 PCisb4Y+kUaYuafTY8kd5F0TDAuZFNKQ289A1sBhabEPx5kWqg3+cXu9el05CdUeDHeZf
-	 PkNjZWasWnQ5+jpy7U36GrCHLdbHSbqY6moXhL+HLB8/ZyB3919nFB0w7ZlP+B+CoC36H
-	 vPBBtbi7oY2drvIEa6fTR5rYVmpOYx4m2EyJtZvpsEmYuxMptDsl4UuXaF2UBbuTQWA==
+	b=f6P9EXF1lJRuZVwdH7V1+kZShJ59sAdo/zJCPitmcSOOIjRb5zH5KYhFkzZTC/yzMIqh
+	 ITwQh0VEfUgLkOGJqzo+mN5u70EymkFL/qTdOpQegcGCYsBNwDSKpmod81denmd+rICSn
+	 Vd6zSVVawBklAhEjcWTavZ6ivEETtXbWpzekLhESoA+1dIjl3YLlNTbwVY2wPF4FzWGYc
+	 mmqVTocBmIhiOJ4kSpO95WuSDpyU/kBkupg5oGVrzmKgrPw+V9cf8S47mMOKlTXZjyEsY
+	 9n37T0R6Kid6Gb3qTzwz61MPTRywo+5J+hM04UVq5X26KuBWG9IfQ6BuJctshiGLu6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797258956;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Message-ID:In-Reply-To:
-	 References:Date;
-	bh=wmf8qjFtiljVUWLG9A8IxGA29QH1J3ybv51l+X0kTJQ=;
-	b=HpbTMGc/cKpdMivvjM6TCwHsE83ZNHnyLB8uB/7GaeaDIu7Y687K+HqYdW2W6jVZTLG/
-	 qZkQIrI2+yzfv8eHyTyNu8Fn3DIHsHwN1CCkJndaBx8bbjYJ90oRT0TN7QRwjw2byFGPO
-	 SH11KUIfN4FR/+vHSuxyzvK2MyazOj7592UZgHyn7j5PNKVPjnKZ3uf9jGqDAlxVpJtl6
-	 O2TOZHQuKu4itU2CDm4zAtrUDkJ67QTyNcJgnT/2guvCLJlAmzGtopb81m98ABpVdeLnV
-	 4w7IwbU/LTpjjouloHlqIYzetoMdY0N6gMQraJYzAGujIfgXvbeg+ewPiFYyp3lvn+A==
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Message-ID:Date;
+	bh=rIE0KvOoUFZ5AQ1xIAATsugRYPenMiKvtnwqymEoxAI=;
+	b=0bhgeoyUS89XH/39ZD517ochIkXKrc/ISHOdzJhcyNvwmLW934SMYP2gDfYWmp51OcIg
+	 b0FtdRQhYxnFrlsrJ7p92H4LyLCExFIiqzj4z2yACGwwg43drvL+m/7lidflOHuelof+B
+	 Fy6KLW5fJWf8783z2XxUQ8tpYz9Kd9DJXFfvRAOw9Pa9OwROB9+wTH/VCsWDApNnIUNog
+	 v3U+wsjaFnUVqTJpv4Cc7ryNs07y7dxDnAkj1dbZkkFD+5wr87J93qZ2hMIqxZnNUaEi/
+	 goPY34gPeQHxSP92mLqqeqx7oMPcRjrNCNJ6gl8QbHuA5HLypgUlyJJyigj0HIAnnuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8D68B60A260C
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8D66F606A697
 	for <ntfs3@lists.linux.dev>; Mon, 14 Dec 2026 14:35:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D68B60A260C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D66F606A697
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id A340EC92FE; Mon, 14 Dec 2026 23:35:49 +0900 (JST)
+	id CD04FC92FA; Mon, 14 Dec 2026 23:35:54 +0900 (JST)
 From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Hungyu Lin <dennylin0707@gmail.com>
-Cc: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
-    ntfs3@lists.linux.dev,
+To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Cc: ntfs3@lists.linux.dev,
     linux-fsdevel@vger.kernel.org,
     linux-kernel@vger.kernel.org,
-    stable@vger.kernel.org,
-    xfcyhuang@gmail.com,
+    linux-doc@vger.kernel.org,
     Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: Re: [PATCH] fs/ntfs3: preserve colons in volume labels
-Message-ID: <20261214-ntfs3-colon-tested-2@snowrabbit.org>
-In-Reply-To: <20261029225856.1173-1-dennylin0707@gmail.com>
-References: <20261029225856.1173-1-dennylin0707@gmail.com>
-Date: Mon, 14 Dec 2026 23:35:49 +0900 (JST)
+Subject: [PATCH 0/2] fs/ntfs3: symlinks to a full path on a drive
+Message-ID: <20261214-ntfs3-symlink-0@snowrabbit.org>
+Date: Mon, 14 Dec 2026 23:35:54 +0900 (JST)
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -51,11 +46,40 @@ List-Unsubscribe: <mailto:ntfs3+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
 
-I tried this on top of the symlink target fix, on 7.4-rc4 and
-7.4-rc7 and on the ntfs3 master.  A label "a:b" written to
-/proc/fs/ntfs3/<dev>/label read back as "a" after a remount without
-the patch, and stays "a:b" with it; ntfslabel shows the same.  So do
-"a:b:c", a label of 28 characters ending in ":Z", and "x:y" set with
-FS_IOC_SETFSLABEL.  KASAN was on and quiet.
+A symlink that Windows made to a full path, T:\dir, reads back as
+T:/dir on ntfs3 and cannot be followed.  The second patch adds
+native_symlink=rel, the option fs/ntfs has for the same thing, and
+leaves the default as it is.  The first narrows what ntfs3 itself
+stores as an absolute link to the same shape fs/ntfs uses, a drive
+letter, ':' and a separator.
 
-Tested-by: Showta Ishizaki <zakinko@snowrabbit.org>
+They go on top of two patches that are still on the list:
+
+  fs/ntfs3: fall back to the substitute name of a junction
+  https://lore.kernel.org/all/20261125-ntfs3-01a-v1@snowrabbit.org/
+
+  fs/ntfs3: preserve colons in symlink targets (Hungyu Lin)
+  https://lore.kernel.org/all/20261029203457.59990-1-dennylin0707@gmail.com/
+
+The first adds the helpers that the read side here extends, and
+without the second a target such as C:/dir is cut at the ':' before
+either patch sees it.  The series is made against the ntfs3 master
+(6ad211033e3e) with those two in place.  On 7.4-rc7 it applies as
+well, with the second patch landing a few lines higher in inode.c.
+
+I checked the result on both trees with KASAN, reading the links back
+on Linux and on Windows Server 2025; the details are in each patch.
+
+Showta Ishizaki (2):
+  fs/ntfs3: mark a new symlink absolute only for a full path on a drive
+  fs/ntfs3: add native_symlink=rel to follow absolute symlinks
+
+ Documentation/filesystems/ntfs3.rst |  8 ++++++
+ fs/ntfs3/inode.c                    | 49 ++++++++++++++++++++++++++++++++++---
+ fs/ntfs3/ntfs_fs.h                  |  1 +
+ fs/ntfs3/super.c                    | 19 ++++++++++++++
+ 4 files changed, 73 insertions(+), 4 deletions(-)
+
+base-commit: 6ad211033e3e31dbbc8c6c1b8a0949adc7ddf2e9
+-- 
+2.54.0 (Apple Git-157)
