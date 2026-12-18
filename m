@@ -1,114 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797589022;
-	b=VIzXW/XTIetzO8PjxJEY23RMbThRVpGSUcrn5p1+i9ndjWRxQTM/aaIqgh6RmKkr4gnj
-	 JSUjmT6Lwf26NisU3akdxI1CD/li1809PvxQX1PZwrweLaaA2FVu0RIhl8AbjMjWNET6m
-	 8+bQVZwEVqXaeCRBDsAfGEeo9DKtvbUFev3r7ceoDkMK57uCQ1FCa1qiBfb3gM2ou8Xja
-	 W/9tnWpvKX8zlaGggV11AJjs7gHT4Dul4Agfd2vfD9XGkugcXfr/5pC4nK/2shq+rxoLW
-	 jJY1GgVAsYfebcW6ig3FbKeTZTmZVhMP5bWSRmrtpQfxYfkVFRIe28dnl+rrSeyJLsA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589022;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.201
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797593522;
+	b=aHrQ1vW3iHiI6aAUd+qDP+Mam49V7iPsKr52d9aOemzbBBD0Gll2Z48VKuCrfSCDN7fa
+	 6bnHh2ocO1eZ/3jqMo8dHi+GQ/PQW7+DYranyALAbIVEEB2jyoNxIDv1wasQ7UnVP1rYc
+	 E4yLThk/fhZcvKuz/6LVMZ4ta7FmTz9aU2iHsHEca11MZpfl5499P3s2mpfpPETqJ4Ha7
+	 w2Y8g/5JpEn0qqyiOiUyzCHvUwhAeLYeM9IF9qFIX2DL8V3yE44IMP7JSLVr/eW7RWYxh
+	 kKlUpvmW/B93vczERgDvyFS91ylK3LQbNKf84MsFmTEigtdjWdKgz5MrH5CvRFnZ5JQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797593522;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=AHQ/8g4eZroMuguIe5ERSuc/5DFlcaOIxMU5jMTPAYg=;
-	b=NL5O24XizLFGVjJIen12upEwEg4HZfVikqrNNGc3GjxBidl3VQ+bUUUlnBHndX33GVAt
-	 QemoNdUTejtUieFchoM8KIMlqNidl2ImYVoSya0yQHJae1k3219McneROxVTEkUWOztRF
-	 i0DZftQhLIkpNlm8bNn4/lhfVKwAvzXwWTVMqVaw3LLYa4P8Tya4+0WnS5tVi8ch78IbP
-	 Nu/oZbl5XvM9YP5lNOAi2BN33ArAgoEE+SWcImad7nRFVBDZ9zImovTHC06Vy/lBlYBDS
-	 He2I+KPsglEjEqfNRx2XDRiLGTKwT/MwhAqas8z4d8Stp6O9GmqmanOSrEMfXKlbKQg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=HFv6Ebj8fzg2brhKQL2Iy+avbrO8uOmuDPD1/zHxl5o=;
+	b=Dd6Km5clP26g5rD8K4/JyCGWa2+CyN16zU6WwxzJsakHgXNQ5IZciPG7z8kf/NvbQSlr
+	 IaJ/48GGNon2i6xO4TTMhBe4O8SwSxMVxc8HNBXpfEdapgffSLAk0cyVh0IUooKZrQeIV
+	 8jOSNBLbLminBskhljuxWq6pQCWW3AfPKIIIzJd7L8X3BUmiWxif19RO0hcZapjJPHNqg
+	 TCl3cUcwc1h5MGs73I2p0aZKMoM5JIvdRbEAElv9VeuqBYW01QiiB/hR3vZtJnU9C9UR4
+	 t/wvrIdpZTAY1hxNSqibGxjBQXqrbTE3ctkxBJHqZ6gZojAMoPd2plZ6fA5RQRWfjRg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QQt9hKjT;
-	arc=none smtp.remote-ip=209.85.216.41
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qeOZBISB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.201
+Received: from mail-oi2-f9.google.com (mail-oi2-f9.google.com [74.125.231.201])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C78B4606A336
-	for <ntfs3@lists.linux.dev>; Fri, 18 Dec 2026 10:17:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C78B4606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1420E606A68E
+	for <ntfs3@lists.linux.dev>; Fri, 18 Dec 2026 11:32:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1420E606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QQt9hKjT
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b955bb851aso234562a91.3
-        for <ntfs3@lists.linux.dev>; Fri, 18 Dec 2026 02:17:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qeOZBISB
+Received: by mail-oi2-f9.google.com with SMTP id 5614622812f47-58047a75c63so606317b6e.0
+        for <ntfs3@lists.linux.dev>; Fri, 18 Dec 2026 03:32:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797593521; cv=none;
+        d=google.com; s=arc-20260327;
+        b=mpdMc5qJgzOL9bp3oUKOgh4wZYjtIOW5FyKxxSJ6ihsGWW69eEzJJi/uKsm0Gn1xZc
+         z34ip95BSnQJ2BxQ9g+NuHIutp3krgcj1cU89h+R+pUeMluEMvSxMLfSBxSzl4tJYl9z
+         FOYd2akLA46BSjDRgIK8Zc0xnjAmWYT8rOHls/J+OUo3JMoP+uHSo6Ok8h17TZFls/a6
+         6npW2eIHZ0ZP0SstsYOosw8DejDtgQXzbSStU6iSwNav2IxGoYAjZ35elevoMbzDPiZF
+         NR7u5T8N5zNYVUMbSrlXmMZoNI1Hwcs+T5tCbkpmBNI0/LpKh9K4TIapb7RWsVdL87Yl
+         5BUA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=HFv6Ebj8fzg2brhKQL2Iy+avbrO8uOmuDPD1/zHxl5o=;
+        fh=53fYZOGC2pvmz7NM1UQKlQiqYjWePBI9jt2yeVJjIEA=;
+        b=eTvc5BVRkfCSvni0UNa2RoJdKfqcZZqcKc8Lm5wWZAFIPRU3Rxhy5YGZ/D7bIHJ3fv
+         Np3rGdtMGQb5uihZsgrirKt9Gj3sE/26rwZFhUZ2gPbDhV2oLfSX2ZRbuk83ihfTBexH
+         7XSkRRhfzICJsrKfTOFyFggiwk1P97wx6BjBjpkqcV/x8w3kquknYcP83nb5Kw/Nqgkq
+         oBeygNofpZ6cc9Dq4+vXRl9GkfSh16SJq30swFMLGYcBcslnJ6qZDUoiduhJI/LtS+Tc
+         22d8Zq+CZ7NadTYcjuczt0aSblBIRPvKWeYRb8KGYm+XxMgAr8zrSRW4Z3BBTRNIpM0w
+         0EBA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797589021; x=1798193821; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AHQ/8g4eZroMuguIe5ERSuc/5DFlcaOIxMU5jMTPAYg=;
-        b=QQt9hKjTOT9lJg+sIMWUbW261r8TW4ApLV8kT6N78cqURX64JcJUmwWnZdSLzsZjfL
-         2x4j/2bwBXQlVXiJs/oCT0yPHizircy4+xfVhOgi6iwoyI4cneJX7bv+0fvBWgy/SQ4/
-         7KxqS6Xgn/AfbuyV5apLkMKYbJDFUavclYtqGiSY+E4sZuM6O0RXuBKXKmoauJvhI7k9
-         6ydNAdcZgI2ACA9Cq5t32bn10g09JBMgM75MNt3VpDmjEEGryjnT/F6v6Ig+8WJ9ECxu
-         ox6rDMwXybK3bJo2Zgbf+Wlu6npVz8dV+8h0nP5awhQ4K+ZZLQW8Zqt180NCFa4mEGxx
-         4i/A==
+        d=gmail.com; s=20260707; t=1797593521; x=1798198321; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HFv6Ebj8fzg2brhKQL2Iy+avbrO8uOmuDPD1/zHxl5o=;
+        b=qeOZBISBSA8frlOyAp0s0uDpM/smoHR9RvKFOxpUBmsSdgZsBGELzJHpCQ+hLHLBOJ
+         KGLx0XDtOeBJ1OkrZ5M7Gz8B+qseYtjugBfp5UTgeNHYqPxE6teMQTsueHVGinAcQ6mm
+         NhA5sGt9vMyMUkBtMkSexZgNo82TF5uVwtpDFqDnZoo6tG+jGapONqzjGCWvP40W1ny8
+         0UfO1Gx6Mqi+tCzChYcCg47OdSjlLN3ZLfopNk3kzx8/j9myPMwdac9WsMNqFIGhK8pT
+         WMXNoiLtRCW0tfky7OswobycdvmfpIcc6OpajzyWjMEUIXley9WRn78/3J7BZJJi4ulC
+         btJA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797589021; x=1798193821;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AHQ/8g4eZroMuguIe5ERSuc/5DFlcaOIxMU5jMTPAYg=;
-        b=BGMl8qQ4D/GWSq7Sy35NVsYEXiBm/n/sicru/gj+7L9jpAqofBFv/tvOXCjPWpzWKR
-         2bqxJdLX2ilBY7DsyB0lxAqI1dmQgPGGelYBlGmZbBzfRob4pD0w8Gi6q8YlgvyVAOYd
-         cqAxnq0VpCAdYpeCVkSlsSLMgpr7MLfriG+J0S2/Fy8H7ymsdN+4CDQH/mFgUtyxMC5h
-         SmJh+s6H8stLNA2HTxwK84i4k1lsautkBq2IOUH3VgQcMrXu5nA6RLYohm9sFgkobQHc
-         yPRLHt4dFZ1A/mVbTmjLviNl/Dmp8MaYPRZ+M1/vfwuHK/K9aCZsdkJoFsjD4aZCbv+z
-         FYfw==
-X-Forwarded-Encrypted: i=1; AL+hErGeDkNbll2vGj3qjmxOulRg7t7i1f9s7eH5BnrcAI+Fx2FPktA9qCB/L1CsNNnI98O1NZK1dw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHNTyVIAoVP2a+x8pa7J2mf4Zc9hPLHagByM4CfJkST3dwI/NwG
-	kHTxNeSg9mIUOrcFlA/8fnQgGQI3VOp1AgRnTaAw9Hx+MZgGpGoSKf16
-X-Gm-Gg: AZFdTZfb4yp4lHbFMTtDtymMTI3Xs5GRkLH9HuRbGY1AFVtusd7U5Csm0w7baP8h9tm
-	jcsL6HVmLmlcdWb+NerpixcQZZ7xsZ6iqlTQDTiBSOjIp2QEOXHRUCqOqtOgZvlnRsl1gn259I6
-	WEDV3EYM12yGKCtkCcgjyvJinVyCppQfHa3HFjuNO02Dk8kEFDJBxYfX68s3XW+PJEH2lo2TEf9
-	tKXCZVKNVlYsv2oo3DJS3u2jmbkg/w1K1dACEYaDitHuc8szebNnzYxYPAnECrHK4VKz9RMRIuz
-	FrufBE2l4/TIT4+sjFjmfHt9LAKxWRDXvH5fTLiX2YHP6m8RA1BLIZNz4mhWTaJE8qwMVfVagOt
-	F/yVCbQcvjn2KNugDNIRsyD1xrPaaqbEDu6bNxbKgd3CYsrK2YxzUBF+Kks8BZ+TEAheIheD3Ra
-	WH9qusZqW+id5HbztmQz78ko6jIRR5lxvJR9r2ZqI3jNxQcy9VagL2Ldmg9p4Ty4pwgOJvGB5Yg
-	NDPlF1ZNNWb723JgNpfu41S8H488MCRqiZX7y/g8lhM7/g7VjmzhJ8w4e1XIQFe+HSVIu/68FDy
-	d8a9AJQkqjBdT5rqDfKGF3Bte/4MBpIvccBvVFC053M2lbvjS8CFme76qQ7ApDASLAO9Uvh5Gr7
-	7x+zZ/HhPqPTcxn/viGPpg8BY1p1LyPdqFgWa
-X-Received: by 2002:a17:90b:4fc3:b0:3b9:6402:1e5e with SMTP id 98e67ed59e1d1-3b96ffb54e5mr7336146a91.4.1797589021116;
-        Fri, 18 Dec 2026 02:17:01 -0800 (PST)
-Received: from lima-ssd (60-198-96-189.dynamic.tfn.net.tw. [60.198.96.189])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b96e788d9asm8247342a91.16.2026.12.18.02.16.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 02:17:00 -0800 (PST)
-From: Chung-Wei Lan <zwwe1f@gmail.com>
-To: Christian Brauner <brauner@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Jan Kara <jack@suse.cz>
-Cc: Christoph Hellwig <hch@lst.de>,
-	Keith Busch <kbusch@kernel.org>,
-	David Sterba <dsterba@suse.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Sungjong Seo <sj1557.seo@samsung.com>,
-	Yuezhang Mo <yuezhang.mo@sony.com>,
-	OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
-	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-	Yangtao Li <frank.li@vivo.com>,
-	Dave Kleikamp <shaggy@kernel.org>,
-	Ryusuke Konishi <konishi.ryusuke@gmail.com>,
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
-	linux-fsdevel@vger.kernel.org,
-	exfat@lists.linux.dev,
-	linux-ext4@vger.kernel.org,
-	jfs-discussion@lists.sourceforge.net,
-	linux-nilfs@vger.kernel.org,
-	ntfs3@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 11/11] udf: report the direct I/O alignment
-Date: Fri, 18 Dec 2026 18:12:02 +0800
-Message-ID: <20261218101202.241119-12-zwwe1f@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261218101202.241119-1-zwwe1f@gmail.com>
-References: <20261218101202.241119-1-zwwe1f@gmail.com>
+        d=1e100.net; s=20260707; t=1797593521; x=1798198321;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=HFv6Ebj8fzg2brhKQL2Iy+avbrO8uOmuDPD1/zHxl5o=;
+        b=nkHvXPcnAYymtaHuMVrekdDJ5UBXIbk3mux9H8mixRj6VPj7V8Vjyz6YV9W7jYdYW7
+         WGQmbEC1yaARlnLCXWQuZLP9WkIKg2djFXxHSeeRh3cmw4jQG7OLgW4XX4Oy7VI0On7Z
+         pG+ou8vd7EEvGNH0QH9mEkUuQPuVrfSO7sbBd7LDvbtGo+dtZPZFD+s49jFVgUw/7qPe
+         6uOR7496oyiJI05yX7GrU5gxuj26rSYbWauKbdyU4U714s8m06zrIPbnWiOJ48rbSkfL
+         8gSWD6vChXMIsBS8I1ahX9G0E9UK8Sqx2qWVXnd1OudcmrjGThRED2x4qP9m8EwJue6t
+         N8jA==
+X-Gm-Message-State: AB4q+uHKn5P+xNErVBEeXYkqjDZ0N7UeXTQ8ilUCQtQeGTmAAtqHENyf
+	5NZQj8Krwf75kmyzJjd9AVY1oJ1zbIA4RFx5JuL+KjzcNGssMccN7FGGwrmsuM8Dnaj5Ct6+Czv
+	Kv+PSLn66p5wIrvcMaVkGS8GULtlFg8w=
+X-Gm-Gg: AZFdTZfH848PMTqfGGQZkYor814+z9g7u1L73bYjNLtNdUOM7n/ToyXVuCLhoPPmVoh
+	ocpeumKC+x9hR3PYb2kRfhFuFYPzVS3U/iPaj5IsD+6DIyb3mtCJ+B2kQR83S1a/pBlxRIl9f8q
+	ggl3AnT3oxzdXOu/g6/zgzO1UwERcra8dJcGyIK9rrmCb4aQa0xpXS1JfcUa/nREADcFdj3Nn0j
+	l7/QkZ9WhEI2TFXwnARmzUmtVpphCL6GJ2iiMzirjXQ0Kbyl1+n94zAU0ds6XA15i+JL/z2nexO
+	A6fCWeSzfesrGfViBYbb+T5yikZlGliJ/zmiC+oQNVCAUSaWKn0BeKWNNmcivFDb4olEndAwfeR
+	uEN4zzYyOgYR/bZ/cPa7uWLHMgeJbwiVziapWdopvgPDnIGcOmW4lEQ1pK60/URXhqn9t5NR6ko
+	McuZe4rnqSv/NcP6sY2jWACZW3tbm3BBA07x4vQoRohzMXZKSVku02tv+E8seoVj5ataXhiuN1
+X-Received: by 2002:a05:6808:150b:b0:53b:30cf:ba6e with SMTP id
+ 5614622812f47-5826e8813demr3672886b6e.1.1797593520951; Fri, 18 Dec 2026
+ 03:32:00 -0800 (PST)
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -118,41 +103,30 @@ List-Unsubscribe: <mailto:ntfs3+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261115103845.56074-1-dennylin0707@gmail.com>
+In-Reply-To: <20261115103845.56074-1-dennylin0707@gmail.com>
+From: Hungyu Lin <dennylin0707@gmail.com>
+Date: Fri, 18 Dec 2026 03:31:50 -0800
+X-Gm-Features: Aa3M54qSFb2aSro3uAL5QEcjo08D5vQgxhKBn9g4JYKqAfQlwkhc6NSCgZC-cIk
+Message-ID: <CAGEkeHc-3M__BSMwvpofR8n=xgUZvufU7rt6k5v+YY3hkYXSMg@mail.gmail.com>
+Subject: Re: [PATCH] fs/ntfs3: disable the 'ads' mount option by default
+To: almaz.alexandrovich@paragon-software.com
+Cc: ntfs3@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	=?UTF-8?Q?Cl=C3=A9ment_Smagghe?= <cle.smagghe@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
 
-udf does direct I/O with __blockdev_direct_IO() to the block device it
-is mounted on.  Add a ->getattr for regular files that reports the
-alignment that needs with generic_fill_statx_dioalign(): the logical
-block size of the device, for memory and for file offsets.
+On Sun, Nov 15, 2026 at 2:40 AM Hungyu Lin <dennylin0707@gmail.com> wrote:
+> Since commit be310476e886 ("fs/ntfs3: Add basic support for alternative
+> data streams") the 'ads' mount option is enabled by default, and
+> ntfs_nls_to_utf16() treats a ':' inside a name as the start of a stream
+> name. Existing files and directories whose names contain ':' are still
+> listed by readdir but can no longer be looked up, and such names can no
+> longer be created.
 
-Signed-off-by: Chung-Wei Lan <zwwe1f@gmail.com>
----
- fs/udf/file.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+Konstantin, gentle ping. Ernest Borowski hit the same problem on 7.3.6
+(see his reply in this thread), and it still applies to next-20261217.
 
-diff --git a/fs/udf/file.c b/fs/udf/file.c
-index 02e9314818dc..a55569997f8d 100644
---- a/fs/udf/file.c
-+++ b/fs/udf/file.c
-@@ -251,6 +251,18 @@ static int udf_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
- 	return 0;
- }
- 
-+static int udf_getattr(const struct mnt_idmap *idmap, const struct path *path,
-+		       struct kstat *stat, u32 request_mask,
-+		       unsigned int query_flags)
-+{
-+	struct inode *inode = d_inode(path->dentry);
-+
-+	generic_fillattr(idmap, request_mask, inode, stat);
-+	generic_fill_statx_dioalign(inode, stat, request_mask);
-+	return 0;
-+}
-+
- const struct inode_operations udf_file_inode_operations = {
- 	.setattr		= udf_setattr,
-+	.getattr		= udf_getattr,
- };
--- 
-2.53.0
+Could this be picked up?
 
+Thanks,
+Hungyu
