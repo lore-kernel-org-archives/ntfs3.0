@@ -1,99 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.201
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797593522;
-	b=aHrQ1vW3iHiI6aAUd+qDP+Mam49V7iPsKr52d9aOemzbBBD0Gll2Z48VKuCrfSCDN7fa
-	 6bnHh2ocO1eZ/3jqMo8dHi+GQ/PQW7+DYranyALAbIVEEB2jyoNxIDv1wasQ7UnVP1rYc
-	 E4yLThk/fhZcvKuz/6LVMZ4ta7FmTz9aU2iHsHEca11MZpfl5499P3s2mpfpPETqJ4Ha7
-	 w2Y8g/5JpEn0qqyiOiUyzCHvUwhAeLYeM9IF9qFIX2DL8V3yE44IMP7JSLVr/eW7RWYxh
-	 kKlUpvmW/B93vczERgDvyFS91ylK3LQbNKf84MsFmTEigtdjWdKgz5MrH5CvRFnZ5JQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797593522;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=HFv6Ebj8fzg2brhKQL2Iy+avbrO8uOmuDPD1/zHxl5o=;
-	b=Dd6Km5clP26g5rD8K4/JyCGWa2+CyN16zU6WwxzJsakHgXNQ5IZciPG7z8kf/NvbQSlr
-	 IaJ/48GGNon2i6xO4TTMhBe4O8SwSxMVxc8HNBXpfEdapgffSLAk0cyVh0IUooKZrQeIV
-	 8jOSNBLbLminBskhljuxWq6pQCWW3AfPKIIIzJd7L8X3BUmiWxif19RO0hcZapjJPHNqg
-	 TCl3cUcwc1h5MGs73I2p0aZKMoM5JIvdRbEAElv9VeuqBYW01QiiB/hR3vZtJnU9C9UR4
-	 t/wvrIdpZTAY1hxNSqibGxjBQXqrbTE3ctkxBJHqZ6gZojAMoPd2plZ6fA5RQRWfjRg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qeOZBISB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.201
-Received: from mail-oi2-f9.google.com (mail-oi2-f9.google.com [74.125.231.201])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797610679;
+	b=F8JfvocSGxpEBNaLAs8siGRynZclHNxU6jmVSpCQx360pLR5SmLvzGap1SPosSLAnRRE
+	 6mS97HidoEss/KuvuFHYk11RLtmDjayjlvd3uzmt99utnmuglKPLjbgEuhn7RmpFr11CC
+	 3HvUWEaRlwP+A7YXm7zeCLKygLHvKlpSUIcpru8Qx3W/tRU9M202MM3rl4wA/k9W30r0b
+	 dvS8ZGwm+NzD0fsXxMK4mr0SlYehLvk3YY7dRbcg22jZHqXeb0OxJ9PFSiGcu3OXiHzQz
+	 JD67FnxZAd1zxOkSDzlN3JQ2kAq4dRP62SPbBq77lc+f2FqJ+VBWaoFAcrMk+6VUtHw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797610679;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
+	bh=nilF1iH2l3J1z4v7c5hlYH16ET/OfGOShFQ1NsupBiI=;
+	b=1A2L/v6+C5LyoYEQFcYU15N4zJz7rlPdIoQndUVNfIj17t/4em0SVVOirJnNCD6WbI70
+	 OEGXw4+Ub02W6PfuZ+JHSdY7tFCiakoNXE8nB7TdUndscfBGn7hfm47cyxTd8YFPOTNiV
+	 POAIuDvOc9ODjGcxIs0vrPzdvvQ2JawG39cjAxT3ekewxwrgXaFXJBXWXAXbLzHcLlEVp
+	 4cl8uUAxAKXexZayfH95FDz3SjAcklFwOo8upSQO8Z3MXlfXVOxMq11KzWsVovN7EV5Th
+	 RVsBdjo97UYNMLmfsLX8/laq80Xa7i4P4fp9Bu9U9V+/4xsqQv6st7UNYR+RWYSwMzQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ACtsOnqx;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1wm+37Tz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=gpVZP1Qb;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=MmgZh57C;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1420E606A68E
-	for <ntfs3@lists.linux.dev>; Fri, 18 Dec 2026 11:32:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1420E606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8E5F606A32E;
+	Fri, 18 Dec 2026 16:17:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8E5F606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qeOZBISB
-Received: by mail-oi2-f9.google.com with SMTP id 5614622812f47-58047a75c63so606317b6e.0
-        for <ntfs3@lists.linux.dev>; Fri, 18 Dec 2026 03:32:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797593521; cv=none;
-        d=google.com; s=arc-20260327;
-        b=mpdMc5qJgzOL9bp3oUKOgh4wZYjtIOW5FyKxxSJ6ihsGWW69eEzJJi/uKsm0Gn1xZc
-         z34ip95BSnQJ2BxQ9g+NuHIutp3krgcj1cU89h+R+pUeMluEMvSxMLfSBxSzl4tJYl9z
-         FOYd2akLA46BSjDRgIK8Zc0xnjAmWYT8rOHls/J+OUo3JMoP+uHSo6Ok8h17TZFls/a6
-         6npW2eIHZ0ZP0SstsYOosw8DejDtgQXzbSStU6iSwNav2IxGoYAjZ35elevoMbzDPiZF
-         NR7u5T8N5zNYVUMbSrlXmMZoNI1Hwcs+T5tCbkpmBNI0/LpKh9K4TIapb7RWsVdL87Yl
-         5BUA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=HFv6Ebj8fzg2brhKQL2Iy+avbrO8uOmuDPD1/zHxl5o=;
-        fh=53fYZOGC2pvmz7NM1UQKlQiqYjWePBI9jt2yeVJjIEA=;
-        b=eTvc5BVRkfCSvni0UNa2RoJdKfqcZZqcKc8Lm5wWZAFIPRU3Rxhy5YGZ/D7bIHJ3fv
-         Np3rGdtMGQb5uihZsgrirKt9Gj3sE/26rwZFhUZ2gPbDhV2oLfSX2ZRbuk83ihfTBexH
-         7XSkRRhfzICJsrKfTOFyFggiwk1P97wx6BjBjpkqcV/x8w3kquknYcP83nb5Kw/Nqgkq
-         oBeygNofpZ6cc9Dq4+vXRl9GkfSh16SJq30swFMLGYcBcslnJ6qZDUoiduhJI/LtS+Tc
-         22d8Zq+CZ7NadTYcjuczt0aSblBIRPvKWeYRb8KGYm+XxMgAr8zrSRW4Z3BBTRNIpM0w
-         0EBA==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797593521; x=1798198321; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HFv6Ebj8fzg2brhKQL2Iy+avbrO8uOmuDPD1/zHxl5o=;
-        b=qeOZBISBSA8frlOyAp0s0uDpM/smoHR9RvKFOxpUBmsSdgZsBGELzJHpCQ+hLHLBOJ
-         KGLx0XDtOeBJ1OkrZ5M7Gz8B+qseYtjugBfp5UTgeNHYqPxE6teMQTsueHVGinAcQ6mm
-         NhA5sGt9vMyMUkBtMkSexZgNo82TF5uVwtpDFqDnZoo6tG+jGapONqzjGCWvP40W1ny8
-         0UfO1Gx6Mqi+tCzChYcCg47OdSjlLN3ZLfopNk3kzx8/j9myPMwdac9WsMNqFIGhK8pT
-         WMXNoiLtRCW0tfky7OswobycdvmfpIcc6OpajzyWjMEUIXley9WRn78/3J7BZJJi4ulC
-         btJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797593521; x=1798198321;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=HFv6Ebj8fzg2brhKQL2Iy+avbrO8uOmuDPD1/zHxl5o=;
-        b=nkHvXPcnAYymtaHuMVrekdDJ5UBXIbk3mux9H8mixRj6VPj7V8Vjyz6YV9W7jYdYW7
-         WGQmbEC1yaARlnLCXWQuZLP9WkIKg2djFXxHSeeRh3cmw4jQG7OLgW4XX4Oy7VI0On7Z
-         pG+ou8vd7EEvGNH0QH9mEkUuQPuVrfSO7sbBd7LDvbtGo+dtZPZFD+s49jFVgUw/7qPe
-         6uOR7496oyiJI05yX7GrU5gxuj26rSYbWauKbdyU4U714s8m06zrIPbnWiOJ48rbSkfL
-         8gSWD6vChXMIsBS8I1ahX9G0E9UK8Sqx2qWVXnd1OudcmrjGThRED2x4qP9m8EwJue6t
-         N8jA==
-X-Gm-Message-State: AB4q+uHKn5P+xNErVBEeXYkqjDZ0N7UeXTQ8ilUCQtQeGTmAAtqHENyf
-	5NZQj8Krwf75kmyzJjd9AVY1oJ1zbIA4RFx5JuL+KjzcNGssMccN7FGGwrmsuM8Dnaj5Ct6+Czv
-	Kv+PSLn66p5wIrvcMaVkGS8GULtlFg8w=
-X-Gm-Gg: AZFdTZfH848PMTqfGGQZkYor814+z9g7u1L73bYjNLtNdUOM7n/ToyXVuCLhoPPmVoh
-	ocpeumKC+x9hR3PYb2kRfhFuFYPzVS3U/iPaj5IsD+6DIyb3mtCJ+B2kQR83S1a/pBlxRIl9f8q
-	ggl3AnT3oxzdXOu/g6/zgzO1UwERcra8dJcGyIK9rrmCb4aQa0xpXS1JfcUa/nREADcFdj3Nn0j
-	l7/QkZ9WhEI2TFXwnARmzUmtVpphCL6GJ2iiMzirjXQ0Kbyl1+n94zAU0ds6XA15i+JL/z2nexO
-	A6fCWeSzfesrGfViBYbb+T5yikZlGliJ/zmiC+oQNVCAUSaWKn0BeKWNNmcivFDb4olEndAwfeR
-	uEN4zzYyOgYR/bZ/cPa7uWLHMgeJbwiVziapWdopvgPDnIGcOmW4lEQ1pK60/URXhqn9t5NR6ko
-	McuZe4rnqSv/NcP6sY2jWACZW3tbm3BBA07x4vQoRohzMXZKSVku02tv+E8seoVj5ataXhiuN1
-X-Received: by 2002:a05:6808:150b:b0:53b:30cf:ba6e with SMTP id
- 5614622812f47-5826e8813demr3672886b6e.1.1797593520951; Fri, 18 Dec 2026
- 03:32:00 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ACtsOnqx;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1wm+37Tz;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=gpVZP1Qb;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=MmgZh57C
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 76FFC222B8;
+	Fri, 18 Dec 2026 16:17:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797610675; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=nilF1iH2l3J1z4v7c5hlYH16ET/OfGOShFQ1NsupBiI=;
+	b=ACtsOnqxIhUsR41F8kCMmkKZA6RKuJvZdXhO0u/FbgA11WyBHntsICa5WYQ+tXv5mONTE7
+	5N95QSGH/Mi6+7fa5cfMh0OCpAPYCklAi3qGztBhPuPgm7dKAoZz/qCJmEBENWYMz2oab0
+	x95V0rl0Kqn2WVY/Pm+SzyXijB49id0=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797610675;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=nilF1iH2l3J1z4v7c5hlYH16ET/OfGOShFQ1NsupBiI=;
+	b=1wm+37TzWqnrZuuZMsHP4SOHVAsY+gcgsXh2x2eg0Tvrx++GvnfCFNl5gbpBZMXi+P4bbc
+	1JnHDGwINdROo/Cg==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797610674; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=nilF1iH2l3J1z4v7c5hlYH16ET/OfGOShFQ1NsupBiI=;
+	b=gpVZP1QbSjjISy97X9ijwRh0h23RTApc+6ZFbO+FtAL68xhyjCZIhvT2PCQY15LNds+BJF
+	F3s1icX50iT9kK8ZQERZbVhuRolfUpVsgfET+9JT+2vHaLIJixrf1OmeNtgKizsWIIvDIs
+	i2Q2u87jAxgfd/U2lIstr2xNkKiqMFA=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797610674;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=nilF1iH2l3J1z4v7c5hlYH16ET/OfGOShFQ1NsupBiI=;
+	b=MmgZh57CwtQL/wFa2+mMYWTsPuDhTMEIfQrgpauq3Zmw3ZSu1oTlqzlEMeCIUSTsVUyede
+	n1xzTYMXoXBbKACw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 36AAC1348F;
+	Fri, 18 Dec 2026 16:17:54 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id tQaaCrJcJWsvbAAAD6G6ig
+	(envelope-from <jack@suse.cz>); Fri, 18 Dec 2026 16:17:54 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id B3C47192403; Fri, 18 Dec 2026 17:17:49 +0100 (CET)
+Date: Fri, 18 Dec 2026 17:17:49 +0100
+From: Jan Kara <jack@suse.cz>
+To: Chung-Wei Lan <zwwe1f@gmail.com>
+Cc: Christian Brauner <brauner@kernel.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Christoph Hellwig <hch@lst.de>, 
+	Keith Busch <kbusch@kernel.org>, David Sterba <dsterba@suse.com>, 
+	Namjae Jeon <linkinjeon@kernel.org>, Sungjong Seo <sj1557.seo@samsung.com>, 
+	Yuezhang Mo <yuezhang.mo@sony.com>, OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>, 
+	Viacheslav Dubeyko <slava@dubeyko.com>, John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, 
+	Yangtao Li <frank.li@vivo.com>, Dave Kleikamp <shaggy@kernel.org>, 
+	Ryusuke Konishi <konishi.ryusuke@gmail.com>, Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, 
+	linux-fsdevel@vger.kernel.org, exfat@lists.linux.dev, linux-ext4@vger.kernel.org, 
+	jfs-discussion@lists.sourceforge.net, linux-nilfs@vger.kernel.org, ntfs3@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 01/11] fs: add generic_fill_statx_dioalign()
+Message-ID: <pd2ebnsbpgtx525hfioovujcma6pj43sd2ffzmvgz6zeityppt@53fpdpchmrdb>
+References: <20261218101202.241119-1-zwwe1f@gmail.com>
+ <20261218101202.241119-2-zwwe1f@gmail.com>
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -103,30 +119,124 @@ List-Unsubscribe: <mailto:ntfs3+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261115103845.56074-1-dennylin0707@gmail.com>
-In-Reply-To: <20261115103845.56074-1-dennylin0707@gmail.com>
-From: Hungyu Lin <dennylin0707@gmail.com>
-Date: Fri, 18 Dec 2026 03:31:50 -0800
-X-Gm-Features: Aa3M54qSFb2aSro3uAL5QEcjo08D5vQgxhKBn9g4JYKqAfQlwkhc6NSCgZC-cIk
-Message-ID: <CAGEkeHc-3M__BSMwvpofR8n=xgUZvufU7rt6k5v+YY3hkYXSMg@mail.gmail.com>
-Subject: Re: [PATCH] fs/ntfs3: disable the 'ads' mount option by default
-To: almaz.alexandrovich@paragon-software.com
-Cc: ntfs3@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	=?UTF-8?Q?Cl=C3=A9ment_Smagghe?= <cle.smagghe@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218101202.241119-2-zwwe1f@gmail.com>
+X-Spamd-Result: default: False [-11.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[24];
+	MIME_TRACE(0.00)[0:+];
+	FREEMAIL_TO(0.00)[gmail.com];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[kernel.org,zeniv.linux.org.uk,suse.cz,lst.de,suse.com,samsung.com,sony.com,mail.parknet.co.jp,dubeyko.com,physik.fu-berlin.de,vivo.com,gmail.com,paragon-software.com,vger.kernel.org,lists.linux.dev,lists.sourceforge.net];
+	RCVD_COUNT_THREE(0.00)[3];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:email,suse.com:email,imap1.dmz-prg2.suse.org:helo,lst.de:email]
+X-Spam-Score: -11.30
+X-Spam-Flag: NO
+X-Spam-Level: 
 
-On Sun, Nov 15, 2026 at 2:40 AM Hungyu Lin <dennylin0707@gmail.com> wrote:
-> Since commit be310476e886 ("fs/ntfs3: Add basic support for alternative
-> data streams") the 'ads' mount option is enabled by default, and
-> ntfs_nls_to_utf16() treats a ':' inside a name as the start of a stream
-> name. Existing files and directories whose names contain ':' are still
-> listed by readdir but can no longer be looked up, and such names can no
-> longer be created.
+On Fri 18-12-26 18:11:52, Chung-Wei Lan wrote:
+> Kernel users that do direct I/O to a file need its alignment: loop and
+> zloop set their dma_alignment from it, and the NVMe target needs it to
+> use direct I/O only for commands that meet it.  Only a few file systems
+> report STATX_DIOALIGN, so loop and zloop fall back to the limits of
+> sb->s_bdev for the others.
+> 
+> Add a helper that reports the alignment for a file system that does
+> direct I/O straight to the block device it is mounted on.
+> iomap_dio_rw() needs memory aligned to the DMA alignment of the device,
+> and file offsets and lengths aligned to its logical block size.
+> __blockdev_direct_IO(), which file systems call from ->direct_IO, also
+> checks memory against the logical block size, so report that for files
+> with ->direct_IO.
+> 
+> Suggested-by: Christoph Hellwig <hch@lst.de>
+> Signed-off-by: Chung-Wei Lan <zwwe1f@gmail.com>
 
-Konstantin, gentle ping. Ernest Borowski hit the same problem on 7.3.6
-(see his reply in this thread), and it still applies to next-20261217.
+Looks good. Feel free to add:
 
-Could this be picked up?
+Reviewed-by: Jan Kara <jack@suse.cz>
 
-Thanks,
-Hungyu
+								Honza
+
+> ---
+>  fs/stat.c          | 30 ++++++++++++++++++++++++++++++
+>  include/linux/fs.h |  2 ++
+>  2 files changed, 32 insertions(+)
+> 
+> diff --git a/fs/stat.c b/fs/stat.c
+> index 8662eac8375e..4427b3967ace 100644
+> --- a/fs/stat.c
+> +++ b/fs/stat.c
+> @@ -165,6 +165,36 @@ void generic_fill_statx_atomic_writes(struct kstat *stat,
+>  }
+>  EXPORT_SYMBOL_GPL(generic_fill_statx_atomic_writes);
+>  
+> +/**
+> + * generic_fill_statx_dioalign - Fill in the direct I/O alignment of a file
+> + * @inode:		Inode of the file
+> + * @stat:		Where to fill in the alignment
+> + * @request_mask:	STATX_xxx flags requested
+> + *
+> + * Fill in STATX_DIOALIGN for a regular file on a file system that does direct
+> + * I/O straight to the block device it is mounted on, with no constraints of
+> + * its own.  iomap_dio_rw() needs memory aligned to the DMA alignment of the
+> + * device, and file offsets and lengths aligned to its logical block size.
+> + * File systems that do direct I/O through ->direct_IO use
+> + * __blockdev_direct_IO(), which needs the logical block size for memory too.
+> + */
+> +void generic_fill_statx_dioalign(struct inode *inode, struct kstat *stat,
+> +				 u32 request_mask)
+> +{
+> +	struct block_device *bdev = inode->i_sb->s_bdev;
+> +
+> +	if (!(request_mask & STATX_DIOALIGN) || !S_ISREG(inode->i_mode))
+> +		return;
+> +
+> +	stat->result_mask |= STATX_DIOALIGN;
+> +	stat->dio_offset_align = bdev_logical_block_size(bdev);
+> +	stat->dio_mem_align = bdev_dma_alignment(bdev) + 1;
+> +	if (inode->i_mapping->a_ops->direct_IO)
+> +		stat->dio_mem_align = max(stat->dio_mem_align,
+> +					  stat->dio_offset_align);
+> +}
+> +EXPORT_SYMBOL_GPL(generic_fill_statx_dioalign);
+> +
+>  /**
+>   * vfs_getattr_nosec - getattr without security checks
+>   * @path: file to get attributes from
+> diff --git a/include/linux/fs.h b/include/linux/fs.h
+> index 016eeea5da5b..7dbffcabc963 100644
+> --- a/include/linux/fs.h
+> +++ b/include/linux/fs.h
+> @@ -3224,6 +3224,8 @@ void generic_fill_statx_atomic_writes(struct kstat *stat,
+>  				      unsigned int unit_min,
+>  				      unsigned int unit_max,
+>  				      unsigned int unit_max_opt);
+> +void generic_fill_statx_dioalign(struct inode *inode, struct kstat *stat,
+> +				 u32 request_mask);
+>  extern int vfs_getattr_nosec(const struct path *, struct kstat *, u32, unsigned int);
+>  extern int vfs_getattr(const struct path *, struct kstat *, u32, unsigned int);
+>  void __inode_add_bytes(struct inode *inode, loff_t bytes);
+> -- 
+> 2.53.0
+> 
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
