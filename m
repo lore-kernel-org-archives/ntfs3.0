@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874158;
-	b=g4IRcun9MksDWWI/F85wwWTUPjGlkZTe/ggOxZbmX40tIZsO7asigb2GG8ICnuofqOUH
-	 IgCexCBqBt/WpQv7H52ZIM2B76mmB9LbUWDVSM8DOf5hVrHUX/heBuxe+MBVAE0/2z72m
-	 UpeqFDcx9jCqV+3KPtlJSWAG5EaaUUvfqNVD0n/j/BMFMk4mk2cv6PneVQnlsH5lNnlxD
-	 pGjNerTMAbA0gzPYyKeZrcd1i3VM9FEM6eX6XUA89OUHC9k97Z36AtU3WAgbtjgRj96j4
-	 RifBHM8Ztcun7hV/BHKw3jncANDSqgrcIZkXbpOTLju8Lhp6Wgs4fJlQCQvOlNAdcaQ==
+	t=1797874168;
+	b=iLvYGhiRPIkhA23NYg69nhKWWO15K546QxxIc/T8pyCdvLHHXtS0863b7xyNxO1sPbj9
+	 xvpBndnAlKinAdTWtAdv7vQpCio4miiM0c3IhL1rVEX5m+s2tdUAHPPBEd1KpkV5/Fv35
+	 owWhvP9bLBfPChxwcvKrBqbQ4kSDXesPV7po2BrOMXpJcE7rnT3FfD8jp14hheVH+sIKe
+	 atYBrZssVJ3EyLObXGcw9DDQWJddPJILnPwA+8yXSQ6MoHtJtCaScncC+t8Fpy6k1uZ4U
+	 dVGaxWDUQSNIGbGHs3rCVZh6b5C8b2brs02jcoxvIhd8ZMfdX3t3Y0EHbD/UbkxUEVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874158;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874168;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=m1IBL7dBEnm1PGHk8FbjnDkUTcQ3k2uZ6Ca41niW7M8=;
-	b=QWebiEWtr6tVWb8kYqM6wBqBDxYFbLpofFeHjec4TNcWyjzeZkRRdn54IcWxulW0YIw7
-	 dRMSGeQDs9IrDHsUv2pRz4Ioy3/C68/EGJobUmqDPdDrrDg+QJ42C5PKxOZP4SO+KmHOK
-	 CtOTPijUe0IE4kwrt1UTBPGs1gm3//NkU3CrTU+VsDe7XnGXW5+RBsi8lwMRF+CEDJVoO
-	 eefeMtTmWT1BgSa/NO+HVL8EimPThc41TrnTJBQiyqskyt+kdJEqxwXv9jB1NeCm2VE0j
-	 V5zAKJ2TF2U+k5Tmm7r1eOZDbR3f9+JgC/H93D4tZcZSTVDl0jlUL4upWW37mtCObMA==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=MlW9f3KMOUTTAxU7bsheNmqZVwX7pdEhHBh1ATtay1Q=;
+	b=ojzfF1jeKxGILPyM3kMf2rD1VtquecJRaIDKM7AvTrabbn5elzgESkmNMTVpaHqljczd
+	 xdBC+b4RiXRqB9ubGRClBNQxc3PkruLeiH19vRMMBeA++8lSGbUQJtu6wffjcF/7MGflo
+	 E327V4WusK3B8cPlbRB+5/nDq3RTtOPOt2Z0H6dS7jaUjHI44yCZAzfHrGsNYgOo0qdad
+	 0k821s/+Susu9YZ67fWOF8XcMpDotuR92Ani+JCR+4WaNoDn3g2JgHH3IuAUUzzCzMgTG
+	 AJk/dVFU2/q5FY8bkGXFwDi19ZFMZ5AM+VMnbFqPi4AfG2eiq83nmxdoW7BtZWriqyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JF22otv4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ru8ePan4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BC8160ED49D;
-	Mon, 21 Dec 2026 17:29:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A14E4607842B;
+	Mon, 21 Dec 2026 17:29:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JF22otv4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6E161F000D9;
-	Mon, 21 Dec 2026 17:29:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ru8ePan4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C14921F000DC;
+	Mon, 21 Dec 2026 17:29:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874158;
-	bh=m1IBL7dBEnm1PGHk8FbjnDkUTcQ3k2uZ6Ca41niW7M8=;
+	s=k20260515; t=1797874168;
+	bh=MlW9f3KMOUTTAxU7bsheNmqZVwX7pdEhHBh1ATtay1Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JF22otv4iBObwZOhoXpbEXIwcTXzsdddgp76SAKgb1tTFMMDjaFJwUwSz+pAi73mS
-	 PyN4mpwZOEs3tuMKo2HnTNwvP5d5X8qVMD8KCaH3+mLSlZ4o9EQcLVczX8BGWHU7ap
-	 SSdUwHVfrOxd03tP1BA8va0TdKE8Qmgg/8jmBmLzGFzK42PFnAjvSvyAeRNrLX3G1Y
-	 KFaSq1maoEIKZdbEx0hc2uPpA9VS72vcUI4kEwFgzVrWuXaANQD9vg4j+IWaUIsPiR
-	 SpNzKVrRUN5jlhkpUrGcHQQ9kYaMPx/Fe47iibPBMrnQV5t84btbeyZvfvJJWTBHj/
-	 wWm88xyvxacdA==
+	b=Ru8ePan4V5M/PI3MZpInH97JL0DqfW7ZqxD6751j9GWroFreko6CH/IoabuHwwNyi
+	 aZGb4y1DAdUtyEFWe15/Nb6rkUgLtgBb0/1EFY5fVIw8v4Ahsc9dVh5AIZPX055amI
+	 OT0pFYR8sm53OTcWKZr4gmxYhNy1+Oppqcb5du1HMorr7f+2gfiK1IIj57bMMeUj8l
+	 o2+DqxWHC8EW/QTa2Lu/8cmTpG8rlEXK6cDRQ0GrXGDGSnKTQdkJj4X9h9bu35ouFv
+	 2fluSBqrXIyQXzMsRkXZNZBhHs2iXDc1gyY3jv07xH6QScvmAwz3oHdz8QAaAtd2DP
+	 iXaaUnSiN1wRg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
@@ -47,9 +47,9 @@ Cc: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
 	Sasha Levin <sashal@kernel.org>,
 	ntfs3@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] fs/ntfs3: reject unaligned hole punching on compressed files
-Date: Mon, 21 Dec 2026 11:57:05 -0500
-Message-ID: <20261221171316.1184659-510-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] fs/ntfs3: convert to non-resident when the new size exceeds the record size
+Date: Mon, 21 Dec 2026 11:57:11 -0500
+Message-ID: <20261221171316.1184659-516-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,18 +65,21 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 From: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 
-[ Upstream commit c9d3f5031aa911cf0da848d7f72ed0c7d626f713 ]
+[ Upstream commit cd31336c23f6e40826675880396b45b32ef33fcb ]
 
-attr_punch_hole() handles a range that is not cluster aligned by
-reporting the frame size back to the caller, which zeroes the partial
-clusters and retries.
+attr_set_size_res() only checked whether the attribute still fits when
+the attribute was growing (dsize > 0), and only against
+sbi->max_bytes_per_attr. A resident attribute could therefore be
+resized to a value larger than a single MFT record can hold.
 
-Return -EINVAL for an unaligned punch on a compressed attribute; the
-sparse case is unaffected.
+Move the check ahead of the memmove() paths and also reject a new size
+larger than sbi->record_size, falling back to attr_make_nonresident()
+in both cases.
 
 Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
@@ -84,228 +87,367 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend **YES** for 7.3.6, with medium confidence. The commit
-message describes no bug and has no Fixes:, reporter or stable tag. The
-case for it comes from my reading of the 7.3.6 code; I did not reproduce
-it on a running kernel.
+The resident-size check in this 7.3.6 tree still misses a file size at
+the top of the legal range and then copies with a wrapped length. That
+is a kernel memory corruption, and the patch stops it before the copy.
 
-## Phase 1: Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Subject:** `fs/ntfs3:`; verb "reject"; makes an unaligned hole
-  punch on a compressed NTFS file fail with -EINVAL.
-- **1.2 Tags:** only the author's Signed-off-by (Konstantin Komarov, the
-  ntfs3 maintainer). No Fixes:, Reported-by:, Tested-by:, Reviewed-by:,
-  Link: or Cc: stable.
-- **1.3 Body:** describes the current flow (`attr_punch_hole()` returns
-  the frame size and the caller zeroes the partial clusters itself, then
-  retries) and the new rule (-EINVAL when the attribute is compressed;
-  sparse files are unchanged). It names no symptom.
-- **1.4 Hidden fix?** Yes. It closes off a path that sends compressed
-  files through the generic iomap write path, which ntfs3 does not
-  support for them elsewhere (details in Phase 2).
+**Step 1.1**
+Record: [fs/ntfs3] [convert] Move a resident attribute to non-resident
+when the new size cannot fit in one MFT record.
 
-## Phase 2: Diff
+**Step 1.2**
+Record: The message has only `Signed-off-by: Konstantin Komarov
+<almaz.alexandrovich@paragon-software.com>`. There is no `Fixes:`,
+`Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Link:`, or `Cc: stable`.
+He is the NTFS3 maintainer listed in `MAINTAINERS`. Absence of a stable
+tag is expected for this review and is not a reason to reject the patch.
 
-- **2.1 Scope:** `fs/ntfs3/attrib.c`, +6 lines, one hunk in
-  `attr_punch_hole()`.
-- **2.2 Before and after:**
-  - Before: an unaligned range on a non-resident sparse or compressed
-    attribute returned `E_NTFS_NOTALIGNED` with `*frame_size = mask +
-    1`. `ntfs_fallocate()` then zeroed the head and tail with
-    `iomap_zero_range(..., &ntfs_iomap_ops, ...)` and punched the
-    aligned middle.
-  - After: a compressed attribute returns -EINVAL right away. Sparse
-    attributes behave as before.
-- **2.3 Bug mechanism** (logic error: wrong I/O path for compressed
-  files), all checked in this tree:
-  - `ntfs_aops_cmpr` (`fs/ntfs3/inode.c:2313`) has only `read_folio`,
-    `dirty_folio`, `release_folio` and `invalidate_folio`. It has **no
-    `writepages`**; only `ntfs_aops` has one (inode.c:2305).
-  - `do_writepages()` (`mm/page-writeback.c:2561`) returns 0 when
-    `->writepages` is missing, so the folio stays dirty and nothing is
-    written.
-  - Compressed writes never go through writeback. `ntfs_write_iter`
-    sends them to `ntfs_compress_write()`, which calls
-    `ni_write_frame()` directly (`file.c:1295`, `file.c:1081`). Writable
-    mmap of a compressed file is refused with "mmap(write) compressed
-    not supported" (`file.c:409`).
-  - `ntfs_fallocate` allows a punch when `is_sparsed(ni) ||
-    is_compressed(ni)`. The `NI_FLAG_COMPRESSED_MASK` WARN at
-    `file.c:514` covers only externally (WOF) compressed files, not
-    native NTFS compression.
-  - Result: the zeroed head and tail of the punch exist only in the page
-    cache and never reach disk, yet fallocate returns success. After the
-    inode is evicted or the volume remounted, the old data is back.
-  - In `ntfs_iomap_begin`, a lookup that hits the run cache returns the
-    raw LCN of compressed data clusters. A sub-block zero range then
-    reads raw compressed bytes into a folio and marks it uptodate.
-    Readers can see those bytes, and a later `ntfs_compress_write` in
-    the same frame skips re-reading uptodate folios, so it could
-    compress them and write them to disk.
-  - When the run is not cached, the slow path returns `COMPRESSED_LCN`,
-    which `ntfs_iomap_begin` rejects with -EOPNOTSUPP ("should never be
-    here").
-- **2.4 Fix quality:** the check is a plain early return, before
-  `run_lock` is taken and before any state changes. It cannot deadlock
-  or leak. The only behaviour change is that some calls now get -EINVAL
-  instead of a success that was not real.
+**Step 1.3**
+Record: `attr_set_size_res()` grows a resident attribute in place. It
+only checks that the attribute still fits when the aligned size is
+growing (`dsize > 0`), and only against `sbi->max_bytes_per_attr`. The
+author says a resident attribute can therefore be given a size larger
+than one MFT record. The fix runs that check before either `memmove()`
+and also treats `new_size > sbi->record_size` as “must become non-
+resident.” No stack trace, version range, or reproducer is given.
+
+**Step 1.4**
+Record: This is an explicit correctness fix, not a cleanup disguised as
+one. The claim that every size above the record bypasses the old check
+is stronger than the code supports; the real hole is narrower and is
+described in Phase 2.
+
+## Phase 2: Diff analysis
+
+**Step 2.1**
+Record: One file, `fs/ntfs3/attrib.c`. About six lines added and four
+removed, all inside static `attr_set_size_res()`. Single-function,
+single-file change.
+
+**Step 2.2**
+Record: Before, a negative `dsize` immediately `memmove()`s the tail of
+the record, and a positive `dsize` converts to non-resident only when
+`used + dsize > sbi->max_bytes_per_attr`. After that, the function still
+zeroes from the old data size through `new_size` and stores `new_size`
+with `cpu_to_le32()`. After the patch, either `new_size >
+sbi->record_size` or the old growth check returns
+`attr_make_nonresident()` before either copy. The in-place grow and
+shrink paths are otherwise unchanged.
+
+**Step 2.3**
+Record: Memory-safety / logic fix. `dsize` is an `s64` computed as
+`ALIGN(new_size, 8) - ALIGN(rsize, 8)` from a `u64` size. For every size
+that still fits in a positive `s64` delta, `mi_enum_attr()` has already
+required `data_size <= asize - data_off` and `used <= record_size`, so
+`new_size > record_size` implies `dsize > 0` and `used + dsize >
+max_bytes_per_attr`. The old check already converts those attributes.
+The check stops working when `new_size` is at the top of the signed
+64-bit range: `ALIGN(LLONG_MAX, 8)` is `2^63`, so `dsize` becomes
+negative or `used + dsize` overflows `s64` and the comparison fails.
+Execution then falls into `memmove(next + dsize, …)` and `memset(…,
+new_size - rsize)` with a length near `2^63`. `max_bytes_per_attr` is a
+`u16` and is always below `record_size` (maximum MFT record is 4096). It
+is not the hole.
+
+**Step 2.4**
+Record: The new condition is a superset of the old one and is obviously
+safe for normal sizes: a resident value larger than the whole record
+cannot be stored in the record, and `attr_make_nonresident()` copies the
+existing resident bytes (`rsize`), not `new_size` (that argument is
+unused). No API, locking, or structure-layout change. Regression risk on
+ordinary truncate/write is none, because those sizes already take the
+same `attr_make_nonresident()` call.
 
 ## Phase 3: Git history
 
-- **3.1 Blame:** the unaligned-handling block in `attr_punch_hole` dates
-  from `be71b5cba2e64` (2021, the original ntfs3). The iomap zeroing in
-  the punch path comes from `099ef9ab9203d` ("fs/ntfs3: implement iomap-
-  based file operations"), which is in v7.0 and therefore in this tree.
-  Before that conversion `ntfs_aops_cmpr` had no `writepages` either.
-- **3.2 Fixes: tag:** none to follow.
-- **3.3 Series:** patch 10/11 of "[PATCH 00/11] Bugfix and refactoring".
-  The cover letter lists patch 11 as the main fix and says patch 10
-  "rejects unaligned hole punching on compressed attributes". Patch 10
-  does not depend on any other patch in the series.
-- **3.4 Author:** the ntfs3 maintainer.
-- **3.5 Dependencies:** none. `is_attr_compressed()` exists in this tree
-  (`ntfs.h:422`). `git apply --check` succeeds with a -10 line offset.
+**Step 3.1**
+Record: `git blame` attributes the whole helper, including the `dsize >
+0` check, to `be71b5cba2e648` (“fs/ntfs3: Add attrib operations”,
+2021-08-13). `git merge-base --is-ancestor` confirms that commit is in
+this tree. The bug has been in the driver since it was merged.
+
+**Step 3.2**
+Record: No `Fixes:` tag. Not applicable. The introducing commit is the
+original NTFS3 attribute code, and it is present here.
+
+**Step 3.3**
+Record: Recent `fs/ntfs3/attrib.c` history is other memory-safety fixes
+(`reject an oversized resident attribute on the inline iomap path`,
+slab-out-of-bounds in `attr_insert_range()`, and similar). None of them
+touch `attr_set_size_res()`. This change is standalone, not “patch X/Y”.
+
+**Step 3.4**
+Record: Konstantin Komarov is the NTFS3 maintainer (`MAINTAINERS` NTFS3
+FILESYSTEM). His recent commits in `fs/ntfs3/` are driver fixes,
+including bounds checks.
+
+**Step 3.5**
+Record: No prerequisite commit. `attr_make_nonresident()`,
+`sbi->record_size`, and `sbi->max_bytes_per_attr` are all in this tree.
+The hunk context matches the current function byte for byte. A later
+upstream cleanup drops the unused `new_size` argument of
+`attr_make_nonresident()`; this patch still passes it, which matches the
+prototype in this tree.
 
 ## Phase 4: Mailing list
 
-- **4.1** `b4 dig` found
-  `20261009171704.11379-11-almaz.alexandrovich@paragon-software.com`.
-  The saved mbox has no replies, so no review, objections or stable
-  nomination. Only one revision was found.
-- **4.2** Sent to ntfs3@lists.linux.dev, with Cc to linux-kernel and
-  linux-fsdevel.
-- **4.3** No bug report exists.
-- **4.4** No other patch in the series is needed.
-- **4.5** A `lei` search found no stable-list discussion. The search
-  matched loosely, so this is only a weak negative.
+**Step 4.1**
+Record: The commit is not in this repository, so `b4 dig -c` had no hash
+to resolve. The original submission is https://lore.kernel.org/ntfs3/202
+60903182931.4871-1-almaz.alexandrovich@paragon-software.com/ (3 Sep
+2026, `ntfs3@lists.linux.dev`, `linux-fsdevel`, `linux-kernel`). The
+archived thread shows a single version and no replies. The diff index
+`b1c315206ffa` is the pre-image of this file’s resident-size helper. A 9
+Oct 2026 series still contains the new check and only removes the unused
+`new_size` parameter, so the change was applied upstream and kept.
 
-## Phase 5: Code semantics
+**Step 4.2**
+Record: Sent by the maintainer to the NTFS3 list. No separate reviewer
+is visible in the thread.
 
-- **5.1** One function changes: `attr_punch_hole()`.
-- **5.2** It is called only from `ntfs_fallocate()`, at file.c:539 (with
-  `frame_size`) and file.c:569 (aligned range, `NULL`). The second call
-  is not affected.
-- **5.3** The functions that matter are `iomap_zero_range`,
-  `ntfs_iomap_begin`, `attr_data_get_block` and `do_writepages`.
-- **5.4 Reachability:** `fallocate(FALLOC_FL_PUNCH_HOLE)` with an
-  unaligned range on a natively compressed ntfs3 file. Any user with
-  write access to such a file can trigger it.
-- **5.5 Same pattern elsewhere:** ntfs3 already refuses page-cache
-  writes for compressed files (mmap write, `ntfs_compress_write`). This
-  change makes the punch path follow the same rule.
+**Step 4.3**
+Record: No `Reported-by:` or bug-tracker link. No syzbot report was
+found for this subject.
+
+**Step 4.4**
+Record: Submitted as one patch, not a series. The October series is a
+later refactor on top of it and is not required to apply this fix.
+
+**Step 4.5**
+Record: No stable-list discussion of this subject turned up. The commit
+message does not nominate stable.
+
+## Phase 5: Call chain
+
+**Step 5.1**
+Record: Only `attr_set_size_res()` is modified. It calls
+`attr_make_nonresident()` on the new bailout.
+
+**Step 5.2**
+Record: `attr_set_size_res()` is static and has one caller,
+`attr_set_size_ex()`, when the attribute is still resident. That is
+reached from `ntfs_set_size()` (`fs/ntfs3/inode.c`), which is used by
+`ntfs_setattr()` (truncate/`ftruncate`) and `ntfs_file_write_iter()`
+(extending `write`). `fallocate` also calls `ntfs_set_size()`. New files
+are always created resident (`new_file_resident = 1` in
+`ntfs_create_inode()`).
+
+**Step 5.3**
+Record: The failing path uses `memmove()`, `memset()`, and then stores
+`rec->used`, `attr->size`, and `attr->res.data_size`. The fixed path
+uses `attr_make_nonresident()`, which duplicates the current attribute,
+writes out the existing resident bytes, and inserts a non-resident
+attribute. The following loop in `attr_set_size_ex()` then sets the non-
+resident size. For a sparse file that is one run entry of a hole, not a
+multi-exabyte allocation.
+
+**Step 5.4**
+Record: Reachable from `truncate`/`ftruncate` and extending writes by
+anyone who can write the file. `mi_enum_attr()` rejects a resident
+`data_size` that does not fit in the attribute, so a crafted on-disk
+`data_size` above the record never gets here. The overflowing `new_size`
+is the userspace size, not the on-disk one.
+
+**Step 5.5**
+Record: The same `record_size` / `max_bytes_per_attr` limits exist in
+`ni_insert_resident()` and `mi_enum_attr()`. This is the resize path
+that was missing the top-end check. No sibling driver has this helper.
 
 ## Phase 6: This tree
 
-- **6.1** This is v7.3.6. The code the patch touches is identical here,
-  and the iomap punch path has been present since v7.0.
-- **6.2** The patch applies cleanly at a -10 line offset.
-- **6.3** No related fix is in v7.3..v7.3.6. Upstream has no follow-up
-  or revert of `c9d3f5031aa9` up to v7.4-rc5.
+**Step 6.1**
+Record: `git describe HEAD` is `v7.3.6` (`VERSION 7`, `PATCHLEVEL 3`,
+`SUBLEVEL 6`). `attr_set_size_res()` is present and still has the pre-
+patch check only. The bug is in this tree.
+
+**Step 6.2**
+Record: The hunk context matches the current function. Expected to apply
+cleanly. The iomap resident-size reject (`69945942b1221`) edits
+`attr_data_get_block_locked()` later in the same file and does not
+conflict with this hunk.
+
+**Step 6.3**
+Record: No other commit in this tree changes this check. `git log
+--grep` on `fs/ntfs3/attrib.c` does not contain this subject.
 
 ## Phase 7: Subsystem
 
-- **7.1** fs/ntfs3, a specific filesystem, rated IMPORTANT. Volumes
-  shared with Windows often use NTFS compression.
-- **7.2** ntfs3 is actively developed, with many fixes in v7.3.y.
+**Step 7.1**
+Record: NTFS3 filesystem (`fs/ntfs3/`). Important for anyone who mounts
+NTFS, not core VFS/mm. Memory corruption in a write/truncate path is
+still a kernel bug, not a per-file data glitch.
+
+**Step 7.2**
+Record: Actively fixed. The recent history of `attrib.c` is a series of
+bounds and overflow fixes, several already carrying stable tags in this
+tree.
 
 ## Phase 8: Impact and risk
 
-- **8.1 Who is affected:** ntfs3 users who punch holes in natively
-  compressed files.
-- **8.2 Trigger:** an unprivileged fallocate punch that is not aligned
-  to the compression frame (usually 64K). A 4K-aligned punch is enough.
-- **8.3 Severity:** HIGH for the affected users. The punched data is not
-  persistently removed despite a success return, raw compressed bytes
-  can show up in the page cache, and a later write to the same frame
-  could put that garbage on disk.
-- **8.4 Risk-benefit:** six lines, early return, low risk. The benefit
-  is moderate (a niche case, but a data-integrity one). The change to
-  -EINVAL is visible to applications, but the success it replaces was
-  false.
+**Step 8.1**
+Record: Users of NTFS3 built with `CONFIG_NTFS3_64BIT_CLUSTER`. That
+option is not the default (`Kconfig` says “recommended to say N”) but it
+is enabled in `arch/loongarch/configs/loongson64_defconfig`, and it is
+what allows 4K clusters on volumes larger than 16TB. With it,
+`sb->s_maxbytes` and `sbi->maxbytes_sparse` are `MAX_LFS_FILESIZE`
+(`LLONG_MAX`). Without it, `s_maxbytes` is `0xFFFFFFFFull <<
+cluster_bits` (at most about `2^53` for a 2MB cluster) and the wrapped
+comparison cannot be reached.
 
-## Phase 9: Decision
+**Step 8.2**
+Record: `ftruncate()` or an extending write to a size within roughly the
+top 80 bytes of `LLONG_MAX`, while the `$DATA` attribute is still
+resident. New files start resident. `is_sparsed()` / `is_compressed()`
+consult `std_fa`, and `ntfs_set_size()` then allows `maxbytes_sparse`.
+The file owner can set `system.ntfs_attrib` (the VFS does not restrict
+`system.*`, and this handler does not check a capability), or the volume
+can be mounted with `-o sparse`, which creates new files sparse. A non-
+sparse file on a normal volume is capped by the volume size and never
+gets here. Unprivileged for a user who can write a file on such a mount.
+Not a default-config bug.
 
-**For:**
-- Stops a path that reports success while leaving the data on disk.
-- Stops a path that can put raw compressed bytes in the page cache and
-  possibly on disk.
-- Tiny and self-contained, written by the maintainer, applies cleanly,
-  no upstream follow-up needed.
+**Step 8.3**
+Record: Failure mode is an unbounded `memmove` / `memset` over the MFT
+record buffer. Severity CRITICAL when the config allows that size. A
+simulation of the exact C types, for every record size 512..4096 and
+every resident `rsize` that can fit, showed the old check catches
+`record_size+1`, 1MB, 4GB, `2^44`, and `2^53-1`. It misses `LLONG_MAX`
+(`9223372036854775807`): with `rsize == 0`, `dsize` is `S64_MIN` and the
+shrink `memmove` runs; with `rsize > 0`, `dsize` stays positive but
+`used + dsize` wraps and the comparison fails, then `memset` uses a
+~`2^63` length.
 
-**Against:**
-- The commit message claims no bug, there is no report, and no one
-  reviewed it on the list.
-- It is a user-visible change from success to -EINVAL.
-- The corruption analysis is from code reading, not a runtime test.
+**Step 8.4**
+Record: Benefit is high for that configuration (stops a wild copy;
+sparse extend then records a hole instead). Risk is very low everywhere
+else: same call, same arguments, for every size the old check already
+rejects. Benefit outweighs risk.
 
-**Stable rules:**
-1. Obviously correct: PASS (an early return before any state changes).
-2. Fixes a real bug: PASS from code analysis (not reproduced at
-   runtime).
-3. Important: PASS, a data-integrity problem on a filesystem.
-4. Small: PASS (+6 lines).
-5. No new feature: PASS (it removes a broken case).
-6. Applies here: PASS.
+## Phase 9: Synthesis
 
-No exception category applies.
+**Step 9.1**
+For: maintainer-authored, six-line, behavior-preserving except where the
+old arithmetic wraps; that wrap is `ftruncate`/`write` to `LLONG_MAX` on
+a resident file when 64-bit clusters are compiled in and the file is
+sparse or compressed; result is a wild copy; the code has been wrong
+since NTFS3 landed and is unchanged in 7.3.6; the patch applies as
+written.
+Against: the commit text overstates the bug. Sizes merely larger than
+one MFT record already convert to non-resident. The hole needs a non-
+default config and a size at the top of `loff_t`. No reporter and no
+review thread.
+Unresolved: the upstream git SHA is not in this clone. No stable
+discussion was found.
 
-## Verification
+**Step 9.2**
+1. Obviously correct and tested? PASS for the code. The added predicate
+   cannot keep a value resident when it does not fit, and it does not
+   change the in-range path. No `Tested-by:` tag.
+2. Fixes a real bug that affects users? PASS, limited to
+   `CONFIG_NTFS3_64BIT_CLUSTER` plus a resident sparse/compressed file
+   sized at `LLONG_MAX`.
+3. Important? PASS. Unbounded `memmove`/`memset` in the truncate/write
+   path. CRITICAL on that config, not reachable on the default config.
+4. Small and contained? PASS. One helper, net two lines.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS. The pre-patch function body is what this
+   tree has.
 
-- [Phase 1] `git show c9d3f5031aa9`: only the author's SoB; dated Oct
-  2026; in origin/master before v7.4-rc5.
-- [Phase 2] Read `attr_punch_hole` (attrib.c:2323-2389), the
-  `ntfs_fallocate` punch path (file.c:469-575), and
-  `ntfs_iomap_begin`/`_end`/`put_folio` (inode.c:940-1162).
-- [Phase 2] Confirmed `ntfs_aops_cmpr` has no `writepages`
-  (inode.c:2313-2318) and that only `ntfs_aops` sets `.writepages`
-  (inode.c:2305).
-- [Phase 2] Confirmed `do_writepages` returns 0 without `->writepages`
-  (mm/page-writeback.c:2561-2565).
-- [Phase 2] Confirmed compressed writes use `ntfs_compress_write` and
-  `ni_write_frame` (file.c:1295, 987-1100), and that writable mmap is
-  refused for compressed files (file.c:409-414).
-- [Phase 2] Confirmed the fast path in `attr_data_get_block` returns
-  cached LCNs without checking for compression, and the slow path
-  returns `COMPRESSED_LCN` (attrib.c:963-971, 1107-1115).
-- [Phase 3] `git blame`: the unaligned branch is from `be71b5cba2e6`
-  (2021); the iomap zeroing in the punch path is from `099ef9ab9203d`
-  (in v7.0 and v7.1).
-- [Phase 3] `git log v7.3..v7.3.6 -- fs/ntfs3`: no related fix present.
-- [Phase 3] `git log c9d3f5031aa9..origin/master -- fs/ntfs3`: no revert
-  or follow-up.
-- [Phase 4] `b4 dig -c`: found patch 10/11; saved the mbox; no replies;
-  the cover letter describes patch 10 as rejecting unaligned compressed
-  punches.
-- [Phase 4] `lei` search: no stable-list discussion found (the query
-  matched loosely).
-- [Phase 6] `git describe HEAD` = v7.3.6; `git apply --check` succeeds
-  (Hunk #1 at 2376, offset -10).
-- UNVERIFIED: I did not run the pre-patch behaviour in a VM. The claims
-  that the punch data is not persisted and that raw compressed bytes
-  reach the page cache come from code reading only.
+**Step 9.3**
+Record: Not a device-id, quirk, DT, build, or documentation exception.
+It stands or falls as a memory-safety fix.
+
+**Step 9.4**
+The patch should be backported to this 7.3.6 tree. Ordinary growth past
+an MFT record is already handled. What this tree still does is treat a
+legal `LLONG_MAX` size as a tiny or negative delta and then copy that
+many bytes. The new `record_size` check returns before that copy, and
+for every smaller size it takes the path the driver already takes.
+
+Verification:
+- [Phase 1] Parsed the message: only the maintainer’s `Signed-off-by`;
+  no `Fixes:`, `Reported-by:`, `Link:`, or stable tag.
+- [Phase 2] Read `attr_set_size_res()` at `fs/ntfs3/attrib.c:382-419`.
+  Old check is only inside `dsize > 0` and compares `used + dsize` with
+  `sbi->max_bytes_per_attr`.
+- [Phase 2] `ntfs_fs.h`: `record_size` is `u32`, `max_bytes_per_attr` is
+  `u16`. `MAXIMUM_BYTES_PER_MFT` is 4096. `super.c` computes
+  `max_bytes_per_attr` as `record_size` minus the record header, so it
+  is always smaller than the record.
+- [Phase 2] `mi_enum_attr()` (`record.c`) rejects resident `data_size >
+  asize - data_off` and `used > total`. A loaded resident value cannot
+  already be larger than the record.
+- [Phase 2] Compiled the same `ALIGN` / `s64 dsize` / `used + dsize >
+  u16` expression. Misses are only `new_size` near `2^63` and `U64_MAX`.
+  `LLONG_MAX` misses for both `rsize == 0` (`dsize == S64_MIN`) and
+  `rsize > 0` (addition wraps). `2^53-1` and below are caught.
+- [Phase 2] `attr_make_nonresident()` reads `attr->res.data_size` and
+  never uses its `new_size` argument.
+- [Phase 3] `git blame -L 382,419 fs/ntfs3/attrib.c`: helper introduced
+  by `be71b5cba2e648`. `git merge-base --is-ancestor` exit 0.
+- [Phase 3] `git log --oneline -30 -- fs/ntfs3/attrib.c`: no earlier
+  version of this check. Subject search returned no commit.
+- [Phase 3] `MAINTAINERS`: Konstantin Komarov is the NTFS3 maintainer.
+- [Phase 4] Web search found the 3 Sep 2026 posting; the gnuweeb mirror
+  shows one version and no replies. lore.kernel.org returned 403. `b4
+  dig` was not run: the commit object is not in this clone.
+- [Phase 4] A 9 Oct 2026 patch still contains `new_size >
+  sbi->record_size` and only drops the unused argument. That follow-up
+  is not required here.
+- [Phase 5] Callers: `attr_set_size_ex()` → `ntfs_set_size()` →
+  `ntfs_setattr()` and `ntfs_file_write_iter()`. `new_file_resident` is
+  hardcoded to 1.
+- [Phase 5] `fs/xattr.c`: no VFS restriction on `system.*`.
+  `ntfs_setxattr()` sets `std_fa` from `system.ntfs_attrib` with no
+  capability check. `is_sparsed()` tests `std_fa`, and `ntfs_set_size()`
+  then uses `maxbytes_sparse`.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. The pre-patch `if (dsize <
+  0)` / `else if (dsize > 0)` body is still in the file.
+- [Phase 6] `69945942b1221` edits `attr_data_get_block_locked()`, not
+  this helper.
+- [Phase 7] `fs/ntfs3/Kconfig`: `NTFS3_64BIT_CLUSTER` depends on
+  `64BIT`, help text recommends N. `loongson64_defconfig` sets it to
+  `y`. It is the only in-tree defconfig that does.
+- [Phase 8] With that option, `super.c` sets `s_maxbytes` and
+  `maxbytes_sparse` to `MAX_LFS_FILESIZE`, and `include/linux/fs.h`
+  defines that as `LLONG_MAX` on 64-bit. Without it, both caps stay far
+  below `2^63`.
+- UNVERIFIED: upstream commit SHA (not in this tree) and whether any
+  distro config besides `loongson64_defconfig` enables
+  `NTFS3_64BIT_CLUSTER`. Neither changes the result: the vulnerable
+  source is in this tree, and the patch matches it.
 
 **YES**
 
- fs/ntfs3/attrib.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ fs/ntfs3/attrib.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/fs/ntfs3/attrib.c b/fs/ntfs3/attrib.c
-index 73ccb4816e691..03f1a68abb6c9 100644
+index bc923c33013fc..6ef84a290a3b1 100644
 --- a/fs/ntfs3/attrib.c
 +++ b/fs/ntfs3/attrib.c
-@@ -2383,6 +2383,12 @@ int attr_punch_hole(struct ntfs_inode *ni, u64 vbo, u64 bytes, u32 *frame_size)
+@@ -394,13 +394,15 @@ static int attr_set_size_res(struct ntfs_inode *ni, struct ATTRIB *attr,
+ 	char *next = Add2Ptr(attr, asize);
+ 	s64 dsize = ALIGN(new_size, 8) - ALIGN(rsize, 8);
  
- 	if ((vbo | bytes) & mask) {
- 		/* We have to zero a range(s). */
-+		if (is_attr_compressed(attr_b)) {
-+			/* Compressed file punch must be frame aligned. */
-+			return -EINVAL;
-+		}
++	if (new_size > sbi->record_size ||
++	    (dsize > 0 && used + dsize > sbi->max_bytes_per_attr)) {
++		return attr_make_nonresident(ni, attr, le, mi, new_size, run,
++					     ins_attr, NULL);
++	}
 +
-+		/* Sparse files can be punched. */
- 		if (!frame_size) {
- 			/* Caller insists range is aligned. */
- 			return -EINVAL;
+ 	if (dsize < 0) {
+ 		memmove(next + dsize, next, tail);
+ 	} else if (dsize > 0) {
+-		if (used + dsize > sbi->max_bytes_per_attr)
+-			return attr_make_nonresident(ni, attr, le, mi, new_size,
+-						     run, ins_attr, NULL);
+-
+ 		memmove(next + dsize, next, tail);
+ 		memset(next, 0, dsize);
+ 	}
 -- 
 2.53.0
 
