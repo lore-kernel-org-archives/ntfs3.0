@@ -1,79 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797942604;
-	b=tBTSnt2L/Swtt2OpZ9m6ou9vTWs0/ZMvvRKYyvZoZzYXV7alfkgpbMLk+Iw0wLiIUZOz
-	 XljAUQRzn04VefsmTijem3KXKViSv0Pj5LUEFmYRhtq0tK5G1smZV8oq0kkgaMMtHtS4V
-	 4Xl1bFLdNGOwPSL5Z4uvXOoZ0DhBcGNN7xIJambXCaN5cp5hKgmC0tOKOtBJo5aaeEWGs
-	 uMjc1Hm2nS0fS4g2CBrznQwiYPerBN/Bdi8ISFE8zsHWhrLt9kFQs4iBSuiqdAMgaoFig
-	 66BjAIU72yxkzLdvUVqXoZQ7VzdcLCuvLw/6a1c60iag/7Lj9htm7TwcIre8fNorFRw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797942604;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=R4Yq0X8ZLhnRICMeH75eQ6YIjziE8jlPeTA/soMXdWg=;
-	b=Boq9giEC6Z2hX3nofDQZraf5qtczXlGTV5g5avGD7mjheBNVnULmPi0lMcHzQJEBH2xL
-	 tvr7vxfD3yONaPfZ090g4uyiBJRMd3esTESLUZAjgMC73kk/CY+cOyeUiFwUTbJY3pZY6
-	 Dx1Vl7Yy1SUNyKsmQoPvBg2TmI7z2M0OyWDLAd3DIVIMiqaBe7kKJY18YfokRpEGiHKBD
-	 9UuLBXdqvSlkYCGZMt7nzVoZguurRlbzjDv9nVljPlNyD85SfBPZWfyywdH1Wt67O+Fx0
-	 8f1zxo7TBq0E0UpYfXcgNgbyysp6S7DtZHwfDV7fSC+CTAP8nDpQuPLQXAdy8h81JQQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NWp2ff0s;
-	arc=fail smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CFAD606A684;
-	Tue, 22 Dec 2026 12:30:04 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NWp2ff0s
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797942604;
-	b=AO8Xs77K6oLeZ42f0FhKFBfwur+IkzzorusyZ/FRtCojDvNXpB/CQfydMoDcC5o48RoS
-	 JS2YJtstMmaZQDqNqym4NK+hfUKFnsbW23DdVgag+TGgQio4JQ4OezuKIGVbnUt71FMnO
-	 FphKK7Rn6EDQVT18Cf1OiAH6/P7gGR0nBASu6ll4dIWq4i6V1rchuwPWsdLzL5RpOQsXZ
-	 kRdipPQMdO7VZFMAYEpSbCr+5zaFCAktjyeNi7JS1AxKJ+CEfdFdk+Cve8rYq86VtooDC
-	 yIiKGWCxM6dFNZk+ca0nHUu2bcntWZ+PqrhOwaPr6dZiXdxqyI8KTGwfAnDBfZSudzQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797942604;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=R4Yq0X8ZLhnRICMeH75eQ6YIjziE8jlPeTA/soMXdWg=;
-	b=Jo369Qp2J8jrYvhHgBDZpWU4ovmJ0C386OEB3KSWteNQnQ/OFvYXuJRxvuP/zANklTJK
-	 tyWO7lmElWlDEtLLWoP6A8KwFppStpKHG7Se3ZiJuqheTwcjzfX0LecTzYvVJ65xjOW9v
-	 jwTvL+1PJINn/P1dj58JakLP2g8sPw/CkWWM2vxsNfj0NC8lHFcTQ7Z4w/G5LpIi93BXo
-	 gWYOVyw0XG7yxWwPPc4L3gOQsjjKOpB2jQzpU1KRyBqn9mdM8X74+phFYdHFRau+Kbwy5
-	 6UGjEpVRRiMRTl78BZ0fjZ+4UpG9cGkzjCc/EutI1UgWsNhJP1S1z+2obsddXfhIlkQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.75.78.210
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797971041;
+	b=cSXbSnRUr4+I4YmG0uOmk3KBHTI0m667gIUoGERrI7+Z141oB3JPwOu+r1Nkdkb961oh
+	 Q5qRWAuRe8Hzq+Bgvo4d7TQ2PqefFnNE2Q3NX6qs5ynY2du+vMeQGt6tt+AoPuudVbRBV
+	 LBVP1uOfM3oXssnjC+1uwXCTaHVZqIR8SuXWFt6uBHo6BiOHV8OEhiDj4vgtYuJFzUtQ6
+	 X+n54m4lFRQnBv3xfG22wXddNJeknfjlUNps5PSo+3DD5RLi9/nuPopPFV3ZwheZQ26jb
+	 qXgshznpSVn7BtIDiWhFHYBjyLF12aYlOrlCiImrjF3TJNkI/6wgjHiIZkY2lNmkr1Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797971041;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:To:Cc:References:Subject:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Uf8DtUXOIr0y5HSWf2MQNR9T69qoZjRMu6QbN3W9Qc0=;
+	b=GXUUe3CdfQkxlZSVouyk0I4Uhzqc0EjzSjZoVglEbyrlyfRMmAyqrZLd4/JkT8qw5hbt
+	 Ce7dT+1l1VeRf3RNhSao9cx9Ept3Gs7hzmKgSDPMnH7yZ/uMCCWj59sWGIlBieY8il+2R
+	 z63AGA+8Z7Vb927Gf/Bkyfiu10CKhj6pKOtsOxnLtSg8vyCAK89mndf9LT6sr4bdoQ5Gy
+	 4KuIvWb00glFgRCNk+JGlTbLyHiFbpXCI4/05kP/z+1YrnB/NCJRtDbYv2ulWyQCNthQr
+	 ayhzFupa5a2YRKXcnD91TBsfpwqaVOiajZNkEi+RC1334z+N+nAeHxbMTx+2VOpN4qA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=seznam.cz;
+	spf=pass smtp.mailfrom=seznam.cz;
+	dkim=pass header.d=seznam.cz header.i=@seznam.cz header.a=rsa-sha256 header.s=szn1 header.b=GNOC7AI2;
+	arc=none smtp.remote-ip=77.75.78.210
+Received: from mxd.seznam.cz (mxd.seznam.cz [77.75.78.210])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A20DE1F000DB;
-	Tue, 22 Dec 2026 12:30:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797942604;
-	bh=R4Yq0X8ZLhnRICMeH75eQ6YIjziE8jlPeTA/soMXdWg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=NWp2ff0siBia9tEcnrjs+vZklbmFhkR7tyzOxpJneJRF5qp5sP1H0gdDE61ddCZEm
-	 b3SgbpdNkAi9uhnIeGWWmwczqV7g+k6PmktCsuD/e09QCW+prlkBREZeSNm9KcISfi
-	 JXvvgIaJVHSqQLgtrjOpt4UD+z4LUpZbgoiCKwv3wAuXqhb7vcqUJwIv/Lz/FNC0ql
-	 rM4sxarljBCPpDe4JoDKKcwRBinwLG63B0cghlGlHInqd6foov3SDfOpBix48Akz+B
-	 MmbiwYQBf0f21GPREqM2aOXmcPQqoGmk38n6OvUS429XaPePE3cGAnlEeK2sz8gYdF
-	 7+/u+uF8BrJCg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2E0D65678D;
-	Tue, 22 Dec 2026 12:30:03 +0000 (UTC)
-From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Tue, 22 Dec 2026 13:30:03 +0100
-Subject: [PATCH v3 2/3] fs/ntfs3: reject a first attribute segment that
- does not start at vcn 0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5058F606A31A
+	for <ntfs3@lists.linux.dev>; Tue, 22 Dec 2026 20:23:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5058F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seznam.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seznam.cz
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=seznam.cz header.i=@seznam.cz header.a=rsa-sha256 header.s=szn1 header.b=GNOC7AI2
+Received: from email.seznam.cz
+	by smtpc-mxd-64cc55b57b-5nwbq
+	(smtpc-mxd-64cc55b57b-5nwbq [2a02:598:64:8a00::1000:a10])
+	id 38601aa27161442539a3732f;
+	Tue, 22 Dec 2026 21:23:52 +0100 (CET)
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed; d=seznam.cz; s=szn1;
+	t=1797971032; bh=Uf8DtUXOIr0y5HSWf2MQNR9T69qoZjRMu6QbN3W9Qc0=;
+	h=Message-ID:Date:MIME-Version:User-Agent:To:Cc:Subject:
+	 Content-Language:From:Content-Type:Content-Transfer-Encoding;
+	b=GNOC7AI2GKZ52R7SBvs0ntNzd99VaoFgwuXWXcsXv9yldNlOIA12uy37NKANHvnot
+	 LmA8e1nKhksjWNfvNL+uHrF8trKwMp7S3Eqqwq7paLV8YT/HYfxSqRHY8Woo1j6xcr
+	 hrrm+8rcQw5DmthPBBxA1Ko1gebHnhSz2LbZDd+djv8f7MeziUtgpyZOWpl2rhPmIx
+	 tq5ilmZWl017N0RCIhRj2MKf6jOibjRNdB3CITYH+4JBJW/NJjd9R9AUeQ82lqL1oY
+	 TK2PsajsINTZFq3I6CnK62B57R5/K/TVSuIAo7E9oQfl4AK+2HQNHytQpmtb5TYgm0
+	 8umE1reRz3q/Q==
+Received: from [192.168.1.8] (78-80-80-173.customers.tmcz.cz [78.80.80.173])
+	by smtpd-relay-5dfd47847-5hm4h (szn-email-smtpd/2.1.9) with ESMTPSA
+	id 0e68ddfd-6b53-47ea-b81a-71fb461e5c21;
+	Tue, 22 Dec 2026 21:23:22 +0100
+Message-ID: <89f0c8a3-d153-48ce-a62c-da7baa29db64@seznam.cz>
+Date: Tue, 22 Dec 2026 21:23:20 +0100
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -83,123 +63,86 @@ List-Unsubscribe: <mailto:ntfs3+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-b4-ntfs3-extent-checks-v3-2-8e0b50817fc2@proton.me>
-References: <20261222-b4-ntfs3-extent-checks-v3-0-8e0b50817fc2@proton.me>
-In-Reply-To: <20261222-b4-ntfs3-extent-checks-v3-0-8e0b50817fc2@proton.me>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: Zhan Xusheng <zhanxusheng1024@gmail.com>, 
- Joas Antonio dos Santos <joasantonio108@gmail.com>, ntfs3@lists.linux.dev, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Ernest Borowski <ernest.borowski.git@proton.me>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3515;
- i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=+3T66iqa/kioPhsFfTZx3DZVh9mkmSB3QgF5FNbPNDI=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmytXE+pLt4NW+sTHtksUDvyavKyplzX3cZTOl5bJN/2X
- x5kq3W0o5SFQYyLQVZMkaXj/40Qn5Bvn5bFafXBzGFlAhnCwMUpABPpYGFkWLNm9toJE7cU5z29
- rLYwsGrRdPY/sWedFlUGsV3MVrnbEcjI8FNJRZUtzP1P939F10/3G7xLv30rmrR457RpEZNNL7m
- cZgQA
-X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
- fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
-X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
- with auth_id=1589
-X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Reply-To: ernest.borowski.git@proton.me
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+To: borbely.szabolcs@pegazus-soft.ro
+Cc: almaz.alexandrovich@paragon-software.com, ntfs3@lists.linux.dev
+References: <cddbf26eacc5de22ab4681590f8e50d7@pegazus-soft.ro>
+Subject: Re: [BUG] ntfs3: directories with FILE_ATTRIBUTE_READONLY lose write
+ permission
+Content-Language: en-US
+From: Pavel Nadolecki <pavel.nadolecki@seznam.cz>
+In-Reply-To: <cddbf26eacc5de22ab4681590f8e50d7@pegazus-soft.ro>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-From: Ernest Borowski <ernest.borowski.git@proton.me>
+Hello,
 
-ntfs_read_mft() takes the segment that the attribute list names at vcn 0
-for the first segment of an attribute, and the attribute of the base
-record when there is no attribute list. ni_find_attr() does the same
-when there is no attribute list. None of them checks that the segment
-itself starts at vcn 0. A crafted record whose first $DATA segment
-starts at a later vcn is therefore used as the start of the attribute:
-its runlist is unpacked from that vcn on, and fields that only a first
-segment has, such as the compressed size of a compressed attribute
-(attr_ondisk_size()), are read from a header that may not have room for
-them.
+I can independently confirm the same issue on a dual-boot system running 
+Kubuntu 26.10 and Windows.
 
-On a valid volume the first segment starts at vcn 0. Reject one that
-does not when the inode is read, as ntfs_read_mft() does for other
-malformed attributes.
+I use a dedicated NTFS data partition shared between both operating 
+systems, including their standard user directories.
 
-Such a segment can also become the first one later. An attribute list
-whose entries all name the base record is removed when the inode
-is written, also when one of them is a later segment. Keep the list
-then, and check the segment in ni_find_attr() as well.
+My |/etc/fstab|entry is:
 
-The next patch accepts a nonzero compression unit in later segments,
-which so far kept such a crafted segment off the compressed read and
-write paths when there is no attribute list.
+|UUID=0E6441E00866788A /home/palu/Data ntfs3 
+defaults,nofail,x-systemd.automount,nocase,windows_names,uid=1000,gid=1000,dmask=0022,fmask=0133 
+0 0|
 
-Fixes: 82cae269cfa9 ("fs/ntfs3: Add initialization of super block")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
----
- fs/ntfs3/frecord.c | 13 +++++++++----
- fs/ntfs3/inode.c   | 10 ++++++++++
- 2 files changed, 19 insertions(+), 4 deletions(-)
+The partition was mounted read-write, but the following directories 
+unexpectedly had no write permissions under Linux:
 
-diff --git a/fs/ntfs3/frecord.c b/fs/ntfs3/frecord.c
-index 5e744b994e7..7a5c6a7e91c 100644
---- a/fs/ntfs3/frecord.c
-+++ b/fs/ntfs3/frecord.c
-@@ -216,8 +216,12 @@ struct ATTRIB *ni_find_attr(struct ntfs_inode *ni, struct ATTRIB *attr,
- 			*mi = &ni->mi;
- 
- 		/* Look for required attribute in primary record. */
--		return mi_find_attr(ni, &ni->mi, attr, type, name, name_len,
-+		attr = mi_find_attr(ni, &ni->mi, attr, type, name, name_len,
- 				    NULL);
-+		/* A later segment needs an attribute list. */
-+		if (attr && attr->non_res && attr->nres.svcn)
-+			goto out;
-+		return attr;
- 	}
- 
- 	/* First look for list entry of required type. */
-@@ -654,12 +658,13 @@ static int ni_try_remove_attr_list(struct ntfs_inode *ni)
- 
- 	le = NULL;
- 	while ((le = al_enumerate(ni, le))) {
--		if (!memcmp(&le->ref, &ref, sizeof(ref)))
--			continue;
--
-+		/* Without the list, a later segment would look like the first. */
- 		if (le->vcn)
- 			return 0;
- 
-+		if (!memcmp(&le->ref, &ref, sizeof(ref)))
-+			continue;
-+
- 		mi = ni_find_mi(ni, ino_get(&le->ref));
- 		if (!mi)
- 			return 0;
-diff --git a/fs/ntfs3/inode.c b/fs/ntfs3/inode.c
-index c31423c4e0c..ba96a32b29b 100644
---- a/fs/ntfs3/inode.c
-+++ b/fs/ntfs3/inode.c
-@@ -147,6 +147,16 @@ static int ntfs_read_mft(struct inode *inode, const struct cpu_str *name,
- 		goto attr_unpack_run;
- 	}
- 
-+	/*
-+	 * This is the first segment of the attribute: its attribute list
-+	 * entry says vcn 0, or there is no attribute list and it is the only
-+	 * one. Its header must start at vcn 0 too, or fields that only a
-+	 * first segment has, such as the compressed size, are read from a
-+	 * later segment that may not have room for them.
-+	 */
-+	if (attr->non_res && attr->nres.svcn)
-+		goto out;
-+
- 	roff = attr->non_res ? 0 : le16_to_cpu(attr->res.data_off);
- 	rsize = attr->non_res ? 0 : le32_to_cpu(attr->res.data_size);
- 	asize = le32_to_cpu(attr->size);
+|dr-xr-xr-x+ Desktop dr-xr-xr-x+ Dokumenty dr-xr-xr-x+ Hudba dr-xr-xr-x+ 
+Obrázky dr-xr-xr-x+ Stažené dr-xr-xr-x+ Videa|
 
--- 
-2.56.1
+Interestingly, other directories on the same partition were unaffected:
+
+|drwxrwxr-x+ Projekty drwxrwxr-x+ Šablony drwxrwxr-x+ Veřejné|
+
+All affected directories correspond to standard Windows user directories 
+(Desktop, Documents, Music, Pictures, Downloads and Videos).
+
+Attempting to create a file inside the Downloads directory resulted in a 
+permission denied error, despite the filesystem being mounted read-write 
+and my user being the owner of the directory.
+
+The ACL was:
+
+|user::r-x group::r-x other::r-x|
+
+I restored write access using:
+
+|chmod u+w ~/Data/{Desktop,Dokumenty,Hudba,Obrázky,Stažené,Videa}|
+
+After this operation, all affected directories had permissions of |755|, 
+and writing to them worked correctly.
+
+I also rebooted into Windows and subsequently back into Kubuntu. The 
+corrected permissions remained intact.
+
+Unfortunately, I did not inspect the original NTFS attributes before 
+applying the workaround, so I cannot independently confirm that 
+FILE_ATTRIBUTE_READONLY was set. However, the symptoms and the affected 
+directories are consistent with the original report.
+
+ From a user perspective, interpreting the Windows read-only directory 
+attribute as a prohibition on writing creates an unexpected 
+interoperability problem, especially when sharing standard user 
+directories between Windows and Linux.
+
+I would therefore support reconsidering how NTFS3 handles this attribute 
+on directories.
+
+Thank you for maintaining the NTFS3 driver.
+
+Best regards,
+Pavel Nadolecki
+
+Operating System: Kubuntu 26.10
+KDE Plasma Version: 6.7.5
+KDE Frameworks Version: 6.29.0
+Qt Version: 6.11.2
+Kernel Version: 7.3.0-15-generic (64-bit)
+
 
 
