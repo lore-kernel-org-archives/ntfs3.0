@@ -1,58 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797991435;
-	b=frYRDiGHuR5zsNPcSiyP5DQ8SyDV9PD/Jrm3r24yJMrv8BWyMvayqoRaXB9NktWPUOf3
-	 rVeNlzq3M58brNKK0YcCZWFE7B8GTivpi+InQErWgdCHyxRnOtY3F9MMbc9169O0ROCHI
-	 MqiT8xMGIngEW6Nv1389dfD9BjWyA12hb8nNwDYllDx/2aPm7KsdvOdZQXNLajcYRyR5m
-	 hYkXAteMQTkMOIYUO/sr1KZEVPiFFH9UgbdXH3h5gh4c5OQ6mZurMyDa6UM5Jch11fShL
-	 bb8IKPeK3jjVgtoAm5LknrEda6bS5WbEMtakBE4C89e4NcxcrchbabcYF8rmW+Fi21g==
+	t=1797997787;
+	b=UjZi/toQ8M7+5lDy9io6iPvE+rDB4A4myfJCGvG41rHD9Q59EeJlHM6G5v8WEpf3DSrz
+	 0gv5rzaGSfVHWE8njb15Bx8d3q56lWvctvQZnQwVEA9RzU8/p1llkCkxJn1Kuz3xHOLNy
+	 zk2KBdBpVflQ82Kx81D+XIrDx2N5nVQlOSOA9/uRRrOJynYqzNFrmTiLGml4ehSR+TysW
+	 xCRkPaIQD9hVsqFBjpTsOwtqt94OROYwomsmKphpKwJtVctjksUqXTV2U3yLyMiC1vtcC
+	 1XDHLAvrPTGzi294GA7Cs8C/3HFVakZ2uH0aXpmJlClgf06SuCVOSeCrI2w4gH2nwfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797991435;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Date;
-	bh=w3Sl2KZhw/7xivWBzEuUaBPOEpkZ+KKnJCyQrU+pZwk=;
-	b=4lHXDxBlxDcMGF88LIzcH00Y8v94YM7BQg6uRWSc1y7tjsnC296Q3/V957Xt9oPUMi3p
-	 bkUTl8jtHmatUgi1/4WL4FeWIG+h/g5w0nbO7aI+IMCd0SHxCXlkZaVipbR8yAVbgbUIg
-	 nlKe1waWBH6uqeYw8W0Pc2CZKjHXG9nOZYoxdpoNQE+reIBBNG+W9tS0ZHP3XrFgJdz85
-	 lU8D+lc3xHBTFYYi+hXdJNEoc6GsKz2BNDwp9Yo1k+cLieD8hFf+xg7xD/4Zf16d6nV2X
-	 J+kZ5OGCx74IDctzmIAcGn4Zwliyb8We2XDzxG1HhlxRjBoNx2pJpLuhfi5ohcVqMIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797997787;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=wAkvfmAVuRk5dtG7Sk4JqHNxNNW0teGsZWdishsh60U=;
+	b=Ug+SJjmg/Tfh1AOE/w7r6khU2GYK/vKU0gNa+DAzplfvDeBISoMfsp6qcqS/TFCSVT1Z
+	 RjGawuCnP9ZS6o4aTL0R0ZrsRHFUQBLWcDdRBYnkXDIA4j07fRqiMmEb4TUyli23vBlNV
+	 jwhyVA2kbU7CuUC02axqMv+xvhnN84YDCeYsZrl36aog+4mHr7EF9437xoimjfwsU5/Xr
+	 hk3clcYI2xx6VFjj7AKdty+ezcogj9SnTqolfq2Kk2u/JM+gBg7gWn4TqVqdmCwZpIZdx
+	 57JK2f/5I+GoIyfUvsmKLY5aA/GT+KCOtNT6bVtbK2faRi6NrzXC8ykgT2HN1NvRGKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=gmUga9zW;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 824A7606A68E
-	for <ntfs3@lists.linux.dev>; Wed, 23 Dec 2026 02:03:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 824A7606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C4PDMWZd;
+	arc=none smtp.remote-ip=209.85.222.177
+Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E856E606A334
+	for <ntfs3@lists.linux.dev>; Wed, 23 Dec 2026 03:49:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E856E606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=gmUga9zW
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id C6558C9358; Wed, 23 Dec 2026 11:03:53 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1797991433;
-	bh=t/YJvF42UpHXJi8OGAGP98QeJo7pX4OgNJO/Xcwys0I=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=gmUga9zWWjcCJM7Qlz2OJrQNGF5wodnFMN0tu471iNLJYF5BgyaYfFKJImzJhORd7
-	 BghJpA49Hb633pH/UhF9ASHwJrhMjLRonlPD+KyUnCosPXZUoQopFs/qZm9HgpK4zy
-	 uiC1HbQfCwu0nmFWTsTn5rQHLx1O1/lZdg0ONBjjVo694ykkrMbp1KAFV1hwzVcnzq
-	 xkHSxS/wt2hBsksV6HmcTcS0Sbdskc2Nw8Ml3jaJ2AnhyRLDBMUMWp6hBih2jbhRrW
-	 /lDhmvRSaJdu3RJP8scnRrdNqblW28nkW8T12Mi0pdvFaQYJsQr5CpLjJ7PPrM38i1
-	 KzHyBnOh/tWMw==
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: Richard Varone <rich.varone271@gmail.com>,
-    ntfs3@lists.linux.dev,
-    linux-fsdevel@vger.kernel.org,
-    linux-kernel@vger.kernel.org,
-    Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH v2 2/2] fs/ntfs3: drop the mapping pairs when a file loses all its clusters
-Message-ID: <20261223-ntfs3-03-2-v2@snowrabbit.org>
-In-Reply-To: <20261223-ntfs3-03-0-v2@snowrabbit.org>
-References: <20261223-ntfs3-03-0-v2@snowrabbit.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C4PDMWZd
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-95284f2cf2aso124140285a.1
+        for <ntfs3@lists.linux.dev>; Tue, 22 Dec 2026 19:49:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797997786; x=1798602586; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wAkvfmAVuRk5dtG7Sk4JqHNxNNW0teGsZWdishsh60U=;
+        b=C4PDMWZdrBd6uBtVCY+aq8U7EAXWi6eh41mjQ0YNaPXaIeGeHrHRNh+MQYHIW/gNV6
+         kEqew4jUDazbdn58O+XuLNqipvo3R+dh8vSSaDSgrps701hKd9RGiP7rlqCP1FLNgXUb
+         jmj239ghsszxD9KrZTeKe7ZKR1Lc9molGLwIOu1+ivsG//o32VhToVPt7Xg8WPPLZDZT
+         T831/Ekd3NPi8gvaWkP79gltwuok4A3J6APa6/FvTrDvg16bVcO/JcVYUH8LPyglDrF3
+         0niGO3oRvEHDga+5uP9iqAEDmg2rb9oKGpcvzZESsZh2iRItGmtAwQ6Ba8/NFGtl6tl1
+         xoEw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797997786; x=1798602586;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wAkvfmAVuRk5dtG7Sk4JqHNxNNW0teGsZWdishsh60U=;
+        b=H6f7zoFdhSZASAFUG9mdnmLX7fq7lrzBauujwVyOaVc8Ogk3WaM5t6IPxXuwz6FGWQ
+         fDWqAxJIkA7kzGdm1SfxZH68oM7xQ2m3OlAnrY9Cnf+c5ClSFxt8MWx5ZBGV4PhVY9x9
+         WK77dgA4c5+t1itM/LdrtVJ6iKotB2CISEUepNy5wkOTe2QlXKHR7Zw8QeDRRm/4wHlG
+         VClP/PPdvnmHBjbRZgXYo0jJC6WKeACioPg8rDZ0QzDUZkRLsw0S8QYulwhSVEp3yIe6
+         8YHcd/CIISP6gIKiSb/DtWXn1ct75tS2MInxqbgTl57pxGhhwWTcly6jFO/8RQ1KMeWn
+         IcjA==
+X-Forwarded-Encrypted: i=1; AL+hErGLq6OuKxcV58dVhH2FL+p+F5eiI3q4162Z6HcdCjWnq5LC1cxchZJ+FUCVmYm7fqJfgYokiQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uERQJG9hwgBKi3ALCMN3/UzWk9U6bpHRvkWxVgL1s0rkn+ufLXT
+	FPUKiiy1sJoXRRsOuY/hDXWasPAoD7JgIEYMnxnip4MdlIALpMxYMIvJ
+X-Gm-Gg: AZFdTZfEjsX925IjvpCIaeEhxuNSCtzdCXAQBV6gm6hD9rgN1bIsKRtl4Rke4NjMOGL
+	gOZWBFGcJPugBhkXuL0yLJUR1Kg0K+HEWYZS3vnC6YTclIwEpCiKAo7CExobgH23GyminrtxzXn
+	Kftl/RPLfS4GQqJ7IsqAOMpcv0vNMk+FAIuMkmtiwn31QX4fIpP8nifCoH1V2B3NRuwLKjl+Vyi
+	b4+B5qVRSj5hfQSwh2wb+XDQu1rSVju4fQr+WNZ1pkCPx2RdU171IhSWxgMtZix9068UVHNm2B8
+	DZmaC0NwJJWT17ACFIaXvr4FHeEC7z3qEuVG7cb7/EaERLE9DYMaaSF5BrCa5OdSPPLj/lUax4Q
+	Wp8o04gOPxoxY8XclDTh1XqxsziboIHkhN/NQpM3nuFQ4S/T25W0DeLe/93vs7XcjRwi1eCo8V5
+	V5SxYLwVe+ZtIlrx4yutEKn4KpecwlIGAa6hVNeZFVvXnTDJyGPkz1fEE9EfhPxIyJ5BQb/evvv
+	X9t2exPTaUwl6awONxWMSRdHNgdhK1rcMwks3AUqvQKvXyrVJSF8XSkX+HGt3YX9CDc18tHoIMz
+	fWjMPzq1eE6S33Qb6Gkhd0JuVbj5B4qOgTu5k/xwMJwErp5i0syeVuAZgqpoZ/xaleqNuHo7/HB
+	WoavCddMu3xR87V99sptbqrEgXvDw8LPcdJRk2dOytamfwDemhJ7B
+X-Received: by 2002:a05:620a:28cf:b0:94e:ec0e:b508 with SMTP id af79cd13be357-9562c002ba5mr747987685a.22.1797997785816;
+        Tue, 22 Dec 2026 19:49:45 -0800 (PST)
+Received: from battlestation.localdomain ([65.254.2.140])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df522e35sm952376785a.24.2026.12.22.19.49.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 19:49:45 -0800 (PST)
+From: Richard Varone <rich.varone271@gmail.com>
+To: zakinko@snowrabbit.org
+Cc: almaz.alexandrovich@paragon-software.com,
+	ntfs3@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	shawnq1@163.com
+Subject: Re: [PATCH] fs/ntfs3: drop the mapping pairs when a file loses all its clusters
+Date: Tue, 22 Dec 2026 22:49:42 -0500
+Message-ID: <20261223034942.355841-1-rich.varone271@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261223-ntfs3-03-re-varone@snowrabbit.org>
+References: <20261223-ntfs3-03-re-varone@snowrabbit.org>
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -62,65 +101,22 @@ List-Unsubscribe: <mailto:ntfs3+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-Date: Wed, 23 Dec 2026 11:03:53 +0900 (JST)
+Content-Transfer-Encoding: 8bit
 
-When a non-resident attribute is truncated to nothing,
-attr_set_size_ex() sets evcn to -1 and leaves the old mapping pairs in
-the record.  chkdsk on Windows reports such a record as corrupt:
+On Wed, 23 Dec 2026 11:03:44 +0900, Showta Ishizaki wrote:
+> Are you planning to send a fix for it?  If not, I would like to look
+> into it.
 
-  Attribute record (80, "") from file record segment AD is corrupt.
+Yes, I am working on one. It lets ni_write_inode() write the base inode
+when it is called for a stream. That already saves most changes, but
+fsync() on a stream can still miss some of them. I will post the patch
+once that is fixed too.
 
-Richard Varone reports that it does more than that: on Windows 11 a
-program that opens such a file hangs in the open, and with this change
-the file opens and reads as empty.
+My patch does not cover deleting a stream. Shawn Shao's patch of 8
+December ("ntfs3: mark the base inode dirty after ADS unlink") does: with
+it, deleted streams stayed deleted after a new mount in all my tests.
 
-Leave only the zero byte that ends the mapping pairs, and shrink the
-attribute to it.  mi_pack_runs() cannot be used for this, it returns
--ENOSPC when there is nothing to pack.
+Thanks for the quick v2.
 
-I tried it on two volumes, one where files were written and some of
-them truncated to nothing, and one after fsstress (-n 4000 -p 4).
-Without the patch all 16 empty files of the first and 3 of the 90 of the
-second still had mapping pairs, and chkdsk exited 3 on both.  With it
-there were none, and chkdsk exited 0 on both.  File contents were the
-same after a remount.
-
-Fixes: be71b5cba2e6 ("fs/ntfs3: Add attrib operations")
-Cc: stable@vger.kernel.org
-Tested-by: Richard Varone <rich.varone271@gmail.com>
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
----
- fs/ntfs3/attrib.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
-
-diff --git a/fs/ntfs3/attrib.c b/fs/ntfs3/attrib.c
-index 19cca8c..2cb6045 100644
---- a/fs/ntfs3/attrib.c
-+++ b/fs/ntfs3/attrib.c
-@@ -819,6 +819,21 @@ pack_runs:
- 
- 			le = (struct ATTR_LIST_ENTRY *)((u8 *)le - le_sz);
- 		} else {
-+			u32 asize = le32_to_cpu(attr->size);
-+			u32 roff = le16_to_cpu(attr->nres.run_off);
-+			u32 nsize = ALIGN(roff + 1, 8);
-+
-+			/*
-+			 * Every cluster goes.  Setting evcn alone left the old
-+			 * mapping pairs behind it, and chkdsk on Windows
-+			 * reports such an attribute record as corrupt.  Leave
-+			 * only the zero byte which ends the mapping pairs.
-+			 * mi_pack_runs() does not take an empty range.
-+			 */
-+			if (nsize <= asize) {
-+				memset(Add2Ptr(attr, roff), 0, nsize - roff);
-+				mi_resize_attr(mi, attr, (int)nsize - (int)asize);
-+			}
- 			attr->nres.evcn = cpu_to_le64((u64)vcn - 1);
- 			mi->dirty = true;
- 		}
--- 
-2.54.0 (Apple Git-157)
-
+An AI assistant (Claude) wrote the fix, ran the tests and drafted this
+mail.
