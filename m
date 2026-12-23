@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797991429;
-	b=3Y/SF25GpncjvJ5YbzU7+zPEI+pvJdo0JBn10uQANgzssiUOQsIYThezXoelXW6qkMGy
-	 +RCreDFcG5Qb7v6ywqbUTrnL0+sRKR7zzo/6vA7IBG8d9aa0ijqcxf4Lb/QHg35G7I8Lr
-	 fzkXG21lZ2jZiQ0L7bu2C0qorz20f6QTuAsDmBRDc7b3E1wdoHlvVSYHL0aYwryeqwOvU
-	 u1l1vVod3tc+Xdy6W/iaGkSvQDxNwq3rJI/tMklOD5Grl4InRk+XLeSiXPuxnw0NIlOOD
-	 5yMv0rVDtYV8jV8OqzcIVxWOc2Jb+R4Sx6pt/1i4IWbVVSqblMvKbodnMHzjH0COJng==
+	t=1797991432;
+	b=iWow3LWmGz2jXiGGcTXUbqjB96H2Tvmpctb2G5aH01hFXdWqsvANDBI0JE7WGM86P8my
+	 LnH5TyDuDs8Btt7CbL4SrcvEz+Mzj+v7Nz7da3Ig7aOtuqaIbPsDwRvciNvadwoJ2i7k/
+	 1lX4pbjfwrxVgqmk5yuzGKXEYD3k5C2bD1rYLFo9DByVFk7p72kDbZme+ViVam0O9USpc
+	 3Cyng+f+9jMQ69ESEs6UfTVBSmyG9ozrUCCCjkBmlGOaHJsdIc0MDu6vPCgSYXM1fM3jG
+	 elKK0T52tayZP+p3UrafRyhVzuuUM3r22t/mZ9keX3imKanfo7C9CWqFlKXRcfmg9nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797991429;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797991432;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ahtX4RiXkL2tIjMENa50EFjLigpg/er89cKtAlR43dY=;
-	b=0GH2tbPxrEGZnzqe9aAZh08FxhZjTsQyVsZuW9e7A0X3dl3/2APkWLK7qNp6m4oNX2yN
-	 cK0JUjS3xTJHYUdCj+PMdxsxJyQ9UH2fDDbMjFFlbhFmfBUKeZBCkj5gS1x3NCsUw/klp
-	 56HIvFCRC5tTMPC34w7HvfBhjNxOzjt3j13Z8bHO4bZhrT4KOiNK2rxO8WkvMCHv+41R+
-	 3vcp8zY2Jpx8sR2vcnIDCTnCcolgHLHx1sWNfpya0bn4INIARpVc/8r/vmhUjm7xVdia5
-	 OQreqXHHjXTGXwCOV3HDoHhSiuzkuq/IG9hf0CPj4CXemRrVt9FgH6bvKf4tiUEiO7A==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Date;
+	bh=ka5TGbHl0MGPIKgCfQsTbqP0Poips/3oec5Tg62i9kM=;
+	b=ipgIl7/rHymf9gZGDpAosGG84L5hpAL6S9smiSbduEwMrqciah8zABV/zrnRRe5ZVKrk
+	 S0QrAkrfIHAHV38hpt4XYO0GW4oLFL8lbg+kQsnTWzjxI6nFWejD/5biPQndl75plT2bg
+	 AOnP5v0qAAt1allNq33ymyHNvKB3OFel6LQlqr15w08a/SQdXt/FLr+MY9i+OSuF/kVfs
+	 1ChD1WNrtwiOJ4TLuIQo+HsOX3lb396BItTfyNxWBCEcHK9/4AqZiJO6QpHSUcjliLi1E
+	 OXY+REqVhh9Ml+HgaEosNIDYXTWOGbZh/yvZ3R0hb+2XuaT9fjbMp5pE3Q0uTzxCAOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=VsBP9Zy4;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=0HuvkP2l;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7B26B606A684
-	for <ntfs3@lists.linux.dev>; Wed, 23 Dec 2026 02:03:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B26B606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 932F3606A339
+	for <ntfs3@lists.linux.dev>; Wed, 23 Dec 2026 02:03:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 932F3606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=VsBP9Zy4
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=0HuvkP2l
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 820ECC9341; Wed, 23 Dec 2026 11:03:47 +0900 (JST)
+	id A2400C92F3; Wed, 23 Dec 2026 11:03:50 +0900 (JST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1797991427;
-	bh=x8K2FlLyMMT84x3P6ZhRl98/97jaAAlk/xW6MjtR4P8=;
-	h=From:To:Cc:Subject:Date:From;
-	b=VsBP9Zy4zRfwBEkWC63eXsbI9N7QC4k75ZuKbCcnLsR/raAJrOA5ExrrlNIIqfcWe
-	 JE2ghVHcEgnrPLSaRDcLneHHz6jEabwiMV6Foe09F/8JKkkowodQV5RxAiv6Joir72
-	 gkb3rr9Y5Z4CpEKtccU0LE5XmGN7wJ6A7uEt1QfZEObBu2dZNpD9vG5y5AgdgMem+6
-	 zl6KaOMEcnQ5xzfPJpVCAvcF7TPOB3qHak5h6av8rSLeyr60TauQkLN/kvxLhBJf14
-	 ke/hCzZqBpNd1O5WiBRpbDwEdBpKHPkiWO1XE4Zs2yNq91e8ohAkyoX+T9UkC/0n49
-	 5S2PSrWnINsyg==
+	s=bambi; t=1797991430;
+	bh=Mih+RxtNgLaZW4/A4++Wsbr5ipqhq/edlt5QELyp2/Y=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=0HuvkP2lDCCJntmRlzIkrA29ycgAMP7bweA74mtWc65SV31hMH2ESB57CDG/ki0bm
+	 TU0xEe5Ph2FaE8ai4ZXdIVxgCdFNL7jyN89HQDtVjyA4HLTe8hpE0Jt4BPfdGVvNtl
+	 /xpGV9XJIuOJINafDfi0mVEy9Z1Wp/MKXosnCZKEyNTL0+qW7beY8CXNjvcfPhGH26
+	 J10HD13C2j0BY6GRPhdTM91NDKYa3pww9U5oYN3FXABUlUIeCbiZA6XSm3v0cJXskt
+	 lsZ/nHnAl3/TuRKvIz5ifLq36rlERucNhC1XU0x1qlv4ZZLZPoGK8/SA51jIPYDnQD
+	 rFmQQ7oACySjA==
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Cc: Richard Varone <rich.varone271@gmail.com>,
@@ -48,8 +49,10 @@ Cc: Richard Varone <rich.varone271@gmail.com>,
     linux-fsdevel@vger.kernel.org,
     linux-kernel@vger.kernel.org,
     Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH v2 0/2] fs/ntfs3: drop the mapping pairs when a file loses all its clusters
-Message-ID: <20261223-ntfs3-03-0-v2@snowrabbit.org>
+Subject: [PATCH v2 1/2] fs/ntfs3: reject mapping pairs that start inside the attribute header
+Message-ID: <20261223-ntfs3-03-1-v2@snowrabbit.org>
+In-Reply-To: <20261223-ntfs3-03-0-v2@snowrabbit.org>
+References: <20261223-ntfs3-03-0-v2@snowrabbit.org>
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -61,34 +64,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
-Date: Wed, 23 Dec 2026 11:03:47 +0900 (JST)
+Date: Wed, 23 Dec 2026 11:03:50 +0900 (JST)
 
-v1 cut a non-resident attribute down to the mapping pairs at run_off
-without looking at where run_off points.  Thanks to the sashiko review
-for asking about a run_off inside the header.  On a crafted volume
-whose $DATA has run_off 0x0e, truncating the file to zero cut the
-attribute to 16 bytes, and the file could not be opened afterwards.
+mi_enum_attr() checks that run_off of a non-resident attribute is not
+past its end and not before its name, but not that it is past the
+header.  With run_off inside the header, the header fields are read as
+mapping pairs too, and whatever packs new runs at run_off writes over
+them.
 
-1/2 is new and makes mi_enum_attr() refuse such an attribute, which
-also covers the older paths that pack runs at run_off.
+On a crafted volume whose empty $DATA has run_off 0x10, where svcn
+reads as the end of the runs, the file opens, and writing to it fails
+with mi_enum_attr and attr_set_size_ex errors.  An attribute shortened
+to its mapping pairs would be cut inside its header.
 
-The code of 2/2 is the same as in v1.  Its message now mentions the
-hang on Windows 11 that Richard Varone found, and has his Tested-by,
-which was given for v1.  He suggested Cc: stable because of the hang.
-I added it to 1/2 as well, so that the two stay together.
+Reject run_off below SIZEOF_NONRESIDENT, and below SIZEOF_NONRESIDENT_EX
+in the first segment of a sparse or compressed attribute, where
+total_size is kept.  ntfs3 and Windows put the mapping pairs after the
+header, so a volume that mounts today is not refused.
 
-v1: https://lore.kernel.org/r/20261125-ntfs3-03-v1@snowrabbit.org
+Cc: stable@vger.kernel.org
+Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+---
+ fs/ntfs3/record.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Showta Ishizaki (2):
-  fs/ntfs3: reject mapping pairs that start inside the attribute header
-  fs/ntfs3: drop the mapping pairs when a file loses all its clusters
-
- fs/ntfs3/attrib.c | 15 +++++++++++++++
- fs/ntfs3/record.c |  8 ++++++++
- 2 files changed, 23 insertions(+)
-
-
-base-commit: 6ad211033e3e31dbbc8c6c1b8a0949adc7ddf2e9
+diff --git a/fs/ntfs3/record.c b/fs/ntfs3/record.c
+index d7785f9..1554838 100644
+--- a/fs/ntfs3/record.c
++++ b/fs/ntfs3/record.c
+@@ -327,6 +327,14 @@ struct ATTRIB *mi_enum_attr(struct ntfs_inode *ni, struct mft_inode *mi,
+ 	if (svcn > evcn + 1)
+ 		goto out;
+ 
++	/*
++	 * The mapping pairs follow the header.  total_size is read and written
++	 * in the first segment of a sparse or compressed attribute only.
++	 */
++	if (t16 < (is_attr_ext(attr) && !svcn ? SIZEOF_NONRESIDENT_EX :
++						SIZEOF_NONRESIDENT))
++		goto out;
++
+ 	if (is_attr_ext(attr)) {
+ 		/* sparsed/compressed attribute. */
+ #ifdef CONFIG_NTFS3_64BIT_CLUSTER
 -- 
 2.54.0 (Apple Git-157)
 
