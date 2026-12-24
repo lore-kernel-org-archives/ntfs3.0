@@ -1,98 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798121385;
-	b=shkqT9iWuMqCpcrXMBD7tTT5g7VXLFkJZ3HEeW9LYdMokO0M01EMFaDb1F130MYZxM9b
-	 zfbSFyRogMiQvB9bVt0fpsT5RXFkSll+ytUDYorh0Qe+NSQDgwMX8lse9Tj7xV4h4+ng1
-	 iX3qK1GCWB01yUk4U7SraLzwHBtT0G2Zu6WKcornMH8gNQg1F3ajLBRgR+DG0DAkGpf3A
-	 0oc2k8crFfZCCcDvOQripds2pujCQEXvXh7Osk7sYyJzG/pjJY7hopY2ScU3agIWYi+Kv
-	 DScM3q2JEq4JAfttXCL94h7Z/SdLxHJn3fj+rz7+uojudrZkTevXVjo6N9gxKqt2BWw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798121385;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=12VPHUQD7i5erkPunfOcqMYwLG6RPvMVmWl1fQwwDuQ=;
-	b=gXm+WRuFMi0Z+A9qGn1WT16GgdsBEDXgppMWLMyTjScHoEOzUPqKWnv3tc8/nsjCThEV
-	 tXUVfSgkJnP2qOzjh1Pvsir9a9YGFT9Q2pZeeMm8rCS+JZPa/+alc9W8zRBxpobOtd5vk
-	 0u47p8qZJjEIOhlN9Chp3UUn4VTu9aOuRF3+6BqaMe9RJA/yZj7A3EP6+34Yw9silfbm/
-	 H+ESu1NFAZVKlnzZkd1An7nWmIL4wmbDmiHQG7cRspnRl2pkGbJ0URMc852cfHkzzcOIr
-	 59m+eq40xYSjJvapAcejNwGMLSODQWHdxLsPXEEE8cz3xFv6JQcWBthUgrfAb1oc9gw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iiitd.ac.in;
-	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b="U/MJXcLk";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798123718;
+	b=yX40UoXFU2BnNJKZT8FtjJhudskB1wsFRBqRa0ekOJLnqeMrvPMW3XrA3KYgJ8wZRRlR
+	 hRLhW+Lk1oao6UT6/n5tbFZrJi/kfz1Xvnh1ry4WwzM9JE13I1fxjdgjO/SLiFKTmVvi8
+	 zYMdEJWFA6BBvkOS00MA4ZyzxcVvOLnttbVYb6R5oE6JPgfT/vQdZMW0ZFCtAerUzwuQo
+	 YuybZ9CXCjZgp8ayvZg7cJFmFkfLzAL90Y1RF/4fLboHvCqqVS4zAIWDb6pkzRBy2TjHv
+	 4F0xFoZhciO1JYmX5w7ztiCkiKzR1c3/ff/B+Ku6usCN6oOolyF1+PF6HWxdJsKnVZw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798123718;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=F2s+qCT7SK4tWaHYvP729ypipaOTf2cPYip7hOUdK4I=;
+	b=HwUdPCIMov7ECxBQg3m5t2V5qcNgUws0lXqPwgav2R/7MRymPAro85748qNOssLdCAxh
+	 k85LHzhyRJCOCFF1p2W7Ckq47T7JfpaSLNdgkq+Lc/gjboYfiKveBii73IvZx8rtXXTre
+	 SXdCX/eOvYT8bGt87nb6eutAfezWijsvvKBIcWq7T9wuFRlHxuBWVsJ9vboQPgyMuVS9g
+	 A77KWboA8tT10IGKcZtCizFZT9/jNnKkEB6bOiKkKfI+8zBpoDexFo9QLSBk0fZ0idD44
+	 hNno8oWqv6+L7OanapV97l5TQoEWtYBTJFEBtIOTlS238owBcJt3WwZXSr2TQ6Prf1w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59428606A31F
-	for <ntfs3@lists.linux.dev>; Thu, 24 Dec 2026 14:09:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59428606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=U/MJXcLk
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6d3b66201ceso2378384a12.1
-        for <ntfs3@lists.linux.dev>; Thu, 24 Dec 2026 06:09:44 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798121383; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ifRkQOvvuHIhY2ncvv/hxqPcVjA7K/yQeLv30jCalr7BNR5a83g4SHITYANsLD0P58
-         NSYL3kP15Q40MSvSvbw7Xk/4LXSLOL2Xm2lARep2wHBH4VG6XJjBwTDUcZkFNQYaA0wI
-         uwlI02h0on6UmDUTiFhgDfoXV/WEhZz9ZO+QKRhqj/0XskpJWGoGl6fxLaghWS1VFfbT
-         EU99f/02oSLxKim9lChTPIFTSNOaKBY2NnzKH9Gsmupr7oRXj63yuqTIXEdnVM1RkDQD
-         8GYqwkhlifgLH1/841mjwKXfcy2RtQOt1AlnyDmhse+QOyZXoKb8AuUiktv4NlXbfm2Z
-         6Pzw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=12VPHUQD7i5erkPunfOcqMYwLG6RPvMVmWl1fQwwDuQ=;
-        fh=PsbzEtaE45Uw9XJXsprNvw8RPyhSqlH/We0avIjck/k=;
-        b=Pj37vn80EPtvTnl2H/D3fa+dchfnIutu0rWgWdH3hY9W5VEJxMtnKdjmLwh2va9ruN
-         W7To8LR7xQ63YbhGyntUN/WHjpbMiB8mCZeSIL9cay5E2HWxRoE7DdbJG7kqXwxkcILF
-         iFAogrIyv1U1avIDFCeev/l6YIuWpS5XzlJ4xHhliCABhGRNyEVw1wEMGyBlUiX1FHNO
-         fJQJWTibXfUYlxSB/20kyBNrMS9GQuh+P0zbYAla05RU/v2nyCLAMfur/TsmtUPOWYIP
-         oU0F6+x8TGm6k0lfiiT1KedHI5wmy+4ClwxzL5FmAoLB+/K/L3ZQo/oJ8wfLTrMd7iRR
-         itEQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1798121383; x=1798726183; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=12VPHUQD7i5erkPunfOcqMYwLG6RPvMVmWl1fQwwDuQ=;
-        b=U/MJXcLkPDIUfdFvYJfSoET+ivI7uASE8QVnklJydJjkzm3gxe31d9U4NXi8IUdBGr
-         AOECEOOw7Bwo22mXRMU6r13tV6zw5OLFiT88tKs+8055RybSI+gcrUlHu2TREsGNyLjB
-         a1Zm56ASnLP2yul2DB/QdeFhHhmkzaWd/h9MQ=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 840CA606A31F
+	for <ntfs3@lists.linux.dev>; Thu, 24 Dec 2026 14:48:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 840CA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-58688320465so3350918b6e.1
+        for <ntfs3@lists.linux.dev>; Thu, 24 Dec 2026 06:48:38 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798121383; x=1798726183;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=12VPHUQD7i5erkPunfOcqMYwLG6RPvMVmWl1fQwwDuQ=;
-        b=CWVfdPu23nvep2NmsjTNNBgyYHBbIkMDQMfVc1Yi3l/TFmw9ImpBP9fvQnOSfXDMdg
-         susbzq6jx1uSS/pgfxopKI9UFjAOKC9E75TGidDEmZEMi3kwj0dsF8CWMdK21VanvKVB
-         387qiRCngZJnbgtTuEtbv5iBo5ejtNWwwi+iOa+bdF55p7PNwUOzT0EIO5iSBvj2+s1J
-         GZCvSPz6eLeU/KlcW4AehWheq4HjEDicwh5DKMC+CiHnlf6zc3JhonHqAHK9+DkiFPg/
-         ijFr1BgvmYjofSzj/5YVG+rkg/DaHJVpSDldqkaRfeXlHeviuaAcpoBi36DAYFEXZcvS
-         niyg==
-X-Gm-Message-State: AB4q+uEogvHpcKolBj4DpV+pmQiOOb7bHf6wML3vMpmaNzS2yXmOkdqL
-	Lqv0MHVWYaBOg5RUfUtLq13dKHfrnWOTC2Tx8G+e3/ZCEfV049HwUXc7ngSvKEzIL5gcpba9L41
-	OPR/Eg5EcWEK9KZW729TCHZmnoATrnKb+BdZb/prhIw==
-X-Gm-Gg: AZFdTZfxd4KU3qpbbMdK3C8Ff1gZeRuYkaTmLSMD3Kj91oQGKeD1Ez+Cr9siGkK1t3D
-	7Srnqj6eD4qVzQp8rWFyfNMapJ1MconAZ9TpDOZrMQIThjG/IlWs8iaTreOJXOBPwh2ycHyIKKO
-	zeUnMY9wEK9S2ht7I0F1fWcPh6u5Yq3Pvnm0awGeEiJeOcNLGV2cR6yLr7q+CMIxO+a4q3vCwl3
-	mIJSPZDASAncEperBHotEkCEwUXdDfqiAqt0M8He2o8ZatMhlrXr8iRT/RSlVb7wmZTXkCA73ai
-	f7OLYoJAT/Ie8CPV02lQ0RNtHyWcwoJfgX0y5OpQyKi9UL9XJHnDQcfD+XjgU3WEa1afXuhEuhS
-	lx70ydyli8x82k/nWaeymqfh3EHhkqoiof4qoGlz4RN5uqqmDRsoqhzoMrmGSlZrm1Ato2rUg7x
-	HNzDej+Gxph8CKvqRBFXQFpNsucOr+VGuq34Mw77kpI9J7az/A61oxBDXYo7/6YZ8g0PbycWCOC
-	oa6dNidnw/l6Qs7Nu4YHz0d
-X-Received: by 2002:a05:6402:3554:b0:6c5:54d3:abee with SMTP id
- 4fb4d7f45d1cf-6d2ff01b7a5mr4525053a12.10.1798121382493; Thu, 24 Dec 2026
- 06:09:42 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798123717; x=1798728517;
+        h=content-type:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=F2s+qCT7SK4tWaHYvP729ypipaOTf2cPYip7hOUdK4I=;
+        b=hmDAIwRxcvqOFV4+ZWDQF0ANLz0VnZvqwMKf2ghgfCM+R57WLNdgcC1p63WJ97CfQ0
+         LXWmsKHPMQlHl404uSP6b2JsQ3PIxmsMVEaEuQJ0y2yTpml0cnLvCsoOjX/BChORtFC1
+         cKvaTVdG5CFagBdF95uURdk9FyPQDJxOTPEZYdul7iSUWgBdLHH7NT9m8FIRF0tnPhXs
+         Gi2hgUhzAnTWtozqsRwwNkIQFioN3ZbbjK7EThApSNv23KuyV75EPc4xQXZokLgvcuQN
+         k/raB7X2GXto7qNx6dbGHo6rGGuJVG/xO8GzrS4n9UlO6Xfe+5oaVPfdeGw5fEFyjaok
+         qyOQ==
+X-Forwarded-Encrypted: i=1; AL+hErF+pn+OFTaV0ceYZMmWwXZ4T2/tItv4GRX6aBVgNb8gwvavLOIu8HxrWdDZXTCFhkrS1GV2aQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGM+enNDYfHzSipSUQ9Z9yhDOBjUYy1g8PAGx0iz11IQaxCBNPK
+	ONpgV3ZTlToBqGaPG70y96+LZ+PEmAxVb6WW5jjGe4ENGk8nkyOifbPjYZCze4Om1RcrKtVKNva
+	ZO7d5FDb8xdYY9ixQZuto3bwYdXIS242sZIK75rd+6+5hu+1ga7armaPAxeg=
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -102,106 +58,99 @@ List-Unsubscribe: <mailto:ntfs3+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208084525.3879597-1-piyus@iiitd.ac.in> <8758f2d1-8d16-4e08-bc1d-e3df80ec6b83@paragon-software.com>
-In-Reply-To: <8758f2d1-8d16-4e08-bc1d-e3df80ec6b83@paragon-software.com>
-From: Piyus Kedia <piyus@iiitd.ac.in>
-Date: Thu, 24 Dec 2026 19:39:31 +0530
-X-Gm-Features: Aa3M54pUFrTCPnQAdKKs2-IXONCvZk6rUWsyJNwYc4dPJvCpIHmvBqh4rf6g1z0
-Message-ID: <CADq=QSwPfVB4Ni4f-qNnht48febEu+9u6=tyzPgyLOdkCRz9aw@mail.gmail.com>
-Subject: Re: [PATCH] fs/ntfs3: clear an open attribute's name_len when it has
- no name
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: ntfs3@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	Kapil Vaswani <kapil@presceralabs.ai>
+X-Received: by 2002:a05:6808:1308:b0:586:59a8:f46e with SMTP id
+ 5614622812f47-5899dccf05amr7943774b6e.32.1798123717464; Thu, 24 Dec 2026
+ 06:48:37 -0800 (PST)
+Date: Thu, 24 Dec 2026 06:48:37 -0800
+In-Reply-To: <6b2c13c3.ae0c2b3a.1ce7c2.000f.GAE@google.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2d30c5.7f7ffe79.20474.0000.GAE@google.com>
+Subject: Re: [syzbot] [ntfs3?] KMSAN: uninit-value in ntfs_iomap_begin (3)
+From: syzbot <syzbot+6e9a4e07b1542f705b62@syzkaller.appspotmail.com>
+To: almaz.alexandrovich@paragon-software.com, linux-kernel@vger.kernel.org, 
+	ntfs3@lists.linux.dev, syzkaller-bugs@googlegroups.com
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Thank you!
+syzbot has found a reproducer for the following issue on:
 
-Best,
-Piyus
+HEAD commit:    902b6b938e50 Merge tag 'for-7.5/io_uring-20261221' of git:..
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=127da039580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=91dc2afa3484dd
+dashboard link: https://syzkaller.appspot.com/bug?extid=6e9a4e07b1542f705b62
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=10574fb5580000
 
-On Thu, Dec 24, 2026 at 7:15=E2=80=AFPM Konstantin Komarov
-<almaz.alexandrovich@paragon-software.com> wrote:
->
-> On 12/8/26 09:45, Piyus Kedia wrote:
->
-> > log_replay() keeps the name of an open attribute in oe->ptr and its
-> > length in oe->name_len.  For a version 1 log it takes the entries as
-> > they are in the log, name_len included, and sets ptr to NULL: for the
-> > open attribute table and for an OpenNonresidentAttribute record without
-> > undo data.  Only the version 0 conversion clears name_len as well.
-> > Unless the attribute names dump gives the entry a name, the loop that
-> > reopens the attributes then passes the NULL name and the name_len from
-> > the log to ni_find_attr() and attr_create_nonres_log().  Mounting a
-> > crafted image whose OpenNonresidentAttribute record has name_len 4 and
-> > no undo data:
-> >
-> >    BUG: KASAN: null-ptr-deref in log_replay+0x779e/0x8c30
-> >    Read of size 8 at addr 0000000000000000 by task hunt/9470
-> >     __asan_memcpy (mm/kasan/shadow.c:105)
-> >     attr_create_nonres_log (fs/ntfs3/fslog.c:3091)
-> >     log_replay (fs/ntfs3/fslog.c:4926)
-> >     ntfs_loadlog_and_replay (fs/ntfs3/fsntfs.c:330)
-> >     ntfs_fill_super (fs/ntfs3/super.c:1470)
-> >
-> > If the file has an attribute of that type and name length,
-> > mi_find_attr() calls memcmp() on the NULL name first and the mount
-> > oopses.
-> >
-> > Clear name_len together with ptr.
-> >
-> > This was found with syzkaller driven by an AI agent; the fix and this
-> > changelog were drafted with Claude Code and reviewed and tested by us.
-> >
-> > Fixes: b46acd6a6a62 ("fs/ntfs3: Add NTFS journal")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-> > Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
-> > ---
-> > Needs a crafted image.  Tested with KASAN on d70570cf8003 (fs/ntfs3 as =
-in
-> > mainline c3500c5ef648) and with next-20261204's fslog.c on it.  Before,
-> > on each: this report from the image above (3 of 3, 2 of 2) and from one
-> > with name_len 4 in the open attribute table (1 of 1), and the memcmp()
-> > oops from one that opens the root directory's $INDEX_ALLOCATION (1 of 1=
-).
-> > After: 0 of 14 and 0 of 7, all mounts succeed.  With name_len 0 the ima=
-ge
-> > mounts on every kernel.  Reproducer available on request.
-> >
-> >   fs/ntfs3/fslog.c | 2 ++
-> >   1 file changed, 2 insertions(+)
-> >
-> > diff --git a/fs/ntfs3/fslog.c b/fs/ntfs3/fslog.c
-> > index bb8d40bb5869..0136f3d5a05b 100644
-> > --- a/fs/ntfs3/fslog.c
-> > +++ b/fs/ntfs3/fslog.c
-> > @@ -4492,6 +4492,7 @@ int log_replay(struct ntfs_inode *ni, bool *initi=
-alized)
-> >                  }
-> >
-> >                  oe->is_attr_name =3D 0;
-> > +               oe->name_len =3D 0;
-> >                  oe->ptr =3D NULL;
-> >          }
-> >
-> > @@ -4809,6 +4810,7 @@ int log_replay(struct ntfs_inode *ni, bool *initi=
-alized)
-> >                  } else {
-> >                          oe->ptr =3D NULL;
-> >                          oe->is_attr_name =3D 0;
-> > +                       oe->name_len =3D 0;
-> >                  }
-> >
-> >                  goto next_log_record_analyze;
-> > --
-> > 2.34.1
->
-> Hello,
->
-> Your patch is applied, thanks.
->
-> Regards,
-> Konstantin
->
+The issue was bisected by AI to:
+
+commit 8100b9f6561f61529795bd271dd743bdeb06a073
+Author: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Date:   Wed Oct 7 21:59:11 2026 +0000
+
+    fs/ntfs3: allow a zero cluster count for resident attributes
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=f727c472-69e5-4e18-9e96-ce620647394f
+
+AI-generated root cause summary:
+When mounting a corrupted NTFS volume whose non-resident $DATA attribute reports
+alloc_size covering a VCN that is not mapped by its unpacked runlist,
+attr_data_get_block_locked() in fs/ntfs3/attrib.c returns 0 (success) with *len
+= 0 and leaves *lcn uninitialized when new == NULL. In ntfs_iomap_begin()
+(fs/ntfs3/inode.c), local variable lcn is declared uninitialized and compared
+against EOF_LCN (line 992) and RESIDENT_LCN (line 1008) before checking `if
+(!clen)` (line 1026), triggering the KMSAN uninit-value report. Additionally,
+the same contract violation affects ntfs_compress_write() (fs/ntfs3/file.c),
+which compares uninitialized lcn against SPARSE_LCN without checking !clen,
+potentially looping infinitely if lcn happens to equal SPARSE_LCN.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=6e9a4e07b1542f705b62
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+6e9a4e07b1542f705b62@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 8100b9f6561f ("fs/ntfs3: allow a zero cluster count for resident attributes")
+
+loop0: detected capacity change from 0 to 2048
+=====================================================
+BUG: KMSAN: uninit-value in ntfs_iomap_begin+0x8bf/0x1610 fs/ntfs3/inode.c:992
+ ntfs_iomap_begin+0x8bf/0x1610 fs/ntfs3/inode.c:992
+ iomap_iter_next include/linux/iomap.h:389 [inline]
+ ntfs_iomap_next+0xdff/0x1340 fs/ntfs3/inode.c:2339
+ iomap_iter+0x67/0xbc0 fs/iomap/iter.c:122
+ iomap_read_folio+0x6ad/0xe20 fs/iomap/buffered-io.c:688
+ ntfs_read_folio+0x79b/0x7f0 fs/ntfs3/inode.c:863
+ filemap_read_folio+0xcd/0x360 mm/filemap.c:2570
+ do_read_cache_folio+0x8f6/0x10a0 mm/filemap.c:4221
+ do_read_cache_page mm/filemap.c:4287 [inline]
+ read_cache_page+0x63/0x1d0 mm/filemap.c:4296
+ read_mapping_page include/linux/pagemap.h:957 [inline]
+ inode_read_data+0xb3/0x4f0 fs/ntfs3/inode.c:1282
+ ntfs_fill_super+0x8140/0x90c0 fs/ntfs3/super.c:1680
+ get_tree_bdev_flags+0x6f2/0x930 fs/super.c:2111
+ get_tree_bdev+0x38/0x50 fs/super.c:2134
+ ntfs_fs_get_tree+0x35/0x40 fs/ntfs3/super.c:1870
+ vfs_get_tree+0xae/0x5d0 fs/super.c:2171
+ fc_mount fs/namespace.c:1306 [inline]
+ do_new_mount_fc fs/namespace.c:4094 [inline]
+ do_new_mount+0x88a/0x1a60 fs/namespace.c:4170
+ path_mount+0x7a2/0x2150 fs/namespace.c:4521
+ do_mount fs/namespace.c:4534 [inline]
+ __do_sys_mount fs/namespace.c:4761 [inline]
+ __se_sys_mount+0x704/0x7f0 fs/namespace.c:4738
+ __x64_sys_mount+0xed/0x180 fs/namespace.c:4738
+ x64_sys_call+0xe65/0x3350 arch/x86/include/generated/asm/syscalls_64.h:166
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Local variable lcn created at:
+ ntfs_iomap_begin+0x175/0x1610 fs/ntfs3/inode.c:953
+ iomap_iter_next include/linux/iomap.h:389 [inline]
+ ntfs_iomap_next+0xdff/0x1340 fs/ntfs3/inode.c:2339
+
+CPU: 0 UID: 0 PID: 6131 Comm: syz-executor130 Not tainted syzkaller #0 PREEMPT(lazy) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+=====================================================
