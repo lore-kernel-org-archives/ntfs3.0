@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.157.23.187
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798119883;
-	b=2ZZBMyafmMaBI2qJe9xyeKnWZKlbA3LoOJ7yx6shg4mh53rEuJmITgfiCsPUSJ1ECljy
-	 lboEd0dWZfCyBKFAE4WEL3lFCU8MliPkv+1et+6mvP8X8CnTGtnBJU30hf1ePLIeQW8bh
-	 dBe0RrB/qklEcVm+sZN3LLG9cPw1Lu/BU59Ofp3G6lJv/2TAkM3kzpt1vyJD2f4xtqjn9
-	 XHW/EahnBNwpvIoPwF55JnnXh6xA2eSV3OR7IcxXS0pmBTEK/DdxI3wJxbinCuO7p9FrT
-	 bWIW9vGGc/e0InB13H2VhaVIgj/BNGCxAZDdJs78zLuD087VXv9hE/WUIpSOXnWMixg==
+	t=1798119935;
+	b=ZpyP7mvtkBOVjg+qFnwxHV7maXDL0W5M4a4DjfV9tZZXjyhVhYgGHxPwgcX1eVk2cyOL
+	 2UC2LXVyAP5KsFnJoZOYBRX0Rc1BePcxWUaFRLVHnQB1j5N3oEhAj1PdwCK3ZAyRsDj1g
+	 f65TMYSHtCJxHxaxtrdBPqe/s7metP6fo2BjrSPku+gQMeKK2NtA7WSmqkgUrUGByut/d
+	 JQKDD4fWjm5W/T6zBs60hwlWRSvIGwYCzXtwyFz4qYF1sxPnB8CS8wpFPnOxIq6cDpOaA
+	 YF7F3zCAAE1EKVqJtrH1ycsDkOoSi0VOUv2xRPMY597j+R23xeKAqnZrR92XRc581Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798119883;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798119935;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Originating-IP:X-ClientProxiedBy;
-	bh=zPz6HehXItEbPwYxvgbpT5rkGUQVPmldmjys5nkp+n4=;
-	b=S3z6QysvwAtXTZB7/GBKkQirA2i4V12ddwTCstzfKmlrPUzwsOP4VM82wOB/9ZfZuFuw
-	 j+Qdwk20ztJDEcghXee2jhkXA6eaMGgZMfWyW6WFVyHF7Dww4eombdVxWGIyA0GgdTNcl
-	 ijCND1x22RJqwPay5XAG54PsMS3z0AWMmliGZeXfBntnegizOrXFI/LFiPVqVg8zuVXtX
-	 AWPiDPG4/9OHHAIw1FGuNuXuAvmBjNYePf2bv3+rfZCo4o1DVGfNGdT356JNZdPzsEex9
-	 P6Wd/woDAcurn8G2xVCO4F7Sr8zue6tH8+IOJtSBZLk2qS4w45LyNidwXtgV0neZOQQ==
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
+	bh=mjStzx21S5IPJ4ceIc4NV2t28/xjinV/IIJ+i4jOdhg=;
+	b=NFL84NK7KpenE5PnrTtpKlD6fdMtOg0mPXBZE6AI978/QSSSovvTVM9x6V/g5TbMt+CH
+	 XU01cPuVdZU0mtsIGApdVkue1rW3IF7OZJjbLJz2axyOmp9HO7ZFsRaUCLzBGOx0ZoT3U
+	 73lgtjwS4L5f2nwu//VUeXidSCgGm439wKJrmXq5vyCGoZdZCjqn1wBPSGqu1mpjmkRID
+	 LLNTRcIokedPKC0K9gpQDNjYI9uoEJsOOX/AUNKYEX7N4xdIt8BthsbiQyza0yJ3EFnKf
+	 VDY3IrINGM8UUFVkW7eZWJpGIWllQai4X942Acm1Q6k5leAEQ9qjFk9lJCygUuzeUhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=paragon-software.com;
 	spf=pass smtp.mailfrom=paragon-software.com;
-	dkim=pass header.d=paragon-software.com header.i=@paragon-software.com header.a=rsa-sha256 header.s=mail header.b=SjMpwKVb;
+	dkim=pass header.d=paragon-software.com header.i=@paragon-software.com header.a=rsa-sha256 header.s=mail header.b=h2LU5NlY;
 	arc=none smtp.remote-ip=35.157.23.187
 Received: from relayaws-01.paragon-software.com (relayaws-01.paragon-software.com [35.157.23.187])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC3E8606A31F
-	for <ntfs3@lists.linux.dev>; Thu, 24 Dec 2026 13:44:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC3E8606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E0A3606A31F
+	for <ntfs3@lists.linux.dev>; Thu, 24 Dec 2026 13:45:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E0A3606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=paragon-software.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paragon-software.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=paragon-software.com header.i=@paragon-software.com header.a=rsa-sha256 header.s=mail header.b=SjMpwKVb
+	dkim=pass (1024-bit key) header.d=paragon-software.com header.i=@paragon-software.com header.a=rsa-sha256 header.s=mail header.b=h2LU5NlY
 Received: from relayfre-01.paragon-software.com (relayfre-01.paragon-software.com [176.12.100.13])
-	by relayaws-01.paragon-software.com (Postfix) with ESMTPS id 43D9A1D06;
-	Thu, 24 Dec 2026 13:45:17 +0000 (UTC)
+	by relayaws-01.paragon-software.com (Postfix) with ESMTPS id A24F41D06;
+	Thu, 24 Dec 2026 13:46:09 +0000 (UTC)
 Authentication-Results: relayaws-01.paragon-software.com;
-	dkim=pass (1024-bit key; unprotected) header.d=paragon-software.com header.i=@paragon-software.com header.b=SjMpwKVb;
+	dkim=pass (1024-bit key; unprotected) header.d=paragon-software.com header.i=@paragon-software.com header.b=h2LU5NlY;
 	dkim-atps=neutral
 Received: from dlg2.mail.paragon-software.com (vdlg-exch-02.paragon-software.com [172.30.1.105])
-	by relayfre-01.paragon-software.com (Postfix) with ESMTPS id E1CD12182;
-	Thu, 24 Dec 2026 13:44:40 +0000 (UTC)
+	by relayfre-01.paragon-software.com (Postfix) with ESMTPS id 4D3F62182;
+	Thu, 24 Dec 2026 13:45:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=paragon-software.com; s=mail; t=1798119880;
-	bh=zPz6HehXItEbPwYxvgbpT5rkGUQVPmldmjys5nkp+n4=;
-	h=Date:Subject:To:References:From:In-Reply-To;
-	b=SjMpwKVbN9UkeLXjHx09zCsHTN2dgIZAG6HcmVb3EPDFw+hQWcQ9ywfWyXu77knc8
-	 o+OTQNgOZ+qf/0QOItiviNsTT3TD65esyj4R1mrSZiILsZBSH7uoUI696F+/mT6bdd
-	 hqqBiEgIYCj9aQ1wLC8fB12zfEFbDHSYt0acxkA4=
+	d=paragon-software.com; s=mail; t=1798119933;
+	bh=mjStzx21S5IPJ4ceIc4NV2t28/xjinV/IIJ+i4jOdhg=;
+	h=Date:Subject:To:CC:References:From:In-Reply-To;
+	b=h2LU5NlYrjZxmnVQg5Taqd81z5ecFwP0RV/ZJnUL104lPOvbHRpZ5/O/pXipzbeHV
+	 Rv8/qTihpksImY0eGKEMO0vx/A0ZZmwOQpPvLkrXSg0XNb5HLdhUuOPkFuIJ8q3LaI
+	 r9bCQ56ETffx7ZQq+MXc7XTe1sU0UYrh3IXuuAFI=
 Received: from [192.168.80.128] (172.30.20.168) by
  vdlg-exch-02.paragon-software.com (172.30.1.105) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2375.7; Thu, 24 Dec 2026 16:44:39 +0300
-Message-ID: <b92f8a2a-2954-40bb-a2f9-f9cf2f32d4f9@paragon-software.com>
-Date: Thu, 24 Dec 2026 14:44:38 +0100
+ 15.1.2375.7; Thu, 24 Dec 2026 16:45:32 +0300
+Message-ID: <8758f2d1-8d16-4e08-bc1d-e3df80ec6b83@paragon-software.com>
+Date: Thu, 24 Dec 2026 14:45:30 +0100
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -65,73 +65,91 @@ List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] fs/ntfs3: read DeleteIndexEntryAllocation entry size
- after validation
-To: Mar Dominguez <mar@talkjune.com>, <ntfs3@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>
-References: <9ROauMEaWamI9pkChU3rnKhgV10ghDdQwDvE@talkjune.com>
- <uAPqNHSkRPp2oPkctZywgqO0ciCzxaZxUShu@talkjune.com>
+Subject: Re: [PATCH] fs/ntfs3: clear an open attribute's name_len when it has
+ no name
+To: Piyus Kedia <piyus@iiitd.ac.in>, <ntfs3@lists.linux.dev>
+CC: <linux-kernel@vger.kernel.org>, Kapil Vaswani <kapil@presceralabs.ai>
+References: <20261208084525.3879597-1-piyus@iiitd.ac.in>
 Content-Language: en-US
 From: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-In-Reply-To: <uAPqNHSkRPp2oPkctZywgqO0ciCzxaZxUShu@talkjune.com>
+In-Reply-To: <20261208084525.3879597-1-piyus@iiitd.ac.in>
 Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 7bit
 X-ClientProxiedBy: vdlg-exch-02.paragon-software.com (172.30.1.105) To
  vdlg-exch-02.paragon-software.com (172.30.1.105)
 
-On 12/7/26 07:29, Mar Dominguez wrote:
+On 12/8/26 09:45, Piyus Kedia wrote:
 
-> DeleteIndexEntryAllocation reads e->size at ib + attr_off before
-> check_index_buffer() and check_if_alloc_index() have validated
-> attr_off.  attr_off comes from the log record, so the read can land up
-> to 64 KiB past the index buffer that was read for the operation:
+> log_replay() keeps the name of an open attribute in oe->ptr and its
+> length in oe->name_len.  For a version 1 log it takes the entries as
+> they are in the log, name_len included, and sets ptr to NULL: for the
+> open attribute table and for an OpenNonresidentAttribute record without
+> undo data.  Only the version 0 conversion clears name_len as well.
+> Unless the attribute names dump gives the entry a name, the loop that
+> reopens the attributes then passes the NULL name and the name_len from
+> the log to ni_find_attr() and attr_create_nonres_log().  Mounting a
+> crafted image whose OpenNonresidentAttribute record has name_len 4 and
+> no undo data:
 >
->    BUG: KASAN: slab-out-of-bounds in do_action.isra.0+0x7633/0x9a60
->    Read of size 2 at addr ffff888003dfb010 by task init/1
->    Call Trace:
->     do_action.isra.0+0x7633/0x9a60
->     log_replay+0xcf97/0xd9a0
->     ntfs_loadlog_and_replay+0x3f3/0x510
->     ntfs_fill_super+0x122f/0x45d0
->    The buggy address is located 16 bytes to the right of
->     allocated 4096-byte region [ffff888003dfa000, ffff888003dfb000)
+>    BUG: KASAN: null-ptr-deref in log_replay+0x779e/0x8c30
+>    Read of size 8 at addr 0000000000000000 by task hunt/9470
+>     __asan_memcpy (mm/kasan/shadow.c:105)
+>     attr_create_nonres_log (fs/ntfs3/fslog.c:3091)
+>     log_replay (fs/ntfs3/fslog.c:4926)
+>     ntfs_loadlog_and_replay (fs/ntfs3/fsntfs.c:330)
+>     ntfs_fill_super (fs/ntfs3/super.c:1470)
 >
-> Read the size only after the entry has been validated, as
-> DeleteIndexEntryRoot does.
+> If the file has an attribute of that type and name length,
+> mi_find_attr() calls memcmp() on the NULL name first and the mount
+> oopses.
 >
-> Found and written with an LLM coding assistant.
+> Clear name_len together with ptr.
+>
+> This was found with syzkaller driven by an AI agent; the fix and this
+> changelog were drafted with Claude Code and reviewed and tested by us.
 >
 > Fixes: b46acd6a6a62 ("fs/ntfs3: Add NTFS journal")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Mar Dominguez <mar@talkjune.com>
+> Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+> Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
 > ---
->   fs/ntfs3/fslog.c | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
+> Needs a crafted image.  Tested with KASAN on d70570cf8003 (fs/ntfs3 as in
+> mainline c3500c5ef648) and with next-20261204's fslog.c on it.  Before,
+> on each: this report from the image above (3 of 3, 2 of 2) and from one
+> with name_len 4 in the open attribute table (1 of 1), and the memcmp()
+> oops from one that opens the root directory's $INDEX_ALLOCATION (1 of 1).
+> After: 0 of 14 and 0 of 7, all mounts succeed.  With name_len 0 the image
+> mounts on every kernel.  Reproducer available on request.
+>
+>   fs/ntfs3/fslog.c | 2 ++
+>   1 file changed, 2 insertions(+)
 >
 > diff --git a/fs/ntfs3/fslog.c b/fs/ntfs3/fslog.c
-> index f2859d0872..10ac25f840 100644
+> index bb8d40bb5869..0136f3d5a05b 100644
 > --- a/fs/ntfs3/fslog.c
 > +++ b/fs/ntfs3/fslog.c
-> @@ -3773,7 +3773,6 @@ static int do_action(struct ntfs_log *log, struct OPEN_ATTR_ENRTY *oe,
->   		ib = Add2Ptr(buffer_le, roff);
->   		hdr = &ib->ihdr;
->   		e = Add2Ptr(ib, aoff);
-> -		esize = le16_to_cpu(e->size);
->   
->   		if (is_baad(&ib->rhdr))
->   			goto dirty_vol;
-> @@ -3785,6 +3784,7 @@ static int do_action(struct ntfs_log *log, struct OPEN_ATTR_ENRTY *oe,
->   			goto dirty_vol;
->   		}
->   
-> +		esize = le16_to_cpu(e->size);
->   		e1 = Add2Ptr(e, esize);
->   		used = le32_to_cpu(hdr->used);
->   
+> @@ -4492,6 +4492,7 @@ int log_replay(struct ntfs_inode *ni, bool *initialized)
+>                  }
+>
+>                  oe->is_attr_name = 0;
+> +               oe->name_len = 0;
+>                  oe->ptr = NULL;
+>          }
+>
+> @@ -4809,6 +4810,7 @@ int log_replay(struct ntfs_inode *ni, bool *initialized)
+>                  } else {
+>                          oe->ptr = NULL;
+>                          oe->is_attr_name = 0;
+> +                       oe->name_len = 0;
+>                  }
+>
+>                  goto next_log_record_analyze;
+> --
+> 2.34.1
 
 Hello,
 
-This patch (3/3) is applied, thanks. Other patches will be applied soon.
+Your patch is applied, thanks.
 
 Regards,
 Konstantin
