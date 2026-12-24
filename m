@@ -1,81 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798078976;
-	b=oHAlb4QebKvsOQoaQioKSUsC7lLmTsm0m6nzgE7Ve1Hx7Q5bnEMMHcAYyjCslI6Xhyfq
-	 fHkie5bLbCoke3ihnBycjgCNTwsPBDnKynYiR+BL5oLIJZzB030FkYo/kyUfg7X1b6WPS
-	 s7YzsyRagiSPDITllR9qhFxj9FgGHBLorlOjYLRSlDVbQIP9biqWpActA7akD7El/RYlV
-	 HEP65FD9eNsJBrXMrrohPXDZ8iJtmYY6HF5T3YVvpqmA4wVpz2Z6eUmQtlZnlFHcuxUI7
-	 VOq6HlXnQ8VEwp7wi2dVbdvqrd5OO76vZp+VxI3jvm/TILzsSKWd3/uZI26EUrU93Cg==
+	t=1798078980;
+	b=RNiHjKktVbit8pAgdH2rW892JTsBe+MeLzTq+RJ0RuGmNgduvN22B3d48wu3D1kLmlIa
+	 Pi/hs6BqeE/LFSXn3/NneeqDyHRPdxuCFoVEiPLy4g19A8dJ6BhfFF8IPJDyafvOUT7/0
+	 tr1FWcGHxIQIY/0qV/5+fV430xqW0ghryk3uMGaNIhQImC1yWVvT8+qvQ+w2+bF7GJ1d7
+	 q2PgSw9VlxNZ2C/TKJPhBcsneoQ8eeNH9Lyn8mZTsaCnFXnLA9Q6F8RkOQAQi+tOBaPJO
+	 Qr/Mz/R80ijrx/i88GKg4FxZ6/fsgnFtszrgmQbT2s1g/o55L/9qXTlGkxSctlsI4oQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798078976;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798078980;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=xDqVgLE0AOe4OaKeOl/1XH18kE6r0wrJsdhWOd1zkWM=;
-	b=ArCCM0SKNuuhAFEJrUBFCFoPeJ/spqYikrOcgY759gTAV3xC/3IbODJhnMykwtFloplW
-	 OcKJ1irtrCV6jF8kK7ZuV6CocpLU+Nt4Wueq9lZvI+I1ecAoP5Dyk2m3sDGJ4F0fQCRlg
-	 LbeEfRBRdLGzRQ7VNYNiAQ/vA2JHfpBK+0zQDYzJvoZqUPuL5oAHivXgns+4YlM/BWvd3
-	 DIYn/wU6ZyNTc6MyL86f9HaoqKNeaY26sHN4/N31Hs5pkI8kgD8LcRSUdnI8CuC49tqg+
-	 SSAlftk+Ni6aCePhJ8J+7Ey56sISO/hf+Fe+AAYNHEdel2kJBNU+S7JpufnWJ9rn+/w==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=XjUZXwdeKAvhCrQgHewwRlln2JFIWv/21DEVfjhGusU=;
+	b=Q3pfsdTtUEMlpJeM99LGHxL2e72CgHd80nxok521xdVh9LArMvMblNEXxGZ9oW4W2cxr
+	 hqYC2Pnjle4vQekb7m0dOXLsW15Hhs8rPX9GyNSoVFlnYAB67UC+kwtPb4MWbsMWjhf34
+	 7mydh6bV6aPIUO/Y6lnQreerpYKtJLhJSDKOCwlALRgHUM5XbXDAzkdSTuxEJaIzzx6hA
+	 FyscWiqIatrMa8kes4az26L8LbBPNI85WizewPJSo9GSvtqgIgcvd9k4E3ntWBYgE/mwF
+	 /REyAS/dbpuIUhMbU0F0SXyW066yva8+VNn2SCbob3sWB3lCruBOUg3jC/JPan4HIwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eIQH6haU;
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w9W12b24;
+	arc=none smtp.remote-ip=209.85.215.173
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D3FC606A31F
-	for <ntfs3@lists.linux.dev>; Thu, 24 Dec 2026 02:22:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D3FC606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59E9A606A31F
+	for <ntfs3@lists.linux.dev>; Thu, 24 Dec 2026 02:22:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59E9A606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eIQH6haU
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce1ded16011so1398954a12.1
-        for <ntfs3@lists.linux.dev>; Wed, 23 Dec 2026 18:22:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w9W12b24
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce4444892a7so982223a12.2
+        for <ntfs3@lists.linux.dev>; Wed, 23 Dec 2026 18:22:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798078975; x=1798683775; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xDqVgLE0AOe4OaKeOl/1XH18kE6r0wrJsdhWOd1zkWM=;
-        b=eIQH6haUoCIp2pQB/NJK4aJfO/ybr1BIT6YGwBEV0mYNDkA63E0dJWUHnIT5N/gZNf
-         cFSMQJ2eiMXTb2NFOFwV2+yskaJJq4KxtIKSZDoQlNZn9yeLuRQfE8+Re2LPCp03mTUz
-         dnqIKlzFgIq/FrQEs5/wFUE9UrSfq4XH2P5+EYwaICKFYpGk6fysFmwqq9R09aLjjhPq
-         5kVZebHN412VBFbbwRLuEQ0TwA831r3FiphDiFs1RNn+5B2Yhv/jooaTD2bjFUJ5zUAu
-         +6QeWCjL2z4/rGzvILT/rw/fJK3yVowmSEPS3fiAn7FOSlg5EifXvO7tes+BrH0NvpG2
-         w7Rg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798078975; x=1798683775;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798078979; x=1798683779; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xDqVgLE0AOe4OaKeOl/1XH18kE6r0wrJsdhWOd1zkWM=;
-        b=xM5KOGhT6lYhEBKGgFCZhtyH3LNoh61VSg1XUXdu8n88frgPZ1aIXFGAJQ3wrov/Xm
-         gl96yw1eqxGqggEAjlYNP6wAdFY136UM+5UTLHXM0Yj6LCZ5hvmfkxLymJOJ2hZ1so1M
-         MD2YlV3x8uTgkWpDO5fONp5tY7ifFVUSiFoR7fZo1nsw6HNTwtsees6QujNtMgGUgLLq
-         LKBaGFb6q8ePDSX3dpu9UaBgDiLRHhBpy04NMyj8Ksdsn5Blw1zTuikbvWveLORW6um/
-         cswlR53q73Jw6CMypQJmBqUTVJ3FV3MIRlMrm6FNMZBNRq/9suAwiNFJ3HH196LfILoL
-         4foA==
-X-Gm-Message-State: AB4q+uERicGmWiHtvJXn2qDpgqCJJ0a7AHSdqkqlPEefFZh0QbovDftO
-	fxXtUB3c4ZPgBoTrvCcwjGe7V98ZTwVWa0JwefEDE3lKCOQWEwlWJr3y
-X-Gm-Gg: AZFdTZdRwiEpFe0vAhmrHaz5UhxQw/ciDnflfKQMoJOVXU/7by9lYOqUbKecy7RZk+I
-	Ln/kAikqSSEPXkHW8/zcqs0W5t6FT3DC2h/hWbU/g/0ONN9+kGpxm/QyjYxhv5ba0GHKhGq5HtK
-	LH+6aoLV/r6IZvIEIn5V2MHmHIAoM7cZHAdF5NZbPRGAYQAJxytVITy9FP8CQTblOvGw+5aWL/u
-	7FJvQ8tLD0BehuNSKKRAr9NYjNVJpEIrFdm2UlJLUC7W/024uBh1E9ufP72MeYx/0REGQ9RUoXv
-	NUSVTHjNxfa44QTb+qBkYMfi1PRilaUAL2yLG8X+krN9QULZM48N4gYBM1//x/3m3Rn3YSRf/64
-	QSXxx5FSNVlYTwhsNfz+uo94u0SkEyZS7huzc+w6JJ5m2Cy45qqNJGOT6xLQIdtILRxkKhF7LKE
-	OOGBi21r1vGVikki2Cvov1rxyafAvCKYhEhxKRh7qZ2/vxpNRu6ugiMNh1E8Ik9pFARVeQ3NsFm
-	MAZyzwZYmAOzZ9HIih5E9cj9FWBFXkXbEuYEw5zGXAkmtJERV3B8ZOGMlG2Ic9gwKB8P2DQCSod
-	ZvXrpgySWW2Ql8Pzqe0j6xEoLq31OnCCypIg70jSbsuy2arFaV5B8yDd1sFOOGYBsfwzQXmq7HI
-	LneQo5SgnZx5PprY/By5qLgDpfiMBHQ==
-X-Received: by 2002:a17:90a:da8f:b0:3bb:7cb7:a754 with SMTP id 98e67ed59e1d1-3bbbb454e4bmr6073845a91.33.1798078975357;
-        Wed, 23 Dec 2026 18:22:55 -0800 (PST)
+        bh=XjUZXwdeKAvhCrQgHewwRlln2JFIWv/21DEVfjhGusU=;
+        b=w9W12b24/5RzMyr52VW4N+hd7gE9XDAekyRY5ntAqFMMRnVqf+32dlR5PiaGCheELb
+         ZI6ZMK/xvji+Tf3rFN3bYHtWcS6D+e+qlmgKbUSUpeDwmPt4vEdSmVGJwjtttfRXdFuZ
+         ZHiFBdJuDgdhwQiJxMXPgM92vOsOZmu6S4lfjUM5EZQFcV+kbdrVip68R9Mmuvf2QCfU
+         nVHFTfTQ6PbTm+aaK6eEQ+59jUSShUR4XSvSH3Q6LiwadP63nlEl7EeZ/KulyWf7Z5VR
+         /D3MqIVG9WivBJNnaOweYM74AxbujX8VsQK7IZBatqAOQPCz6eJyj+HpDbAmBQbZN8yP
+         V9VA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798078979; x=1798683779;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XjUZXwdeKAvhCrQgHewwRlln2JFIWv/21DEVfjhGusU=;
+        b=Ta5RRxKkwoDWpJP67qSaF/0PyaIgaJ5BdHqsnKWOJo8lD4/+A12QYw+yn58nkQLPka
+         rl+7abZkKlFUA7OvQ/cQLXkmKWJJI+SzLl9B72MliKzGRVMUpFXFUuGel/fXs3i6xYD7
+         sxWZ7e9u8U8LFXLgackCZABaHq3aGWf0bd3iqfJ6FaN9mmdE3Ie2VT1ljk93nDFhAL5G
+         EwhB8/Ysd9jMwm6U2rXdMEhZfOQHZXu4tJrYu1Le7V5qxTFEYI0yij5htCMHPEX2VHQV
+         zaL4mYQuF09wiVDXN55RNT+fc9xNTv0vDyXNfbi7KReDoSOudOMHjId1QoonvFDjbFEX
+         fclA==
+X-Gm-Message-State: AB4q+uGipfnHl8QNsumMuTMNxRkDwdqGTB8LcEs0n5aj3QWcmivsMPSM
+	1cd/WQ2nqij8oVRKaZefhwPRrTwVl4Ui8a5xeVIgpD5zBWtmhZyne/jG
+X-Gm-Gg: AZFdTZcpnx/zG9C4zTGWfhNT9ygx7sIEMC6kxY3VgRMeE9EtOgpkEnihoduQ4Nk/ze5
+	pjQwKaPeL8mTHKXPG+zWadWDbOHmfF0Yruer1+kuuepcsr5IMUd4k7ajzpg9tVzHEjS3SbUwBDW
+	A7ZdnWAFq90uEhNl7BudLqYVWelpRn37M0/1306fdRWp75bP9GctD5lZdk3LSoVaOMYMn6q2B61
+	+B8V2sRSlGo6ipFseJPO+UldYIJyyvtNxteDi65MHlEBrl0FkTijfrCc2aYYORBy43xq9+z2oLP
+	NLgPsoTwzNeYBWDN5FrC5xWN6+xI7Niuj+IFgZQj+37qqvGBVjtKD6f3C2h53seZWbaisfrnKVf
+	voASOHS0EO0zuORTaVosyGVaJBcitGh+CezG3Jy5bXJY6XvgwIG8oW5p+E82kS5rtmeGS6QBH0j
+	fn3EcTLm1HrYZe/pFf+bNfr8adRXRn2d3KwS4jKGbI6tdw398SYE6v9r6YeUMdFqU3usm6+741u
+	YTsquLTi6pENfbPCncXSimuiN6zyODqyV35Tg5z63R8/A8Jp0dPj/75peQMtmJZ7KpuUHVxH00N
+	YRh9+o2X6m7eTL3Ml92Y93E4WnTxpEjnNNkq1Q1mzuAyVa3sfvJ9q3JFU3IyO7BjlE5bNsdrbHv
+	nMz+mEBhh
+X-Received: by 2002:a17:90b:2645:b0:3bb:9fc6:2ea with SMTP id 98e67ed59e1d1-3bbbb49a685mr6007573a91.46.1798078978662;
+        Wed, 23 Dec 2026 18:22:58 -0800 (PST)
 Received: from localhost.localdomain ([14.22.11.167])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b092c858sm24954315a91.15.2026.12.23.18.22.52
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b092c858sm24954315a91.15.2026.12.23.18.22.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 18:22:55 -0800 (PST)
+        Wed, 23 Dec 2026 18:22:58 -0800 (PST)
 From: Ziheng Zhang <zyhengzhang@gmail.com>
 To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Cc: ntfs3@lists.linux.dev,
@@ -87,10 +89,12 @@ Cc: ntfs3@lists.linux.dev,
 	Hungyu Lin <dennylin0707@gmail.com>,
 	Piyus Kedia <piyus@iiitd.ac.in>,
 	Ziheng Zhang <zyhengzhang@tencent.com>
-Subject: [PATCH 0/4] fs/ntfs3: protect system files and fix MFT locking
-Date: Thu, 24 Dec 2026 10:22:38 +0800
-Message-ID: <cover.1798077277.git.zyhengzhang@tencent.com>
+Subject: [PATCH 1/4] fs/ntfs3: make base system files immutable
+Date: Thu, 24 Dec 2026 10:22:39 +0800
+Message-ID: <fb88116bab052cbb388b5ee53c58067f4d8acece.1798077277.git.zyhengzhang@tencent.com>
 X-Mailer: git-send-email 2.43.7
+In-Reply-To: <cover.1798077277.git.zyhengzhang@tencent.com>
+References: <cover.1798077277.git.zyhengzhang@tencent.com>
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -104,114 +108,148 @@ Content-Transfer-Encoding: 8bit
 
 From: Ziheng Zhang <zyhengzhang@tencent.com>
 
-This series addresses two related issues in the handling of NTFS system
-files and MFT record allocation, followed by a reservation-zone
-improvement and a dead-code cleanup:
+By default, ntfs3 hides NTFS metadata files from readdir(), but they
+remain accessible by name via ntfs_lookup() -> dir_search_flags()
+regardless of the showmeta mount option.  When mounted without
+sys_immutable (the default), these base metadata inodes are bound to the
+full file inode/file operations without S_IMMUTABLE, and only
+ntfs_unlink_inode() and ntfs_rename() reject metadata files.
 
-- On a default mount (without sys_immutable), userspace can modify base
-  NTFS system files through ordinary file operations, fileattr changes,
-  and O_CREAT alternate data stream lookups.  In particular, mutations
-  to /$MFT can enter internal MFT allocation paths without holding the
-  locks expected by ntfs_look_free_mft().
-- During MFT expansion, nested ntfs_look_free_mft(..., mft=true, ...)
-  calls can recursively acquire sbi->mft.ni->file.run_lock when the MFT
-  reservation zone is exhausted.
+As a result, userspace can open /$MFT or other base metadata files for
+writing, call write()/fallocate()/truncate(), link them, or modify their
+extended attributes and permissions (via setxattr(), chmod()/chown() ->
+ntfs_save_wsl_perm() / ntfs_acl_chmod() -> ntfs_set_ea()).  Furthermore,
+two paths bypass S_IMMUTABLE even when set:
 
-Note on scope: this series addresses recursive acquisition of the MFT
-run_lock (sbi->mft.ni->file.run_lock).  The separate MFT bitmap lock
-(sbi->mft.bitmap.rw_lock) recursion during $MFT::$BITMAP expansion is
-addressed by Sasha Levin's pending patch [3].
+- ntfs_fileattr_set() lets a privileged caller clear S_IMMUTABLE or
+  modify flags on base system files via FS_IOC_SETFLAGS (chattr -i) or
+  FS_IOC_FSSETXATTR / file_setattr(2).
+- ntfs_init_ads_node() creates a new named $DATA attribute (alternate
+  data stream) during lookup when LOOKUP_CREATE is set (e.g.
+  open("/$MFT:stream", O_CREAT | O_RDONLY)), mutating the base inode via
+  ni_insert_resident() before VFS checks IS_IMMUTABLE() on the target.
 
-Series overview:
-- Patch 1 makes non-directory base NTFS system files immutable, blocks
-  fileattr changes on them, and rejects LOOKUP_CREATE ADS creation on
-  immutable base inodes.
-- Patch 2 prevents recursive acquisition of the MFT run_lock in nested
-  ntfs_look_free_mft() calls.
-- Patch 3 attempts to replenish a depleted MFT reservation zone with
-  contiguous free records to reduce allocation failures during
-  subsequent MFT extensions.
-- Patch 4 removes the now-unreachable reserved_bitmap fallback and its
-  unused fields, and updates the stale recursive comment above
-  ntfs_extend_mft().
+Modifying base NTFS system files from userspace can corrupt the volume.
+Specifically for $MFT, userspace modifications can violate the internal
+MFT locking contract on current mainline: write()/fallocate()/truncate()
+on /$MFT can reach attr_set_size_ex($MFT, ATTR_DATA) ->
+ni_ins_attr_ext(..., is_mft_data=true) -> ntfs_look_free_mft(...,
+mft=true), and setxattr()/link() on /$MFT can reach
+ni_create_attr_list($MFT) -> ntfs_look_free_mft(..., mft=true), without
+holding sbi->mft.bitmap.rw_lock (and for ni_create_attr_list(), without
+sbi->mft.ni->file.run_lock either), allowing lockless races with
+concurrent file creations.
 
-Patches 1 and 2 are intended for stable kernels (Patch 2 depends on the
-protection introduced by Patch 1).  Patches 3 and 4 are not intended for
-stable backporting.
+Always mark non-directory base NTFS system files (ino < MFT_REC_FREE &&
+!S_ISDIR(mode)) with S_IMMUTABLE in ntfs_read_mft(), regardless of the
+sys_immutable mount option, reject fileattr modifications on them in
+ntfs_fileattr_set(), and forbid LOOKUP_CREATE ADS creation on immutable
+base inodes in ntfs_init_ads_node().  Directories are skipped so that
+the root directory (ino 5) and $Extend (ino 11) remain usable.  The
+ino < MFT_REC_FREE boundary is used instead of ntfs_is_meta_file()
+because $ObjId/$Quota/$Reparse/$UsnJrnl record numbers are only recorded
+in sbi after their inodes are read by ntfs_read_mft(), and this matches
+the record number boundary used by fs/ntfs in commit f72df3a4c33b
+("ntfs: make system files immutable to prevent corruption").
 
-Relation to pending patches on ntfs3@lists.linux.dev:
-- [1] Sasha Levin, "[PATCH 1/2] fs/ntfs3: do not create streams on
+Update Documentation/filesystems/ntfs3.rst accordingly.
+
+Fixes: 82cae269cfa9 ("fs/ntfs3: Add initialization of super block")
+Fixes: 33f29fc7c67e ("fs/ntfs3: add fileattr support")
+Fixes: be310476e886 ("fs/ntfs3: Add basic support for alternative data streams")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Zhang <zyhengzhang@tencent.com>
+---
+Notes:
+- Sasha Levin's pending "[PATCH 1/2] fs/ntfs3: do not create streams on
   system files"
-  https://lore.kernel.org/ntfs3/20261220212349.1731228-1-sashal@kernel.org/
-  and [2] "[PATCH 2/2] fs/ntfs3: keep named streams on $MFT out of the
-  $MFT::$DATA path"
-  https://lore.kernel.org/ntfs3/20261220212349.1731228-2-sashal@kernel.org/:
-  [1]'s ntfs_is_meta_file() check covers metadata records identified by
-  ntfs_is_meta_file(), including metadata files outside the first 16 MFT
-  records.  The IS_IMMUTABLE() check in Patch 1 also covers immutable
-  regular files (via chattr +i or sys_immutable).  Both patches modify
-  the same location in ntfs_init_ads_node() and require a small conflict
-  resolution.
-- [3] Sasha Levin, "[PATCH] fs/ntfs3: do not retake the MFT bitmap lock
-  while extending $MFT"
-  https://lore.kernel.org/ntfs3/20261216155352.896326-1-sashal@kernel.org/:
-  [3] fixes recursive acquisition of the MFT bitmap lock and explicitly
-  leaves the nested run_lock recursion unresolved.  Patch 2 addresses
-  the latter.  Patches 2 and 4 overlap with [3] in ntfs_look_free_mft()
-  and struct ntfs_sb_info and require conflict resolution when applied
-  together.  I am happy to rebase this series on top of Sasha's patches
-  if that is the preferred merge order.
-- [4] Hungyu Lin, "[PATCH v2] fs/ntfs3: accept unchanged read-only
+  (https://lore.kernel.org/ntfs3/20261220212349.1731228-1-sashal@kernel.org/,
+  part of a 2-patch series with "[PATCH 2/2] fs/ntfs3: keep named
+  streams on $MFT out of the $MFT::$DATA path",
+  https://lore.kernel.org/ntfs3/20261220212349.1731228-2-sashal@kernel.org/)
+  adds an ntfs_is_meta_file() check covering metadata files including
+  records outside the first 16 MFT records.  The IS_IMMUTABLE() check
+  here also covers immutable regular files (via chattr +i or
+  sys_immutable).  Both patches modify the same location in
+  ntfs_init_ads_node() and require a small conflict resolution.
+- Piyus Kedia's pending fix for attribute list cleanup on stream inode
+  eviction
+  (https://lore.kernel.org/all/20261207170045.2895105-1-piyus@iiitd.ac.in/)
+  is also relevant to failed ADS lookups and applies independently of
+  this patch.
+- In ntfs_fileattr_set(), this patch applies cleanly in either order
+  with Hungyu Lin's "[PATCH v2] fs/ntfs3: accept unchanged read-only
   fileattr flags"
-  https://lore.kernel.org/ntfs3/20261204082133.58562-1-dennylin0707@gmail.com/:
-  Patch 1 applies cleanly in either order with [4].
-- [5] Piyus Kedia, "[PATCH] fs/ntfs3: do not free the base inode's
-  attribute list with a stream"
-  https://lore.kernel.org/all/20261207170045.2895105-1-piyus@iiitd.ac.in/:
-  relevant to failed ADS lookups and applies independently of this
-  series.
+  (https://lore.kernel.org/ntfs3/20261204082133.58562-1-dennylin0707@gmail.com/).
+  There is a context conflict with the pending ptime RFC v4 in
+  ntfs_fileattr_set().
+- Older stable kernels without fileattr and ADS support require an
+  adjusted backport of the base system file protection.
 
-Base tree and applicability:
-- Based on Paragon linux-ntfs3 master/devel (6ad211033e3e), which
-  includes 3435277b32fa ("fs/ntfs3: check wnd_set_used() in
-  ntfs_look_free_mft()").
-- All 4 patches apply cleanly to linux-next (742bc5bf1c12).
-- Patches 1-3 apply cleanly to torvalds/linux master (204d9a62039b).
+ Documentation/filesystems/ntfs3.rst |  4 +++-
+ fs/ntfs3/file.c                     |  4 ++++
+ fs/ntfs3/inode.c                    | 11 +++++++++++
+ 3 files changed, 18 insertions(+), 1 deletion(-)
 
-Testing:
-- Built fs/ntfs3/ with W=1 after each patch on x86_64 with
-  CONFIG_PROVE_LOCKING=y, POSIX ACL and LZX/XPRESS support.  Also built
-  the final series as a module with CONFIG_NTFS3_64BIT_CLUSTER=y (W=1):
-  no build warnings.
-- scripts/checkpatch.pl --strict reported no errors, warnings or checks.
-- Tested default, sys_immutable, and nocase mounts under QEMU with
-  CONFIG_PROVE_LOCKING=y (ADS was enabled in all configurations tested).
-  Verified that opening base metadata files for writing, changing their
-  file attributes, and creating alternate data streams were rejected
-  with -EPERM.  Additional tests on $MFT covered truncate, chmod, chown,
-  xattr, link, rename, and unlink.
-- On a default mount, verified normal directory (root and $Extend) and
-  regular file operations, including ADS access on immutable regular
-  files.
-- Created 55,000 files on a fragmented 4K-cluster volume using eight
-  workers with periodic low-record unlinks, then unmounted and remounted
-  the volume and created another 10,000 files.  No operation failures or
-  lockdep warnings were observed.
-
-Ziheng Zhang (4):
-  fs/ntfs3: make base system files immutable
-  fs/ntfs3: avoid recursive MFT run_lock acquisition
-  fs/ntfs3: replenish depleted MFT reservation zones
-  fs/ntfs3: remove unreachable reserved_bitmap MFT fallback
-
- Documentation/filesystems/ntfs3.rst |   4 +-
- fs/ntfs3/file.c                     |   4 +
- fs/ntfs3/fsntfs.c                   | 191 ++++++++++++----------------
- fs/ntfs3/inode.c                    |  11 ++
- fs/ntfs3/ntfs_fs.h                  |   8 --
- 5 files changed, 100 insertions(+), 118 deletions(-)
-
-
-base-commit: 6ad211033e3e31dbbc8c6c1b8a0949adc7ddf2e9
+diff --git a/Documentation/filesystems/ntfs3.rst b/Documentation/filesystems/ntfs3.rst
+index e1d86dcc3316..bf7c1c0d2ad2 100644
+--- a/Documentation/filesystems/ntfs3.rst
++++ b/Documentation/filesystems/ntfs3.rst
+@@ -67,7 +67,9 @@ this table marked with no it means default is without **no**.
+ 
+    * - sys_immutable
+      - Files with the Windows-specific SYSTEM (FILE_ATTRIBUTE_SYSTEM) attribute
+-       will be marked as system immutable files.
++       will be marked as system immutable files.  Non-directory base NTFS
++       system files (MFT records 0..15) are always marked immutable regardless
++       of this option.
+ 
+    * - hide_dot_files
+      - Updates the Windows-specific HIDDEN (FILE_ATTRIBUTE_HIDDEN) attribute
+diff --git a/fs/ntfs3/file.c b/fs/ntfs3/file.c
+index a02244e3b532..6a791659696c 100644
+--- a/fs/ntfs3/file.c
++++ b/fs/ntfs3/file.c
+@@ -142,6 +142,10 @@ int ntfs_fileattr_set(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 	if (unlikely(is_bad_ni(ni)))
+ 		return -EINVAL;
+ 
++	/* Base NTFS system files are managed by the driver and immutable. */
++	if (inode->i_ino < MFT_REC_FREE && !S_ISDIR(inode->i_mode))
++		return -EPERM;
++
+ 	if (fileattr_has_fsx(fa))
+ 		return -EOPNOTSUPP;
+ 
+diff --git a/fs/ntfs3/inode.c b/fs/ntfs3/inode.c
+index c31423c4e0c1..5518be74b99a 100644
+--- a/fs/ntfs3/inode.c
++++ b/fs/ntfs3/inode.c
+@@ -502,6 +502,14 @@ static int ntfs_read_mft(struct inode *inode, const struct cpu_str *name,
+ 		inode->i_flags &= ~S_IMMUTABLE;
+ 	}
+ 
++	/*
++	 * Base NTFS system files (MFT records 0..15) are maintained by the
++	 * driver itself; always mark non-directory ones immutable regardless
++	 * of sys_immutable so userspace cannot corrupt them.
++	 */
++	if (ino < MFT_REC_FREE && !S_ISDIR(mode))
++		inode->i_flags |= S_IMMUTABLE;
++
+ 	inode->i_mode = mode;
+ 	if (!(ni->ni_flags & NI_FLAG_EA)) {
+ 		/* If no xattr then no security (stored in xattr). */
+@@ -565,6 +573,9 @@ static int ntfs_init_ads_node(struct inode *inode, const __le16 *ads_name,
+ 			return -ENOENT;
+ 		}
+ 
++		if (IS_IMMUTABLE(&nb->vfs_inode))
++			return -EPERM;
++
+ 		/* Create new ADS. */
+ 		err = ni_insert_resident(nb, 0, ATTR_DATA, ads_name, ads_len,
+ 					 &attr, NULL, NULL);
 -- 
 2.43.7
+
