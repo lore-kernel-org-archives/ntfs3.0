@@ -1,54 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798050757;
-	b=elsH/BZJWnB49U9B5ToyOrNrSZzh8COWOYpyi2wXO/ASC5CBUDCXkifgtzUWXzUOVIIg
-	 MahPbttgVFumhSP+olc2ktcMaZHKnW/x5GvhrzfV9y9GNT/PgE7VDFtXwV4OmgVb7fed4
-	 TREk8iWdgx6p+5OO1v+aoyb8R+v0eRjGZc852CIM9Bd15m3nEY6IgeyYJCwEbK5feaZmo
-	 B6cZEz/PCZf/gDHZD8adohLlrj2towPbe2o0j6goBKJ4lF+NXvtft+UzXfR//INswa8xM
-	 6dcekOScdkgJ9ay3V5TWcSo3qI2gl1l4BwQd565Ks7G699oZmj35tFgqcu6mW5WqtAA==
+	t=1798078976;
+	b=oHAlb4QebKvsOQoaQioKSUsC7lLmTsm0m6nzgE7Ve1Hx7Q5bnEMMHcAYyjCslI6Xhyfq
+	 fHkie5bLbCoke3ihnBycjgCNTwsPBDnKynYiR+BL5oLIJZzB030FkYo/kyUfg7X1b6WPS
+	 s7YzsyRagiSPDITllR9qhFxj9FgGHBLorlOjYLRSlDVbQIP9biqWpActA7akD7El/RYlV
+	 HEP65FD9eNsJBrXMrrohPXDZ8iJtmYY6HF5T3YVvpqmA4wVpz2Z6eUmQtlZnlFHcuxUI7
+	 VOq6HlXnQ8VEwp7wi2dVbdvqrd5OO76vZp+VxI3jvm/TILzsSKWd3/uZI26EUrU93Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798050757;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=fs64dKSn4kTTS1XsLCOJyVxnbEJgj0ST38b/YWoibP4=;
-	b=xMmBp9ml2cpWaH2BSmGkUb/q5CPyRXXGCkcppftiogL1+QcChXt2nHWCGTQ5/rQl2C7q
-	 i2p8vdYqsO93wXfapbAbfUhqg6xK5LBt7a1N40Zbh77ukeikwvBa+XHpMaTFnaST/6Bjl
-	 39PfYJzMgqNsE4d3SH18weRBIZLcYW92JAezUjYzdIEA5FQz2Dj/87gOO8rb384iDWaaE
-	 HkQM6Js3TUjKfcQTglsgPd5vZtMuaY0bgnx7Rsv0KZ3QuRR3UHeL7M+E5mdcehjOY3Ev+
-	 WG6URJHq8x/NUf/2zmveZw3DNk+9glpTJSdQisYZ/SlVxQgwtf9MHdlHEVlGCwIlQgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798078976;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=xDqVgLE0AOe4OaKeOl/1XH18kE6r0wrJsdhWOd1zkWM=;
+	b=ArCCM0SKNuuhAFEJrUBFCFoPeJ/spqYikrOcgY759gTAV3xC/3IbODJhnMykwtFloplW
+	 OcKJ1irtrCV6jF8kK7ZuV6CocpLU+Nt4Wueq9lZvI+I1ecAoP5Dyk2m3sDGJ4F0fQCRlg
+	 LbeEfRBRdLGzRQ7VNYNiAQ/vA2JHfpBK+0zQDYzJvoZqUPuL5oAHivXgns+4YlM/BWvd3
+	 DIYn/wU6ZyNTc6MyL86f9HaoqKNeaY26sHN4/N31Hs5pkI8kgD8LcRSUdnI8CuC49tqg+
+	 SSAlftk+Ni6aCePhJ8J+7Ey56sISO/hf+Fe+AAYNHEdel2kJBNU+S7JpufnWJ9rn+/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.65
-Received: from mail-oa2-f1.google.com (mail-oa2-f1.google.com [74.125.231.65])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eIQH6haU;
+	arc=none smtp.remote-ip=209.85.215.175
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B07E6606A31F
-	for <ntfs3@lists.linux.dev>; Wed, 23 Dec 2026 18:32:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B07E6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oa2-f1.google.com with SMTP id 586e51a60fabf-50ff7cb181eso264163fac.0
-        for <ntfs3@lists.linux.dev>; Wed, 23 Dec 2026 10:32:36 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D3FC606A31F
+	for <ntfs3@lists.linux.dev>; Thu, 24 Dec 2026 02:22:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D3FC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eIQH6haU
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce1ded16011so1398954a12.1
+        for <ntfs3@lists.linux.dev>; Wed, 23 Dec 2026 18:22:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798078975; x=1798683775; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xDqVgLE0AOe4OaKeOl/1XH18kE6r0wrJsdhWOd1zkWM=;
+        b=eIQH6haUoCIp2pQB/NJK4aJfO/ybr1BIT6YGwBEV0mYNDkA63E0dJWUHnIT5N/gZNf
+         cFSMQJ2eiMXTb2NFOFwV2+yskaJJq4KxtIKSZDoQlNZn9yeLuRQfE8+Re2LPCp03mTUz
+         dnqIKlzFgIq/FrQEs5/wFUE9UrSfq4XH2P5+EYwaICKFYpGk6fysFmwqq9R09aLjjhPq
+         5kVZebHN412VBFbbwRLuEQ0TwA831r3FiphDiFs1RNn+5B2Yhv/jooaTD2bjFUJ5zUAu
+         +6QeWCjL2z4/rGzvILT/rw/fJK3yVowmSEPS3fiAn7FOSlg5EifXvO7tes+BrH0NvpG2
+         w7Rg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798050755; x=1798655555;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fs64dKSn4kTTS1XsLCOJyVxnbEJgj0ST38b/YWoibP4=;
-        b=kNVzf/YweQ1k8TzTFqhV35W9zH+x5DU+uiv+8MAS5N+WFmuHfyYjJjle2vfrgyNsLD
-         bAqZTG0uxqZsz9CUWeinbN1Otwc1UV2CXqoUaaRXRZsT68An/C++WPgSnENTrwuZHvAX
-         cedg+C22CcF9snvAZnCGKU263+tJMYbNM5DkpdK3umUdgTglEvPIPIWENDlGbqAAbm9n
-         gAcUokb8nsRWYz1PTBiWTYmfQFSbGzVTAj/29RZAZXvLbZd+kinyv/6zG0qknRKRmzQ1
-         yEhd4Rl2w93CEanj5T+MK4Mh+THJbzUzw4SP/9Hiu90ojydK5iHQ/vSBfT7HAMw+xT1P
-         nfOA==
-X-Forwarded-Encrypted: i=1; AL+hErGSFSa+m3F85DuqrGPIUTvPuJmZSGXfxx6PumWWv6F/n9TSn3iUBV2rwAqbPApJhMAobvjb3A==@lists.linux.dev
-X-Gm-Message-State: AB4q+uF0uREmrdljd2U807KPnYtejki5sStWmK3jUZmq4gDCWH2D5cUY
-	eRG5TmVhUNFRJFgafhanCwr3yh2sWa9UzM0q5sByryCLg6I01gJdw2KpeTMAKal6seY+ji1pepq
-	+ahOIKkcSDT+JjqO5MPwqtq916h+NsxO8YGgPQsEJ118nXv3Cdxhy1A3E2PE=
+        d=1e100.net; s=20260707; t=1798078975; x=1798683775;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xDqVgLE0AOe4OaKeOl/1XH18kE6r0wrJsdhWOd1zkWM=;
+        b=xM5KOGhT6lYhEBKGgFCZhtyH3LNoh61VSg1XUXdu8n88frgPZ1aIXFGAJQ3wrov/Xm
+         gl96yw1eqxGqggEAjlYNP6wAdFY136UM+5UTLHXM0Yj6LCZ5hvmfkxLymJOJ2hZ1so1M
+         MD2YlV3x8uTgkWpDO5fONp5tY7ifFVUSiFoR7fZo1nsw6HNTwtsees6QujNtMgGUgLLq
+         LKBaGFb6q8ePDSX3dpu9UaBgDiLRHhBpy04NMyj8Ksdsn5Blw1zTuikbvWveLORW6um/
+         cswlR53q73Jw6CMypQJmBqUTVJ3FV3MIRlMrm6FNMZBNRq/9suAwiNFJ3HH196LfILoL
+         4foA==
+X-Gm-Message-State: AB4q+uERicGmWiHtvJXn2qDpgqCJJ0a7AHSdqkqlPEefFZh0QbovDftO
+	fxXtUB3c4ZPgBoTrvCcwjGe7V98ZTwVWa0JwefEDE3lKCOQWEwlWJr3y
+X-Gm-Gg: AZFdTZdRwiEpFe0vAhmrHaz5UhxQw/ciDnflfKQMoJOVXU/7by9lYOqUbKecy7RZk+I
+	Ln/kAikqSSEPXkHW8/zcqs0W5t6FT3DC2h/hWbU/g/0ONN9+kGpxm/QyjYxhv5ba0GHKhGq5HtK
+	LH+6aoLV/r6IZvIEIn5V2MHmHIAoM7cZHAdF5NZbPRGAYQAJxytVITy9FP8CQTblOvGw+5aWL/u
+	7FJvQ8tLD0BehuNSKKRAr9NYjNVJpEIrFdm2UlJLUC7W/024uBh1E9ufP72MeYx/0REGQ9RUoXv
+	NUSVTHjNxfa44QTb+qBkYMfi1PRilaUAL2yLG8X+krN9QULZM48N4gYBM1//x/3m3Rn3YSRf/64
+	QSXxx5FSNVlYTwhsNfz+uo94u0SkEyZS7huzc+w6JJ5m2Cy45qqNJGOT6xLQIdtILRxkKhF7LKE
+	OOGBi21r1vGVikki2Cvov1rxyafAvCKYhEhxKRh7qZ2/vxpNRu6ugiMNh1E8Ik9pFARVeQ3NsFm
+	MAZyzwZYmAOzZ9HIih5E9cj9FWBFXkXbEuYEw5zGXAkmtJERV3B8ZOGMlG2Ic9gwKB8P2DQCSod
+	ZvXrpgySWW2Ql8Pzqe0j6xEoLq31OnCCypIg70jSbsuy2arFaV5B8yDd1sFOOGYBsfwzQXmq7HI
+	LneQo5SgnZx5PprY/By5qLgDpfiMBHQ==
+X-Received: by 2002:a17:90a:da8f:b0:3bb:7cb7:a754 with SMTP id 98e67ed59e1d1-3bbbb454e4bmr6073845a91.33.1798078975357;
+        Wed, 23 Dec 2026 18:22:55 -0800 (PST)
+Received: from localhost.localdomain ([14.22.11.167])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b092c858sm24954315a91.15.2026.12.23.18.22.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 18:22:55 -0800 (PST)
+From: Ziheng Zhang <zyhengzhang@gmail.com>
+To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Cc: ntfs3@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	Sasha Levin <sashal@kernel.org>,
+	Pavel Zun <pavel.zun@gmail.com>,
+	Hungyu Lin <dennylin0707@gmail.com>,
+	Piyus Kedia <piyus@iiitd.ac.in>,
+	Ziheng Zhang <zyhengzhang@tencent.com>
+Subject: [PATCH 0/4] fs/ntfs3: protect system files and fix MFT locking
+Date: Thu, 24 Dec 2026 10:22:38 +0800
+Message-ID: <cover.1798077277.git.zyhengzhang@tencent.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -58,135 +100,118 @@ List-Unsubscribe: <mailto:ntfs3+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1b0c:b0:585:3aa2:ef65 with SMTP id
- 5614622812f47-5899b58ec4dmr5153206b6e.7.1798050755728; Wed, 23 Dec 2026
- 10:32:35 -0800 (PST)
-Date: Wed, 23 Dec 2026 10:32:35 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2c13c3.ae0c2b3a.1ce7c2.000f.GAE@google.com>
-Subject: [syzbot] [ntfs3?] KMSAN: uninit-value in ntfs_iomap_begin (3)
-From: syzbot <syzbot+6e9a4e07b1542f705b62@syzkaller.appspotmail.com>
-To: almaz.alexandrovich@paragon-software.com, linux-kernel@vger.kernel.org, 
-	ntfs3@lists.linux.dev, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hello,
+From: Ziheng Zhang <zyhengzhang@tencent.com>
 
-syzbot found the following issue on:
+This series addresses two related issues in the handling of NTFS system
+files and MFT record allocation, followed by a reservation-zone
+improvement and a dead-code cleanup:
 
-HEAD commit:    204d9a62039b Merge tag 'liveupdate-v7.5-rc1' of git://git...
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=129e99e9580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=e827de4d0c646b4
-dashboard link: https://syzkaller.appspot.com/bug?extid=6e9a4e07b1542f705b62
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+- On a default mount (without sys_immutable), userspace can modify base
+  NTFS system files through ordinary file operations, fileattr changes,
+  and O_CREAT alternate data stream lookups.  In particular, mutations
+  to /$MFT can enter internal MFT allocation paths without holding the
+  locks expected by ntfs_look_free_mft().
+- During MFT expansion, nested ntfs_look_free_mft(..., mft=true, ...)
+  calls can recursively acquire sbi->mft.ni->file.run_lock when the MFT
+  reservation zone is exhausted.
 
-Unfortunately, I don't have any reproducer for this issue yet.
+Note on scope: this series addresses recursive acquisition of the MFT
+run_lock (sbi->mft.ni->file.run_lock).  The separate MFT bitmap lock
+(sbi->mft.bitmap.rw_lock) recursion during $MFT::$BITMAP expansion is
+addressed by Sasha Levin's pending patch [3].
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/8ab3b45173a6/disk-204d9a62.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/e76b1142288d/vmlinux-204d9a62.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/1520606c3d42/bzImage-204d9a62.xz
+Series overview:
+- Patch 1 makes non-directory base NTFS system files immutable, blocks
+  fileattr changes on them, and rejects LOOKUP_CREATE ADS creation on
+  immutable base inodes.
+- Patch 2 prevents recursive acquisition of the MFT run_lock in nested
+  ntfs_look_free_mft() calls.
+- Patch 3 attempts to replenish a depleted MFT reservation zone with
+  contiguous free records to reduce allocation failures during
+  subsequent MFT extensions.
+- Patch 4 removes the now-unreachable reserved_bitmap fallback and its
+  unused fields, and updates the stale recursive comment above
+  ntfs_extend_mft().
 
-The issue was bisected by AI to:
+Patches 1 and 2 are intended for stable kernels (Patch 2 depends on the
+protection introduced by Patch 1).  Patches 3 and 4 are not intended for
+stable backporting.
 
-commit 8100b9f6561f61529795bd271dd743bdeb06a073
-Author: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Date:   Wed Oct 7 21:59:11 2026 +0000
+Relation to pending patches on ntfs3@lists.linux.dev:
+- [1] Sasha Levin, "[PATCH 1/2] fs/ntfs3: do not create streams on
+  system files"
+  https://lore.kernel.org/ntfs3/20261220212349.1731228-1-sashal@kernel.org/
+  and [2] "[PATCH 2/2] fs/ntfs3: keep named streams on $MFT out of the
+  $MFT::$DATA path"
+  https://lore.kernel.org/ntfs3/20261220212349.1731228-2-sashal@kernel.org/:
+  [1]'s ntfs_is_meta_file() check covers metadata records identified by
+  ntfs_is_meta_file(), including metadata files outside the first 16 MFT
+  records.  The IS_IMMUTABLE() check in Patch 1 also covers immutable
+  regular files (via chattr +i or sys_immutable).  Both patches modify
+  the same location in ntfs_init_ads_node() and require a small conflict
+  resolution.
+- [3] Sasha Levin, "[PATCH] fs/ntfs3: do not retake the MFT bitmap lock
+  while extending $MFT"
+  https://lore.kernel.org/ntfs3/20261216155352.896326-1-sashal@kernel.org/:
+  [3] fixes recursive acquisition of the MFT bitmap lock and explicitly
+  leaves the nested run_lock recursion unresolved.  Patch 2 addresses
+  the latter.  Patches 2 and 4 overlap with [3] in ntfs_look_free_mft()
+  and struct ntfs_sb_info and require conflict resolution when applied
+  together.  I am happy to rebase this series on top of Sasha's patches
+  if that is the preferred merge order.
+- [4] Hungyu Lin, "[PATCH v2] fs/ntfs3: accept unchanged read-only
+  fileattr flags"
+  https://lore.kernel.org/ntfs3/20261204082133.58562-1-dennylin0707@gmail.com/:
+  Patch 1 applies cleanly in either order with [4].
+- [5] Piyus Kedia, "[PATCH] fs/ntfs3: do not free the base inode's
+  attribute list with a stream"
+  https://lore.kernel.org/all/20261207170045.2895105-1-piyus@iiitd.ac.in/:
+  relevant to failed ADS lookups and applies independently of this
+  series.
 
-    fs/ntfs3: allow a zero cluster count for resident attributes
+Base tree and applicability:
+- Based on Paragon linux-ntfs3 master/devel (6ad211033e3e), which
+  includes 3435277b32fa ("fs/ntfs3: check wnd_set_used() in
+  ntfs_look_free_mft()").
+- All 4 patches apply cleanly to linux-next (742bc5bf1c12).
+- Patches 1-3 apply cleanly to torvalds/linux master (204d9a62039b).
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=f727c472-69e5-4e18-9e96-ce620647394f
+Testing:
+- Built fs/ntfs3/ with W=1 after each patch on x86_64 with
+  CONFIG_PROVE_LOCKING=y, POSIX ACL and LZX/XPRESS support.  Also built
+  the final series as a module with CONFIG_NTFS3_64BIT_CLUSTER=y (W=1):
+  no build warnings.
+- scripts/checkpatch.pl --strict reported no errors, warnings or checks.
+- Tested default, sys_immutable, and nocase mounts under QEMU with
+  CONFIG_PROVE_LOCKING=y (ADS was enabled in all configurations tested).
+  Verified that opening base metadata files for writing, changing their
+  file attributes, and creating alternate data streams were rejected
+  with -EPERM.  Additional tests on $MFT covered truncate, chmod, chown,
+  xattr, link, rename, and unlink.
+- On a default mount, verified normal directory (root and $Extend) and
+  regular file operations, including ADS access on immutable regular
+  files.
+- Created 55,000 files on a fragmented 4K-cluster volume using eight
+  workers with periodic low-record unlinks, then unmounted and remounted
+  the volume and created another 10,000 files.  No operation failures or
+  lockdep warnings were observed.
 
-AI-generated root cause summary:
-When mounting a corrupted NTFS volume whose non-resident $DATA attribute reports
-alloc_size covering a VCN that is not mapped by its unpacked runlist,
-attr_data_get_block_locked() in fs/ntfs3/attrib.c returns 0 (success) with *len
-= 0 and leaves *lcn uninitialized when new == NULL. In ntfs_iomap_begin()
-(fs/ntfs3/inode.c), local variable lcn is declared uninitialized and compared
-against EOF_LCN (line 992) and RESIDENT_LCN (line 1008) before checking `if
-(!clen)` (line 1026), triggering the KMSAN uninit-value report. Additionally,
-the same contract violation affects ntfs_compress_write() (fs/ntfs3/file.c),
-which compares uninitialized lcn against SPARSE_LCN without checking !clen,
-potentially looping infinitely if lcn happens to equal SPARSE_LCN.
+Ziheng Zhang (4):
+  fs/ntfs3: make base system files immutable
+  fs/ntfs3: avoid recursive MFT run_lock acquisition
+  fs/ntfs3: replenish depleted MFT reservation zones
+  fs/ntfs3: remove unreachable reserved_bitmap MFT fallback
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=6e9a4e07b1542f705b62
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+6e9a4e07b1542f705b62@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 8100b9f6561f ("fs/ntfs3: allow a zero cluster count for resident attributes")
-
-=====================================================
-BUG: KMSAN: uninit-value in ntfs_iomap_begin+0x8bf/0x1610 fs/ntfs3/inode.c:992
- ntfs_iomap_begin+0x8bf/0x1610 fs/ntfs3/inode.c:992
- iomap_iter_next include/linux/iomap.h:389 [inline]
- ntfs_iomap_next+0xdff/0x1340 fs/ntfs3/inode.c:2339
- iomap_iter+0x67/0xbc0 fs/iomap/iter.c:122
- iomap_readahead+0x12de/0x1800 fs/iomap/buffered-io.c:763
- ntfs_readahead+0x264/0x280 fs/ntfs3/inode.c:887
- read_pages+0x151/0xe60 mm/readahead.c:174
- page_cache_ra_unbounded+0xd8f/0x10c0 mm/readahead.c:315
- do_page_cache_ra mm/readahead.c:348 [inline]
- page_cache_ra_order+0x1450/0x17c0 mm/readahead.c:562
- page_cache_sync_ra+0xc06/0x1240 mm/readahead.c:653
- filemap_get_pages+0xca2/0x34d0 mm/filemap.c:2764
- filemap_read+0x5be/0x2410 mm/filemap.c:2874
- generic_file_read_iter+0x10c/0xae0 mm/filemap.c:3066
- ntfs_file_read_iter+0xb30/0x17b0 fs/ntfs3/file.c:870
- __kernel_read+0x7e0/0xe20 fs/read_write.c:517
- integrity_kernel_read+0x77/0x90 security/integrity/iint.c:28
- ima_calc_file_hash_tfm security/integrity/ima/ima_crypto.c:222 [inline]
- ima_calc_file_hash+0xb50/0x1310 security/integrity/ima/ima_crypto.c:280
- ima_collect_measurement+0x8d7/0x1110 security/integrity/ima/ima_api.c:309
- process_measurement+0x2963/0x4260 security/integrity/ima/ima_main.c:427
- ima_file_check+0x91/0xd0 security/integrity/ima/ima_main.c:688
- security_file_post_open+0xbb/0x510 security/security.c:2810
- do_open fs/namei.c:4975 [inline]
- path_openat+0x2abb/0x37c0 fs/namei.c:5138
- do_file_open+0x2aa/0x680 fs/namei.c:5167
- do_sys_openat2+0x174/0x3f0 fs/open.c:1501
- do_sys_open fs/open.c:1507 [inline]
- __do_sys_openat fs/open.c:1523 [inline]
- __se_sys_openat fs/open.c:1518 [inline]
- __x64_sys_openat+0x240/0x300 fs/open.c:1518
- x64_sys_call+0x289b/0x3350 arch/x86/include/generated/asm/syscalls_64.h:258
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Local variable lcn created at:
- ntfs_iomap_begin+0x175/0x1610 fs/ntfs3/inode.c:953
- iomap_iter_next include/linux/iomap.h:389 [inline]
- ntfs_iomap_next+0xdff/0x1340 fs/ntfs3/inode.c:2339
-
-CPU: 1 UID: 0 PID: 20353 Comm: syz.6.5020 Tainted: G             L       syzkaller #0 PREEMPT(lazy) 
-Tainted: [L]=SOFTLOCKUP
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-=====================================================
+ Documentation/filesystems/ntfs3.rst |   4 +-
+ fs/ntfs3/file.c                     |   4 +
+ fs/ntfs3/fsntfs.c                   | 191 ++++++++++++----------------
+ fs/ntfs3/inode.c                    |  11 ++
+ fs/ntfs3/ntfs_fs.h                  |   8 --
+ 5 files changed, 100 insertions(+), 118 deletions(-)
 
 
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+base-commit: 6ad211033e3e31dbbc8c6c1b8a0949adc7ddf2e9
+-- 
+2.43.7
