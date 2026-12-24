@@ -1,83 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798078983;
-	b=BJMA0bhKdp0d2HQlWRq9+eSj74qKos18On4V0zY44GGGM1rM+ZgQnimVDc3rsyN5Kd4i
-	 bNCQfJU5yL/ZT2pIvuylweVsReOfXNJ71Jla2mg2VkQ9Q1IyYkpa1bsyN8nkusrSFMkai
-	 WwVpZzts/VAM+Cvk71cH5QKln/FQIfXToShD895MLZ5WlyxSrB4GujBrjFtLQiY46rP6H
-	 VBuVY/K5/VwvbNdHA89t0q6RCUm2tlfzAhjEzPOxhPjJ5ODgiWSsvIpZAc+v8Y/dUb5Z3
-	 VOPIqUgijnhZfmT3vKSBSHGLlRXlQlluiN4yyqNApj7Q/bX991mnHpSKe68YjKOixHQ==
+	t=1798078989;
+	b=lUB+T5vzb4lx3MUO2dLG93AT1aacC82E3/8V1Y6k6nmdt1CzYWiyh5cEihU55AUPvrCz
+	 xzyaabVjRvfJSqWlihzj/51olQ+Is62G+vBtirouv98grplclnDtv35QhZe7sO/eQiE0P
+	 WfDegE3dKv6rNHGo+Y2LSllHef0Y/XhP9HcpvqpyryhfbJVtIEJr3kDgqQiws2Uj7rdmZ
+	 XeAlL7QyXlQf/9XK3P0pUSDicSnbUInhIr/UWCE+YvAWbLkmVfnC3aQcv3sFGoVOop+5A
+	 AgBAcALBQvsKDEr6nS5ZlKVaDs1BkVyAsI52j/36oqNZ9ulgZCumPmIafJWJToS6d1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798078983;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798078989;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Ypn0I9j5Dsb7+1LddNimy1plVHomWxe4Q+Mo2E8T1RI=;
-	b=ehOkGo3Jvh+CremsXByh0NT9snaJVFauh4xBGcLARzePHcBESiesJ+x1pcvZGRTZ0C5n
-	 QK4FvGo4EIvZd/i1biu57pFKJws2xRbqNtBsq69mfcAFUl9FyX+ZeZL5cEuAakggGiaRj
-	 jIJAuvMz70qLHA2KfHn4csm8XlysTB4gXIWFG5mHLooM7iI4tkg+MWwhrLHPIr6DUh1kh
-	 Uw2kRU+1Tt3xZ8RobDwxdOIAIL93uZgpLoWlnrxOdhxkxIdQBbnZiRXgWgYmVQbxw3rx+
-	 0KVWyUCPeSOS5TNeGbMYnvgfaGTRPk/R64sO0I/fAB2C5SA8jaYO2K/P+2cjaOqKZCg==
+	bh=DSORxt3afw/emCC5gEcn26buj76sfn+dxj3zQ/ropVA=;
+	b=sPLRsZrUMgGgMhu20CyUioYXf3ZpNbiIZ3heoaZrHlNo+xJzujox3cnfj0HSvAaypCHJ
+	 l+Aqm36MhnZCFwnk4z1OpjNtbzMo2divJRBSWyP5RFuBFEF025KoJ23jDqKjiEAObZniE
+	 Bbr3lHRuSvBQIVDdptnicFG8mLGSEYV40b3LPw+e6i2I/nS+Ka6UeZrGZ1JeiYfO/kmzK
+	 28S+I2jo9UXQ0ibGhZMJ/0K9eeN0YOa4jhlInh4HBOFEn3+IZRue4MBGmOjIr6VxMVsMw
+	 13nwDjhxSFuRuu10fab9tyKlfERa+eiFbKR8PCUoNkgU5ODaSAP6sDbqAHgEwCyDmbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mvcVORtt;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TZTuqxph;
 	arc=none smtp.remote-ip=209.85.216.52
 Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2DE3606A681
-	for <ntfs3@lists.linux.dev>; Thu, 24 Dec 2026 02:23:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2DE3606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBC3D606A33A
+	for <ntfs3@lists.linux.dev>; Thu, 24 Dec 2026 02:23:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBC3D606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mvcVORtt
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3bb719a2acdso1512703a91.1
-        for <ntfs3@lists.linux.dev>; Wed, 23 Dec 2026 18:23:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TZTuqxph
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3bbd5501dd9so845363a91.0
+        for <ntfs3@lists.linux.dev>; Wed, 23 Dec 2026 18:23:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798078982; x=1798683782; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1798078988; x=1798683788; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Ypn0I9j5Dsb7+1LddNimy1plVHomWxe4Q+Mo2E8T1RI=;
-        b=mvcVORttR20Gf8ydhoD3WKzrg+5qplXVhBfr5RVUla8XJ0wj+27W+7GBJP9HmVp2la
-         /BhRIjX0MqUhzvAM5JDhuyqZOw+WSWbn2mS6Zn3gsKJ1ZGkg/eeJCqWFWTWuFZf7xp7s
-         NhzLAEsXBTjRWCpiEflpwO2UswnqtCa6k020lcRfYgzSkymqaoIAzI7ygnr2CnM88vs8
-         LvfkP1DXxGo8geX/I3P1BFx+vVyCKZklxMwp8TqI69djUeILo5QThwk+far5KUBaoW+M
-         TnlgxlDgnYD5u+0AVdxHTxszWCBjL6B5T9H0uCqodYdLwqjcILzTPvcU1QrmYP5KiVNT
-         J/1A==
+        bh=DSORxt3afw/emCC5gEcn26buj76sfn+dxj3zQ/ropVA=;
+        b=TZTuqxphxHq5lBnefRBRoGBaz1eeNIMoPDFcX6i9QHnwTutv9R/3k6CEj+PBInYCOC
+         93ElmuP5HgSFXyUg0J58N2S8Eqjd+numKGfmf8gukXEuxYINk8KV/V/MUMFdNrOp7sl8
+         y0ul7gM/Dr+P/pMmxAxzhthsjLdOOWnW4eDbzfIt1ftkQbcFUYhHaLr9+9T2pqfQLVC8
+         eEM9mdnD1yGypUYxKbV0OG3cx3468xlrijTEd9/rGMd7LoWgqGfai71DPhba1Ix7hc8l
+         s5FpOO6ojE3WOKMqkDefZmHEcobhLca2RtgoCAf0dwLN0SVYxIsuW0e47UkVe7maMVlT
+         8p0A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798078982; x=1798683782;
+        d=1e100.net; s=20260707; t=1798078988; x=1798683788;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ypn0I9j5Dsb7+1LddNimy1plVHomWxe4Q+Mo2E8T1RI=;
-        b=LecnSs/xeYh4Em9XOYU3w4RZETmQ8qNlNH9PTuf1LacZJQfboq/hVqwlNMQQjT/h8l
-         WwIGJPh8PvNaXpG2qO4bxYljUh8CDpKX2Xp0YhJVqrWz8BBRr8xD4vMh88+FE6oFKngg
-         fTn+atPOzEymoKufaFEKo5KQTp8tpb7NiJ2G5sDh0P9gWilTMkWaxdwOVmw8is7+Tovi
-         QVsLeMbHbsm0HBGKuO7uxYwoH2r/+U3OsbmslknAJYq7T4K0WWCL0x3ECUV9oOR0wQjQ
-         mTpYZqF5IRX0HoTiCqp+DUatG0y9AWuBqqSfT3nC8WAm9ISs70eSo7Z4fdMjdsR0btDc
-         KVFA==
-X-Gm-Message-State: AB4q+uEbPUjn2F9+w0RLMfyiMxeKxxTfzB1MLnnYrjJhkU5tgpGZN6n3
-	o/lI9POXMCzNwk/W+IZmKkDM5xImOaXHs8rUzHh0n9JVpJ6tEXLeNrvUn1xtK03e
-X-Gm-Gg: AZFdTZeX4LnrWG/EME6fikojluD5GGfV3QYC3NCxNGb5/hB0yNwyPCIwCOpaWPePKw0
-	Dif8548XFvFEI8teiCI2aFvY0SnitfRn1x9HsHD3AjY54KU7LmFGfx88hH4bMmKuGnNI6Y0hTM6
-	OdPLvpGOUAS79RsoO4HpoR6gRiPpZE3pGo8B67JqAr5gjze5Sh7N+8H7B9+M1yy8wxKvLd2/mEP
-	yF5XsXY9BfyW4ioNDrBg5A5prehBdw2q3VYXH5SC+f0hAryQrUdsZdSdiG/dxCxQBYZXoG/0quK
-	q0Wf/dkXCXnZ21ci7T9mRWqurYnUVSKSFS/TCwGbU4ue0gn+7mQzBEVof4m9KpN4oh/Y8gWjM8P
-	H5TMYZGYIFi1LyBg/qCKVkNfxhLqahT9D+XUa1lTfca0Sb7d4WaEWHVVAeXqlKIy6kqBgM72zu5
-	79iICzxHS8ltfOy8pNL+DK5uDFDal7hQzl8p6MKEe9crpO+FQlVBAyEtOhPXJiGD1CFWcWkoiUS
-	FoG7p6mcnv8t+sNBQgzH8bheQ1ytNycWtE7kgVN7YIF2HlLr1VyNawmv+F+zjFjvV7vRWvVLUUA
-	KelYYAL/txOPNx+R8yhcvPz9DaPv5ucJztD8TQ5ZQ+fV8qb9hR5pN9MvQpND4NujGVj2gZJwMi9
-	hWpEfRzGOkrHfkAj7IoNeM9aec0/WFA==
-X-Received: by 2002:a17:90a:e70e:b0:3bb:c3a0:bdf9 with SMTP id 98e67ed59e1d1-3bbc3a0bf54mr5623910a91.18.1798078982018;
-        Wed, 23 Dec 2026 18:23:02 -0800 (PST)
+        bh=DSORxt3afw/emCC5gEcn26buj76sfn+dxj3zQ/ropVA=;
+        b=c1yJUqA35zTp7AXEsS2V+8mNESyFA6fiUv1kdG7ehYT6zWf/cb+q9g/M95/nvKMsF4
+         jqS2NybYAMsG3SzrwfnA69lXO7nZI3PFYEUuL/TlJh69L9Pb9b/Ma1MdVsIVlEPn0wdt
+         nDJ7WZEz+O6Gt6E9Pan5n2oDWZwrFaP736q+9JZbIwmRAoh2j/mhcnR5QjFqMoWaW6ku
+         5EXDUlV2kkpNO4fBrSMNDrtwG8+IyCSvSpfnYcXpPx80CtzVzSUzCN7oIII59rJFyAI0
+         3QmwyxmvWcwUlTwt4xj5wRwc4swFOzKWONyZwSvVejiopervbLjhFbQh7i8skIhpjzp9
+         fpfQ==
+X-Gm-Message-State: AB4q+uGoH0bPUOtXJ52VPnvFa6hJ7+5OKScYQKw4nhpNnpdR/2TP8Eu+
+	vcHXOmBdcTL42NQIYxjJ14ktnc34VFg5SbDZ/rzrqjUr0LjsTyPVeoR6
+X-Gm-Gg: AZFdTZc5J3q4Wm+abz9g3wjXuAUgFYO+oH9VRFSmi0oOOvt5HGJwef5VQISMC1mCRv9
+	x3eYJdLKyn10Pd9AaKdFp+r4wyyZ+WUhsN5acwRD7k23VUURXDFTfWyq1kPMNqQPII1HTONSOfR
+	DD6+FYi6xGpkdxfR0VqShC036M2ftRXpAnpUDqFxGA7lvdHp4UpD6hVia92+c5wrxL/wHOA5154
+	fYfX+Smm1iWARYM1K4XnC1Lw+VmRzl442quqG9bFh+u3C5zffODnsb5SVThXmy683hGsT3DhewG
+	/Sit7gZdc7/cIl+GPwhIaVhofknrr17zri2L22Run9OK2a0UrIqgYubI6MdpWFPiYMBmPFlIHZ2
+	aAf6wsLoxGoQEU6sj1NamIykYNDigfrIyEVYMwWPgoOk+ycW+OC+pUdYk/+Znxw3wPRIxdsrPPS
+	EBOPaUzJYe2DfoikKDNGiPA3JYC/fg1BEbVLXGxdz6J6MR+esfLkKw4omu6O27JnUgHO8r01pXy
+	A8gHpbLpMPGW4gz44MkuYEslEp2qGpXleeFZXulnsqjm1xef+o5jV7yHZxNYWO+kQuqJmc+rwFp
+	w1RBOqyajYsI0F/76b2uVIRkXqW/n0k//4kPhqT5DynohR2I/E0Jnf2OrWe9UbUsdhFpZNL63W2
+	y4bIGa7fk
+X-Received: by 2002:a17:90b:2641:b0:3b5:a01a:2bde with SMTP id 98e67ed59e1d1-3bbbb487c6emr5507176a91.20.1798078988193;
+        Wed, 23 Dec 2026 18:23:08 -0800 (PST)
 Received: from localhost.localdomain ([14.22.11.167])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b092c858sm24954315a91.15.2026.12.23.18.22.58
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b092c858sm24954315a91.15.2026.12.23.18.23.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 18:23:01 -0800 (PST)
+        Wed, 23 Dec 2026 18:23:07 -0800 (PST)
 From: Ziheng Zhang <zyhengzhang@gmail.com>
 To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Cc: ntfs3@lists.linux.dev,
@@ -89,9 +89,9 @@ Cc: ntfs3@lists.linux.dev,
 	Hungyu Lin <dennylin0707@gmail.com>,
 	Piyus Kedia <piyus@iiitd.ac.in>,
 	Ziheng Zhang <zyhengzhang@tencent.com>
-Subject: [PATCH 2/4] fs/ntfs3: avoid recursive MFT run_lock acquisition
-Date: Thu, 24 Dec 2026 10:22:40 +0800
-Message-ID: <4634a37d331639e6c6dd0a97d73e3974d0194750.1798077277.git.zyhengzhang@tencent.com>
+Subject: [PATCH 4/4] fs/ntfs3: remove unreachable reserved_bitmap MFT fallback
+Date: Thu, 24 Dec 2026 10:22:42 +0800
+Message-ID: <74a01e0147e54b29ee1afe0098ee61b01e4c47a2.1798077277.git.zyhengzhang@tencent.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <cover.1798077277.git.zyhengzhang@tencent.com>
 References: <cover.1798077277.git.zyhengzhang@tencent.com>
@@ -108,178 +108,230 @@ Content-Transfer-Encoding: 8bit
 
 From: Ziheng Zhang <zyhengzhang@tencent.com>
 
-ntfs_extend_mft() holds sbi->mft.ni->file.run_lock for write across both
-Step 1 (resizing $MFT::$DATA) and Step 2 (resizing $MFT::$BITMAP).
-Nested calls to ntfs_look_free_mft(..., mft=true, ...) during
-ntfs_extend_mft() -- such as ni_create_attr_list(), ni_ins_attr_ext()
-for $MFT::$DATA, and ni_expand_mft_list() -- normally take a record from
-the MFT reservation zone (zlen).  However, deleting a low-numbered
-record shrinks the zone to 1 record via ntfs_mark_rec_free() ->
-wnd_zone_set(wnd, rno, 1), and a single MFT extension can consume
-multiple subrecords.
+Because ntfs_look_free_mft() now returns -ENOSPC immediately when
+mft=true and wnd_find() finds no free record, the reserved_bitmap
+fallback for records [MFT_REC_RESERVED, MFT_REC_FREE) is unreachable.
 
-When the reservation zone is exhausted (zlen == 0), a nested
-ntfs_look_free_mft(..., mft=true, ...) can recursively acquire
-sbi->mft.ni->file.run_lock:
+Remove the dead fallback branch, the corresponding bookkeeping in
+ntfs_look_free_mft() and ntfs_mark_rec_free(), and the unused
+reserved_bitmap, next_reserved, and reserved_bitmap_inited fields from
+struct ntfs_sb_info.  Also update the stale comment above
+ntfs_extend_mft() to reflect that nested mft=true allocations (such as
+$MFT::$DATA) no longer recurse into ntfs_extend_mft().
 
-1. If wnd_find() finds no free record, ntfs_look_free_mft() recursively
-   calls ntfs_extend_mft(), which tries to acquire run_lock for write
-   again.  Simply skipping recursive MFT expansion is insufficient,
-   because the reserved_bitmap fallback below it also acquires run_lock
-   for read through ntfs_iget5() -> mi_read(..., false).
-2. Even when wnd_find() succeeds and jumps to reserve_mft:, if the
-   selected reservation range extends beyond sbi->mft.used
-   (max(sbi->mft.used, zbit) < zbit + zlen), ntfs_clear_mft_tail()
-   unconditionally acquires run_lock for read.
-
-Note that calling wnd_extend() earlier before Step 2 is not viable
-because wnd_extend() maps the new $MFT::$BITMAP blocks via
-ntfs_vbo_to_lbo(sbi, &wnd->run, ...), which requires Step 2's
-attr_set_size(ATTR_BITMAP) to finish first.
-
-Relying on the preceding patch to ensure userspace cannot mutate $MFT
-without holding sbi->mft.bitmap.rw_lock and sbi->mft.ni->file.run_lock:
-
-- Assert via lockdep that callers passing mft=true already hold
-  sbi->mft.bitmap.rw_lock for write before accessing the MFT bitmap zone.
-- Return -ENOSPC immediately when mft=true and wnd_find() finds no free
-  record instead of recursing into ntfs_extend_mft() or falling into the
-  reserved_bitmap scan, turning an unrecoverable mount-wide self-deadlock
-  into a clean allocation error.
-- Split ntfs_clear_mft_tail() into __ntfs_clear_mft_tail(..., bool
-  take_lock) so the reserve_mft: call site passes take_lock = !mft
-  (asserting run_lock is held for write when !take_lock) and checks its
-  error return instead of unconditionally advancing sbi->mft.used (the
-  existing ntfs_clear_mft_tail() call in ntfs_extend_mft() is left
-  unchanged).
-
-Link: https://lore.kernel.org/ntfs3/20261216155352.896326-1-sashal@kernel.org/
-Fixes: 82cae269cfa9 ("fs/ntfs3: Add initialization of super block")
-Cc: stable@vger.kernel.org
 Signed-off-by: Ziheng Zhang <zyhengzhang@tencent.com>
 ---
-Note: This addresses the nested run_lock recursion noted as unfixed in
-Sasha Levin's pending "[PATCH] fs/ntfs3: do not retake the MFT bitmap
-lock while extending $MFT"
-(https://lore.kernel.org/ntfs3/20261216155352.896326-1-sashal@kernel.org/).
-Both patches touch the entry of ntfs_look_free_mft() and require a small
-conflict resolution when applied together.
+Note: Removing the unused reserved_bitmap fields in struct ntfs_sb_info
+overlaps in context with Sasha Levin's pending MFT bitmap lock patch
+(https://lore.kernel.org/ntfs3/20261216155352.896326-1-sashal@kernel.org/)
+and requires a small conflict resolution when applied together.
 
- fs/ntfs3/fsntfs.c | 45 ++++++++++++++++++++++++++++++++++++++-------
- 1 file changed, 38 insertions(+), 7 deletions(-)
+ fs/ntfs3/fsntfs.c  | 129 +++++++++------------------------------------
+ fs/ntfs3/ntfs_fs.h |   8 ---
+ 2 files changed, 25 insertions(+), 112 deletions(-)
 
 diff --git a/fs/ntfs3/fsntfs.c b/fs/ntfs3/fsntfs.c
-index 90cb7332d899..827f0ad517bd 100644
+index b1d4e18f5f9c..264b13490ac0 100644
 --- a/fs/ntfs3/fsntfs.c
 +++ b/fs/ntfs3/fsntfs.c
-@@ -9,6 +9,7 @@
- #include <linux/buffer_head.h>
- #include <linux/fs.h>
- #include <linux/kernel.h>
-+#include <linux/lockdep.h>
- #include <linux/nls.h>
- 
- #include "debug.h"
-@@ -506,6 +507,9 @@ bool ntfs_check_free_space(struct ntfs_sb_info *sbi, CLST clen, CLST mlen,
- 	return true;
- }
- 
-+static int __ntfs_clear_mft_tail(struct ntfs_sb_info *sbi, size_t from,
-+				 size_t to, bool take_lock);
-+
- /*
-  * ntfs_extend_mft - Allocate additional MFT records.
+@@ -515,18 +515,19 @@ static int __ntfs_clear_mft_tail(struct ntfs_sb_info *sbi, size_t from,
   *
-@@ -598,6 +602,8 @@ int ntfs_look_free_mft(struct ntfs_sb_info *sbi, CLST *rno, bool mft,
+  * sbi->mft.bitmap is locked for write.
+  *
+- * NOTE: recursive:
+- *	ntfs_look_free_mft ->
++ * NOTE: nested $MFT::$DATA allocation path:
++ *	ntfs_look_free_mft(mft=false) ->
+  *	ntfs_extend_mft ->
+- *	attr_set_size ->
++ *	attr_set_size_ex ->
+  *	ni_insert_nonresident ->
+  *	ni_insert_attr ->
+  *	ni_ins_attr_ext ->
+- *	ntfs_look_free_mft ->
+- *	ntfs_extend_mft
++ *	ntfs_look_free_mft(mft=true)
+  *
+- * To avoid recursive always allocate space for two new MFT records
+- * see attrib.c: "at least two MFT to avoid recursive loop".
++ * Nested mft=true calls allocate from the MFT reservation zone (or an
++ * existing free record) and return -ENOSPC rather than recursing into
++ * ntfs_extend_mft().  See also attrib.c: "at least two MFT to avoid
++ * recursive loop".
+  */
+ static int ntfs_extend_mft(struct ntfs_sb_info *sbi)
+ {
+@@ -592,13 +593,7 @@ int ntfs_look_free_mft(struct ntfs_sb_info *sbi, CLST *rno, bool mft,
+ 	int err = 0;
+ 	size_t zbit, zlen, from, to, fr;
+ 	size_t mft_total;
+-	struct MFT_REF ref;
+-	struct super_block *sb = sbi->sb;
+ 	struct wnd_bitmap *wnd = &sbi->mft.bitmap;
+-	u32 ir;
+-
+-	static_assert(sizeof(sbi->mft.reserved_bitmap) * 8 >=
+-		      MFT_REC_FREE - MFT_REC_RESERVED);
  
  	if (!mft)
  		down_write_nested(&wnd->rw_lock, BITMAP_MUTEX_MFT);
-+	else
-+		lockdep_assert_held_write(&wnd->rw_lock);
- 
- 	zlen = wnd_zone_len(wnd);
- 
-@@ -613,6 +619,17 @@ int ntfs_look_free_mft(struct ntfs_sb_info *sbi, CLST *rno, bool mft,
- 
- 	/* No MFT zone. Find the nearest to '0' free MFT. */
- 	if (!wnd_find(wnd, 1, MFT_REC_FREE, 0, &zbit)) {
-+		if (mft) {
-+			/*
-+			 * Already inside ntfs_extend_mft() with
-+			 * sbi->mft.ni->file.run_lock held for write;
-+			 * cannot recursively extend $MFT or scan reserved
-+			 * records via ntfs_iget5().
-+			 */
-+			err = -ENOSPC;
-+			goto out;
-+		}
-+
- 		/* Resize MFT */
+@@ -645,99 +640,29 @@ int ntfs_look_free_mft(struct ntfs_sb_info *sbi, CLST *rno, bool mft,
  		mft_total = wnd->nbits;
  
-@@ -706,8 +723,9 @@ int ntfs_look_free_mft(struct ntfs_sb_info *sbi, CLST *rno, bool mft,
- 			from = zbit;
- 		to = zbit + zlen;
- 		if (from < to) {
--			ntfs_clear_mft_tail(sbi, from, to);
--			sbi->mft.used = to;
-+			err = __ntfs_clear_mft_tail(sbi, from, to, !mft);
-+			if (err)
-+				goto out;
- 		}
+ 		err = ntfs_extend_mft(sbi);
+-		if (!err) {
+-			zbit = mft_total;
+-			goto reserve_mft;
+-		}
+-
+-		if (!mft || MFT_REC_FREE == sbi->mft.next_reserved)
++		if (err)
+ 			goto out;
+ 
+-		err = 0;
+-
+-		/*
+-		 * Look for free record reserved area [11-16) ==
+-		 * [MFT_REC_RESERVED, MFT_REC_FREE ) MFT bitmap always
+-		 * marks it as used.
+-		 */
+-		if (!sbi->mft.reserved_bitmap) {
+-			/* Once per session create internal bitmap for 5 bits. */
+-			sbi->mft.reserved_bitmap = 0xFF;
+-
+-			ref.high = 0;
+-			for (ir = MFT_REC_RESERVED; ir < MFT_REC_FREE; ir++) {
+-				struct inode *i;
+-				struct ntfs_inode *ni;
+-				struct MFT_REC *mrec;
+-
+-				ref.low = cpu_to_le32(ir);
+-				ref.seq = cpu_to_le16(ir);
+-
+-				i = ntfs_iget5(sb, &ref, NULL);
+-				if (IS_ERR(i)) {
+-next:
+-					ntfs_notice(
+-						sb,
+-						"Invalid reserved record %x",
+-						ref.low);
+-					continue;
+-				}
+-				if (is_bad_inode(i)) {
+-					iput(i);
+-					goto next;
+-				}
+-
+-				ni = ntfs_i(i);
+-
+-				mrec = ni->mi.mrec;
+-
+-				if (!is_rec_base(mrec))
+-					goto next;
+-
+-				if (mrec->hard_links)
+-					goto next;
+-
+-				if (!ni_std(ni))
+-					goto next;
++		zbit = mft_total;
++	}
+ 
+-				if (ni_find_attr(ni, NULL, NULL, ATTR_NAME,
+-						 NULL, 0, NULL, NULL))
+-					goto next;
++reserve_mft:
++	zlen = zbit == MFT_REC_FREE ? (MFT_REC_USER - MFT_REC_FREE) : 4;
++	if (zbit + zlen > wnd->nbits)
++		zlen = wnd->nbits - zbit;
+ 
+-				__clear_bit(ir - MFT_REC_RESERVED,
+-					    &sbi->mft.reserved_bitmap);
+-			}
+-		}
++	while (zlen > 1 && !wnd_is_free(wnd, zbit, zlen))
++		zlen -= 1;
+ 
+-		/* Scan 5 bits for zero. Bit 0 == MFT_REC_RESERVED */
+-		zbit = find_next_zero_bit(&sbi->mft.reserved_bitmap,
+-					  MFT_REC_FREE, MFT_REC_RESERVED);
+-		if (zbit >= MFT_REC_FREE) {
+-			sbi->mft.next_reserved = MFT_REC_FREE;
++	/* [zbit, zbit + zlen) will be used for MFT itself. */
++	from = sbi->mft.used;
++	if (from < zbit)
++		from = zbit;
++	to = zbit + zlen;
++	if (from < to) {
++		err = __ntfs_clear_mft_tail(sbi, from, to, !mft);
++		if (err)
+ 			goto out;
+-		}
+-
+-		zlen = 1;
+-		sbi->mft.next_reserved = zbit;
+-	} else {
+-reserve_mft:
+-		zlen = zbit == MFT_REC_FREE ? (MFT_REC_USER - MFT_REC_FREE) : 4;
+-		if (zbit + zlen > wnd->nbits)
+-			zlen = wnd->nbits - zbit;
+-
+-		while (zlen > 1 && !wnd_is_free(wnd, zbit, zlen))
+-			zlen -= 1;
+-
+-		/* [zbit, zbit + zlen) will be used for MFT itself. */
+-		from = sbi->mft.used;
+-		if (from < zbit)
+-			from = zbit;
+-		to = zbit + zlen;
+-		if (from < to) {
+-			err = __ntfs_clear_mft_tail(sbi, from, to, !mft);
+-			if (err)
+-				goto out;
+-		}
  	}
  
-@@ -801,13 +819,17 @@ void ntfs_mark_rec_free(struct ntfs_sb_info *sbi, CLST rno, bool is_mft)
- }
- 
- /*
-- * ntfs_clear_mft_tail - Format empty records [from, to).
-+ * __ntfs_clear_mft_tail - Format empty records [from, to).
-  *
-  * sbi->mft.bitmap is locked for write.
-+ * If @take_lock is true, acquire sbi->mft.ni->file.run_lock for read;
-+ * otherwise the caller must already hold it for write (nested inside
-+ * ntfs_extend_mft()).
-  */
--int ntfs_clear_mft_tail(struct ntfs_sb_info *sbi, size_t from, size_t to)
-+static int __ntfs_clear_mft_tail(struct ntfs_sb_info *sbi, size_t from,
-+				 size_t to, bool take_lock)
- {
--	int err;
-+	int err = 0;
- 	u32 rs;
- 	u64 vbo;
- 	struct runs_tree *run;
-@@ -820,7 +842,10 @@ int ntfs_clear_mft_tail(struct ntfs_sb_info *sbi, size_t from, size_t to)
- 	ni = sbi->mft.ni;
- 	run = &ni->file.run;
- 
--	down_read(&ni->file.run_lock);
-+	if (take_lock)
-+		down_read(&ni->file.run_lock);
-+	else
-+		lockdep_assert_held_write(&ni->file.run_lock);
- 	vbo = (u64)from * rs;
- 	for (; from < to; from++, vbo += rs) {
- 		struct ntfs_buffers nb;
-@@ -837,10 +862,16 @@ int ntfs_clear_mft_tail(struct ntfs_sb_info *sbi, size_t from, size_t to)
+ 	if (mft) {
+@@ -796,8 +721,6 @@ int ntfs_look_free_mft(struct ntfs_sb_info *sbi, CLST *rno, bool mft,
+ 			}
+ 			goto out;
+ 		}
+-	} else if (*rno >= MFT_REC_RESERVED && sbi->mft.reserved_bitmap_inited) {
+-		__set_bit(*rno - MFT_REC_RESERVED, &sbi->mft.reserved_bitmap);
+ 	}
  
  out:
- 	sbi->mft.used = from;
--	up_read(&ni->file.run_lock);
-+	if (take_lock)
-+		up_read(&ni->file.run_lock);
- 	return err;
- }
+@@ -825,8 +748,6 @@ void ntfs_mark_rec_free(struct ntfs_sb_info *sbi, CLST rno, bool is_mft)
+ 			ntfs_set_state(sbi, NTFS_DIRTY_ERROR);
+ 		else
+ 			wnd_set_free(wnd, rno, 1);
+-	} else if (rno >= MFT_REC_RESERVED && sbi->mft.reserved_bitmap_inited) {
+-		__clear_bit(rno - MFT_REC_RESERVED, &sbi->mft.reserved_bitmap);
+ 	}
  
-+int ntfs_clear_mft_tail(struct ntfs_sb_info *sbi, size_t from, size_t to)
-+{
-+	return __ntfs_clear_mft_tail(sbi, from, to, true);
-+}
-+
- /*
-  * ntfs_refresh_zone - Refresh MFT zone.
-  *
+ 	if (rno < wnd_zone_bit(wnd))
+diff --git a/fs/ntfs3/ntfs_fs.h b/fs/ntfs3/ntfs_fs.h
+index f400cf94d05b..80892df8eecf 100644
+--- a/fs/ntfs3/ntfs_fs.h
++++ b/fs/ntfs3/ntfs_fs.h
+@@ -261,17 +261,9 @@ struct ntfs_sb_info {
+ 		u64 lbo, lbo2;
+ 		struct ntfs_inode *ni;
+ 		struct wnd_bitmap bitmap; // $MFT::Bitmap
+-		/*
+-		 * MFT records [11-24) used to expand MFT itself.
+-		 * They always marked as used in $MFT::Bitmap
+-		 * 'reserved_bitmap' contains real bitmap of these records.
+-		 */
+-		ulong reserved_bitmap; // Bitmap of used records [11 - 24)
+ 		size_t next_free; // The next record to allocate from
+ 		size_t used; // MFT valid size in records.
+ 		u32 recs_mirr; // Number of records in MFTMirr
+-		u8 next_reserved;
+-		u8 reserved_bitmap_inited;
+ 	} mft;
+ 
+ 	struct {
 -- 
 2.43.7
 
