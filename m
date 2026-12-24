@@ -1,61 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.157.23.187
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798113844;
-	b=DsNAVOqnhtrnCw346fPE3D12pRdztJiiFM4OoA5hWpe+Lh55eW7i0bjKlcq+XZA7ei7s
-	 IDswnIcXpzaxrCXk3j0LCp5daG0p33Oe3+gRz1R/jRc/aMBPp8hbuvn4S6hsRHqMcKT9Y
-	 B/fysjUhzEFKy8kt4tnsnXWhXKS8s9fjVpB4nDYwgq7mB6JlxytxVvqX34jpmXQfDD1ub
-	 jgJab5QNb5eAGY4UVpNeJacVL11fEKCpGeh/87cnqaa2I5/tPB/6xAPA5TcDw04TUU/g5
-	 YVQlQv/G2RdEMWM1kQezRHvj1EN3xCj2sHPxH+RKHUS3L2Z8SMeRVYNfsXHYSc1Q/6g==
+	t=1798119523;
+	b=SEu8I/x4uJp2FLHjZ/QxtVp0uGCyQyEpdnowIIji2yXa4nmI71angJBw9U06p2fZvatS
+	 kVkd9kex7J3WiEO1T/UWy4sPnjE0XLue4xsrRggLJyHrwzHAIuxKZtnK1PWSnfxAbaIaX
+	 GPgteA6TaLkDo8YxIXfZbX6Mt6onEw3XwzLMSJODPj+GaBYfpKtnCWKyY9FbpDyYpT+iH
+	 tNgCVLtOemTEkxjky14UmxXF/XpttZcyA21sA0Jg6pp8ZPgQMKt16Wh1FFGSbyetI6spB
+	 LlRjTISRMdVOkzpz+th4EoRb01D++DKaTjsOExbwj+RWlq9ns7qA/SXikgriFM0L9VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798113844;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=xXJgmvUajJbzMwzfOwB2ATfU6X/KX0AkzNHPbkMFIFY=;
-	b=Pu71VHyMc0UbqB1ho5NJC/wUWRqsUyzanxyU/EfgH4N78yh6WxS9e2WMK5cc4/qUeASv
-	 75sqyVB7n5SMIRG/+/xsq6fKbIScAaYFOS5jlLjAr9HYiiwDtMJrcQZGlA9GbmaxDGgse
-	 Yg/DB+Yz3RWUKUaxI16n9EgbkXuhMpQdPwf5fO273DcsVlDmL7GCbXJqABjpSSPP4WJpc
-	 8ga8fYTFRPv8hYIVUXZdhqmGpOZQAcijvvCe6ATuVVwcF+VyMMvRiyOLsjk/RVsJF+3R8
-	 qt/oKt4GcAnuN7y6N8UnL8FbjeAYxSlNsAh29KqBvASoz47ukzgOEqG22gYggSREWGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798119523;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=7cssixRbYdO3MbW3xUcFOsciPiYgkTze54KS5g1qgDI=;
+	b=Udi/Al+yycVtAVsAxNFXVHyrYe6l3YAsbVgnLALqheZaStIzKYIk51i1c8LhDNVFW/v5
+	 469iV/Ka+2sKARfG84cTgGEfJ9Pj/6VzeluK2RHQ5H4GJJ6lxwJE+8OJFvS4Y43VFaoNo
+	 xK2DW4rfrt7qD//GzAOeWcklgohupsqVr2pwRCTL4lpPmcCKVr3Q8Rwzkq0uGM3GO8Oeh
+	 nwWxd4t/iwpNgwW5ZxiNpYnjf1Qrhapy9/eTmsnUlMo+w0iUZvhPqee1Ohyz+QREN7fuc
+	 JQQUG2JN+KvMTRull2GjvaGc20bUYmRUZI2RPe4Sc6w11Tfi9UKWO3RmZJCTycQes/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=MaJg7nJl;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 80D9A606A321
-	for <ntfs3@lists.linux.dev>; Thu, 24 Dec 2026 12:04:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80D9A606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+	dmarc=pass header.from=paragon-software.com;
+	spf=pass smtp.mailfrom=paragon-software.com;
+	dkim=pass header.d=paragon-software.com header.i=@paragon-software.com header.a=rsa-sha256 header.s=mail header.b=URqr4rBt;
+	arc=none smtp.remote-ip=35.157.23.187
+Received: from relayaws-01.paragon-software.com (relayaws-01.paragon-software.com [35.157.23.187])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 200B0606A31F
+	for <ntfs3@lists.linux.dev>; Thu, 24 Dec 2026 13:38:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 200B0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=paragon-software.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paragon-software.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=MaJg7nJl
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id A85ACC935A; Thu, 24 Dec 2026 21:04:02 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798113842;
-	bh=T5PMOwLFeoiG/eoDh4E+GT3jR5KLM8N1Q+0o/KApOeo=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=MaJg7nJlLSN6SrE32Ebib+GVA+40h2/nCHskXEUQsUw0FUEX32eRuHJUi3UxYLpGt
-	 dqjF80COMWuxNiZAIukelg+qy7mRCRIaVadrD7R+V8xAdwsVScgVQ98SI28Hj2aoyB
-	 ZX1DOm1BTg/NSs4CRww6IGg8b3LvTALu8zgfNd+2Et/JG/w/341sHP0MmFS32Z5Wk2
-	 8fTjtFqFHCcIE+Gk3hPMdrBzK98vLNTF6HyH6MHWnGeSwaleYSJvCaiYLzeBStL3/n
-	 WL5Mu2eQg2kyV875LMxmdYLTr7nvkFFgPNuXxHIU8pyGsEdwRPSBephxBNPQmLYpUh
-	 jYpteS9tV1UjA==
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Richard Varone <rich.varone271@gmail.com>
-Cc: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
-	ntfs3@lists.linux.dev,
-	Shawn Shao <shawnq1@163.com>,
-	Piyus Kedia <piyus@iiitd.ac.in>,
-	Kamil Chojnowski <contact@diath.net>,
-	Henry Martin <bsdhenrymartin@gmail.com>,
-	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: Re: [PATCH 5/5] fs/ntfs3: write the MFT record when a named stream changes
-Message-ID: <20261224-ntfs3-ads-re-varone@snowrabbit.org>
-In-Reply-To: <20261223111144.998658-6-rich.varone271@gmail.com>
-References: <20261223111144.998658-1-rich.varone271@gmail.com> <20261223111144.998658-6-rich.varone271@gmail.com>
-Date: Thu, 24 Dec 2026 21:00:15 +0900
+	dkim=pass (1024-bit key) header.d=paragon-software.com header.i=@paragon-software.com header.a=rsa-sha256 header.s=mail header.b=URqr4rBt
+Received: from relayfre-01.paragon-software.com (relayfre-01.paragon-software.com [176.12.100.13])
+	by relayaws-01.paragon-software.com (Postfix) with ESMTPS id E505C1D06;
+	Thu, 24 Dec 2026 13:39:11 +0000 (UTC)
+Authentication-Results: relayaws-01.paragon-software.com;
+	dkim=pass (1024-bit key; unprotected) header.d=paragon-software.com header.i=@paragon-software.com header.b=URqr4rBt;
+	dkim-atps=neutral
+Received: from dlg2.mail.paragon-software.com (vdlg-exch-02.paragon-software.com [172.30.1.105])
+	by relayfre-01.paragon-software.com (Postfix) with ESMTPS id 7B2551CC;
+	Thu, 24 Dec 2026 13:38:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=paragon-software.com; s=mail; t=1798119515;
+	bh=7cssixRbYdO3MbW3xUcFOsciPiYgkTze54KS5g1qgDI=;
+	h=From:To:CC:Subject:Date;
+	b=URqr4rBt2Sduxg7V1I74RLwamdrfMKRrcrVSEdGDNPmdifXrr0eZLRiCr93iyXhdd
+	 lJw0FaqVX/9+JLCD8XSTKbGxoOi1ZdOZ4qmVpFtVfKbd1lL79hQLrthdZYMbztCm+f
+	 BB7NlBCzFmW1ynRrCli5ZIXLX3lBQeMw9wejQNkQ=
+Received: from localhost.localdomain (172.30.20.168) by
+ vdlg-exch-02.paragon-software.com (172.30.1.105) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2375.7; Thu, 24 Dec 2026 16:38:34 +0300
+From: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+To: <ntfs3@lists.linux.dev>
+CC: <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
+	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Subject: [PATCH 00/10] fs/ntfs3: allocation, compressed files and log replay
+Date: Thu, 24 Dec 2026 14:38:15 +0100
+Message-ID: <20261224133825.4748-1-almaz.alexandrovich@paragon-software.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -65,84 +70,67 @@ List-Unsubscribe: <mailto:ntfs3+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: vdlg-exch-02.paragon-software.com (172.30.1.105) To
+ vdlg-exch-02.paragon-software.com (172.30.1.105)
 
-Hi Richard,
+This series fixes delayed allocation accounting, adds FIEMAP support
+for compressed files and handles zero-filled data during log replay.
 
-Thank you for this series, and for the detailed notes in the cover
-letter. I ran it on the ntfs3 master branch (6ad211033e3e), together
-with the two patches you list as needed.
+Patch 1 removes the prealloc mount option. With delalloc enabled,
+ntfs3 can wait until writeback to size an allocation. Mounts that
+explicitly specify prealloc or prealloc=<bool> will now fail with an
+unknown option error.
 
-I made 19 kinds of change to a stream and looked for them on the volume
-after fsync(), sync, drop_caches and umount, with and without an
-attribute list and -o delalloc, 22 combinations in all. Plain ntfs3
-master lost 16 or 17 of the 19 each time, and 13 or 14 with the two
-patches alone. With your series none were lost, except one: with
--o delalloc, a size extended by ftruncate() is still missing after
-fsync(). That happens to ordinary files too, so it is not from this
-series.
+Patches 4 and 6 use the same compression frame lookup for FIEMAP,
+SEEK_DATA and SEEK_HOLE. FIEMAP marks compressed extents with
+FIEMAP_EXTENT_ENCODED. Their physical offsets cannot be used for
+direct disk access.
 
-While another thread changed an xattr of the same file, fsync() of an
-ordinary file returned 0 without writing in 794 of 3000 calls before the
-series, and fsync() of a stream in all 3000. With the series both are 0.
+Patch 7 restores the valid data length after a failed direct write.
+Patch 9 checks free space and records delayed reservations under the
+same bitmap lock. This prevents concurrent writers from reserving the
+same clusters and protects those reservations from other allocations.
 
-My two "drop the mapping pairs" patches and your series apply in either
-order and give the same tree.
+Patch 10 handles redo and undo records that omit zero-filled buffers.
+Its stricter length checks can reject some older journals. Reports
+from testing replay on older NTFS volumes would be particularly useful.
 
-I found one case in this patch that may need a small change. When a
-stream is written back, ni_write_inode() also goes through
-ni_update_parent(), and that puts the valid size of the unnamed data in
-the record. If the file itself has new data that is not written yet, the
-valid size reaches the disk before the data. After a crash the file then
-shows what its new clusters held before.
+The remaining patches fix st_blksize reporting, avoid moving the MFT
+record tail when there is no room to pack runs, and clean up the driver.
 
-I saw this by writing 1 MiB to a file, calling fsync() only on its
-stream, and copying the disk image right after that. In the copy, all
-1048576 bytes of the file came from a file deleted earlier. It does not
-happen without the series. I have not tried a real power cut.
+Konstantin Komarov (10):
+  fs/ntfs3: remove the prealloc mount option
+  fs/ntfs3: make ntfs_set_shared() and ntfs_put_shared() static
+  fs/ntfs3: call generic_fillattr() before setting ntfs3-specific fields
+  fs/ntfs3: support fiemap for compressed files
+  fs/ntfs3: mi_pack_runs: check available space before moving the tail
+  fs/ntfs3: simplify ni_seek_data_or_hole() for compressed files
+  fs/ntfs3: restore valid size after a failed direct write
+  fs/ntfs3: fix code formatting and comments
+  fs/ntfs3: account for delayed reservations in the cluster allocator
+  fs/ntfs3: handle zero-filled redo and undo data during log replay
 
-The diff below, on top of this patch, updates only the valid size of the
-stream in that case. The base inode is still dirty, so its times, parent
-entries and valid size go out with its own writeback. With it the copy
-showed no old data, and the 22 combinations gave the same result as
-before. Please use it in whatever form you like, or fix it another way
-if you prefer.
+ fs/ntfs3/attrib.c  | 471 ++++++++++++++++++++++-----------------------
+ fs/ntfs3/dir.c     |   6 +-
+ fs/ntfs3/file.c    | 124 ++++++------
+ fs/ntfs3/frecord.c |  51 ++---
+ fs/ntfs3/fslog.c   | 255 +++++++++++++++++++-----
+ fs/ntfs3/fsntfs.c  | 245 +++++++++++++----------
+ fs/ntfs3/index.c   |   4 +-
+ fs/ntfs3/inode.c   |  55 ++++--
+ fs/ntfs3/namei.c   |   5 +-
+ fs/ntfs3/ntfs.h    |   3 +-
+ fs/ntfs3/ntfs_fs.h |  58 ++++--
+ fs/ntfs3/record.c  |  24 +--
+ fs/ntfs3/run.c     |  80 ++++++++
+ fs/ntfs3/super.c   |  27 +--
+ fs/ntfs3/xattr.c   |  11 +-
+ 15 files changed, 843 insertions(+), 576 deletions(-)
 
-I am also working on the clusters of a deleted stream that are not
-freed, on top of your series.
 
-Thanks,
-Showta
+base-commit: 3b511e668efbea9fa704e051b7f9f9c6f37a2853
+-- 
+2.43.0
 
-diff --git a/fs/ntfs3/frecord.c b/fs/ntfs3/frecord.c
-index 96ec602..7123082 100644
---- a/fs/ntfs3/frecord.c
-+++ b/fs/ntfs3/frecord.c
-@@ -3278,6 +3278,15 @@ int ni_write_inode(struct inode *inode, int sync, bool wait, const char *hint)
- 		bool modified = false;
- 		struct timespec64 ts;
- 
-+		if (stream != ni) {
-+			/*
-+			 * The data of the base inode may not be written yet,
-+			 * so leave its valid size to its own writeback.
-+			 */
-+			ni_update_stream_valid(stream);
-+			goto update_list;
-+		}
-+
- 		/* Update times in standard attribute. */
- 		std = ni_std(ni);
- 		if (!std) {
-@@ -3331,9 +3340,7 @@ int ni_write_inode(struct inode *inode, int sync, bool wait, const char *hint)
- 				ni->ni_flags &= ~NI_FLAG_UPDATE_PARENT;
- 		}
- 
--		if (stream != ni)
--			ni_update_stream_valid(stream);
--
-+update_list:
- 		/* Update attribute list. */
- 		if (ni->attr_list.size && ni->attr_list.dirty) {
- 			if (inode->i_ino != MFT_REC_MFT || sync) {
