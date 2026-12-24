@@ -1,115 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798106978;
-	b=v8nEJDH6d4kQUWk899xbEQDEGgKxxCynhnQ24Kapm/1dFusCAdO0OBKBCUCvnchKj2hz
-	 bNjV2IYMdHxV2gGWIJgN+4hur72ZZ7IjOBu6mpykQtDhZlH+Nn4hnNboP4/8qV6lCQYx2
-	 tanX4r+NF6+i/s7Xtr0ZOi3HILfW1ZNWrP5yC8noPYu4V8XTJjuLaOGAyjAlF0w6AtQBK
-	 NdcH7Zo+qubvHgS8Ves7RtPcgv4y+A6lMfuoWPp47WVsu0TZdUEXHUySK3sxoW37f6JCe
-	 aPC6W182hKlLg3KqYOgikg3Ak6/YEsq24qby+QrNWnCuUZxHmNeRkdBsjFe9q5yvH2A==
+	t=1798113301;
+	b=ArvKBtoeO91gJgaV2HH2KUvwSXKnYe8YvOpZCbEx89LYVNXrq7aRYNwVF1X0IspI4TMn
+	 pyKPD5w/IgbBkY1i19tvrCKz48vEX3Xwh/nW4Ir73sC0Wsk0RY/F1rm9BiIJ2icJ10JHr
+	 0MMZMkAJrwxBA8MfcpVxNGe86eCzvQ6XoyI4hbKjgPa1ob7zTBU9El7Tf94dfa3LMqnKo
+	 G8auvGrmbs62C7lL1LOGaFv0RrvxyTC0Dt72YplabBQh9kWqh/b6z5JNfztHzSo9Yg8NG
+	 IFFKiF4eZ5LWK1IJBBtmzc+9Ou8Q2rmvHMdFNNWDODJLdIg2N//iisQ3XXXznMTAkGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798106978;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798113301;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=2XNk9iETVFgBl0HWr028zuECNcdAldKY94EF/5yqPzc=;
-	b=c7SITG+d10KPbUVM16EpfIYftU99ks+adtkoBCH15K4ZtO2tdZud9GsDO12WOFrvu9I1
-	 JKvdj7+XpuxCTqiI69KvlgSCFW6HBOq44LryVF3TiO1br9ASLdyIu2pXOtyM0seFoXbTk
-	 vjIWljd/MrQWdaYpe2RTC5uzOt4Vxw0k4/l02LXbhmosRS7fo2xJef3d75bpuCwJBk4ic
-	 GUsl+YuILiBCIoxvj56d8dQnEL805h3St0ZdjwFuzldIo0HYgxgmOHLxXgU4rlxaqHyMi
-	 5lkHPnKlviXCW4Qu+UFFw+QQmf7uZkfAUv9qSFzn2lxuFyM+eCyqpNt4gjHI9u41qtw==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=JULgjY5rr7gee/9nDmEXcy/Bo8fP6MMo/dAUjwFYzXA=;
+	b=pUZbjHhc4SSM6FkEaTUXqo9eNikf7MzwlwnUY4WoWvtMlxrOojhcoagcwwxH9z3ZXDOa
+	 Z8Uer3xwd+lhAtwEwygEyy3Tvlh5zByK92yidgbFczxbhnM7MUt0ILLFfgpwEzXR4o+uA
+	 rDnEaxnGASpHN9hub8w37kD7CEo2ZVzMbrP5Hotfffa1Ol7dB456RY7fNzH9wAAR0Cp5Q
+	 8eMiCTJ0yHIsRk+3PtMW/TAv6yeOqlXCT620HUyg+GxFOXX1ldN83mxE486oizdQweUJQ
+	 6IRmA7CEVdheEGDLn+m8MnHYK5mGRLqnipkv4/kClCBHvLIoIaWJZwhExTGzJYy7kEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tCzESrLu;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NIHhj7M6;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57FD4606A321
-	for <ntfs3@lists.linux.dev>; Thu, 24 Dec 2026 10:09:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57FD4606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 604C2606A31F
+	for <ntfs3@lists.linux.dev>; Thu, 24 Dec 2026 11:55:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 604C2606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tCzESrLu
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b53c453402so395876a91.3
-        for <ntfs3@lists.linux.dev>; Thu, 24 Dec 2026 02:09:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NIHhj7M6
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so3873914c88.1
+        for <ntfs3@lists.linux.dev>; Thu, 24 Dec 2026 03:55:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798106978; x=1798711778; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2XNk9iETVFgBl0HWr028zuECNcdAldKY94EF/5yqPzc=;
-        b=tCzESrLu0wAhyEYZ0t+pw1UFp2nEknvEqg3qqQvZXa1CmlJ9IdaNJp2NDm38gN+kAD
-         zHhOEjqlFYXSg3IlynefJYEPJn5QrqzcJti7/KLTJpkVGbOpyfwnPtiQtWe2PjlOnYP5
-         wVQxxqueCv5IqEmrL1WeLX38agiVm7f3Fib7do12jJrkzAG95nspqu+D8Gvi8JckddO7
-         gYMkJBb+enOuryb0GIM1jJJHVLeyCnsUW47BuEqrvQtUpMn5n/OzPfq7QiC9kGhilQjB
-         MdOkTBxsmrbOvad8Zqk2uBIjpPRh/RwQQATMCkqepS2dJ4KaFg9AmK49RP0/GzwHOuu5
-         nocA==
+        d=gmail.com; s=20260707; t=1798113300; x=1798718100; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JULgjY5rr7gee/9nDmEXcy/Bo8fP6MMo/dAUjwFYzXA=;
+        b=NIHhj7M6hd3S9VLHAnLbbJnYnhA2iYPAMd72hSzYyobMjXbuC3DdqlV79bE+P3z4GQ
+         ERHoV91TgjwYgkPFZNs6ysyeX8C01HExRSZsOat18E5iBQn+gYCFT9TwtnVMPICSENzO
+         SRgqPuwWGqScx0sUg9GAz7l7E564k4AVwvoN+K95e0dZnJvZ9XGMxV0a9ChfOoXZWeIe
+         Icd5u+pLCr+ZxnLDYypZKNOTTJxmAjoFMd8HqMJ0nKnFaJ+nPdO4FvQNvCptc/oXEW0N
+         o25aTaAqTiEra1wz7GSOmSOJ7UIbb6IUhp7N8hHK2Cfk7oOsqoddVKOPo5fixv8s5etq
+         PwGw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798106978; x=1798711778;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2XNk9iETVFgBl0HWr028zuECNcdAldKY94EF/5yqPzc=;
-        b=deTvwrl7rYfPd0edPkevMXVJ0tw7l5vbATVCeLZPcl2RZ5nN3WA9Nx1PyNxUrk1kg2
-         eWFbjy0xO2iRNVWLPLPO+uYJYU0fKsrFCkryrnpHHKukoFJkHNJWRwvJO6VzISrFWyJp
-         6hLk4xPVIvlWdwmMy/n6+RwL032u8+Ko7KOeBvqF7ycGpkw7Dej45R4CuJOl9haS3Z3W
-         qkrU9/rDDA5yV+NJD8j3Q+zbMI3VJS5GhtouitJ7/M7FwdvJxUy3CfIZ6nWCZZiMsi8y
-         sHmCnE1u/fuJaPURBtU2pGTvUjLIDpQpv2wMG7Mx95/zbRYuaIZqekqZ97m799pTQcN5
-         QKiQ==
-X-Forwarded-Encrypted: i=1; AL+hErFfeubPdMrmHkIm8WPnWmYBCMdrUA83gsytJc9Sljbv8Mkn3dNss17E8I7idEygQUPigEtQ/w==@lists.linux.dev
-X-Gm-Message-State: AB4q+uF0tlRia8U5IH4faBk/l3ZCQChZNRWJ+SSCkdVXeq4JQKz929QS
-	9tBQPVcjGyzMIQFmRahY0iLvovLM0GGvw0XmHubHnUnAuqCtnFiZmHxC
-X-Gm-Gg: AZFdTZen4Rvo1FDvmWXcjjbifX4nDMRZhTpkKicmG088cLIhYRgIHGOCYGTdnPqFqJ7
-	KCMQFSlPj8DBxi3poPpaKGtgXIE3bPSDM16Sa/caarTItU2326YEtPlW7hckkGb7zm5jw+bsUvd
-	Di8VmS57OBKG3qRYpySrEMZj3Mkw+/2l/RIXmCX1WqMo1MVBoCANmjK+Rb5ugbNTglpHdzywqdD
-	s6Yju7YsN7rtzaW3KUvNhk68tWCMywLTqxjcpII69KXcPHJW02hKA/VtFbrNto1REjPNY7i+9kQ
-	rP1NbJXVCTAU18ntqpC0wvF/tuyYLjKY4r0vw9lXhV/t0Q1zMM7mltmTHJRLbUi7P23/9XbsJf+
-	prasu5owtxdqI80BntbTDZ5tZFcwTuINnQ84jiC7x33IRzPiodjmBrf/BxLuEshZkhXCWzW9XXI
-	ktveoBbbPy95EiDrA1pSrijvPoObr37jJ88KxeF1rYNpkoizp5/wxuoeaI74zPl+zI9NMXt8QwD
-	NzIHFElKR0BpKRZGDjkMxO3F24DWvdChpGHJ3gFHoeXIo84gzYoVnYi6XtGzZFvTKFHMoUZmWiF
-	jNxKMQ59412h8hv0rkwbndq+h2w8aiacz8p25hRFduv5gAh4rSgKhFfPkDEokJCGAr6e6w8sj1N
-	l4uYMlDzHrjppthrAH6jh2BPC8GN1jA0tPxDXLh1TWzodjAoHGBQZzpuczG1OXvUAaCCJ9KhIar
-	Fm2WvHDQ==
-X-Received: by 2002:a17:90b:3c02:b0:3bb:7067:14ba with SMTP id 98e67ed59e1d1-3bbbadf4261mr11906983a91.0.1798106977527;
-        Thu, 24 Dec 2026 02:09:37 -0800 (PST)
-Received: from lima-ssd.tail011d47.ts.net (60-198-96-189.dynamic.tfn.net.tw. [60.198.96.189])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7a433861sm22247812a91.17.2026.12.24.02.09.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 02:09:36 -0800 (PST)
-From: Chung-Wei Lan <zwwe1f@gmail.com>
-To: Christoph Hellwig <hch@lst.de>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Jan Kara <jack@suse.cz>,
-	Keith Busch <kbusch@kernel.org>,
-	David Sterba <dsterba@suse.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Sungjong Seo <sj1557.seo@samsung.com>,
-	Yuezhang Mo <yuezhang.mo@sony.com>,
-	OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
-	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-	Yangtao Li <frank.li@vivo.com>,
-	Dave Kleikamp <shaggy@kernel.org>,
-	Ryusuke Konishi <konishi.ryusuke@gmail.com>,
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
-	linux-fsdevel@vger.kernel.org,
-	exfat@lists.linux.dev,
-	linux-ext4@vger.kernel.org,
-	jfs-discussion@lists.sourceforge.net,
-	linux-nilfs@vger.kernel.org,
-	ntfs3@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 01/11] fs: add generic_fill_statx_dioalign()
-Date: Thu, 24 Dec 2026 18:08:59 +0800
-Message-ID: <20261224100859.7555-1-zwwe1f@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261222073038.GA9118@lst.de>
-References: <20261218101202.241119-1-zwwe1f@gmail.com> <20261218101202.241119-2-zwwe1f@gmail.com> <20261222073038.GA9118@lst.de>
+        d=1e100.net; s=20260707; t=1798113300; x=1798718100;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JULgjY5rr7gee/9nDmEXcy/Bo8fP6MMo/dAUjwFYzXA=;
+        b=ETuC9XunYVWRMQPaKJFOHXQBFMKYUb8ldgcEWCtDFROpHSSuSDLwG1VqP7VKvi/W+d
+         aA9oiJMftt5IuvAVwhz0zrU7MV1eLD7LJN2xMxd6G9BJ6iyHziFt71VfgzQ6t8jfLtOO
+         avexf4BqFO05w22GGj1xYf3Lu7pO/ETBbF+6u/2+m4kQmd69CO0P2NGlJC2BdH6Td+ch
+         FDcOaNULAFb1CX9lt4VGXzjP8JdHQF66c+RUhS6a6u9GNKt7dTOKfFwfOHaoQ9NsfMOo
+         XbR0Pu30A0+KhFj36PbKglzyar91fMuZuvc/YfMh5XsKuWJKp1tXG95ys8++6gHvebtS
+         ovGA==
+X-Forwarded-Encrypted: i=1; AL+hErGdvo3ahimNB2WjhB+9Jx4jWahIjjdCj/3Odrbu1mbLIapMBEnRZrVsHDfJBdQS9U3UnBTu3g==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFlkd4go8AvHBYde/JKdGMnQw1XjRtpB6hEYWjm2rNS9z5CRi//
+	uY92EPV99SEsUM7pTjs/7NnYdses0uZ1afD+A2wgQ1Wv9H5vpueCPoh2
+X-Gm-Gg: AZFdTZeYCsBa1d/OZVZBEkGXj10SxJZkigvbFH1Kp/KYz/VWME8Tw7jq/2ZokzfARNp
+	4jwECA+ST5vqdSQVaB8ZsAD/4sgwbwQpTYl0oPboy9KM0rbUf8Y95s0rkulixprl55qsTJ8s4h3
+	YnYBw2MhFZYWnte8nAJJQ2GL7EfrjjWwMxCgRiI9Y5zGoPz39qdMOty0KXXrQ4ibYpeNNdRNAd+
+	UVR+pZZTLo18CXEMiiGYqJHZMX3DRUOPLlqsgHpgSpA4rdk7DwDXmnOxY/HpruH3dFHMHwEoJND
+	0/k14Sgsq1SC53uxFyHdOb5CTm2vttRIhJ7yuDKrpGEkOxwZvMoj/9hHs/45upkWDN1MEzdKCp2
+	jCEfDg9zTspW9Pn60YLEnhORZPLXIYmS61HyKcPRuxy/gaHl6u8Ae3yUDMnXLH9EbSHkOLbPX6H
+	e04AZvc546L8iQfl0ogSH4NtH/GiX/wk+6SfTYH35J5OmwuMLrvDQlrRLZkywgBe4jIh26GEyoV
+	Po86a8rlj6G+WWS4JNjL1Grugs8vjiPt3T9JizcguKoCZtgxmJtJwCLuKrlyO5gGDOph8OSM4nM
+	Ye73mqOOYUWSG73+UjVFHrGYE1tIMfSOmLm3EcV/qGUCou6kBhipZWRz
+X-Received: by 2002:a05:7301:9f04:b0:389:a368:7ef6 with SMTP id 5a478bee46e88-38b1822f399mr11934357eec.8.1798113300349;
+        Thu, 24 Dec 2026 03:55:00 -0800 (PST)
+Received: from [172.18.0.1] ([156.229.166.250])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm3838219eec.27.2026.12.24.03.54.57
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 24 Dec 2026 03:55:00 -0800 (PST)
+Message-ID: <8d5d1997-17ed-4a21-87ce-df5f1f9f9bc0@gmail.com>
+Date: Thu, 24 Dec 2026 19:54:56 +0800
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -119,35 +92,54 @@ List-Unsubscribe: <mailto:ntfs3+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/2] fs/ntfs3: drop the mapping pairs when a file loses
+ all its clusters
+To: Showta Ishizaki <zakinko@snowrabbit.org>
+Cc: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+ Richard Varone <rich.varone271@gmail.com>, ntfs3@lists.linux.dev,
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261223-ntfs3-03-0-v2@snowrabbit.org>
+ <20261223-ntfs3-03-2-v2@snowrabbit.org>
+Content-Language: en-US
+From: FantasyKX <fantasykx10@gmail.com>
+In-Reply-To: <20261223-ntfs3-03-2-v2@snowrabbit.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 22, 2026 at 08:30:38AM +0100, Christoph Hellwig wrote:
-> > +	if (inode->i_mapping->a_ops->direct_IO)
-> > +		stat->dio_mem_align = max(stat->dio_mem_align,
-> > +					  stat->dio_offset_align);
-> > +}
-> > +EXPORT_SYMBOL_GPL(generic_fill_statx_dioalign);
->
-> This is wrong.  __blockdev_direct_IO and the ->direct_IO not quite method
-> are deprecated.  I'm also not sure what the check is supposed to do in
-> a function that should only be called on inodes that are supposed to
-> support direct I/O anyway.
+Hi Showta,
 
-You're right, v2 drops the check. It was meant to tell the two paths
-apart: __blockdev_direct_IO() needs memory aligned to the logical block
-size, iomap only to the DMA alignment. A generic helper shouldn't care
-about the old path.
+> When a non-resident attribute is truncated to nothing,
+> attr_set_size_ex() sets evcn to -1 and leaves the old mapping pairs in
+> the record.  chkdsk on Windows reports such a record as corrupt:
 
-In v2 the helper only reports what iomap needs, and only file systems
-that use iomap call it. That leaves out the six from your July mail [1]
-that still use blockdev_direct_IO(): affs, fat, hfs, hfsplus, jfs and
-udf.
+I found the same on-disk inconsistency on a dual-boot system using
+ntfs3 on 7.3.9-1-cachyos. Windows flagged the volume as dirty, and
+fsutil file queryfileid returned error 1392 for all three affected
+files. On the next Linux boot, ntfs3 refused to mount the volume.
 
-Should those six wait until they move to iomap, or report the logical
-block size in their own ->getattr until then? If you have no
-preference, they wait, and v2 only covers exfat, ext2, nilfs2 and
-ntfs3.
+The files were in a game's CEF cache shared between Wine and Windows.
+Before repair, I saved the three MFT records from the unmounted volume.
+All three had an unnamed, non-resident $DATA attribute with svcn = 0,
+evcn = -1 and allocated, data and initialized sizes all zero. None had
+an attribute list. Each attribute was 0x48 bytes long. The mapping
+pairs at run_off 0x40 were:
 
-[1] https://lore.kernel.org/r/20260710050744.GA6720@lst.de
+   Cookies-journal            41 10 d1 df f4 07 00 00
+   Reporting and NEL-journal  41 10 bf ef f1 07 00 00
+   QuotaManager-journal       41 10 98 cf f4 07 00 00
 
-Chung-Wei
+Each still encodes 16 clusters (64 KiB). CHKDSK reported a highest
+VCN of 0x0 where it expected 0x10 for attribute 0x80, instance 3.
+
+The last-write times fall within Linux game sessions. Two are about 9 ms
+apart, just before the game exited. systemd logged a successful
+unmount about 22 minutes later. Windows detected the errors the next
+day. I did not trace the writes or test the patch; the volume has since
+been repaired in Windows.
+
+Thanks for including stable. I can share the full $DATA attribute
+hex dumps if helpful.
+
+An AI assistant (GPT) helped analyze the saved records and draft this
+reply.
