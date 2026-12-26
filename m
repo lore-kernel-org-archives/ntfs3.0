@@ -1,99 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798236560;
-	b=V7EF3jP5FkChIcTwSO4kfwnzuIO7+fETm1qzAL6SVwYz0NZQm1U3KSGvatnv60uXWSvE
-	 Qh3xTbBIA9G03Bdd5C5LJD2I1FAdWXHlcxtmlwjRYNfGEP34Pe78Pi4xpSeUdFaRIdwbk
-	 ADJ6XZ52KvM8PwA6Lezqshso6D/GQAD9pmDzBsflkUBCOeGNigBlsTyBbj+yIH174gBxH
-	 OE+whfKVQrh7aXYdBGiJOKnipT27LhPU+d19R92XPTQ3G3N397E/QLURrwkIMusm7chPR
-	 HwMdnHqY1eiQxvH4o185vyMKv76klby1rBzyY979toBquC7mDxDBFT7VlNq3IhlTAhA==
+	t=1798253531;
+	b=rvYXf9CjT6QC6fjrqhAdQYt665G56A+ASJ3hQCCbdWidp+6+Tvgmue90ssR/M3pVYUv/
+	 SMpXqiQomEIB3njhvnRkcDMNxnZ6on9a7f1V12yuCL0E1MaIMIn4Bm4rqbpEwo3AC3S4E
+	 gsQlpGlDNZCyOOhqfWM8uvYpnV38HbujC9++4ra9huqj52OOW5OakMW7J7m9EseaIR4cQ
+	 gfvFeWAx1WcND7cLEI1iWNHFIY5on+TT1LQvP9sNmUuuYLxpDjSAhpsOCkEHvwz2GXGcs
+	 4zlhH0PCeB7aUss5TVDOcwULJrhbnhNv2ifUN7arhFknRykYwRMytgPNyjr/dnGfSDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798236560;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798253531;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=gFPPgqrNTNp2cd+8mZzxcD5UTVyogXaaKRwSoqHI2w8=;
-	b=z7IrmwQCmmIV4qGRqOPPbEWWtT7PTePw5P2mFgIxwPhOkOdwjt3DtJ7xQDrALXAR9HCZ
-	 SI/8CD7WXxz+zq1LCDQtXSfYEROEOO1PFK+SorBNzcsiDObyOJmBX1gIQ1iv1hbC4916s
-	 dfAblSb9AcI18rZw290l6VzBpYgzgv2Ud8qE/dck9QVANTuxhfIvCQwwS8llQzjK59+vF
-	 T+F63/XFM1FBBahvnMTkWSdhl0HK3XKM0IBp8pGlEogCbKPYxpX8tsToTsgyUhKta+QZa
-	 UF9frOEwvYXcD0FgpgO0g0oy9SMYx++olQ4nmHtJTbCa+Nq8KClL9IjPeJ7zLAuLV8g==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=D4stMd8/+nqFmkyQOs4Wywl+zJs9TLnuN6L1bRc3pGQ=;
+	b=esh19rFCKpevMDKtCYaAlkjYmwKIHNXmTXwfqu/d3aO23p/qcCkP4+HxEcNkYB89fcJd
+	 WrhJIh/DZ5vaqCf60ow4gegrgfSSgCMobGFoOrqA2LsgMtLjFdoiDMgi4H+1j9cdTj4Xj
+	 OzYBmC3h6aRU92RJMBpeDCIBH7ZFlzfHTwJu5SRGpgvSXboPq13Vfs/DcUxSv7mgLtYQw
+	 y3gXHC6atCELdm+d77W7UDsqJwcCYpcXPsZWBMIOUqdAMzlCAPajRT7TW5JndsXTd0IMT
+	 eVtcdUPukzhsYoXxh+2AlJhgA7aqiVqYDZuR3XLJsS+J6btoz7+1jR1mcvwOBIIGCrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vwN05QZk;
-	arc=none smtp.remote-ip=209.85.160.181
-Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bTaZeeRB;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94F25606A31A
-	for <ntfs3@lists.linux.dev>; Fri, 25 Dec 2026 22:09:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94F25606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BC6C606A31F
+	for <ntfs3@lists.linux.dev>; Sat, 26 Dec 2026 02:52:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BC6C606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vwN05QZk
-Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-56078cd1033so56250921cf.3
-        for <ntfs3@lists.linux.dev>; Fri, 25 Dec 2026 14:09:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bTaZeeRB
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1d1abd4ecfdso1844924c88.1
+        for <ntfs3@lists.linux.dev>; Fri, 25 Dec 2026 18:52:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798236558; x=1798841358; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gFPPgqrNTNp2cd+8mZzxcD5UTVyogXaaKRwSoqHI2w8=;
-        b=vwN05QZkJHjbIyZ5XjtBg+1g947ZUoM+jpPRQmualNA9GtdmOLo1y67RCDDjqAkd4+
-         OAi7KH45JSEbtMQls6MFupcHHUbkch+fx52oGVZd9VD15qSZypZnJDXbLgmVC5u4g8X0
-         9sCvS1MVuSA2nMpFH7SCTyh4aiBRaf6STJqLUCoJJjt1k2ULw6CCrEQ6nikb1YOYZOQH
-         yTl/CmT8981CxYG/PyPyGq+66SITH+aSlLCTuApitF5jqTRslPDMeTAyYudVkgRM702D
-         WNRE4kctthDMJbvhMXlDUklneZ+pZY3lNcRlpoYCDpxXWy5HQJICVGNp/cVCdVd0wg3v
-         PX8A==
+        d=gmail.com; s=20260707; t=1798253530; x=1798858330; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=D4stMd8/+nqFmkyQOs4Wywl+zJs9TLnuN6L1bRc3pGQ=;
+        b=bTaZeeRBlhMwGSXSrw6n4suFjeMtU8oaPAxUj4Ln+V/J+PT45xD8gqGSLd86xKvPqo
+         taJ8nyFa8eDUGXaNuew8+9pxxamkOBO3PXeyzMP0r0f6liPm+lmZEm5lDbZrzxabdl2q
+         Av83A13jjFdML5vx2yx28i5G5t9CI9juSA19hX3GX0JhfdoBL0xYHHHaq7IYb/LYU7VU
+         1hxJn7hBnFhpYRLGnHmvOiCn0JWriGoFWRUfugk5H9BcklNZtDdsMPlDWhhyVZ+/ERNg
+         e9sRGG/32pE56TFSU0BelQbE4CFqiz/FMB9zP04xveVWIrqN/uOGsqj+jijwOTmathfo
+         WSzw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798236558; x=1798841358;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gFPPgqrNTNp2cd+8mZzxcD5UTVyogXaaKRwSoqHI2w8=;
-        b=z1hXDDbyEOyfn2B6w4o78d0+d19dm6l/9uooGNYlLq+dtMwYVCIg2xnochgqgTSuIB
-         X1L0GRgPL1XLhPn+ZS34KolkW4d2Al5J8wilSXWlSBG4ti2ZY99SxZpqc41Qdz85zDGl
-         4Delvmk1Ge3wDuffBhaeHY3cwmqPNYpZnqy7MV6kxwvofgCsccIKwHc4qJ0QEDna5e2U
-         KSd2wblLQ0pTy/4EFy7RxkCpmze09+ahxH9wlOn7FSAomZGzcxHQOW25vcvPO/yEKnAe
-         G+CMCPg1PW5yYXVHHsfUP3wUcZOERFXh92Yu2EWtyRXYeXcEbfkJ3lEjtnus4ZYzkH2d
-         jsUg==
-X-Forwarded-Encrypted: i=1; AL+hErFbk+sgMns74Odwo2TbCGWeXfB86ccrNF4pNIbef+3WGyuMATJfprBI7HuwMgS2F9BsMURn4g==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGI7/wibGHwWuGnRsvjF+stBcXoAUziqiGsTbR6COlEqQMITx9L
-	iIKVmKKrAOg3IUjkKdDOD/OTpXM0v7NFs+Hx6bNrgyxTsOGz9V12ayxKg4iHVg==
-X-Gm-Gg: AZFdTZcel8+MJ7vi3MxCnAaKSep+uohd/8kMJ0J2Z01e4KDhRtnoR//6q9HFDF07vfk
-	9MBwR6a2zFnsKTPBto+G/HrMYuPIwQ0HiuW7ErqOwy9Oj1zKKrv9qU55K8WGMVw/sPZ+UEO9Kyb
-	uBY13gt54zj4JleP0sgYOL/PutldAi6hfErr3xQUR4B3HDk+NGWYcZrm0Sxm6NJzhlVgqtWLpug
-	ND+U41haDlZfwjNXpBba2lJ6Qqb+6gq7dnGc7mMJIx7nFw5Lwz9d48RJ9AqoC5RkI5iggor4rGl
-	nNsHZ0kUj4BNGBznBIE9YAhKUwT7YIAwt/V1DFvI+kdu6dq5bBnFhsEAPo45wfinIqdgIJ1Pg7s
-	mFlP911wf5UzsQRwvOdGbfsE5b8NSbSCs9C2RVC9C1uUi0sbonqJKhTyN4gr1a2L7fhf7I7tucT
-	S8DT6c3lYoHH+Z/g4wl0oDaeZTN8jnyccgHNRkP4+1/M3HXmc8IgfBV3OLmxpW6mIA84HoQuwHj
-	zNvy7ua2nf8iAWwradhh4SSCdCP8zy4aSai7CRYadUraKBPmlqtKyXBCKzOAFt6zT7L8ft28oTu
-	w5Kq+jQW/oBc4KrTEi4dpeDO0fwerrBfXxt5j4se0JkBZlunHGnbKtG2Mu/UGnELnnStK1K/AiU
-	kdljtG2ZdacO6v1+wBqrSWJk/NJ/vXXtaOjR+xdQg3C2kgOJEiJvrOFYFLba5sB3FH8//yaOqZE
-	iwHV02FQTmQg==
-X-Received: by 2002:ac8:5d13:0:b0:560:36bf:21a4 with SMTP id d75a77b69052e-5608ed62fa2mr210667671cf.0.1798236558515;
-        Fri, 25 Dec 2026 14:09:18 -0800 (PST)
-Received: from battlestation (pool-100-38-106-31.nycmny.fios.verizon.net. [100.38.106.31])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9265e81103asm41124086d6.22.2026.12.25.14.09.17
+        d=1e100.net; s=20260707; t=1798253530; x=1798858330;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=D4stMd8/+nqFmkyQOs4Wywl+zJs9TLnuN6L1bRc3pGQ=;
+        b=M/7jxbHnZaUvx6XUjd2E1AiNWY8WmVJvtE2mt7/VByvZa8I8NMZ6eh/JdvJA3gCyPW
+         yw+w1miOxdMhJoGlrfN7GTUgf7ilmk0HeXpobuYSG5s8C0PUgYqQpI9ePpGa/CN1i0ol
+         6qJM5R1LXtcQS/ogBH6G0HiAyTPTxtuAL0VawRE7akrdKZZh7PYzivHHHQxvFmR9vZrT
+         BAv/zZqAldOTh85Dj0nT5pqFzadeL1T14KHxRsyLTcN/u/Je0UUI63VirOtgoSx5TuB1
+         yfspkfgnBQd2FvXw4ZEd+qPSJaLPqMiqE0J1qhWE4WKOi6TiqgaIrLbP54FSSL90kYGE
+         iZew==
+X-Gm-Message-State: AB4q+uHkxrLEoR1qDlMnqHShuZTtTYW6folCXI2+spr82ZrOAdbYo6oT
+	oQ8s/UYmwikv8B+uUcftNI5AcoYHOxn6ww8T/HeDPfq/DMmvc20+GNcpxLS+5WyFsHyKsQ==
+X-Gm-Gg: AZFdTZfhF7XfrOCxEI9OwBk+P+U+zPdclAatYgj9WhhRBcyN8EmEgIpN1PfIvz4WYnw
+	lAVOnVBrDlxYJNWiDCBPrM3XZNcJFOfkcdwdv65n8VWqiYPkjacJfHJ/S8MMzgvcSOcbQ2MnCkb
+	beLt6jZzpHX6KyglSHZTD6ZzYHEQ7LwxFBkuu6a7LYrg6UkDk9x+yopWVLsmpoladu6Z/0CEbpl
+	d82taCZWHYAIXDssdTau6nAVLjBR9F1dxb7AJyB7XC9xzewYRO27RDEtwqI102Kro/zi9fwXhIX
+	JB47IxN3B7wnWuuXcdO0/oFoI+u2kBmegfdjx3UfYR0qfi8MKc7SxLoZjaYTJ2ZOfBGuh0RjFFG
+	gnNPlYJ0dUXHUSXaHuAztxC+bPfcW6BmTeHPUuk8kTV1mdBQ+zVNGctwP6BYcx37280TSB0TcD+
+	pZyDoltfmICe2qflBBQlIG0l73sctTN3B7qZz3lfl4xJqE+pVo8ccADzxrsFPBU2twGr2aMphXW
+	5uVKPNaQp82IKfvAnjgqMYtGA7kqXIiPbYysFDs6h4UCbPlb4S2rKQZscF08n6CMZttiNLY+ioL
+	6lzsxjipbzfnq8aR4X9Ag45Oxm1RRoUbdHHju6IbvUZx0V2DVahDGhw=
+X-Received: by 2002:a05:7300:1157:10b0:38d:1dbc:97ef with SMTP id 5a478bee46e88-38d1dbcad07mr6313387eec.16.1798253530366;
+        Fri, 25 Dec 2026 18:52:10 -0800 (PST)
+Received: from [192.168.1.10] ([138.2.227.22])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1d542840sm20724955eec.20.2026.12.25.18.52.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 14:09:17 -0800 (PST)
-From: Richard Varone <rich.varone271@gmail.com>
-To: Showta Ishizaki <zakinko@snowrabbit.org>
-Cc: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
-	ntfs3@lists.linux.dev,
-	Shawn Shao <shawnq1@163.com>,
-	Piyus Kedia <piyus@iiitd.ac.in>,
-	Kamil Chojnowski <contact@diath.net>,
-	Henry Martin <bsdhenrymartin@gmail.com>
-Subject: Re: [PATCH 5/5] fs/ntfs3: write the MFT record when a named stream changes
-Date: Fri, 25 Dec 2026 17:09:09 -0500
-Message-ID: <20261225220909.480334-1-rich.varone271@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261224-ntfs3-ads-re-varone@snowrabbit.org>
-References: <20261223111144.998658-1-rich.varone271@gmail.com> <20261223111144.998658-6-rich.varone271@gmail.com> <20261224-ntfs3-ads-re-varone@snowrabbit.org>
+        Fri, 25 Dec 2026 18:52:10 -0800 (PST)
+From: Taiqi Ding <yinshibai114@gmail.com>
+To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Cc: ntfs3@lists.linux.dev, linux-kernel@vger.kernel.org, syzbot+6e9a4e07b1542f705b62@syzkaller.appspotmail.com
+Subject: [PATCH] ntfs3: return -EINVAL when attr_data_get_block_locked() finds
+ no run on read
+Date: Sat, 26 Dec 2026 10:51:51 +0800
+Message-ID: <179825351123.18820.6482899519644124437@gmail.com>
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -103,63 +92,60 @@ List-Unsubscribe: <mailto:ntfs3+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Showta,
+When vcn < asize and run_lookup_entry_da() still fails to find a run
+entry after attr_load_runs(), the non-resident attribute metadata is
+inconsistent.  On read paths (new == NULL), attr_data_get_block_locked()
+used to jump to ok and return 0 with *len == 0 while leaving *lcn
+uninitialized.
 
-Thanks for testing the series so closely.
+Since commit 8100b9f6561f ("fs/ntfs3: allow a zero cluster count for
+resident attributes") moved the !clen check in ntfs_iomap_begin() below
+the EOF_LCN and RESIDENT_LCN checks, ntfs_iomap_begin() now inspects
+the uninitialized lcn before checking !clen, triggering a KMSAN
+uninit-value report (and risking misinterpreting stack garbage as a
+sentinel LCN).  ntfs_extend_initialized_size() can also inspect lcn
+without checking !clen.
 
-On Thu, 24 Dec 2026 21:00:15 +0900, Showta Ishizaki wrote:
-> I saw this by writing 1 MiB to a file, calling fsync() only on its
-> stream, and copying the disk image right after that. In the copy, all
-> 1048576 bytes of the file came from a file deleted earlier. It does
-> not happen without the series.
+Return -EINVAL directly from attr_data_get_block_locked() on this
+corrupted-attribute path so callers handle the error without reading an
+uninitialized lcn.
 
-You are right. I ran the same steps on mainline 204d9a62039b plus the
-two patches named in the cover letter, with the default mount options,
-five kinds of file and two sizes of stream. With the series, all of the
-1 MiB came from a deleted file in 10 of 10 cases, without it in 0 of 10.
+Fixes: 8100b9f6561f ("fs/ntfs3: allow a zero cluster count for resident attributes")
+Reported-by: syzbot+6e9a4e07b1542f705b62@syzkaller.appspotmail.com
+Closes: https://lore.kernel.org/all/6b2c13c3.ae0c2b3a.1ce7c2.000f.GAE@google.com/
+Signed-off-by: Taiqi Ding <yinshibai114@gmail.com>
+---
+AI assistance: Antigravity/Gemini assisted with root-cause analysis,
+auditing attr_data_get_block() callers, reproducing the KMSAN
+uninit-value report in QEMU x86_64 with the syzbot C reproducer,
+writing the fix and changelog, and verifying the patch before and
+after the change.
 
-Konstantin, please do not take this version of the series.
+ fs/ntfs3/attrib.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-> The diff below, on top of this patch, updates only the valid size of
-> the stream in that case.
+diff --git a/fs/ntfs3/attrib.c b/fs/ntfs3/attrib.c
+index 805acc3ed..3b617a597 100644
+--- a/fs/ntfs3/attrib.c
++++ b/fs/ntfs3/attrib.c
+@@ -1146,9 +1146,9 @@ int attr_data_get_block_locked(struct ntfs_inode *ni, CLST vcn, CLST clen,
+ 			if (clen > *len)
+ 				clen = *len;
+ 		} else if (!new) {
+-			/* Here we may return -ENOENT.
+-			 * In any case caller gets zero length. */
+-			goto ok;
++			/* Corrupted attribute: vcn < asize has no run entry. */
++			err = -EINVAL;
++			goto out;
+ 		}
+ 	}
+ 
 
-With your diff, 8 of these 10 cases show no old data any more. It still
-shows up at least in these cases, and in none of them without the
-series:
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+-- 
+2.47.3
 
-- The file had 512 bytes, stored in its MFT record, before the 1 MiB was
-  added. In the copy these 512 bytes come from the deleted file. These
-  are the other 2 of the 10 cases.
-- The 1 MiB is written with two write() calls. The first half is old
-  data, in 10 of 10 cases.
-- After the write, ftruncate() makes the file longer, or the file is
-  closed before the write() to the stream. All of the 1 MiB is old data,
-  in 10 of 10 cases each.
-- No fsync() at all: write() to the stream, then to the file, and close
-  both. I recorded the disk writes with dm-log-writes. At some point
-  during sync, or during background writeback, the disk has old data in
-  8 of 10 cases each.
-
-In all but the first, the second write(), ftruncate() or close() has
-already put a larger valid size of the file in the MFT record in memory,
-before its data is on the disk, and writing back the stream then writes
-that record. I saw this in a trace. I have not traced the first case.
-
-On the current ntfs3 master (3399c2334823) with the same two patches,
-mounted with -o ads, the series as sent has the same fault: old data in
-10 of 10 cases, without the series in 0 of 10. I have not run your diff
-there.
-
-Version 2 will keep your idea: the valid size of the file is left to its
-own writeback. It also has to cover the cases above, and it is not ready
-yet.
-
-I would like to add this to the patch, if that is fine with you:
-Suggested-by: Showta Ishizaki <zakinko@snowrabbit.org>
-
-An AI assistant (Claude) ran the tests and drafted this mail.
-
-Thanks,
-Richard
