@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798348846;
-	b=SfpqLkiEcUu+5UI6+ad+Qj09RlfAT3GoB5z3+qQ8JcPntjHnhzzX0vYDmDS/eDc8OA2t
-	 25a1hf5F4QVxOH0sNjWudb2VbNOExmmpqbhS7hF2TAUsE1pq9vS9vrYb2CWtwvFw3+HTf
-	 IZD+m/5uPa/B9yhLOtiMnYnGMEJKsvXKuf3om8BHKnAJWVeLByE9AddzxZfox75/9risC
-	 kts7jByqM33VpR5/0RA3yHDyGwfnnkItiILXIS0ZgKAMzIRQA57Ok1cLSEHUADeyNAAwA
-	 +2fKbuCZnzKZ/K2twjRnlG6s2ule3nxQIz0VX0FxQK4PDXoNQVyhapF4YGWaPBsj4eQ==
+	t=1798348848;
+	b=Vnm/Lyrpqby6dv0IFCU4gpa2AUIsWj2egA8V9/sp1AOYKfK2PW7Yyt7MugL+1OuxpQUQ
+	 SzOwIAWZPjXbvoCvxh2FdALBVbMrbbY9ngKJ0m+VMAx6O7dUGEpsOh7yRDPuUhTQKG0rU
+	 TV6gW8wbYlkfi3/EOlRqCXY38X27d9zYkSt9Iss0Py71QFQKaOWjEiTNc1XS0foz9TqDp
+	 UUZ+be75anupEzjyrzNol9Bc8dU31xLSkEvx4dU97mU2bqg+lUOn62KOwjsGmF3ZTcUWK
+	 hdNz8sFDg19cP2EaH7LMprrhl3s4KiYe/8fASCkXVUv92eR0tXoKcUC3krGtSBXhrwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798348846;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798348848;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
 	 Date:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=nI5Vzoj39k2gu6DRAoQX+vm722hdpe27p26Ehvc9B+o=;
-	b=5YHTBSEdbWXtdWpFAVc/uOIShi1BQvaKj/+veFOSjp0YRIpAG0j0UHAP1318JcKqndpo
-	 EedziCOtY9d3keYrItVf6+kd7F+ovCDBhe1hjZ+L7hu5Sp3K4tAi2zQqpqqJoUcBya49/
-	 n7SAwYO3fqumHpL4IDD0xKI/Mof/nysY/0eRn820StMdaj2yPxuOTB2laZ8yENvOSH6vy
-	 4LmT1JCweFG0sUi9pQZMpu/NE6jQSiZp/DGcWAAxk+rhEG8INHCS4Hx023d9tD1sdPBKe
-	 J1EbhuoWUBkLHkDnHv/pVlcHfzbLnJu/Mtoazd5tH0hvEtPTxfujA9KNQUxufpZAEEQ==
+	bh=lvcVAeG4XH5TWI7Ms3vopnuU1aWoZJhpI38tFWUOurA=;
+	b=W0x1LbcgzxYQ6owOtszlYBTRgPE8LufzF/ipH6YpbLLIFKYNE/yM8H2oa0lVoprT/IpP
+	 zl5G9XeZIkeiYwxc1t6D/dA8F+s8pfAEbA5dq1nKnoc64PKXbZFXWadDVVXUdL9hrcNrP
+	 bsicCdPplh2Y/SL61h4eKpu2XOVDgGUY6nyWAvK4id0WOdbbs5rW672IihJ+O4uBC7QwF
+	 IST6brtWkO1Vb6L8VU2F+oPzQicMnwLWaZ3OfK1mqfZbaW3dI5GhvrzALm0MygnBMm8z2
+	 xu0abDqcEz28fPjFUqepUu4gBaezCglsLZgbeSD8ropYiQaEK8r1xkrjM09ufNv3K/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=md9IvzJM;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=GHuKPuKz;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 13F9360A261E
-	for <ntfs3@lists.linux.dev>; Sun, 27 Dec 2026 05:20:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13F9360A261E
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 218AB606A6A6
+	for <ntfs3@lists.linux.dev>; Sun, 27 Dec 2026 05:20:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 218AB606A6A6
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=md9IvzJM
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=GHuKPuKz
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 4F4DCC9358; Sun, 27 Dec 2026 14:20:45 +0900 (JST)
+	id 66F3BC935A; Sun, 27 Dec 2026 14:20:47 +0900 (JST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798348845;
-	bh=lR4soqFVIyWMI2/0hHB9xrP151ZpVYebso28X2Qg/nk=;
+	s=bambi; t=1798348847;
+	bh=uZoJ/mGe1F4yU98t965+48aeRr0GZKrEQfsTQ0l2264=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=md9IvzJMmZRqHhzW7CqzLQKdl8UfQMgDxWQbg20rsdJl149iyh14ICdRUjihyxG83
-	 knVoLEm6IHv1eoSR/QBniKw9VknGSoLKeD9eGuNQsge4EZ4BKP59u00vVD3mmOZA9j
-	 ISxUL9qaKlwfYWfZBBSoekxrQKi8AaNpnZ9IV5A3Nf913v13d0rY3XEtazQTQaR0T0
-	 wWoka2BdaM640MxjCvRi4gLF5QHwNga+QWwoOFD5jPNdQMZZMgr06HT7YvR05OvWk6
-	 XrcJ0xA5IW77tboI/uOPD+0GnYlaIMq4AEGDIvK6KSi4H59ZnkMEkRzqs9rJa8ArYV
-	 sVAzls94nkcUg==
+	b=GHuKPuKzjRr6D7ol7jShvpRr6OIDw9rAAqPQG9dCdVO1LFi+yJopsWwf1YbiFj3Ws
+	 4DcwGzrzQ/ORjgGoH2j9gVgtbMppzJ04IzEY68AjxYCowo07l6FmFZLdoOAYatn9A+
+	 8UWEd+/aBYeZZVQLkZXzFYPn9Oc50KbZdPBUN3tHh5UcV16F8kI4zYNZZ2YIz4xodw
+	 XRHHof+le/L7Mukcak3RWzHF+xEZYrjrZRK17R5wd3TOEWkCrT3m3zobdQRFazuo43
+	 DL98EoIqe6/PdkD8INWfTRZV8bbL8CnYKlncsHgOgOPsgb4qtS1wO+6MdHXUVB8JzK
+	 P/5K6FcTuu6cw==
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Cc: ntfs3@lists.linux.dev, linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org, shaos <shawnq1@163.com>,
 	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH 08/11] fs/ntfs3: read POSIX ACLs in permission checks again
-Message-ID: <20261227-ntfs3-stream-names-8@snowrabbit.org>
-Date: Sun, 27 Dec 2026 14:20:34 +0900
+Subject: [PATCH 09/11] fs/ntfs3: let streams follow the ACL of their file
+Message-ID: <20261227-ntfs3-stream-names-9@snowrabbit.org>
+Date: Sun, 27 Dec 2026 14:20:35 +0900
 In-Reply-To: <20261227-ntfs3-stream-names-0@snowrabbit.org>
 References: <20261227-ntfs3-stream-names-0@snowrabbit.org>
 X-Mailing-List: ntfs3@lists.linux.dev
@@ -64,216 +64,67 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 
-Commit 75c5e0c9e5ca changed .get_inode_acl to .get_acl. The VFS uses
-->get_acl() only for getfacl and the like. Permission checks,
-posix_acl_chmod() and posix_acl_create() use ->get_inode_acl(), and
-without it they take the file to have no ACL, unless the ACL is still in
-the cache.
+The ACL of a stream is the one of its file, but each stream inode has a
+cached ACL of its own, which is not updated when the ACL of the file
+changes. Setting an ACL through a stream wrote it to the file and left
+the cached ACL of the file as it was.
 
-So after a new mount the ACL is ignored. A user whom it allows to write
-is refused. The other way round, the group of the file gets the mask as
-its rights although the ACL denies it, and an entry that denies a user
-has no effect. A new file does not inherit the default ACL of its
-directory, and chmod leaves the old mask on the disk.
+Read the ACL from the base inode every time and do not cache it in the
+inode of the stream. Refuse to set one through a stream.
 
-Only a getfacl that comes first makes the ACL work, because it puts it
-into the cache. If somebody other than the owner opens the file first,
-"no ACL" goes into the cache, and then getfacl does not show the ACL
-either.
-
-Go back to ->get_inode_acl(), as the other filesystems with ACLs do. The
-VFS puts the result into the cache then, so ntfs_get_acl() does not.
-
-posix_acl_create() may now have to read the default ACL of the directory
-from the disk, which takes the ni_lock of the directory. Call it before
-ntfs_create_inode() takes that lock. The umask is applied to the mode
-earlier then, as it already is with "acl=0".
-
-Fixes: 75c5e0c9e5ca ("fs/ntfs3: Changed ntfs_get_acl() to use dentry")
+Fixes: be310476e886 ("fs/ntfs3: Add basic support for alternative data streams")
 Cc: stable@vger.kernel.org
 Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
- fs/ntfs3/file.c    |  2 +-
- fs/ntfs3/inode.c   | 12 +++++++++++-
- fs/ntfs3/namei.c   |  4 ++--
- fs/ntfs3/ntfs_fs.h |  5 ++---
- fs/ntfs3/xattr.c   | 23 +++++++----------------
- 5 files changed, 23 insertions(+), 23 deletions(-)
+ fs/ntfs3/inode.c |  6 ++++++
+ fs/ntfs3/xattr.c | 10 ++++++++++
+ 2 files changed, 16 insertions(+)
 
-diff --git a/fs/ntfs3/file.c b/fs/ntfs3/file.c
-index 2e37acc6fd6..6b6e62b27ff 100644
---- a/fs/ntfs3/file.c
-+++ b/fs/ntfs3/file.c
-@@ -1617,7 +1617,7 @@ const struct inode_operations ntfs_file_inode_operations = {
- 	.getattr	= ntfs_getattr,
- 	.setattr	= ntfs_setattr,
- 	.listxattr	= ntfs_listxattr,
--	.get_acl	= ntfs_get_acl,
-+	.get_inode_acl	= ntfs_get_acl,
- 	.set_acl	= ntfs_set_acl,
- 	.fiemap		= ntfs_fiemap,
- 	.fileattr_get	= ntfs_fileattr_get,
 diff --git a/fs/ntfs3/inode.c b/fs/ntfs3/inode.c
-index f60f437788d..9482b1234aa 100644
+index 9482b1234aa..ac5e1114053 100644
 --- a/fs/ntfs3/inode.c
 +++ b/fs/ntfs3/inode.c
-@@ -11,6 +11,7 @@
- #include <linux/mpage.h>
- #include <linux/namei.h>
- #include <linux/nls.h>
-+#include <linux/posix_acl.h>
- #include <linux/uio.h>
- #include <linux/writeback.h>
- #include <linux/iomap.h>
-@@ -1450,6 +1451,7 @@ int ntfs_create_inode(const struct mnt_idmap *idmap, struct inode *dir,
- 	struct INDEX_ROOT *root, *dir_root;
- 	struct NTFS_DE *e, *new_de = NULL;
- 	struct REPARSE_DATA_BUFFER *rp = NULL;
-+	struct posix_acl *default_acl, *acl;
- 	bool rp_inserted = false;
+@@ -628,6 +628,12 @@ ok:
  
- 	/* New file will be resident or non resident. */
-@@ -1457,6 +1459,11 @@ int ntfs_create_inode(const struct mnt_idmap *idmap, struct inode *dir,
+ 	set_nlink(inode, 1);
  
- 	trace_ntfs3_create_inode(dir, dentry);
- 
-+	/* This can read the default ACL of @dir, which needs its ni_lock. */
-+	err = posix_acl_create(dir, &mode, &default_acl, &acl);
-+	if (err)
-+		return err;
++#ifdef CONFIG_NTFS3_FS_POSIX_ACL
++	/* ntfs_get_acl() takes the ACL from the base inode every time. */
++	inode->i_acl = ACL_DONT_CACHE;
++	inode->i_default_acl = ACL_DONT_CACHE;
++#endif
 +
- 	if (!fnd)
- 		ni_lock_dir(dir_ni);
- 
-@@ -1873,7 +1880,7 @@ int ntfs_create_inode(const struct mnt_idmap *idmap, struct inode *dir,
- 
- #ifdef CONFIG_NTFS3_FS_POSIX_ACL
- 	if (!S_ISLNK(mode) && (sb->s_flags & SB_POSIXACL)) {
--		err = ntfs_init_acl(idmap, inode, dir);
-+		err = ntfs_init_acl(idmap, inode, default_acl, acl);
- 		if (err)
- 			goto out5;
- 	} else
-@@ -1968,6 +1975,9 @@ out1:
- 	if (!fnd)
- 		ni_unlock(dir_ni);
- 
-+	posix_acl_release(default_acl);
-+	posix_acl_release(acl);
-+
- 	return err;
- }
- 
-diff --git a/fs/ntfs3/namei.c b/fs/ntfs3/namei.c
-index fcc4450dfe0..b11b5d1b797 100644
---- a/fs/ntfs3/namei.c
-+++ b/fs/ntfs3/namei.c
-@@ -680,7 +680,7 @@ const struct inode_operations ntfs_dir_inode_operations = {
- 	.rmdir		= ntfs_rmdir,
- 	.mknod		= ntfs_mknod,
- 	.rename		= ntfs_rename,
--	.get_acl	= ntfs_get_acl,
-+	.get_inode_acl	= ntfs_get_acl,
- 	.set_acl	= ntfs_set_acl,
- 	.setattr	= ntfs_setattr,
- 	.getattr	= ntfs_getattr,
-@@ -694,7 +694,7 @@ const struct inode_operations ntfs_special_inode_operations = {
- 	.setattr	= ntfs_setattr,
- 	.getattr	= ntfs_getattr,
- 	.listxattr	= ntfs_listxattr,
--	.get_acl	= ntfs_get_acl,
-+	.get_inode_acl	= ntfs_get_acl,
- 	.set_acl	= ntfs_set_acl,
- 	.fileattr_get	= ntfs_fileattr_get,
- 	.fileattr_set	= ntfs_fileattr_set,
-diff --git a/fs/ntfs3/ntfs_fs.h b/fs/ntfs3/ntfs_fs.h
-index a9d75a4e625..fa08197b05d 100644
---- a/fs/ntfs3/ntfs_fs.h
-+++ b/fs/ntfs3/ntfs_fs.h
-@@ -1000,12 +1000,11 @@ unsigned long ntfs_names_hash(const u16 *name, size_t len, const u16 *upcase,
- 
- /* globals from xattr.c */
- #ifdef CONFIG_NTFS3_FS_POSIX_ACL
--struct posix_acl *ntfs_get_acl(const struct mnt_idmap *idmap,
--			       struct dentry *dentry, int type);
-+struct posix_acl *ntfs_get_acl(struct inode *inode, int type, bool rcu);
- int ntfs_set_acl(const struct mnt_idmap *idmap, struct dentry *dentry,
- 		 struct posix_acl *acl, int type);
- int ntfs_init_acl(const struct mnt_idmap *idmap, struct inode *inode,
--		  struct inode *dir);
-+		  struct posix_acl *default_acl, struct posix_acl *acl);
- #else
- #define ntfs_get_acl NULL
- #define ntfs_set_acl NULL
+ 	init_rwsem(&ni->file.run_lock);
+ 	/* Most fields are the same as the base's? */
+ 	inode->i_op = nb->vfs_inode.i_op;
 diff --git a/fs/ntfs3/xattr.c b/fs/ntfs3/xattr.c
-index f5e18ddf87a..5b42b5b2f44 100644
+index 5b42b5b2f44..4d6c1cd5397 100644
 --- a/fs/ntfs3/xattr.c
 +++ b/fs/ntfs3/xattr.c
-@@ -544,12 +544,10 @@ out:
- #ifdef CONFIG_NTFS3_FS_POSIX_ACL
- 
- /*
-- * ntfs_get_acl - inode_operations::get_acl
-+ * ntfs_get_acl - inode_operations::get_inode_acl
-  */
--struct posix_acl *ntfs_get_acl(const struct mnt_idmap *idmap,
--			       struct dentry *dentry, int type)
-+struct posix_acl *ntfs_get_acl(struct inode *inode, int type, bool rcu)
- {
--	struct inode *inode = d_inode(dentry);
- 	struct ntfs_inode *ni = ntfs_i(inode);
- 	const char *name;
- 	size_t name_len;
-@@ -558,6 +556,9 @@ struct posix_acl *ntfs_get_acl(const struct mnt_idmap *idmap,
- 	int err;
- 	void *buf;
- 
-+	if (rcu)
-+		return ERR_PTR(-ECHILD);
-+
- 	/* Avoid any operation if inode is bad. */
+@@ -563,6 +563,11 @@ struct posix_acl *ntfs_get_acl(struct inode *inode, int type, bool rcu)
  	if (unlikely(is_bad_ni(ni)))
  		return ERR_PTR(-EINVAL);
-@@ -590,9 +591,6 @@ struct posix_acl *ntfs_get_acl(const struct mnt_idmap *idmap,
- 		acl = ERR_PTR(err);
- 	}
  
--	if (!IS_ERR(acl))
--		set_cached_acl(inode, type, acl);
--
- 	kfree(buf);
- 
- 	return acl;
-@@ -692,19 +690,13 @@ int ntfs_set_acl(const struct mnt_idmap *idmap, struct dentry *dentry,
-  * Called from ntfs_create_inode().
-  */
- int ntfs_init_acl(const struct mnt_idmap *idmap, struct inode *inode,
--		  struct inode *dir)
-+		  struct posix_acl *default_acl, struct posix_acl *acl)
++	if (!is_ni_base(ni)) {
++		/* The ACL belongs to the file. It is cached there. */
++		return get_inode_acl(&ni->base->vfs_inode, type);
++	}
++
+ 	buf = kmalloc(PATH_MAX, GFP_KERNEL);
+ 	if (!buf)
+ 		return ERR_PTR(-ENOMEM);
+@@ -681,6 +686,11 @@ out:
+ int ntfs_set_acl(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 		 struct posix_acl *acl, int type)
  {
--	struct posix_acl *default_acl, *acl;
--	int err;
--
--	err = posix_acl_create(dir, &inode->i_mode, &default_acl, &acl);
--	if (err)
--		return err;
-+	int err = 0;
++	if (!is_ni_base(ntfs_i(d_inode(dentry)))) {
++		/* The ACL belongs to the file. Change it there. */
++		return -EOPNOTSUPP;
++	}
++
+ 	return ntfs_set_acl_ex(idmap, d_inode(dentry), acl, type, false);
+ }
  
- 	if (default_acl) {
- 		err = ntfs_set_acl_ex(idmap, inode, default_acl,
- 				      ACL_TYPE_DEFAULT, true);
--		posix_acl_release(default_acl);
- 	} else {
- 		inode->i_default_acl = NULL;
- 	}
-@@ -713,7 +705,6 @@ int ntfs_init_acl(const struct mnt_idmap *idmap, struct inode *inode,
- 		if (!err)
- 			err = ntfs_set_acl_ex(idmap, inode, acl,
- 					      ACL_TYPE_ACCESS, true);
--		posix_acl_release(acl);
- 	} else {
- 		inode->i_acl = NULL;
- 	}
 -- 
 2.54.0 (Apple Git-157)
 
