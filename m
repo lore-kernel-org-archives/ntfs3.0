@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798348848;
-	b=Vnm/Lyrpqby6dv0IFCU4gpa2AUIsWj2egA8V9/sp1AOYKfK2PW7Yyt7MugL+1OuxpQUQ
-	 SzOwIAWZPjXbvoCvxh2FdALBVbMrbbY9ngKJ0m+VMAx6O7dUGEpsOh7yRDPuUhTQKG0rU
-	 TV6gW8wbYlkfi3/EOlRqCXY38X27d9zYkSt9Iss0Py71QFQKaOWjEiTNc1XS0foz9TqDp
-	 UUZ+be75anupEzjyrzNol9Bc8dU31xLSkEvx4dU97mU2bqg+lUOn62KOwjsGmF3ZTcUWK
-	 hdNz8sFDg19cP2EaH7LMprrhl3s4KiYe/8fASCkXVUv92eR0tXoKcUC3krGtSBXhrwg==
+	t=1798348850;
+	b=CTNcdP8sGgSc2xDUvD76rdUq3EsEI57xKcza3GdbPPTdOzce4wgrGNaWczv9kLtQKsj3
+	 iba9l/UXzWMT0fuDPIGFYOFSVRGBQeKuaghkuBtrSBG+2LzoVv4YGvU463mQuZ8uA1895
+	 fsa85A3Ka0l987RJVN7YP87KpQd7HMZ7h0gnY90+VCCOC2Ilc0yUjL7jw1hY2y9VDbyOj
+	 7PvJ7ZvU5Hroqad+vys4DPz2djxJELNI2HKJG95Jyln6fF+tBVbhmm2KyVeE+V0hR2Ghv
+	 qGmMSOJ5QIomwD+kRUXeHWExRqTvZ1M+6+BzL1NgSIj+Xs1yg3DZVYsW7/MdrdFxt6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798348848;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798348850;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
 	 Date:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=lvcVAeG4XH5TWI7Ms3vopnuU1aWoZJhpI38tFWUOurA=;
-	b=W0x1LbcgzxYQ6owOtszlYBTRgPE8LufzF/ipH6YpbLLIFKYNE/yM8H2oa0lVoprT/IpP
-	 zl5G9XeZIkeiYwxc1t6D/dA8F+s8pfAEbA5dq1nKnoc64PKXbZFXWadDVVXUdL9hrcNrP
-	 bsicCdPplh2Y/SL61h4eKpu2XOVDgGUY6nyWAvK4id0WOdbbs5rW672IihJ+O4uBC7QwF
-	 IST6brtWkO1Vb6L8VU2F+oPzQicMnwLWaZ3OfK1mqfZbaW3dI5GhvrzALm0MygnBMm8z2
-	 xu0abDqcEz28fPjFUqepUu4gBaezCglsLZgbeSD8ropYiQaEK8r1xkrjM09ufNv3K/Q==
+	bh=pyEFEJxSkz7pHpRGNMYYmJRhuMDcf7hqEaAPxLCDlfM=;
+	b=ePoRTMDCD6gLQKkcHSrl2W7N44JjJfkTU4l0funOyeJ98HzaybNKSVXI5sklfQ3bylmo
+	 I3alEaR5ViEMtcIVN8evr5I/BqCbCFovMVEbxoIyB2+jnGUSN1UHzMP4HZ9HcX4PDhIyP
+	 B76p3dmjDkEYoDmD6xb1916dAiQaomG74t4qX8memxBthSMOOdLASN41hb9uGvOv5/777
+	 24bsmDisw0d4VyVylUT7uuDGsZF9iQ5n1uE6fNMV/WIR1zLZT/PZaE5SIAQAqtL1TgxZp
+	 KMtekqd44ZePUvaTH5q37OCFMEOJ3iqbWlUfS28YjmNrvEdHuWqmNi+9G/FL4KZk/OA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=GHuKPuKz;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b="GUDN/aPF";
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 218AB606A6A6
-	for <ntfs3@lists.linux.dev>; Sun, 27 Dec 2026 05:20:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 218AB606A6A6
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 43D4D60A260E
+	for <ntfs3@lists.linux.dev>; Sun, 27 Dec 2026 05:20:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43D4D60A260E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=GHuKPuKz
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=GUDN/aPF
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 66F3BC935A; Sun, 27 Dec 2026 14:20:47 +0900 (JST)
+	id 80169C9313; Sun, 27 Dec 2026 14:20:49 +0900 (JST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798348847;
-	bh=uZoJ/mGe1F4yU98t965+48aeRr0GZKrEQfsTQ0l2264=;
+	s=bambi; t=1798348849;
+	bh=npzb4BxIjySzlWECG4J1K5/bz2bHL2/zzeonSxprNbA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=GHuKPuKzjRr6D7ol7jShvpRr6OIDw9rAAqPQG9dCdVO1LFi+yJopsWwf1YbiFj3Ws
-	 4DcwGzrzQ/ORjgGoH2j9gVgtbMppzJ04IzEY68AjxYCowo07l6FmFZLdoOAYatn9A+
-	 8UWEd+/aBYeZZVQLkZXzFYPn9Oc50KbZdPBUN3tHh5UcV16F8kI4zYNZZ2YIz4xodw
-	 XRHHof+le/L7Mukcak3RWzHF+xEZYrjrZRK17R5wd3TOEWkCrT3m3zobdQRFazuo43
-	 DL98EoIqe6/PdkD8INWfTRZV8bbL8CnYKlncsHgOgOPsgb4qtS1wO+6MdHXUVB8JzK
-	 P/5K6FcTuu6cw==
+	b=GUDN/aPFwH268aTNSLJZRcLPp3vW4ZkiLBZ7V0KOoiM3BZdrhquzkl5fsYzelb2tf
+	 6ArZgBnf1YknzH0NRnhXZOYRZu7Ll7/5rfBsQXNaobJwwM+Cr6UpErfap63l8klhM1
+	 xR3QzcJgt8FH3A65u/uETRedwWp4EtzkD4xgrJHYWCBUdLKu1EuoNNI4nqZNPyUHa4
+	 gE7WSNqWdxtLchFMtQrgZmrQucedFnSsKPC/cW5nsLLWi7M1IbHkJhF6Vp4lydw50K
+	 vvvsaJ1VehKvcTDpbCZZGhFbGTkiKbY/libc6yHa1hzanCC+2SpAmwfh4rJHqHbUv6
+	 3rivdAJK3NZjw==
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Cc: ntfs3@lists.linux.dev, linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org, shaos <shawnq1@163.com>,
 	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH 09/11] fs/ntfs3: let streams follow the ACL of their file
-Message-ID: <20261227-ntfs3-stream-names-9@snowrabbit.org>
-Date: Sun, 27 Dec 2026 14:20:35 +0900
+Subject: [PATCH 10/11] fs/ntfs3: read ACLs of more than PATH_MAX bytes
+Message-ID: <20261227-ntfs3-stream-names-10@snowrabbit.org>
+Date: Sun, 27 Dec 2026 14:20:36 +0900
 In-Reply-To: <20261227-ntfs3-stream-names-0@snowrabbit.org>
 References: <20261227-ntfs3-stream-names-0@snowrabbit.org>
 X-Mailing-List: ntfs3@lists.linux.dev
@@ -64,66 +64,57 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 
-The ACL of a stream is the one of its file, but each stream inode has a
-cached ACL of its own, which is not updated when the ACL of the file
-changes. Setting an ACL through a stream wrote it to the file and left
-the cached ACL of the file as it was.
+ntfs_get_acl() reads the ACL into a buffer of PATH_MAX bytes. An ACL of
+520 users could be set, but after a new mount the file could not be
+opened any more, except by its owner: open() returned ERANGE.
 
-Read the ACL from the base inode every time and do not cache it in the
-inode of the stream. Refuse to set one through a stream.
+Ask for the size first and allocate what is needed.
 
-Fixes: be310476e886 ("fs/ntfs3: Add basic support for alternative data streams")
+Fixes: be71b5cba2e6 ("fs/ntfs3: Add attrib operations")
 Cc: stable@vger.kernel.org
 Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
- fs/ntfs3/inode.c |  6 ++++++
- fs/ntfs3/xattr.c | 10 ++++++++++
- 2 files changed, 16 insertions(+)
+ fs/ntfs3/xattr.c | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/fs/ntfs3/inode.c b/fs/ntfs3/inode.c
-index 9482b1234aa..ac5e1114053 100644
---- a/fs/ntfs3/inode.c
-+++ b/fs/ntfs3/inode.c
-@@ -628,6 +628,12 @@ ok:
- 
- 	set_nlink(inode, 1);
- 
-+#ifdef CONFIG_NTFS3_FS_POSIX_ACL
-+	/* ntfs_get_acl() takes the ACL from the base inode every time. */
-+	inode->i_acl = ACL_DONT_CACHE;
-+	inode->i_default_acl = ACL_DONT_CACHE;
-+#endif
-+
- 	init_rwsem(&ni->file.run_lock);
- 	/* Most fields are the same as the base's? */
- 	inode->i_op = nb->vfs_inode.i_op;
 diff --git a/fs/ntfs3/xattr.c b/fs/ntfs3/xattr.c
-index 5b42b5b2f44..4d6c1cd5397 100644
+index 4d6c1cd5397..49d490e626f 100644
 --- a/fs/ntfs3/xattr.c
 +++ b/fs/ntfs3/xattr.c
-@@ -563,6 +563,11 @@ struct posix_acl *ntfs_get_acl(struct inode *inode, int type, bool rcu)
- 	if (unlikely(is_bad_ni(ni)))
- 		return ERR_PTR(-EINVAL);
+@@ -554,7 +554,7 @@ struct posix_acl *ntfs_get_acl(struct inode *inode, int type, bool rcu)
+ 	struct posix_acl *acl;
+ 	size_t req;
+ 	int err;
+-	void *buf;
++	void *buf = NULL;
  
-+	if (!is_ni_base(ni)) {
-+		/* The ACL belongs to the file. It is cached there. */
-+		return get_inode_acl(&ni->base->vfs_inode, type);
+ 	if (rcu)
+ 		return ERR_PTR(-ECHILD);
+@@ -568,10 +568,6 @@ struct posix_acl *ntfs_get_acl(struct inode *inode, int type, bool rcu)
+ 		return get_inode_acl(&ni->base->vfs_inode, type);
+ 	}
+ 
+-	buf = kmalloc(PATH_MAX, GFP_KERNEL);
+-	if (!buf)
+-		return ERR_PTR(-ENOMEM);
+-
+ 	/* Possible values of 'type' was already checked above. */
+ 	if (type == ACL_TYPE_ACCESS) {
+ 		name = XATTR_NAME_POSIX_ACL_ACCESS;
+@@ -583,7 +579,13 @@ struct posix_acl *ntfs_get_acl(struct inode *inode, int type, bool rcu)
+ 
+ 	ni_lock(ni);
+ 
+-	err = ntfs_get_ea(inode, name, name_len, buf, PATH_MAX, &req);
++	err = ntfs_get_ea(inode, name, name_len, NULL, 0, &req);
++	if (err > 0) {
++		buf = kmalloc(err, GFP_NOFS);
++		err = buf ? ntfs_get_ea(inode, name, name_len, buf, err,
++					&req) :
++			    -ENOMEM;
 +	}
-+
- 	buf = kmalloc(PATH_MAX, GFP_KERNEL);
- 	if (!buf)
- 		return ERR_PTR(-ENOMEM);
-@@ -681,6 +686,11 @@ out:
- int ntfs_set_acl(const struct mnt_idmap *idmap, struct dentry *dentry,
- 		 struct posix_acl *acl, int type)
- {
-+	if (!is_ni_base(ntfs_i(d_inode(dentry)))) {
-+		/* The ACL belongs to the file. Change it there. */
-+		return -EOPNOTSUPP;
-+	}
-+
- 	return ntfs_set_acl_ex(idmap, d_inode(dentry), acl, type, false);
- }
+ 
+ 	ni_unlock(ni);
  
 -- 
 2.54.0 (Apple Git-157)
