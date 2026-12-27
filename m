@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798348836;
-	b=PqGdBaDCXoPQNXbdC+P7bWeAlupdxa+7Fdrhyhb6TePeHvFlNFBY63h2NjHAfxIWSflH
-	 56H6c/ESlTGY3g4gfZCFCjUEUTuM85grEE+xd9kG3ntvmZbC6CxWWlNu1doT4klnvzOIk
-	 PwTmVU8YyJWKbSsNwxO0YS6TFCuJz3MFdtrN/kKbExY3phVGrJIq2JbqrB9W86lYN6xrx
-	 lAx0WHFtfEaaJcAjdj/d5WwebG1pTFS0k6uTOUNC+34tQsrAZWNeX88EyX3f/kEHcaSqn
-	 DU/ZTVedbEWC3mKWpgQ4zK58PLaPoWUcFT1BTdqsLrxRuDPm7HC3y3doJCqloKBxMkA==
+	t=1798348838;
+	b=SAGGBuhf+RqFTxWD3OIItb7FR3kjNhauvWssUlIlAPg3dX/5lUylSvlE0uRG+ZqU7Fzb
+	 7SJB0Cyg8v1s7jrNInrKpdiisZx7c2kR/K66dY2ezKnXh1O4KQNBWlfQxySN1K/BwHrXW
+	 SEjNAUtpw3VQ+FtCPyu4bCjaTRgbL/5BjfupzjrsqiYRJIYwOXIGCiFLXNasn/ahMGvun
+	 jf7bWaHwFd0M6oBV/GaP45Mm04SberiQkbz0kCxFTCuMmtfWWNHz8/037yTmc4rhRdIZp
+	 ssHxchRqIbAOZCiTrHO4mB/6f9gq3Oj6ANFHkRtOe0xqdOCgo5Qwx6hw5BHVKxt4g4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798348836;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798348838;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
 	 Date:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=cNnCCvwDUO13ykYcUW3TDle7CFjuP/uZWeurFNJQiLc=;
-	b=Es6V+GLnDDA+vNOfkFv0YJRKD3K8pYWW2uEIZ5LtLKAwJkR7LkyDuUEAhRCE69wFfSFl
-	 2bsCNCTrp/ZadjIVQlDQpofSxI8jK+F7/mBcib076p9mn50AHRyTk21FxYV+HWXhhZaMi
-	 MyZ6x1ROoJvvaAgts+y4oucBXJEdNggWT3n4k14plK9G48rMIoux+ZBrSS7NsccRb8jZh
-	 IrDYsElIaHjYtyyTwAdKrA+tp7i2ZaYMmZUngMdWWTRoYHR9NqwFn4Lyhw+cU9K/de8H8
-	 1JPuEG8oTmibfby8aDCmulK4aAYRi8VrVNcO5cIFz+NbtHT3oVF6lt76CsOT8W2XqOw==
+	bh=OMnYx4sqS5A+v0lKoDWMWDAC0LYJHOX+YL9OG0K1UAk=;
+	b=Rw730rYkW1DKiqMwrhggO3aj/9khSGizuorOUccKGhLUK0A0G8lLfZRWupVz5UqY7OIa
+	 81oPwjlemTdc/fllR9LWyxacV1RxUPsQZ85CYI7tFX+bqyjZtFmvRy1iOy1kvEHtYce2T
+	 p6UZ9NVeX0188hPuHfqSrbpjc5+9QYZtcsTKYrLg9b1SY8dzVQcq+LXc0E4DOp5mYi4Um
+	 Ua8CBJWsMYfQ1XcmA6dFd0TZsZS9uqmoNnJsxHmOkrjP6yjGG70JkP9x7wgSaEvUSE5V8
+	 qhd/lGF4nZZNNUoqci32eIF4Yf07q3x3/KkkEHrXzWgYnef44gOBC08sQaiSx+cpG0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=mMwZyg19;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b="KbbCB/eQ";
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B3823606A696
-	for <ntfs3@lists.linux.dev>; Sun, 27 Dec 2026 05:20:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3823606A696
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B020F606A6A2
+	for <ntfs3@lists.linux.dev>; Sun, 27 Dec 2026 05:20:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B020F606A6A2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=mMwZyg19
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=KbbCB/eQ
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id BF3E7C9313; Sun, 27 Dec 2026 14:20:34 +0900 (JST)
+	id D59E6C9358; Sun, 27 Dec 2026 14:20:36 +0900 (JST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798348834;
-	bh=Y1tvi6kL3R47ATYFv0IRwXqeX94WgX+8OV+dj17tzsg=;
+	s=bambi; t=1798348836;
+	bh=Bo8vgcljHBKiXUHySPDq5JpRsEXjtWYlgvWLPv3gBDo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=mMwZyg19CHoPBiw+/WXHO5IkMjC8XEJQlZYh1q6dqCH4DLLzgIwUtOwSHXfiv7H9v
-	 viQ+ER1GVkHz+Pap3cfRB/wfKkBLJJ2FHiyQp4bNtpmRu+PUC8PT8H6DEmYgtYyM0j
-	 cQnw+k9E11xUFNtuy+M60dOXiwIVMOJKWEfJW7/Qzj2TktxyfoS8eoLPNR9bb37pjr
-	 qYYFs9uyWT0rZdNXTcNmO59RvS6Z4Hm1OAmClx7+g/VOFrblTWTfrn9WCZU7Fn7CLZ
-	 K6h61RfRFp+rM7QJBG139OQyXtTAHvFAqy3D/m+JPzaT1ydjxhDan/GLxil8ndBYm9
-	 EkQ3sQv4y0g2A==
+	b=KbbCB/eQhapRrPOjKgdLIVrO1B7j93D8Q75n7mI5nsAO2YPeDSVpgn+jXu2ThgNrE
+	 2l3qV1uxXzZ0BPb67DN2cR6pazijTUaO9Kg+E5y3tlk/NTXNZJd0Bx7lGErFRsrygR
+	 sA8MC2coLpClGD2EOKq1Hd7ADFdLJMOUf5l2C4UHVsUgPsjLSPVzZhoH8z9jlJdlpq
+	 pNnmt0jcCDiXRlGTLYJDuzqsBdDjA2vFV3AF9OCChXtq1pWsYiajyluPS2cZ2zg6I9
+	 aoGh7eT+Ug0dhD+kHm8k4bXXNgZl6L9clnOMOjR/al/LqkrtEmAzImDDKA+4P05Zl5
+	 xRtgkfIarTb4w==
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Cc: ntfs3@lists.linux.dev, linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org, shaos <shawnq1@163.com>,
 	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH 03/11] fs/ntfs3: do not take a directory for a stream of itself
-Message-ID: <20261227-ntfs3-stream-names-3@snowrabbit.org>
-Date: Sun, 27 Dec 2026 14:20:29 +0900
+Subject: [PATCH 04/11] fs/ntfs3: put the target of a failed rename back
+Message-ID: <20261227-ntfs3-stream-names-4@snowrabbit.org>
+Date: Sun, 27 Dec 2026 14:20:30 +0900
 In-Reply-To: <20261227-ntfs3-stream-names-0@snowrabbit.org>
 References: <20261227-ntfs3-stream-names-0@snowrabbit.org>
 X-Mailing-List: ntfs3@lists.linux.dev
@@ -64,49 +64,214 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 
-ntfs_test_inode() does not look at the name if the inode is a directory,
-so the lookup of "dir:x" gave the directory and moved its dentry to that
-name. "mv dir:x other" and "rmdir dir:x" worked on the directory. These
-two fail now, since a directory entry is not made from the name of a
-stream any more, but stat and open still take "dir:x" for the directory.
+ntfs_rename() unlinks an existing target first and then calls
+ni_rename(). If something fails after the unlink, rename() returns an
+error, but the target is gone and its data is freed.
 
-ntfs3 does not support streams of directories. ntfs_init_ads_node() has a
-check for that, but the inode is always found before. Check it in
-ntfs_iget5_flags(), before there is an inode to clean up.
+This does not need a lack of memory. With the mount option
+"windows_names", "mv x aux" over an existing "aux" is enough:
+ni_add_name() refuses the name after the old "aux" has been removed.
 
-Fixes: be310476e886 ("fs/ntfs3: Add basic support for alternative data streams")
+Keep what ni_remove_name() has removed until the new name is in place,
+and put it back with ni_remove_name_undo() on failure. Let
+ni_remove_name() save the whole name for that: without its type, the long
+name and the DOS name would not be a pair any more.
+
+Fixes: 4342306f0f0d ("fs/ntfs3: Add file operations and implementation")
 Cc: stable@vger.kernel.org
 Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
- fs/ntfs3/inode.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ fs/ntfs3/frecord.c |  3 ++-
+ fs/ntfs3/inode.c   | 62 ++++++++++++++++++++++++++++++++++++----------
+ fs/ntfs3/namei.c   | 20 ++++++++++++++-
+ fs/ntfs3/ntfs_fs.h |  5 ++++
+ 4 files changed, 75 insertions(+), 15 deletions(-)
 
+diff --git a/fs/ntfs3/frecord.c b/fs/ntfs3/frecord.c
+index e0a1aa6b6d2..ef420053ef9 100644
+--- a/fs/ntfs3/frecord.c
++++ b/fs/ntfs3/frecord.c
+@@ -2689,7 +2689,8 @@ int ni_remove_name(struct ntfs_inode *dir_ni, struct ntfs_inode *ni,
+ 	if (!fname)
+ 		return -ENOENT;
+ 
+-	memcpy(&de_name->dup, &fname->dup, sizeof(struct NTFS_DUP_INFO));
++	/* Keep all of the name, its type too, for ni_remove_name_undo(). */
++	memcpy(de_name, fname, de_key_size);
+ 	name_type = paired_name(fname->type);
+ 
+ 	/* Mark ntfs as dirty. It will be cleared at umount. */
 diff --git a/fs/ntfs3/inode.c b/fs/ntfs3/inode.c
-index 3bb3271222c..f8d37db3e75 100644
+index f8d37db3e75..c1bd6783b52 100644
 --- a/fs/ntfs3/inode.c
 +++ b/fs/ntfs3/inode.c
-@@ -538,9 +538,6 @@ static int ntfs_init_ads_node(struct inode *inode, const __le16 *ads_name,
- 	u16 roff, asize;
- 	u64 svcn;
+@@ -1990,28 +1990,23 @@ out:
+ }
  
--	if (nb->ni_flags & NI_FLAG_DIR)
--		return -EINVAL; /* no ADS for directories. */
+ /*
+- * ntfs_unlink_inode
++ * ntfs_unlink_name - Remove a name of an inode from its directory.
+  *
+- * inode_operations::unlink
+- * inode_operations::rmdir
++ * @de is a buffer of PATH_MAX bytes. ntfs_unlink_name_undo() needs it, @de2
++ * and @undo_step to put the name back.
+  */
+-int ntfs_unlink_inode(struct inode *dir, const struct dentry *dentry)
++int ntfs_unlink_name(struct inode *dir, const struct dentry *dentry,
++		     struct NTFS_DE *de, struct NTFS_DE **de2, int *undo_step)
+ {
+ 	int err;
+ 	struct ntfs_sb_info *sbi = dir->i_sb->s_fs_info;
+ 	struct inode *inode = d_inode(dentry);
+ 	struct ntfs_inode *ni = ntfs_i(inode);
+ 	struct ntfs_inode *dir_ni = ntfs_i(dir);
+-	struct NTFS_DE *de, *de2 = NULL;
+-	int undo_remove;
+ 
+ 	if (ntfs_is_meta_file(sbi, ni->mi.rno))
+ 		return -EINVAL;
+ 
+-	de = kzalloc(PATH_MAX, GFP_KERNEL);
+-	if (!de)
+-		return -ENOMEM;
 -
- 	ni->mi.sbi = sbi;
- 	ni->mi.rno = inode->i_ino;
+ 	ni_lock(ni);
  
-@@ -709,6 +706,11 @@ struct inode *ntfs_iget5_flags(struct super_block *sb,
- 		base = ntfs_iget5_flags(sb, ref, NULL, 0);
- 		if (IS_ERR(base))
- 			return base;
-+		if (ntfs_i(base)->ni_flags & NI_FLAG_DIR) {
-+			/* No ads for directories. */
-+			iput(base);
-+			return ERR_PTR(-EINVAL);
-+		}
+ 	if (S_ISDIR(inode->i_mode) && !dir_is_empty(inode)) {
+@@ -2023,8 +2018,7 @@ int ntfs_unlink_inode(struct inode *dir, const struct dentry *dentry)
+ 	if (err < 0)
+ 		goto out;
+ 
+-	undo_remove = 0;
+-	err = ni_remove_name(dir_ni, ni, de, &de2, &undo_remove);
++	err = ni_remove_name(dir_ni, ni, de, de2, undo_step);
+ 
+ 	if (!err) {
+ 		drop_nlink(inode);
+@@ -2033,7 +2027,7 @@ int ntfs_unlink_inode(struct inode *dir, const struct dentry *dentry)
+ 		inode_set_ctime_to_ts(inode, inode_get_ctime(dir));
+ 		if (inode->i_nlink)
+ 			mark_inode_dirty(inode);
+-	} else if (!ni_remove_name_undo(dir_ni, ni, de, de2, undo_remove)) {
++	} else if (!ni_remove_name_undo(dir_ni, ni, de, *de2, *undo_step)) {
+ 		_ntfs_bad_inode(inode);
+ 	} else {
+ 		if (ni_is_dirty(dir))
+@@ -2044,6 +2038,48 @@ int ntfs_unlink_inode(struct inode *dir, const struct dentry *dentry)
+ 
+ out:
+ 	ni_unlock(ni);
++	return err;
++}
++
++/*
++ * ntfs_unlink_name_undo - Put back what ntfs_unlink_name() has removed.
++ */
++void ntfs_unlink_name_undo(struct inode *dir, struct inode *inode,
++			   struct NTFS_DE *de, struct NTFS_DE *de2,
++			   int undo_step)
++{
++	struct ntfs_inode *ni = ntfs_i(inode);
++
++	ni_lock(ni);
++
++	if (ni_remove_name_undo(ntfs_i(dir), ni, de, de2, undo_step)) {
++		/* inc_nlink() warns if it was the last link. */
++		set_nlink(inode, inode->i_nlink + 1);
++		mark_inode_dirty(inode);
++		mark_inode_dirty(dir);
++	} else {
++		_ntfs_bad_inode(inode);
++	}
++
++	ni_unlock(ni);
++}
++
++/*
++ * ntfs_unlink_inode
++ *
++ * inode_operations::unlink
++ * inode_operations::rmdir
++ */
++int ntfs_unlink_inode(struct inode *dir, const struct dentry *dentry)
++{
++	int err, undo_step = 0;
++	struct NTFS_DE *de, *de2 = NULL;
++
++	de = kzalloc(PATH_MAX, GFP_KERNEL);
++	if (!de)
++		return -ENOMEM;
++
++	err = ntfs_unlink_name(dir, dentry, de, &de2, &undo_step);
+ 	kfree(de);
+ 	return err;
+ }
+diff --git a/fs/ntfs3/namei.c b/fs/ntfs3/namei.c
+index f0dc8bfc007..09fda933c14 100644
+--- a/fs/ntfs3/namei.c
++++ b/fs/ntfs3/namei.c
+@@ -283,6 +283,8 @@ static int ntfs_rename(const struct mnt_idmap *idmap, struct inode *dir,
+ 	struct ntfs_inode *ni = ntfs_i(inode);
+ 	struct inode *new_inode = d_inode(new_dentry);
+ 	struct NTFS_DE *de, *new_de;
++	struct NTFS_DE *target_de = NULL, *target_de2 = NULL;
++	int undo_step = 0;
+ 	bool is_same;
+ 	/*
+ 	 * de		- memory of PATH_MAX bytes:
+@@ -347,10 +349,17 @@ static int ntfs_rename(const struct mnt_idmap *idmap, struct inode *dir,
  	}
  
- 	inode = iget5_locked(sb, ino, ntfs_test_inode, ntfs_set_inode, &ig5);
+ 	if (new_inode) {
++		target_de = kzalloc(PATH_MAX, GFP_KERNEL);
++		if (!target_de) {
++			err = -ENOMEM;
++			goto out;
++		}
++
+ 		/* Target name exists. Unlink it. */
+ 		dget(new_dentry);
+ 		ni_lock_dir(new_dir_ni);
+-		err = ntfs_unlink_inode(new_dir, new_dentry);
++		err = ntfs_unlink_name(new_dir, new_dentry, target_de,
++				       &target_de2, &undo_step);
+ 		ni_unlock(new_dir_ni);
+ 		dput(new_dentry);
+ 		if (err)
+@@ -381,7 +390,16 @@ static int ntfs_rename(const struct mnt_idmap *idmap, struct inode *dir,
+ 		ni_unlock(new_dir_ni);
+ 	ni_unlock(ni);
+ 	ni_unlock(dir_ni);
++
++	if (err && target_de) {
++		/* The target must survive a rename that failed. */
++		ni_lock_dir(new_dir_ni);
++		ntfs_unlink_name_undo(new_dir, new_inode, target_de, target_de2,
++				      undo_step);
++		ni_unlock(new_dir_ni);
++	}
+ out:
++	kfree(target_de);
+ 	kfree(de);
+ 	return err;
+ }
+diff --git a/fs/ntfs3/ntfs_fs.h b/fs/ntfs3/ntfs_fs.h
+index be069febe82..07a1fb3e320 100644
+--- a/fs/ntfs3/ntfs_fs.h
++++ b/fs/ntfs3/ntfs_fs.h
+@@ -829,6 +829,11 @@ int ntfs_create_inode(const struct mnt_idmap *idmap, struct inode *dir,
+ 		      umode_t mode, dev_t dev, const char *symname, u32 size,
+ 		      struct ntfs_fnd *fnd);
+ int ntfs_link_inode(struct inode *inode, struct dentry *dentry);
++int ntfs_unlink_name(struct inode *dir, const struct dentry *dentry,
++		     struct NTFS_DE *de, struct NTFS_DE **de2, int *undo_step);
++void ntfs_unlink_name_undo(struct inode *dir, struct inode *inode,
++			   struct NTFS_DE *de, struct NTFS_DE *de2,
++			   int undo_step);
+ int ntfs_unlink_inode(struct inode *dir, const struct dentry *dentry);
+ void ntfs_evict_inode(struct inode *inode);
+ extern const struct iomap_ops ntfs_iomap_ops;
 -- 
 2.54.0 (Apple Git-157)
 
