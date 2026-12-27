@@ -1,61 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798332509;
-	b=uHrxMSqioAnDnfYIMYEQEslXtOI462Tl+sPRIXPpLKDw6fwQe6ZIL8aX2OMsP1NAcT5r
-	 po5dEMPY9ZqS5NeOvQjWxQ6G/zC4DaGEIWZId6USulwcQ105VXEHIXhN9tjEp7g8RTEQN
-	 hj4wC/fkYqWu+tVcuelADbCJ+xZnbb0fArb/nlonHwRUm44feo18fqqpsnWn4SVYp7Oex
-	 PG8/6qLIfhxW8mRAxkTQXDZ35Ar+tx1SueptFTqd6UxVsmlHWOd0iYvWgG49Iy/AT0WwT
-	 XhcwuRKyzp2DGzaNAkcnSKUPYrkvTwONsPCkUW+e/zxsZd7QvoyOnDAhXDpCYEHocrQ==
+	t=1798332603;
+	b=hnWlscZyYMuM7oezow4a5wXS4HwhlVqZ9ZUxiIJBZ6/fSZBGXVdwlRfOL6WDwFNmID6y
+	 Oy/SiNrauhP5sBi40TGkr9l4HwKmXtunX2o0d0hUrrueFpulG0dZTqhb4BVevL/AdsX36
+	 ZI0jn57GdmCU1ez0oM3sEN6+H8lWKg+isWmu+jbWLuIquSCGKzGghrdB9xkcUsu4NsUUK
+	 KTLbQKonNGRX5n8JHWA937Jkg53wFXdBZByqMEl6m3Svi6icex/cl32piZe0EV6RZkObq
+	 KFSPUjvLLPJaZor2we64WytN/IbD27mfRthwHutNJ/M5DVmID4Fm+FgrscJPp/PzFAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798332509;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
-	 Date:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=zCH+4ZvRioePxm636LbiXNLpmW7e46qLdK0txCvtITo=;
-	b=EqJLRuZIuMM/j++1QFNCsfk6KTTC7KbEJX8Iv0NCK+GyF6qnfd2N/xl3bGwAoaG+m0oQ
-	 ndZi3hzEvcn8778FHnGjD0vOWgQQE6w0QRgG7ijgYjDmhUPNv3W+Xv4HSSAohUT8PdntI
-	 JGdIvqRjO2K/Jpcui5+zUo2Dhq/Xb766RJxvJ5E0b5wuvnIzoSec0CPtmk+pEw+4Eu2xC
-	 Bs9GkCfrrtbLmIUDlLNUpGRbMHCNLUikrFMJtMNVKWleXjcw64hyn4kqbpzCyqSxHHGaM
-	 iXjU5daCO8O6MEf3K+dv4kAXqM3hZE/iO/FBvncLFaOIdUwiWbZ3HkuZjaZKM7T5U1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798332603;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=CPSENe0kPyHBnx+3PVVEJVGHGil9wnVQ+V1eERCLWW8=;
+	b=BM8Jy4NA8dXxJgPte2cA3fu22HIUfvxtGtCT5VebWqJe4I8DxwYBrwXzOzlB4pA3nJlE
+	 LVtW/QzKf0woU47j545zfOSHyttbgDfmOaF0Dyib4JlqOKajBi70aUc75+yrjZ5Hqprty
+	 CPcy/qumdx+Yuy9xt5Kbp6OUNR8aa4sIC0L08dUcjDP7fZZ/1pwgIznc9c5rdhVGDyzhM
+	 rhebyNDj3PbgZar1bnYknZs3rZYaYoAwZV9jUZ671ez/hMmenCqSlDl4mORItvmwKbkEA
+	 1HdOwrcqgLFCgnCJ+jmfuUQqCbKTKWg8WJaw/ExaUadQpjblPxpUu6ANGXnkdF3HuXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=zoAEGSKf;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 546D0606A31A
-	for <ntfs3@lists.linux.dev>; Sun, 27 Dec 2026 00:48:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 546D0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GyvFJv0Z;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28BEA606A31A
+	for <ntfs3@lists.linux.dev>; Sun, 27 Dec 2026 00:50:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=zoAEGSKf
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id C13C8C9313; Sun, 27 Dec 2026 09:48:26 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798332506;
-	bh=zCH+4ZvRioePxm636LbiXNLpmW7e46qLdK0txCvtITo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=zoAEGSKfIYYIzNRtEBCF4hS6VeIhplm6HNcSptQdEylc/m/FK4HmdipDXlpR5WcA3
-	 D09oAbTeMC9cOuE+wtwC9Q347OOunpHs1hrHS5HyjqHUOI6FZlltl3UJFPu1FjSL9m
-	 7xmoTRXLcpvzHE1T9MBG7K8mYwGm4H4cmF4R4MhbBoc4WAd+r2eL4Cf8xXvxDa6I/8
-	 SXxnZImnmKyMvD4pLa9YyZ71lbLPwKfPoaoEUiKTeR5WM+LfJEplvN4ojfg4pRh36x
-	 uhK6O/K3hBD8SRsAsvklhC21EjMn/VnwAnBcsmE0gtKsDsTY0FdvUae6dORg/P3fjz
-	 1fcJt//2BMYmg==
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Richard Varone <rich.varone271@gmail.com>
-Cc: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GyvFJv0Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AB8F1F000D9;
+	Sun, 27 Dec 2026 00:50:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798332603;
+	bh=CPSENe0kPyHBnx+3PVVEJVGHGil9wnVQ+V1eERCLWW8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=GyvFJv0ZO2BSNr7DDDjPSz6pFKPRKi6lFdlN4vMKT3DXcjFWweF3YQWcZ9BWBENd9
+	 6X8h60b6kQ53vkiI+xKsY45/fQjQmRg/jwjHewMQCCeY0Ec24CNNZ+4TJM8cQo2LeY
+	 WT7jmfye+PI0fpQHKoLPxq+wJjEB5o1V6WnB5/YMB+feLQoQEzm9hzC+w2cfy2oDQM
+	 tAFadQrDn5rDY5u4ZsEkLV9VtOKbeDcl/0X4g52IGAfip2c9IbAddfxSff4zFQ9RPG
+	 rxWAGEgALCmLac1V0kAiY1r620C3uDNlK0aY0R8ZzXd/7WJluycecN3Qqck8v42O1Q
+	 ucBKWJBAUF9RA==
+From: Sasha Levin <sashal@kernel.org>
+To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Cc: Ziheng Zhang <zyhengzhang@gmail.com>,
+	Ziheng Zhang <zyhengzhang@tencent.com>,
 	ntfs3@lists.linux.dev,
-	Shawn Shao <shawnq1@163.com>,
-	Piyus Kedia <piyus@iiitd.ac.in>,
-	Kamil Chojnowski <contact@diath.net>,
-	Henry Martin <bsdhenrymartin@gmail.com>,
-	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: Re: [PATCH 5/5] fs/ntfs3: write the MFT record when a named stream changes
-Message-ID: <20261227-ntfs3-ads-re-varone-2@snowrabbit.org>
-Date: Sun, 27 Dec 2026 09:48:25 +0900
-In-Reply-To: <20261225220909.480334-1-rich.varone271@gmail.com>
-References: <20261223111144.998658-1-rich.varone271@gmail.com> <20261223111144.998658-6-rich.varone271@gmail.com> <20261224-ntfs3-ads-re-varone@snowrabbit.org> <20261225220909.480334-1-rich.varone271@gmail.com>
+	Pavel Zun <pavel.zun@gmail.com>
+Subject: Re: [PATCH] fs/ntfs3: do not retake the MFT bitmap lock while extending $MFT
+Date: Sat, 26 Dec 2026 19:50:01 -0500
+Message-ID: <20261227005001.3107404-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261224022712.3568923-1-zyhengzhang@gmail.com>
+References: <20261216155352.896326-1-sashal@kernel.org> <20261224022712.3568923-1-zyhengzhang@gmail.com>
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -65,17 +60,30 @@ List-Unsubscribe: <mailto:ntfs3+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Richard,
+On Thu, Dec 24, 2026 at 10:26:42AM +0800, Ziheng Zhang wrote:
+> I have posted a separate series [2] protecting non-directory base NTFS
+> system files as immutable and addressing the nested run_lock recursion
+> (along with reservation zone replenishment and dead-code cleanup).  It
+> overlaps with your bitmap locking patch in ntfs_look_free_mft() and
+> struct ntfs_sb_info.
+>
+> Would you prefer that I rebase the series on top of your bitmap locking
+> patch?
 
-Thank you for running all these cases. For the old data I had only tried
-the one in my mail, so I missed the others.
+Konstantin, I think this one is yours to decide. How do you want to
+take these?
 
-Yes, please add the Suggested-by.
+The two don't replace each other. My patch fixes the bitmap lock
+recursion, and Ziheng's series fixes the run_lock one and makes the
+system files immutable. With only his four patches applied I still hit
+the hang that mine fixes.
 
-I will be glad to run my test on version 2, too.
+I'm fine either way: you take mine and Ziheng rebases on top, or he
+carries it at the start of his series. His 2/4 and 4/4 don't apply to
+your current master, so a respin is needed in both cases.
 
+-- 
 Thanks,
-Showta
+Sasha
