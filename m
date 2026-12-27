@@ -1,57 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798348853;
-	b=FKXyipuvAZ985q5NWc7RmpnJKlZmnAJYkOBcBzKoObMqOVk8lpFfxQrRgw2n9ZdnubZe
-	 FIlltMmdcEqYPbettYaFjiQYllzB+MZuW+aZckJh7nrd7YYeX67/9RoagE+ONAJe8dG/9
-	 g25tB5gBhQXJBQtJQ8smsKMlEJySg0/QBkeG9SE8WCJqHsEqFeheDMVDukQH4RU/JaEZy
-	 iUTBXOxhRwf+kqh1kZQx5wvXsdnNUpItXOJnpi8xQ4Ko5MkoOMbfs1KBcuTG1j/vjKcyf
-	 K2q1H0b1mhnLNB87U4St09TE2eFGUwycUhU4yNJlrvo6LX17LXuAZ2U8swAO27zAyrQ==
+	t=1798359317;
+	b=4hQg9J6UEq8X9RZztNs5MGaXHS/3uCq7pPig3O0XTI4i1grNxwFSbb5mCR4B93qy37wZ
+	 uJyaCf1te1j4XJTfn6tyb7FjsvWoRt6MeO4/ez9ZJr2JAJYJADzm9axFXbHXObkwdm8YP
+	 yXUBilYv9fsJE2UE6Xl7TK9UNqKbw3JN4wqX+MWKf0IlPFiXplrd44yiQLPBjSAQwUqkS
+	 J5jRMRRP/24nTHKBanJqPPIUcV9VHKn8ciyzCARC7v8jzlcw0l0mzxU83I6q2eFf0xtkk
+	 Nuj3K3JmOcIFoxsh32t2VR+Ye9i5hTdAnV/y1W/hHP2Dapl/nEE5G2dLwCoQut5lppw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798348853;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
-	 Date:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=HMqjQyKS8Qv+PPycHPxDrA9Y5rusH0031Y8F4NBMcoY=;
-	b=UN5shI5ItlCww1lKJM5UKPr5GqU9ZjW9bynW/OE/estvmP5ErR8cYTATJDvR3AFT4QUu
-	 Ol730/UwU1ceIpbIO84C5lc2pE81OJcJizjQglrOmSQGm4UCSYItPQQxow0Q61wkx0x1L
-	 WTZuqfX0PWTxKvpbTALY+zs+ZvwdVgv9JQLlIwrVRKHdEw5v8R246B2+UCDgN8Bel44nV
-	 MAa6e6t4wAwEjeeEp6WDsAKZjhhnxWCBfcNCN39Tw7b25JWwyArO6TNWizysWIonJ/Ehl
-	 6nDC2ehNpCzO5ijeaubVERuf6LdohvoJMrc4aBeDZRI43JZ2u0oglGIK7RuM+qH0vqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798359317;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=7kNG0WGxg7kdeTM3JvCl5Chl9umvp+MpyhKXDEwrAO4=;
+	b=NvuehDMWa7xC5q40KpZsBgG9lQkSsQ6Qa1nFMAh9OdCHMJHl4ATp0yrcbs93qilvibbY
+	 6HuWL4b14tRre6cb6/lOuI5GO+JK/JuzMygu9y8TLzs6aBlilygbnCMmHYiYiE1z4GSBu
+	 e48mbHvEW9YaI2eyJDLZyCnLjmOrPcGUHvUfPbq3+0gHRAhA1K0h66N7g4SzJJk3YdlWF
+	 XGKnxmPXT4VEIHvs7oQC0NUS5ZGd6LCnIF+1hLY7Ji9MZeLJQidyKNMIi3KHBYckUvkOH
+	 KMVdGJ2D2izGATXOrlYAOEqmL2dxVO/4dKWn4tppOdoV3TSZviGA2N2hWilt5o3R8EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=S77IkqXc;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8CD59606A6B7
-	for <ntfs3@lists.linux.dev>; Sun, 27 Dec 2026 05:20:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CD59606A6B7
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=p+g0w3Va;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C31E0606A322;
+	Sun, 27 Dec 2026 08:15:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C31E0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=S77IkqXc
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 96DFFC9358; Sun, 27 Dec 2026 14:20:51 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798348851;
-	bh=rmFfTyMteescGCJaSEW+iQvyq7OhMfWB8eN7uNzZ3O8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=S77IkqXccnvpLlqGSP8asz3VSJes9hwA+U1ERHJ5HrTUD4Gxhaxt1Kt1a5YAwhd4E
-	 GJERTf5jx9I6W2Y6qBTSyDswkv2+L0In+HlrvsecxwnyLRB4UO/LSqOvY2rfVFMz7n
-	 0JbFwcv8sHLLYEzg0pk7TM8lD3+iZUjnrZiwwPozOKPkE6w85gpRM8bW2fiE4HaGQ5
-	 ZjvdkSCA2S6dqDzPJJf6oRAy1V1/2iTslpun3DnsyDXxL6d63BlfE/s417eU8hXQE6
-	 oIS6HxpYMXqmXxZ1HqjdrC7mHeMFvoAkaAqQXoYMccIOsvLBG5sXIJ5vUkOjRbBG6r
-	 Ch0lbScREWw3A==
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: ntfs3@lists.linux.dev, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, shaos <shawnq1@163.com>,
-	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH 11/11] fs/ntfs3: let streams follow the permissions of their file
-Message-ID: <20261227-ntfs3-stream-names-11@snowrabbit.org>
-Date: Sun, 27 Dec 2026 14:20:37 +0900
-In-Reply-To: <20261227-ntfs3-stream-names-0@snowrabbit.org>
-References: <20261227-ntfs3-stream-names-0@snowrabbit.org>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=p+g0w3Va
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=7k
+	NG0WGxg7kdeTM3JvCl5Chl9umvp+MpyhKXDEwrAO4=; b=p+g0w3VaVcIwBYJhth
+	jt/j53FH3E3MjOZPgTDOuTkQ7CJbnQQBuXtbV24C2QGApO6V/44bq8hp+AQoYmnh
+	887RXB3PEGhcxoPHu0F0F47S1aWvqDWR46r3viBfaxSPKB8Fcq5XA3A0si9XOB1u
+	e31ZWG4CLa2JStJQtmT1iZH+c=
+Received: from shaos.localdomain (unknown [])
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgDnx3_6yDBrbkfwMg--.55908S2;
+	Sun, 27 Dec 2026 16:14:52 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: brauner@kernel.org
+Cc: viro@zeniv.linux.org.uk,
+	jack@suse.cz,
+	tytso@mit.edu,
+	dsterba@suse.com,
+	shaggy@kernel.org,
+	slava@dubeyko.com,
+	glaubitz@physik.fu-berlin.de,
+	frank.li@vivo.com,
+	miklos@szeredi.hu,
+	amir73il@gmail.com,
+	linkinjeon@kernel.org,
+	hyc.lee@gmail.com,
+	almaz.alexandrovich@paragon-software.com,
+	linux-fsdevel@vger.kernel.org,
+	linux-ext4@vger.kernel.org,
+	linux-btrfs@vger.kernel.org,
+	jfs-discussion@lists.sourceforge.net,
+	linux-unionfs@vger.kernel.org,
+	ntfs@lists.linux.dev,
+	ntfs3@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: [PATCH] xattr: enforce special inode rules for local handlers
+Date: Sun, 27 Dec 2026 08:14:50 +0000
+Message-Id: <20261227081450.3016605-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -61,321 +78,179 @@ List-Unsubscribe: <mailto:ntfs3+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PCgvCgDnx3_6yDBrbkfwMg--.55908S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxKryftw4UCr4xZF4kZr17Awb_yoWxXry3pa
+	ykA3W0kw48JFy0qa92yF40vw129r10k3y7CrZrK347Z3W5XwnaqFy5t34Ykr1UXrWUXFyq
+	qF1Yqr18Ar15X3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jk9N3UUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8hxYZmswyPxoIAAA33
 
-The owner, the mode and the immutable and append-only flags belong to the
-file. The inode of a stream gets a copy when it is set up, and the copy
-was never updated. While it is in the cache, the stream follows the old
-permissions of the file. A change made through the stream does not reach
-the file until the next mount.
+The VFS applies its special-inode and sticky-directory ownership
+checks only to user.* attributes. Other local xattr handlers can therefore
+allow an unprivileged writer to change attributes on a root-owned symlink
+or sticky directory, including filesystem policy attributes.
 
-Copy them from the base inode to its stream inodes, in this direction
-only, whenever the base changes. The VFS reads these fields from the
-inode in many places, so a ->permission() that looks at the base would
-not be enough.
+Add a VFS handler flag for namespaces that use local inode DAC and apply
+the same special-inode checks to writes through those handlers. Mark the
+local ext4, btrfs, JFS, HFS+, OverlayFS, NTFS, and NTFS3 handlers that need
+the rule. Server-mediated handlers keep their existing authorization
+path. Unknown names and unsupported handlers retain their existing
+dispatch errors.
 
-Refuse chmod, chown, chattr and the DOS attributes on a stream with
-EOPNOTSUPP. They would need the i_rwsem of the base inode, or a chown of
-the file could race with them and leave a setuid bit that the old owner
-has set. The caller already holds the one of the stream, and rename()
-locks both in the order of their addresses, so taking the base here can
-deadlock.
-
-A write to a stream or a truncate still takes setuid and setgid away, now
-from the file and all its streams. It does not have the i_rwsem of the
-base either, so every change of the mode is made from the current i_mode
-under ni_lock. Otherwise a setfacl at the same time could bring the bits
-back.
-
-The VFS sets S_NOSEC in an inode after a write, to skip that check the
-next time. A chmod of the file clears it in the inode of the file only.
-Clear SB_NOSEC so that a stream never gets it, and set it for the file
-itself in ntfs_file_write_iter(), so that small writes to a file do not
-become slower.
-
-Copying to a stream with "cp -p" copies the data but then reports an
-error, because it cannot set the mode.
-
-Fixes: be310476e886 ("fs/ntfs3: Add basic support for alternative data streams")
+Fixes: e0ad7b073eb7 ("[PATCH] move xattr permission checks into the VFS")
 Cc: stable@vger.kernel.org
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
----
- fs/ntfs3/file.c    | 59 +++++++++++++++++++++++++++++++++++++++++++++-
- fs/ntfs3/inode.c   | 50 +++++++++++++++++++++++++++++++++++----
- fs/ntfs3/ntfs_fs.h |  2 ++
- fs/ntfs3/super.c   |  6 +++++
- fs/ntfs3/xattr.c   | 26 +++++++++++++++-----
- 5 files changed, 132 insertions(+), 11 deletions(-)
 
-diff --git a/fs/ntfs3/file.c b/fs/ntfs3/file.c
-index 6b6e62b27ff..498ef1a92ee 100644
---- a/fs/ntfs3/file.c
-+++ b/fs/ntfs3/file.c
-@@ -148,6 +148,11 @@ int ntfs_fileattr_set(const struct mnt_idmap *idmap, struct dentry *dentry,
- 	if (flags & ~(FS_IMMUTABLE_FL | FS_APPEND_FL | FS_NODUMP_FL))
- 		return -EOPNOTSUPP;
+Tested: build of fs/xattr.o and the affected xattr handler objects.
+Signed-off-by: Shawn Shao <shawnq1@163.com>
+---
+ fs/btrfs/xattr.c      |    1 +
+ fs/ext4/xattr_hurd.c  |    1 +
+ fs/hfsplus/xattr.c    |    1 +
+ fs/jfs/xattr.c        |    1 +
+ fs/ntfs/ea.c          |    1 +
+ fs/ntfs3/xattr.c      |    1 +
+ fs/overlayfs/xattrs.c |    1 +
+ fs/xattr.c            |   21 +++++++++++++++++----
+ include/linux/xattr.h |    3 +++
+ 9 files changed, 27 insertions(+), 4 deletions(-)
+
+diff --git a/fs/btrfs/xattr.c b/fs/btrfs/xattr.c
+index 3df0e7be4e8a7..5d6ebd8accc83 100644
+--- a/fs/btrfs/xattr.c
++++ b/fs/btrfs/xattr.c
+@@ -481,6 +481,7 @@ static const struct xattr_handler btrfs_btrfs_xattr_handler = {
+ 	.prefix = XATTR_BTRFS_PREFIX,
+ 	.get = btrfs_xattr_handler_get,
+ 	.set = btrfs_xattr_handler_set_prop,
++	.vfs_flags = XATTR_HANDLER_RESTRICT_SPECIAL_INODE,
+ };
  
-+	if (!is_ni_base(ni)) {
-+		/* The flags belong to the file. Change them there. */
-+		return -EOPNOTSUPP;
-+	}
-+
- 	if (flags & FS_IMMUTABLE_FL)
- 		new_fl |= S_IMMUTABLE;
+ const struct xattr_handler * const btrfs_xattr_handlers[] = {
+diff --git a/fs/ext4/xattr_hurd.c b/fs/ext4/xattr_hurd.c
+index 9cd42f6546b5a..3829702ac6fa9 100644
+--- a/fs/ext4/xattr_hurd.c
++++ b/fs/ext4/xattr_hurd.c
+@@ -49,6 +49,7 @@ const struct xattr_handler ext4_xattr_hurd_handler = {
+ 	.list	= ext4_xattr_hurd_list,
+ 	.get	= ext4_xattr_hurd_get,
+ 	.set	= ext4_xattr_hurd_set,
++	.vfs_flags = XATTR_HANDLER_RESTRICT_SPECIAL_INODE,
+ };
  
-@@ -155,6 +160,7 @@ int ntfs_fileattr_set(const struct mnt_idmap *idmap, struct dentry *dentry,
- 		new_fl |= S_APPEND;
+ #if IS_ENABLED(CONFIG_EXT4_KUNIT_TESTS)
+diff --git a/fs/hfsplus/xattr.c b/fs/hfsplus/xattr.c
+index 37e04fa253dd4..c5c36e028ee8d 100644
+--- a/fs/hfsplus/xattr.c
++++ b/fs/hfsplus/xattr.c
+@@ -1189,4 +1189,5 @@ const struct xattr_handler hfsplus_xattr_osx_handler = {
+ 	.prefix	= XATTR_MAC_OSX_PREFIX,
+ 	.get	= hfsplus_osx_getxattr,
+ 	.set	= hfsplus_osx_setxattr,
++	.vfs_flags = XATTR_HANDLER_RESTRICT_SPECIAL_INODE,
+ };
+diff --git a/fs/jfs/xattr.c b/fs/jfs/xattr.c
+index c3216a34fc662..5f2e1c78869cd 100644
+--- a/fs/jfs/xattr.c
++++ b/fs/jfs/xattr.c
+@@ -998,6 +998,7 @@ static const struct xattr_handler jfs_os2_xattr_handler = {
+ 	.prefix = XATTR_OS2_PREFIX,
+ 	.get = jfs_xattr_get_os2,
+ 	.set = jfs_xattr_set_os2,
++	.vfs_flags = XATTR_HANDLER_RESTRICT_SPECIAL_INODE,
+ };
  
- 	inode_set_flags(inode, new_fl, S_IMMUTABLE | S_APPEND);
-+	ntfs_share_perm(inode);
+ static const struct xattr_handler jfs_security_xattr_handler = {
+diff --git a/fs/ntfs/ea.c b/fs/ntfs/ea.c
+index c3066941f37ce..6499429534458 100644
+--- a/fs/ntfs/ea.c
++++ b/fs/ntfs/ea.c
+@@ -1014,6 +1014,7 @@ static const struct xattr_handler ntfs_other_xattr_handler = {
+ 	.prefix	= "",
+ 	.get	= ntfs_getxattr,
+ 	.set	= ntfs_setxattr,
++	.vfs_flags = XATTR_HANDLER_RESTRICT_SPECIAL_INODE,
+ 	.list	= ntfs_xattr_user_list,
+ };
  
- 	/* Save nodump flag to return in ntfs_getattr. */
- 	if (flags & FS_NODUMP_FL)
-@@ -740,6 +746,38 @@ out:
- 	return err;
- }
- 
-+/*
-+ * ntfs_setattr_ads - Change the owner or the mode through an ADS.
-+ *
-+ * They belong to the file, and a change needs the i_rwsem of its base inode.
-+ * It cannot be taken here: the caller has the one of the ADS, and rename()
-+ * takes both in the order of their addresses.
-+ *
-+ * Only a write or a truncate that takes away setuid and setgid is allowed.
-+ */
-+static int ntfs_setattr_ads(struct inode *inode, struct iattr *attr)
-+{
-+	struct ntfs_inode *ni = ntfs_i(inode);
-+	struct inode *base = &ni->base->vfs_inode;
-+
-+	if ((attr->ia_valid & (ATTR_UID | ATTR_GID)) ||
-+	    !(attr->ia_valid & ATTR_FORCE))
-+		return -EOPNOTSUPP;
-+
-+	ni_lock(ni);
-+	base->i_mode &= attr->ia_mode | ~(S_ISUID | S_ISGID);
-+	ntfs_share_perm(base);
-+	ni_unlock(ni);
-+
-+	attr->ia_valid &= ~ATTR_MODE;
-+	mark_inode_dirty(base);
-+
-+	/* Like ntfs_setattr(), do not fail if the EAs cannot be written. */
-+	ntfs_save_wsl_perm(base, NULL);
-+
-+	return 0;
-+}
-+
- /*
-  * ntfs_setattr - inode_operations::setattr
-  */
-@@ -763,6 +801,14 @@ int ntfs_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
- 	if (err)
- 		goto out;
- 
-+	if (!is_ni_base(ni) &&
-+	    (ia_valid & (ATTR_UID | ATTR_GID | ATTR_MODE))) {
-+		err = ntfs_setattr_ads(inode, attr);
-+		if (err)
-+			goto out;
-+		ia_valid = attr->ia_valid;
-+	}
-+
- 	if (ia_valid & ATTR_SIZE) {
- 		loff_t newsize, oldsize;
- 
-@@ -790,7 +836,14 @@ int ntfs_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
- 		}
- 	}
- 
--	setattr_copy(idmap, inode, attr);
-+	if (ia_valid & (ATTR_UID | ATTR_GID | ATTR_MODE)) {
-+		ni_lock(ni);
-+		setattr_copy(idmap, inode, attr);
-+		ntfs_share_perm(inode);
-+		ni_unlock(ni);
-+	} else {
-+		setattr_copy(idmap, inode, attr);
-+	}
- 
- 	if (!is_ni_base(ni)) {
- 		ia_valid &= ~ATTR_SIZE;
-@@ -1314,6 +1367,10 @@ static ssize_t ntfs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 		goto out;
- 	}
- 
-+	/* See ntfs_fill_super(). An ADS must look at the mode each time. */
-+	if (is_ni_base(ni) && !is_sxid(inode->i_mode))
-+		inode->i_flags |= S_NOSEC;
-+
- 	if (WARN_ON(ni->ni_flags & NI_FLAG_COMPRESSED_MASK)) {
- 		/* Should never be here, see ntfs_file_open(). */
- 		ret = -EOPNOTSUPP;
-diff --git a/fs/ntfs3/inode.c b/fs/ntfs3/inode.c
-index ac5e1114053..bb0ce127305 100644
---- a/fs/ntfs3/inode.c
-+++ b/fs/ntfs3/inode.c
-@@ -522,6 +522,49 @@ out:
- 	return err;
- }
- 
-+static void ntfs_copy_perm(struct inode *ads, const struct inode *base)
-+{
-+	ads->i_mode = base->i_mode;
-+	ads->i_uid = base->i_uid;
-+	ads->i_gid = base->i_gid;
-+	inode_set_flags(ads, base->i_flags & (S_IMMUTABLE | S_APPEND),
-+			S_IMMUTABLE | S_APPEND);
-+}
-+
-+/*
-+ * ntfs_share_perm - Copy the permissions of a base inode to its ADS inodes.
-+ *
-+ * The owner, the mode and the flags belong to the file. The VFS reads them
-+ * from the inode it has, so each ADS inode needs a copy.
-+ */
-+void ntfs_share_perm(struct inode *inode)
-+{
-+	struct ntfs_inode *ads;
-+
-+	spin_lock(&inode->i_lock);
-+	list_for_each_entry(ads, &ntfs_i(inode)->ads_list, ads_list)
-+		ntfs_copy_perm(&ads->vfs_inode, inode);
-+	spin_unlock(&inode->i_lock);
-+}
-+
-+/*
-+ * ntfs_set_mode - Set the bits of @mask in the mode of a base inode to those
-+ * of @mode, and copy the result to its ADS inodes.
-+ *
-+ * ntfs_setattr_ads() can take setuid and setgid away at any time, because it
-+ * does not have the i_rwsem of the base inode. So the new mode has to be made
-+ * from i_mode under ni_lock.
-+ */
-+void ntfs_set_mode(struct inode *inode, umode_t mask, umode_t mode)
-+{
-+	struct ntfs_inode *ni = ntfs_i(inode);
-+
-+	ni_lock(ni);
-+	inode->i_mode = (inode->i_mode & ~mask) | (mode & mask);
-+	ntfs_share_perm(inode);
-+	ni_unlock(ni);
-+}
-+
- /*
-  * ntfs_init_ads_node
-  *
-@@ -639,15 +682,14 @@ ok:
- 	inode->i_op = nb->vfs_inode.i_op;
- 	inode->i_fop = nb->vfs_inode.i_fop;
- 	inode->i_mapping->a_ops = nb->vfs_inode.i_mapping->a_ops;
--	inode->i_flags = nb->vfs_inode.i_flags;
--	inode->i_mode = nb->vfs_inode.i_mode;
--	inode->i_uid = nb->vfs_inode.i_uid;
--	inode->i_gid = nb->vfs_inode.i_gid;
-+	/* The base can get a setuid bit later, so do not take S_NOSEC. */
-+	inode->i_flags = nb->vfs_inode.i_flags & ~S_NOSEC;
- 	inode->i_generation = NTFS_ADS_GENERATION |
- 			      jhash(ni->file.ads.name, ads_len * sizeof(u16),
- 				    nb->vfs_inode.i_generation);
- 
- 	spin_lock(&nb->vfs_inode.i_lock);
-+	ntfs_copy_perm(inode, &nb->vfs_inode);
- 	list_add(&ni->ads_list, &nb->ads_list);
- 	spin_unlock(&nb->vfs_inode.i_lock);
- 
-diff --git a/fs/ntfs3/ntfs_fs.h b/fs/ntfs3/ntfs_fs.h
-index fa08197b05d..6db40c030f5 100644
---- a/fs/ntfs3/ntfs_fs.h
-+++ b/fs/ntfs3/ntfs_fs.h
-@@ -839,6 +839,8 @@ int ntfs_create_inode(const struct mnt_idmap *idmap, struct inode *dir,
- 		      struct dentry *dentry, const struct cpu_str *uni,
- 		      umode_t mode, dev_t dev, const char *symname, u32 size,
- 		      struct ntfs_fnd *fnd);
-+void ntfs_share_perm(struct inode *inode);
-+void ntfs_set_mode(struct inode *inode, umode_t mask, umode_t mode);
- int ntfs_link_inode(struct inode *inode, struct dentry *dentry);
- int ntfs_unlink_name(struct inode *dir, const struct dentry *dentry,
- 		     struct NTFS_DE *de, struct NTFS_DE **de2, int *undo_step);
-diff --git a/fs/ntfs3/super.c b/fs/ntfs3/super.c
-index ecf01ca78bf..d99e9484cd9 100644
---- a/fs/ntfs3/super.c
-+++ b/fs/ntfs3/super.c
-@@ -1357,6 +1357,12 @@ static int ntfs_fill_super(struct super_block *sb, struct fs_context *fc)
- 	}
- 	sbi->options = options;
- 	sb->s_flags |= SB_NODIRATIME;
-+	/*
-+	 * Do not let the VFS set S_NOSEC. If a file gets a setuid bit later, the
-+	 * VFS clears S_NOSEC only in the inode of the file, not in those of its
-+	 * ADS. ntfs_file_write_iter() sets it for the file.
-+	 */
-+	sb->s_flags &= ~SB_NOSEC;
- 	sb->s_magic = 0x7366746e; // "ntfs"
- 	sb->s_op = &ntfs_sops;
- 	sb->s_export_op = &ntfs_export_ops;
 diff --git a/fs/ntfs3/xattr.c b/fs/ntfs3/xattr.c
-index 49d490e626f..f0346287a4d 100644
+index 7a138e7d0be72..82145d199f655 100644
 --- a/fs/ntfs3/xattr.c
 +++ b/fs/ntfs3/xattr.c
-@@ -665,10 +665,12 @@ static noinline int ntfs_set_acl_ex(const struct mnt_idmap *idmap,
+@@ -1077,6 +1077,7 @@ static const struct xattr_handler ntfs_other_xattr_handler = {
+ 	.prefix	= "",
+ 	.get	= ntfs_getxattr,
+ 	.set	= ntfs_setxattr,
++	.vfs_flags = XATTR_HANDLER_RESTRICT_SPECIAL_INODE,
+ 	.list	= ntfs_xattr_user_list,
+ };
  
- 	if (inode->i_mode != mode) {
- 		umode_t old_mode = inode->i_mode;
--		inode->i_mode = mode;
+diff --git a/fs/overlayfs/xattrs.c b/fs/overlayfs/xattrs.c
+index 8f3d3f51fbeeb..a483c9f299347 100644
+--- a/fs/overlayfs/xattrs.c
++++ b/fs/overlayfs/xattrs.c
+@@ -249,6 +249,7 @@ static const struct xattr_handler ovl_other_xattr_handler = {
+ 	.prefix	= "", /* catch all */
+ 	.get = ovl_other_xattr_get,
+ 	.set = ovl_other_xattr_set,
++	.vfs_flags = XATTR_HANDLER_RESTRICT_SPECIAL_INODE,
+ };
+ 
+ static const struct xattr_handler * const ovl_trusted_xattr_handlers[] = {
+diff --git a/fs/xattr.c b/fs/xattr.c
+index 53cb7a7270492..b4cb070425bf1 100644
+--- a/fs/xattr.c
++++ b/fs/xattr.c
+@@ -118,6 +118,16 @@ static inline int xattr_permission_error(int mask)
+ 	return -ENODATA;
+ }
+ 
++static bool xattr_handler_restrict_special_inode(struct inode *inode,
++						 const char *name)
++{
++	const struct xattr_handler *handler;
 +
-+		/* An ACL sets the permission bits, and can only clear setgid. */
-+		ntfs_set_mode(inode, 0777 | (~mode & S_ISGID), mode);
- 		err = ntfs_save_wsl_perm(inode, NULL);
- 		if (err) {
--			inode->i_mode = old_mode;
-+			ntfs_set_mode(inode, 0777, old_mode);
- 			goto out;
- 		}
++	handler = xattr_resolve_name(inode, &name);
++	return !IS_ERR(handler) &&
++		(handler->vfs_flags & XATTR_HANDLER_RESTRICT_SPECIAL_INODE);
++}
++
+ /*
+  * Check permissions for extended attribute access.  This is a bit complicated
+  * because different namespaces have very different rules.
+@@ -152,11 +162,14 @@ xattr_permission(const struct mnt_idmap *idmap, struct inode *inode,
  	}
-@@ -898,6 +900,11 @@ static noinline int ntfs_setxattr(const struct xattr_handler *handler,
- 	if (!strcmp(name, SYSTEM_DOS_ATTRIB)) {
- 		if (sizeof(u8) != size)
- 			goto out;
-+		if (!is_ni_base(ni)) {
-+			/* They belong to the file. Change them there. */
-+			err = -EOPNOTSUPP;
-+			goto out;
-+		}
- 		/* system.dos_attrib only covers the low DOS attribute byte. */
- 		new_fa = (ni->std_fa & ~cpu_to_le32(0xff)) |
- 			 cpu_to_le32(*(u8 *)value);
-@@ -913,6 +920,12 @@ static noinline int ntfs_setxattr(const struct xattr_handler *handler,
- 		else
- 			new_fa = cpu_to_le32(*(u32 *)value);
  
-+		if (!is_ni_base(ni) && (new_fa & FILE_ATTRIBUTE_READONLY)) {
-+			/* It belongs to the file. Change it there. */
-+			err = -EOPNOTSUPP;
-+			goto out;
-+		}
+ 	/*
+-	 * In the user.* namespace, only regular files, directories, and
+-	 * sockets can have extended attributes. For sticky directories and
+-	 * sockets, only the owner and privileged users can write attributes.
++	 * In the user.* namespace, and in namespaces whose handlers request
++	 * these checks, only regular files, directories, and sockets can have
++	 * extended attributes. For sticky directories and sockets, only the
++	 * owner and privileged users can write attributes.
+ 	 */
+-	if (!strncmp(name, XATTR_USER_PREFIX, XATTR_USER_PREFIX_LEN)) {
++	if (!strncmp(name, XATTR_USER_PREFIX, XATTR_USER_PREFIX_LEN) ||
++	    ((mask & MAY_WRITE) &&
++	     xattr_handler_restrict_special_inode(inode, name))) {
+ 		switch (inode->i_mode & S_IFMT) {
+ 		case S_IFREG:
+ 			break;
+diff --git a/include/linux/xattr.h b/include/linux/xattr.h
+index 4cc4257de084e..2a5c4ffe433dd 100644
+--- a/include/linux/xattr.h
++++ b/include/linux/xattr.h
+@@ -50,8 +50,11 @@ struct xattr_handler {
+ 		   const struct mnt_idmap *idmap, struct dentry *dentry,
+ 		   struct inode *inode, const char *name, const void *buffer,
+ 		   size_t size, int flags);
++	unsigned int vfs_flags;
+ };
+ 
++#define XATTR_HANDLER_RESTRICT_SPECIAL_INODE	BIT(0)
 +
- 		if (S_ISREG(inode->i_mode)) {
- 			/* Process compressed/sparsed in special way. */
- 			ni_lock(ni);
-@@ -933,10 +946,11 @@ set_new_fa:
- 
- 		if (ni->std_fa != new_fa) {
- 			ni->std_fa = new_fa;
--			if (new_fa & FILE_ATTRIBUTE_READONLY)
--				inode->i_mode &= ~0222;
--			else
--				inode->i_mode |= 0222;
-+			if (is_ni_base(ni))
-+				ntfs_set_mode(inode, 0222,
-+					      new_fa & FILE_ATTRIBUTE_READONLY ?
-+						      0 :
-+						      0222);
- 			/* Std attribute always in primary record. */
- 			ni->mi.dirty = true;
- 			mark_inode_dirty(inode);
--- 
-2.54.0 (Apple Git-157)
+ /**
+  * xattr_handler_can_list - check whether xattr can be listed
+  * @handler: handler for this type of xattr
 
