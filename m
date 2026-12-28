@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798475483;
-	b=a/t4f8zCqunMDT419kegP/T4V6h8mzYgDq9GTilLRSNG3yxPo7SCAlq0/phykQVP19Vv
-	 d5wKlmjZ3YvF4caDGhTmO8Qml3TFdJfOsv3KV7dxvcwS+pu7DeAt2BEDhuwjV7fLW10Ew
-	 3r/Ax7zdwJ0scNK7E2l1pX5DutbmV/IT41Uuv64gRuwmIvZqjp6RfA2zndP0pbEpIclsI
-	 qqhatKUHQwEk9iDXazPjpYoGVUUAwupCqDl+tOsJPfwGGG0iKRHAdSnddcp30Pe474QbR
-	 1wPCnzIQZAEP+8+c7Rbbbaz77wMpql6LjCj3QmQGyDf0evoGyaxbE0NTaV1AkEiYKeg==
+	t=1798475485;
+	b=IvPUUXr1gO0AGYVyUuJlQ46cGtvjio5lRUO6EQ0ZoY0rhDUGyL1qLW6JoYainJ3t5FWa
+	 rcE0O2h1LRgVvhSMqFS5nu4Ep30yCULgRAuFWWkJbjqpblXrGyqJufBQyOK12Wa3iC/6Q
+	 CT+HGEnbN3sNWpUUCm3c48ehtyYks4LrDNu76bJWarxXRmG4b1rRzwUC1DLBGufdfrGn3
+	 9gNNgPzt2aYyQ3/r2l8e01SQwxWeCJlKgJdfXE1NPCUPc5zldvFOg4EzjA6LpyTBJs9Wn
+	 PUFYIQvXCTbl3U7J8nFmXQ0VlKOI91N5q1YhSdMbu/Mbh7iPBS7KFf7pOUqdQG8I5cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798475483;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798475485;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=kyu4gsNXvS84Nr42AhNpfX/53NU/qn6rt+GF+RHEKok=;
-	b=uH0RwT6fGe4CvfAN7wOd2ipjyjXy2wIxz3GxSjnej1Wm2gacDTklz4RgZHvl/eikNdHR
-	 0WQBrY9ZfSLBUIis4Y0CTJnVrIumL1k7ler3WX65iaRjSbTb74iekxB44H8RkmTpTLUT+
-	 WIvspQeA2yhMJHl+6HYEJ+ggEdCAZhzdE9RFzbUYbhTug0Sro7+N9rpeP3IZNFBFMpxYy
-	 3rRQ2na8+RxA/Lf4acz6pyo+WgXrj2rSM8NTnbhL3vxqIV6P99YHauDnKFmJo13UtJkKv
-	 q6jb6A620oaSc2IVoevvpm5GuWJK8jFQJrJHDdfy0mRmPOS4A1ldEdntgE1Pu251LlQ==
+	bh=YF4n9wB6uONYGJtqM2DQX+9ecTOSxgt6ynO41c20Bmw=;
+	b=gsn6t8cgPVdPCDpF2WBXGcIczLstcZVJJ1ZjTT/EvkhmrAnIbt/ZCu+ki/9k9rO9i8Z6
+	 pyrX7kiAT4brh1UlVfSN9L69o6HZdmPAYyJvmfFp5ZGJWvEOfKQbSKfbToFlk5O3mj33n
+	 rkeRYFO8ezfI+FiySAY9pTkWTeF8EFCZJdwJfYfZyMV/IXc3Sq6kD65i+iePrQi/G5LgO
+	 UFjOigK4py+AMJgg+RMYksh/fDnI/QTbgUAKdTtpUSQiDjFCNmtx9F0zJ6ccj+PrKMFhH
+	 7dVsT4JM3bvO19tH+f+Mc79CyTBGV0BfeODeI3QAesluFZGMMPBKAb5ZEK3JVV946Xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=XfmaOyYS;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=LQZJ8wDj;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BFBDF606A697
-	for <ntfs3@lists.linux.dev>; Mon, 28 Dec 2026 16:31:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFBDF606A697
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 71435606A6A4
+	for <ntfs3@lists.linux.dev>; Mon, 28 Dec 2026 16:31:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71435606A6A4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=XfmaOyYS
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=LQZJ8wDj
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 6C0F0C935B; Tue, 29 Dec 2026 01:31:21 +0900 (JST)
+	id 866DBC92FC; Tue, 29 Dec 2026 01:31:23 +0900 (JST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798475481;
-	bh=XOiN0QgCcsIs9EF5DlWVVObl2M3v9mMpMHcH7O2Z2Gg=;
+	s=bambi; t=1798475483;
+	bh=C7YRkeb5Yy+ydB/rJvEo3V23hP42s0luGZ4pPfFKcxg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=XfmaOyYSzsq4MU66JYknBfx6i+gYfzDY5lgyIINcr3PsSlNISIfjYRMQPIMUJuhAE
-	 jbWw7tlbyw6OIqreFRZ2BuW8oZC6yF4wf/93f3Q6Ub2plU4NTCdhbJa0s1WHPYVtYW
-	 jI433+wuaaNlHBFrmJCIkqzqprCQn/7WBdvzI6IU1XFmhe/hsPeIkSrMD+yvQqrEif
-	 tayn0Z2DPMsWDAoVEa684FTCPWPEdU0meG1gAiKcm3DXjifqfDU4fiK6Y3PiTp12e7
-	 5X1s96l+l3CKZGj4PgTNgWFMDICQ3o2RqLgZUKsDSGcjO+ziNLnJA8CMX6cSmwnX9G
-	 rF+p1JTlyhWBQ==
+	b=LQZJ8wDjzcV+mXPsl9eBmXdzzi7eYsYhZIS16q8qnt/C1JKodBcQseyiYJ/DgtNzx
+	 7yZ6lLoDBahXHz6y3dprpIyHSJoYN2rraj62omPkfnxYw70A0laB6v6gcy5xDPd2yR
+	 qtgIwm8/V0Ag6EL5G/+B3CtbgZsrQmc1fZ+40FcUZu9MADl8OuxYKT72hZeJ2e/pd0
+	 JCils4WihDvVO05wUTe2RUiVUSKE5LgTAalQZc0gURRRgk1xp1SroqV+bE3P9PEwJp
+	 BJtfOag4kmpxmKXfm1OIXVhKlnO0ed+zTLPUanLeUrOVV5LGlePI3lqcCi8uGivXSM
+	 Mey6YuCcZJgPg==
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Cc: ntfs3@lists.linux.dev, linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org, shaos <shawnq1@163.com>,
 	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH v2 06/13] fs/ntfs3: drop the names of a stream with the name of its file
-Date: Tue, 29 Dec 2026 01:30:54 +0900
-Message-ID: <20261229-ntfs3-stream-names-v2-6@snowrabbit.org>
+Subject: [PATCH v2 07/13] fs/ntfs3: give a stream one inode only
+Date: Tue, 29 Dec 2026 01:30:55 +0900
+Message-ID: <20261229-ntfs3-stream-names-v2-7@snowrabbit.org>
 In-Reply-To: <20261229-ntfs3-stream-names-v2-0@snowrabbit.org>
 References: <20261227-ntfs3-stream-names-0@snowrabbit.org>
 	<20261229-ntfs3-stream-names-v2-0@snowrabbit.org>
@@ -65,294 +65,69 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 
-"f:s" is a dentry of its own beside "f". Nothing takes it away when "f"
-gets another inode. After "mv a b" over an old "b", or after "b" was
-removed and created again, "b:s" still opens the stream of the old "b",
-with its data and its permissions, as long as the dentry is cached. A
-write goes there too and is lost. "mv a b" also leaves "a:s" behind.
+ntfs_init_ads_node() sets the name of a stream in its new inode at the
+end. Until then the inode is in the hash without a name, so
+ntfs_test_inode() does not match it, and another lookup of the same
+stream makes a second inode, with a page cache of its own. This can
+happen when "f:s" and "d/g:s" are opened at the same time and "d/g" is a
+link to "f". When the stream is removed through one of the two inodes,
+the other one stays, and its names lead to nothing until they are dropped
+from the cache.
 
-The same stream can have several names, "f:s" and "g:s", if "g" is a link
-to "f". Removing "f:s" left "g:s" in the cache.
+An inode without a name also matches a lookup of the file itself. The
+lookup of "f" then gets the inode of a stream, and ntfs_iget5_flags()
+reads the sequence number from its mrec, which is NULL. Two processes that
+opened 2000 new streams by two names each crashed the kernel this way.
 
-Put the stream inodes of a file into a list, and drop their dentries with
-d_invalidate() when the name of the file is removed or renamed, and all
-of a stream when it is removed. unlink() and rename() hold the i_rwsem of
-the directory, so a lookup cannot bring them back. If "g:s" has a mount
-on it, removing "f" leaves it alone.
-
-Do not hash the name of a stream that does not exist. "f:s" can come into
-being without a change to that dentry, by a rename of another file to "f"
-or through another link of the file, and the old answer would stay.
-nfs_lookup() does not hash the name before an exclusive create either.
-
-d_revalidate() would be another way, but overlayfs does not take a
-filesystem with it as the upper layer, and it would have to look at the
-directory each time.
-
-A program that has the old "b:s" open keeps it, as with any file that was
-removed. A rename or an unlink of a file with 1000 cached streams takes 2
-to 4 ms longer in my VMs.
-
-A bind mount on such a name is detached, as d_invalidate() does it for
-other filesystems. A user who may rename "f" does that even to a mount of
-root on "f:s", where the VFS refuses to rename a file that is itself a
-mount point.
-
-The name of a missing stream is now looked up on the disk each time. A
-stat() of it takes 1 to 3% longer if the file is there. If the file is
-not there either, it takes 14 us instead of 3 us in one of my VMs.
+Set the name in ntfs_set_inode(), before the inode goes into the hash.
+A failed allocation is handled by iget5_locked().
 
 Fixes: be310476e886 ("fs/ntfs3: Add basic support for alternative data streams")
 Cc: stable@vger.kernel.org
 Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
-v2: walk the names once and drop the locks on the way, drop the names
-only after unlink() or rename() has succeeded, and leave a mount on "g:s"
-alone when "f" goes away.
+v2: new.
 
- fs/ntfs3/frecord.c |   3 ++
- fs/ntfs3/inode.c   |   4 ++
- fs/ntfs3/namei.c   | 129 ++++++++++++++++++++++++++++++++++++++++++++-
- fs/ntfs3/ntfs_fs.h |   3 ++
- fs/ntfs3/super.c   |   1 +
- 5 files changed, 139 insertions(+), 1 deletion(-)
+ fs/ntfs3/inode.c | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
-diff --git a/fs/ntfs3/frecord.c b/fs/ntfs3/frecord.c
-index ce2f72db..4b6d8dd0 100644
---- a/fs/ntfs3/frecord.c
-+++ b/fs/ntfs3/frecord.c
-@@ -138,6 +138,9 @@ void ni_clear(struct ntfs_inode *ni)
- 	}
- 
- 	if (ni->base && ni->base != ni) {
-+		spin_lock(&ni->base->vfs_inode.i_lock);
-+		list_del_init(&ni->ads_list);
-+		spin_unlock(&ni->base->vfs_inode.i_lock);
- 		iput(&ni->base->vfs_inode);
- 		ni->base = NULL;
- 	}
 diff --git a/fs/ntfs3/inode.c b/fs/ntfs3/inode.c
-index f8d37db3..81e78023 100644
+index 81e78023..503b4e52 100644
 --- a/fs/ntfs3/inode.c
 +++ b/fs/ntfs3/inode.c
-@@ -637,6 +637,10 @@ ok:
- 	inode->i_gid = nb->vfs_inode.i_gid;
- 	inode->i_generation = nb->vfs_inode.i_generation;
- 
-+	spin_lock(&nb->vfs_inode.i_lock);
-+	list_add(&ni->ads_list, &nb->ads_list);
-+	spin_unlock(&nb->vfs_inode.i_lock);
-+
- 	return 0;
- }
- 
-diff --git a/fs/ntfs3/namei.c b/fs/ntfs3/namei.c
-index 6d30cc22..265e5c93 100644
---- a/fs/ntfs3/namei.c
-+++ b/fs/ntfs3/namei.c
-@@ -79,6 +79,113 @@ int fill_name_de(struct ntfs_sb_info *sbi, void *buf, const struct qstr *name,
- 	return 0;
- }
- 
-+/*
-+ * ntfs_is_ads_name - Is the name of @dentry made from the one of @file?
-+ *
-+ * "f:s" is, for "f". The caller holds d_lock of @dentry.
-+ */
-+static bool ntfs_is_ads_name(const struct dentry *dentry,
-+			     const struct dentry *file)
-+{
-+	const char *name = dentry->d_name.name;
-+	const char *colon;
-+	size_t len;
-+
-+	/* A colon in front belongs to the name of the file. */
-+	colon = memchr(name + 1, ':', dentry->d_name.len - 1);
-+	if (!colon)
-+		return false;
-+
-+	len = colon - name;
-+	if (dentry->d_flags & DCACHE_OP_COMPARE)
-+		return !dentry->d_op->d_compare(dentry, len, name,
-+						&file->d_name);
-+
-+	return len == file->d_name.len && !memcmp(name, file->d_name.name, len);
-+}
-+
-+/*
-+ * ntfs_forget_names - Drop the names of an ADS inode from the dcache.
-+ *
-+ * @file: name of the base file that goes away, or NULL for all names.
-+ *
-+ * With @file, this takes all names in its directory. If "g" is a link to "f"
-+ * there, "g:s" is only looked up again. But d_invalidate() detaches what is
-+ * mounted on a name, so leave a mount on "g:s" alone.
-+ */
-+static void ntfs_forget_names(struct inode *inode, const struct dentry *file)
-+{
-+	struct dentry *alias, *prev = NULL;
-+	bool drop;
-+
-+	spin_lock(&inode->i_lock);
-+	for_each_alias(alias, inode) {
-+		spin_lock(&alias->d_lock);
-+		drop = !d_unhashed(alias) &&
-+		       (!file || (alias->d_parent == file->d_parent &&
-+				  (!d_mountpoint(alias) ||
-+				   ntfs_is_ads_name(alias, file))));
-+		/* One that stays is only taken to drop the lock. */
-+		if (!drop && !need_resched()) {
-+			spin_unlock(&alias->d_lock);
-+			continue;
-+		}
-+		dget_dlock(alias);
-+		spin_unlock(&alias->d_lock);
-+		spin_unlock(&inode->i_lock);
-+
-+		if (drop)
-+			d_invalidate(alias);
-+		/* The list goes on from @alias, so keep it until the next. */
-+		dput(prev);
-+		prev = alias;
-+		cond_resched();
-+
-+		spin_lock(&inode->i_lock);
-+	}
-+	spin_unlock(&inode->i_lock);
-+	dput(prev);
-+}
-+
-+/*
-+ * ntfs_drop_ads_names - Forget the names of the streams of a file.
-+ *
-+ * "f:s" is a dentry of its own beside "f". When "f" goes away, "f:s" has to go
-+ * too, or it still leads to the old file after another one gets the name "f".
-+ * The caller holds i_rwsem of the directory, so they cannot come back.
-+ */
-+static void ntfs_drop_ads_names(struct inode *inode, const struct dentry *file)
-+{
-+	struct ntfs_inode *ni;
-+	struct inode *ads, *prev = NULL;
-+
-+	spin_lock(&inode->i_lock);
-+	list_for_each_entry(ni, &ntfs_i(inode)->ads_list, ads_list) {
-+		ads = &ni->vfs_inode;
-+
-+		spin_lock_nested(&ads->i_lock, SINGLE_DEPTH_NESTING);
-+		/* One without a name is only taken to drop the lock. */
-+		if ((inode_state_read(ads) & (I_NEW | I_FREEING | I_WILL_FREE)) ||
-+		    (hlist_empty(&ads->i_dentry) && !need_resched())) {
-+			spin_unlock(&ads->i_lock);
-+			continue;
-+		}
-+		__iget(ads);
-+		spin_unlock(&ads->i_lock);
-+		spin_unlock(&inode->i_lock);
-+
-+		ntfs_forget_names(ads, file);
-+		/* The list goes on from @ads, so keep it until the next. */
-+		iput(prev);
-+		prev = ads;
-+		cond_resched();
-+
-+		spin_lock(&inode->i_lock);
-+	}
-+	spin_unlock(&inode->i_lock);
-+	iput(prev);
-+}
-+
- /*
-  * ntfs_lookup - inode_operations::lookup
-  */
-@@ -88,6 +195,7 @@ static struct dentry *ntfs_lookup(struct inode *dir, struct dentry *dentry,
- 	struct ntfs_inode *ni = ntfs_i(dir);
- 	struct cpu_str *uni = kmalloc(PATH_MAX, GFP_KERNEL);
- 	struct inode *inode;
-+	bool ads;
- 	int err;
- 
- 	trace_ntfs3_lookup(dir, dentry);
-@@ -108,6 +216,7 @@ static struct dentry *ntfs_lookup(struct inode *dir, struct dentry *dentry,
- 	inode = dir_search_flags(dir, uni, NULL, flags);
- 	ni_unlock(ni);
- 
-+	ads = uni->ads_len;
- 	kfree(uni);
- 
- 	/*
-@@ -120,6 +229,13 @@ static struct dentry *ntfs_lookup(struct inode *dir, struct dentry *dentry,
- 		return ERR_PTR(-EINVAL);
+@@ -618,12 +618,6 @@ static int ntfs_init_ads_node(struct inode *inode, const __le16 *ads_name,
  	}
  
-+	/*
-+	 * Do not hash the name of a missing stream. It can get one without a
-+	 * change of this name, by a rename or through another link of the file.
-+	 */
-+	if (!inode && ads)
-+		return NULL;
-+
- 	return d_splice_alias(inode, dentry);
- }
+ ok:
+-	/* Keep ADS name (little endian). */
+-	ni->file.ads.name = kmemdup(ads_name, ads_len * sizeof(u16), GFP_NOFS);
+-	if (!ni->file.ads.name)
+-		return -ENOMEM;
+-	ni->file.ads.len = ads_len;
+-
+ 	set_nlink(inode, 1);
  
-@@ -212,6 +328,9 @@ static int ntfs_unlink(struct inode *dir, struct dentry *dentry)
- 		/* Remove general file/dir. */
- 		err = ntfs_unlink_inode(dir, dentry);
- 		ni_unlock(dir_ni);
-+
-+		if (!err)
-+			ntfs_drop_ads_names(inode, dentry);
- 	} else {
- 		ni_lock(ni);
- 		/* Remove ADS. */
-@@ -219,8 +338,10 @@ static int ntfs_unlink(struct inode *dir, struct dentry *dentry)
- 				     ni->file.ads.len, false, NULL);
- 		ni_unlock(ni);
+ 	init_rwsem(&ni->file.run_lock);
+@@ -684,8 +678,21 @@ static int ntfs_test_inode(struct inode *inode, void *data)
+ static int ntfs_set_inode(struct inode *inode, void *data)
+ {
+ 	const struct IGET5_PARAM *ig5 = data;
++	struct ntfs_inode *ni = ntfs_i(inode);
++	const struct cpu_str *name = ig5->name;
  
--		if (!err)
-+		if (!err) {
- 			drop_nlink(inode);
-+			ntfs_forget_names(inode, NULL);
-+		}
- 	}
- 
- 	return err;
-@@ -466,6 +587,12 @@ out_unlock:
- 		ni_unlock(new_dir_ni);
- 	ni_unlock(ni);
- 	ni_unlock(dir_ni);
+ 	inode->i_ino = ino_get(ig5->ref);
 +
-+	if (!err) {
-+		if (new_inode)
-+			ntfs_drop_ads_names(new_inode, new_dentry);
-+		ntfs_drop_ads_names(inode, dentry);
++	if (name && name->ads_len) {
++		/* Keep ADS name (little endian). ntfs_test_inode() needs it. */
++		ni->file.ads.name = kmemdup(&name->name[name->len + 1],
++					    name->ads_len * sizeof(u16),
++					    GFP_ATOMIC);
++		if (!ni->file.ads.name)
++			return -ENOMEM;
++		ni->file.ads.len = name->ads_len;
 +	}
- out:
- 	kfree(target_de);
- 	kfree(de);
-diff --git a/fs/ntfs3/ntfs_fs.h b/fs/ntfs3/ntfs_fs.h
-index dbdf5688..6cb5d372 100644
---- a/fs/ntfs3/ntfs_fs.h
-+++ b/fs/ntfs3/ntfs_fs.h
-@@ -447,6 +447,9 @@ struct ntfs_inode {
- 	size_t ni_flags; // NI_FLAG_XXX
- 	struct ntfs_inode *base; /* ADS: points to base inode. Other: this. */
- 
-+	/* Base: list of its ADS inodes. ADS: entry. Uses i_lock of the base. */
-+	struct list_head ads_list;
 +
- 	struct inode vfs_inode;
- };
- 
-diff --git a/fs/ntfs3/super.c b/fs/ntfs3/super.c
-index 506409d1..68546217 100644
---- a/fs/ntfs3/super.c
-+++ b/fs/ntfs3/super.c
-@@ -680,6 +680,7 @@ static struct inode *ntfs_alloc_inode(struct super_block *sb)
- 
- 	memset(ni, 0, offsetof(struct ntfs_inode, vfs_inode));
- 	mutex_init(&ni->ni_lock);
-+	INIT_LIST_HEAD(&ni->ads_list);
- 	return &ni->vfs_inode;
+ 	return 0;
  }
  
 -- 
