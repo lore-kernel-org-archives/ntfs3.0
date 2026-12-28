@@ -1,63 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.189.189.57
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.157.23.187
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798433620;
-	b=h4YdlKU2lmueEWyL9ZSkQCPStJdcA8WWp+tCTzEU8By1wGFJTlZ9RI+xQ3/gge8jlxH9
-	 nEbBh+zDkRsbgN6uM0g5oPV2qPkAMakUrTEuFfcnSIi0hFRV4ohOwAMo1Gbt+t5UvnhlD
-	 mKqZQHzKPsrXTgyZOyjFmW0RkSItScnTJ7itiJWlbeA5DT6iCa5pPXRTgh7HTMkIokpNQ
-	 GvcYKmole6YvVVhyGdZ8u/pDiEWIftxni6rs0JNNAMJG1HgO14cElx+77c4FSbJttvNHz
-	 ey3awQ7UHZAaPBnx4Ssd80c8fyptL+YJ72CeeNPye1qBGm+crF/CLTKGsnFmSoezdig==
+	t=1798454979;
+	b=sCofJM+9lE1OlWABiwFSrJdsjsxEsJCCeuQ9F3L6zE9xWZuBg69IB4MAqKrcMGasvEXJ
+	 FGvXeJB/9UeeGlTB3Wpf+O9Iw2/gqBWeT84oHDUnQXCR/WKWbOeSyakVzeiTa0gpgha3l
+	 7KHscSydUKu0tbyd5rGGxbfQ6OguHAR2xEVB31o78lnKbiQzZDEf8spB8cLWrZQ0+Tcy8
+	 Y3qLJFxfJUTs08ry/4R0jF/aLJHLaAYtWdFswAQ0CRueGos2Hw+mU0rFprk6DL/TaFR08
+	 0gT9KChtKvdhC37HfIGVz6uYVloVCpiJsfuMoTY9U2Hlsyz7OKSMx7DWL9scnGLoDeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798433620;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=jguIlTf4K9yl46a/PkWzo6uhiMFVePhvbukd8F08eZE=;
-	b=25iRbsaa81Co8IFDzZ1t25qlmGv6kehh3FS4hAYUU1LpY6Dn7rVP37CTmXQeFtwYaWVr
-	 Y9rCi9q59lKYiwDDL9pKsrAv4W08cW80b6d03LeYP/mI9SPB1RDpUrPAL9et4+numDacq
-	 ajOkd+1Zn+4EI2e76505tTcbFFywVL6j7BP7CunW/URM+lKBqfVyQ/aHdescIkSlw5WS8
-	 DsgZqcqnhISs7Th7Q+Uov+MuwCFZ9wp55ODHFU6Mx/QdFW4L/6oiAkDEDFB4IB9rAes9B
-	 AeClAcMWNZGTJTFD+OypR7arjuR6vplaWuEHcBlACyCCLdp7UmBZxs1ab/Cxm3pUrBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798454979;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=/Dg0QULzgouDtOIzu90uP4qnVYsuQeKObqLqbHb45m4=;
+	b=YSQPy5CmwMhBUR9S/pwa5NBb1C44Uyux4J6pIDXJPHKy1WIgfQUsTZQCHUVAhPkl+TPA
+	 x2sjYHFTgoigzZrKWRFpm4RiTYac71fpbzC7zjxn3vrN+HoRg1d+BtV4OxfV0AW2kAzdg
+	 MWPdEc1/f5ntaC9NBseVe2WS7iTN1elsHnvPykMi0sE/gi+Pxjsis944/uTaG4pu+83lh
+	 mKZWu+oDcVRjjd++AFpT4h3I2anRGohBeGceRwmi3EoCspFvFGGPi2qYTe1BkWkZxEKHJ
+	 Lrn1MfyPrNbbqivoTK8MF+kZNzqxKvGkuJUEr8U7+xxnQaNMcLI144kkamUjBRUrYLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ten.jp;
-	spf=pass smtp.mailfrom=ten.jp;
-	dkim=pass header.d=ten.jp header.i=@ten.jp header.a=rsa-sha256 header.s=hina header.b=myAuDgXj;
-	arc=none smtp.remote-ip=103.189.189.57
-Received: from b.same.jp (b.same.jp [103.189.189.57])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=paragon-software.com;
+	spf=pass smtp.mailfrom=paragon-software.com;
+	dkim=pass header.d=paragon-software.com header.i=@paragon-software.com header.a=rsa-sha256 header.s=mail header.b=M601oEJ3;
+	arc=none smtp.remote-ip=35.157.23.187
+Received: from relayaws-01.paragon-software.com (relayaws-01.paragon-software.com [35.157.23.187])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9059606A31F
-	for <ntfs3@lists.linux.dev>; Mon, 28 Dec 2026 04:53:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9059606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ten.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ten.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DCAD606A31F
+	for <ntfs3@lists.linux.dev>; Mon, 28 Dec 2026 10:49:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DCAD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=paragon-software.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paragon-software.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ten.jp header.i=@ten.jp header.a=rsa-sha256 header.s=hina header.b=myAuDgXj
-Received: from b.same.jp (localhost [127.0.0.1])
-	by b.same.jp (HAKO) with ESMTP id 2DFF9164CED;
-	Mon, 28 Dec 2026 13:53:37 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ten.jp; h=cc:cc
-	:content-transfer-encoding:date:from:from:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=hina;
-	 bh=jguIlTf4K9yl46a/PkWzo6uhiMFVePhvbukd8F08eZE=; b=myAuDgXjeKZZ
-	MKxaDsOtq5z9iarRTOtVb3sH3uUehaEu9h7QFrmiBtcGjzpZuEPeYhnaJYD84Mu1
-	F54z69fkPmuOEoSY0tX1Lc+saHvj7oi/7+fwl3iFvjSx2s1VopeQQCP1UCvRYrID
-	4M1w7+yX/1qMI6KOr7G85iVAZzA/P0Cu70HJRZz5U0dgj6P99EDDK8inJvgGOpvP
-	/b0Pcy4ZFm8x+Cw09qVDESAXp8we0onP56HRU/GM7rWApVafrg1C9H9HypJ+XBFQ
-	qmoAOesOhhHRpRn4XZ7+ggJZb08fh3lSgihR3KXp+kU2lzt153IRH9in0Kp0Ahio
-	T2NX/VSEQg==
-From: Haru Yang <haru@ten.jp>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: Marcin Sznurkowski <kerszx@gmail.com>,
-	ntfs3@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 2/2] fs/ntfs3: do not expose old data when a mapped file grows
-Date: Mon, 28 Dec 2026 13:53:03 +0900
-Message-ID: <20261228045304.36608-3-haru@ten.jp>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261228045304.36608-1-haru@ten.jp>
-References: <20261228045304.36608-1-haru@ten.jp>
+	dkim=pass (1024-bit key) header.d=paragon-software.com header.i=@paragon-software.com header.a=rsa-sha256 header.s=mail header.b=M601oEJ3
+Received: from relayfre-01.paragon-software.com (relayfre-01.paragon-software.com [176.12.100.13])
+	by relayaws-01.paragon-software.com (Postfix) with ESMTPS id 4347C2C7;
+	Mon, 28 Dec 2026 10:50:06 +0000 (UTC)
+Authentication-Results: relayaws-01.paragon-software.com;
+	dkim=pass (1024-bit key; unprotected) header.d=paragon-software.com header.i=@paragon-software.com header.b=M601oEJ3;
+	dkim-atps=neutral
+Received: from dlg2.mail.paragon-software.com (vdlg-exch-02.paragon-software.com [172.30.1.105])
+	by relayfre-01.paragon-software.com (Postfix) with ESMTPS id A078DD9;
+	Mon, 28 Dec 2026 10:49:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=paragon-software.com; s=mail; t=1798454970;
+	bh=/Dg0QULzgouDtOIzu90uP4qnVYsuQeKObqLqbHb45m4=;
+	h=From:To:CC:Subject:Date;
+	b=M601oEJ34EhGJZVkDEn7EvmcnupmOiH+cu6C+Nbi8tyO9abO0likXSh3WVrlt4n60
+	 KVj/dVsFTT/b5DlGWGE8KE5Ql7u/xR++EKET0zaoiMeBlfaokeITBbMpcVaGogtDRx
+	 zPMC6wG9nmQu7juELg6c8jmCDY2hBGvRmXhsklYs=
+Received: from localhost.localdomain (172.30.20.198) by
+ vdlg-exch-02.paragon-software.com (172.30.1.105) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2375.7; Mon, 28 Dec 2026 13:49:29 +0300
+From: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+To: <ntfs3@lists.linux.dev>
+CC: <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
+	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, kernel test
+ robot <lkp@intel.com>
+Subject: [PATCH] fs/ntfs3: decode resident data size as a 32-bit value
+Date: Mon, 28 Dec 2026 11:49:20 +0100
+Message-ID: <20261228104920.9971-1-almaz.alexandrovich@paragon-software.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -68,179 +72,38 @@ List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: vdlg-exch-02.paragon-software.com (172.30.1.105) To
+ vdlg-exch-02.paragon-software.com (172.30.1.105)
 
-ntfs_filemap_close() raises i_valid to the end of the mapping, but only
-the part of the file that existed at mmap() time has been zeroed. If a
-file is mapped while it is empty, then made longer with ftruncate() or
-fallocate() and unmapped, all of it counts as written and shows what the
-disk held there before:
+The resident data_size field is __le32. Passing it to le64_to_cpu()
+triggers a sparse warning and shifts the size into the upper 32 bits
+on big-endian machines. This leaves an incorrect size when the
+attribute becomes nonresident.
 
-  fd = open("f", O_RDWR | O_CREAT, 0600);
-  p = mmap(NULL, 1 << 20, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
-  ftruncate(fd, 1 << 20);
-  munmap(p, 1 << 20);
-  /* after a remount, f has 1 MiB of old clusters */
+Use le32_to_cpu() before widening the result to u64 in attr_set_size_ex().
 
-So anybody who can write to the volume can read deleted files. Also, what
-is stored through the mapping is lost if fsync() is called before munmap()
-and the system goes down then, as i_valid is still 0.
-
-Do not raise i_valid in ntfs_filemap_close(). mmap() has already done it
-for the size at that time. When a file that has been mapped shared grows,
-zero the new part. Do this under the invalidate lock, so that no page of
-it can be faulted in and written before it is zeroed. For the same reason
-ntfs_setattr() must not set the new i_size before the lock is taken, so
-call truncate_setsize() only when the file shrinks.
-
-rw_mapped is set before mmap() reads i_size, and tested after the size has
-changed. mapping_writably_mapped() is not enough, as it only counts the
-mapping after ->mmap_prepare().
-
-mremap() can still make a writable mapping longer without calling
-->mmap_prepare(). So far ntfs_filemap_close() raised i_valid for that part
-as well, which kept what was stored there but also showed old data. Now
-i_valid stays, and what is stored there is lost. So this patch needs
-"ntfs3: prevent expansion of writable mappings" by Marcin Sznurkowski,
-which makes mremap() refuse it.
-
-Two older cases remain: a write() that stops halfway leaves i_size beyond
-i_valid, and a mapping that becomes writable with mprotect() has not
-raised i_valid. What is stored there is lost at munmap().
-
-Found with Claude.
-
-Fixes: 099ef9ab9203 ("fs/ntfs3: implement iomap-based file operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Haru Yang <haru@ten.jp>
+Fixes: 45ebf3c460d9 ("fs/ntfs3: account for delayed reservations in the cluster allocator")
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261225043336.4bbfUMGu-lkp@intel.com/
+Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 ---
- fs/ntfs3/file.c    | 67 ++++++++++++++++++++++++++++++++++++++++++++++--------
- fs/ntfs3/ntfs_fs.h |  2 ++
- 2 files changed, 59 insertions(+), 10 deletions(-)
+ fs/ntfs3/attrib.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/ntfs3/file.c b/fs/ntfs3/file.c
-index 5fca8da..c26352d 100644
---- a/fs/ntfs3/file.c
-+++ b/fs/ntfs3/file.c
-@@ -356,19 +356,51 @@ static void ntfs_zero_tail(struct address_space *mapping, loff_t from)
- 	folio_batch_release(&fbatch);
- }
+diff --git a/fs/ntfs3/attrib.c b/fs/ntfs3/attrib.c
+index 9eea81035339..15984a9bfc02 100644
+--- a/fs/ntfs3/attrib.c
++++ b/fs/ntfs3/attrib.c
+@@ -432,7 +432,7 @@ int attr_set_size_ex(struct ntfs_inode *ni, enum ATTR_TYPE type,
+ 		new_size, keep_alloc, use_da);
  
-+/*
-+ * i_valid is not raised here: nobody has zeroed what is behind it, and the file
-+ * would show what the disk held there before.  It covers the mapping already,
-+ * see ntfs_file_mmap_prepare() and ntfs_grow_mapped().
-+ */
- static void ntfs_filemap_close(struct vm_area_struct *vma)
- {
- 	struct inode *inode = file_inode(vma->vm_file);
-+
-+	ntfs_zero_tail(inode->i_mapping, ntfs_i(inode)->i_valid);
-+}
-+
-+/*
-+ * ntfs_grow_mapped - Make a file longer that may be mapped.
-+ *
-+ * A mapping made before the file was this long can store there from now on,
-+ * and only up to i_valid is it kept: zero what the file gains, before anybody
-+ * can have a page of it.  The caller holds the inode's lock.
-+ */
-+static int ntfs_grow_mapped(struct inode *inode, loff_t new_size)
-+{
-+	struct address_space *mapping = inode->i_mapping;
- 	struct ntfs_inode *ni = ntfs_i(inode);
--	u64 i_size = i_size_read(inode);
--	u64 from = (u64)vma->vm_pgoff << PAGE_SHIFT;
--	u64 to = min(i_size, from + vma->vm_end - vma->vm_start);
-+	loff_t old_size = i_size_read(inode);
-+	int err;
- 
--	if (ni->i_valid < to) {
--		ni->i_valid = to;
--		mark_inode_dirty(inode);
-+	filemap_invalidate_lock(mapping);
-+
-+	err = ntfs_set_size(inode, new_size);
-+	if (err)
-+		goto out;
-+
-+	/* Pairs with ntfs_file_mmap_prepare(): it sees the size, or we it. */
-+	smp_mb();
-+	if (!READ_ONCE(ni->rw_mapped) || is_compressed(ni))
-+		goto out;
-+
-+	err = ntfs_extend_initialized_size(NULL, ni, new_size);
-+	if (err) {
-+		truncate_setsize(inode, old_size);
-+		ntfs_set_size(inode, old_size);
- 	}
--	ntfs_zero_tail(inode->i_mapping, ni->i_valid);
-+out:
-+	filemap_invalidate_unlock(mapping);
-+	return err;
- }
- 
- /* Copy of generic_file_vm_ops. */
-@@ -417,6 +449,13 @@ static int ntfs_file_mmap_prepare(struct vm_area_desc *desc)
- 		file->f_ra.ra_pages = 0;
- 	}
- 
-+	if (vma_desc_test(desc, VMA_SHARED_BIT) &&
-+	    vma_desc_test(desc, VMA_MAYWRITE_BIT)) {
-+		WRITE_ONCE(ni->rw_mapped, true);
-+		/* Pairs with ntfs_grow_mapped(). */
-+		smp_mb();
-+	}
-+
- 	if (rw) {
- 		u64 from = (u64)desc->pgoff << PAGE_SHIFT;
- 		u64 to = min_t(u64, i_size_read(inode),
-@@ -656,7 +695,9 @@ static long ntfs_fallocate(struct file *file, int mode, loff_t vbo, loff_t len)
- 			/*
- 			 * Allocate clusters, do not change 'valid' size.
- 			 */
--			err = ntfs_set_size(inode, new_size);
-+			err = mode & FALLOC_FL_KEEP_SIZE ?
-+				      ntfs_set_size(inode, new_size) :
-+				      ntfs_grow_mapped(inode, new_size);
- 			if (err)
- 				goto out;
- 		}
-@@ -740,14 +781,20 @@ int ntfs_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
- 		newsize = attr->ia_size;
- 
- 		if (newsize != oldsize) {
--			truncate_setsize(inode, newsize);
-+			if (newsize < oldsize)
-+				truncate_setsize(inode, newsize);
- 
--			err = ntfs_set_size(inode, newsize);
-+			err = newsize > oldsize ?
-+				      ntfs_grow_mapped(inode, newsize) :
-+				      ntfs_set_size(inode, newsize);
- 			if (err) {
- 				i_size_write(inode, oldsize);
- 				goto out;
- 			}
- 
-+			if (newsize > oldsize)
-+				pagecache_isize_extended(inode, oldsize, newsize);
-+
- 			ni->std_fa |= FILE_ATTRIBUTE_ARCHIVE;
- 			ni->ni_flags |= NI_FLAG_UPDATE_PARENT;
- 			inode_set_mtime_to_ts(inode,
-diff --git a/fs/ntfs3/ntfs_fs.h b/fs/ntfs3/ntfs_fs.h
-index 16e7eab..734ed90 100644
---- a/fs/ntfs3/ntfs_fs.h
-+++ b/fs/ntfs3/ntfs_fs.h
-@@ -371,6 +371,8 @@ struct ntfs_inode {
- 	 * Usually i_valid <= inode->i_size.
- 	 */
- 	u64 i_valid;
-+	/* A shared mapping that may write was made, see ntfs_grow_mapped(). */
-+	bool rw_mapped;
- 	struct timespec64 i_crtime;
- 
- 	struct mutex ni_lock;
+ 	if (!attr_b->non_res) {
+-		old_size = le64_to_cpu(attr_b->res.data_size);
++		old_size = le32_to_cpu(attr_b->res.data_size);
+ 		err = attr_set_size_res(ni, attr_b, le_b, mi_b, new_size, run,
+ 					&attr_b);
+ 		if (err)
 -- 
-2.47.3
+2.43.0
 
