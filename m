@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798517852;
-	b=JZBqRgo9eOT7ooLhtf7FaPoo4ChDCX85tPDx8WhjmUpZbi9jMueRM1K6xFfB6r65YHx9
-	 96zOUgxMjUIQqujQLnhp3qVKM0Xi29zfPrMx7rISLqCFzMb/g6jHAComcClPzsl90Zx8q
-	 VPpm7ELZlLxjjNo48tdHll4ASQWa6XbRReFIbGaeURnS4j+G6wGnLRtbzMnau7GNeslIL
-	 9Qfc72p0d6XDqR5IA4zehtjq9PUwdTHBhRZFxWw75aYmtTXs7/gvpAidVLPrqy4L1Ie2i
-	 Y2lXNRZ4MCbM0a87yDPksdTPq6uzeWcyKg3fb23R3SdTWC1wN2mCKR3W5+VpyzwmG9A==
+	t=1798518717;
+	b=T/jZ48jdh+C9pzY4vnYkb4+cANmpoGqFkl+4soxFD1sLTkjrZWvQmgL3CJ/wGG842IHB
+	 gJehHUzACI9aiWwEWBRac96CdwkUbLXV4kTABaXj+sShrZLoszIovmLqxrtCk8OAYW3uU
+	 0C2FqQScEzR0xVY71SvRYn7bdhRjrr+vtllSWEvjVgiYoSoedwaIDp3/fz3fTNVNwuVqL
+	 5iornTK6hdHfQIxBEgxVu6Gqkgki5bu79hTvkJav3LndSY2Hu/0rVq2w8i9wtooR+CJTR
+	 Ed7mbkDpd7lqHr3m+3YH3qvKJKTqPfEx0xOdRTaSgdGGNrlv4tlgDsvZZqSPb7JdCNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798517852;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798518717;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=4qU5HNzfxbH5gs4/KR6gubye3ROP1U992uFAZyD2mSc=;
-	b=sx5wOn7cCgTn0pUAfxhbzESekujCs11lvTzljnNpWW42A7kK8HBy93gWTMEfueM633LF
-	 XDUCVjY+xGeAy2hRjoqI6NlVouU7WuSP2177EZ0Ta5J4wzoK8PhTYP8ZV1ZZWychK/CwN
-	 Pm8QJoHtR8wjFq9ebukIcKgnWwPZGMR8dwDuEDgySwSQniUNY9zQxLUZU4cNf9L52TkIq
-	 oheKDOpE4fQPD66xqDpev8rM5/AGxsmtJurPBzB6ZpUdZVynmJPzHXRamHc1xdEFfSUYR
-	 BK9Pq1A3k/QcEzVGOnheAUupOwHeQRrfi29yOtwc+MxVvLknR6v/ur3YenaKOwVPNUA==
+	bh=7hcDFacRchdQsVNpO4buGZJczH8X5xCU0ufsr1iuOWI=;
+	b=hX4UA07qb/Li67On3XsxAnAU1uYp9YwLQjn1zNKoZ4Aq1kATooLQETJI+tdkdoTQ8r4w
+	 c1D7m9HXvgB/pv/onG73bxyNPU3l8sTs/T5vxBenipwFTAzeIbxdMZINsSCJ5zr43Y0pO
+	 Ekp5YWIErB15CDA/XIWE1T35I5sdf3dgnZN6hshQbMztZzR5Ml2sKCZL35Fo1eVBSgZ1B
+	 cjttYoWJtxHicg4E6eYVLL6wN9GuG2+mL6JCWsTnps/I3Wq4kL4pBNB4KVCswg6kHgw5k
+	 1JoZ8FSNNLG/1VUj4CuvYg/VHQpAjSmm6Z+Yaaz4r3RaQKANs18WAMxhpsOvLYxBIiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sNFkxFOH;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HACOYVEn;
+	arc=none smtp.remote-ip=209.85.215.174
+Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF9D1606A330
-	for <ntfs3@lists.linux.dev>; Tue, 29 Dec 2026 04:17:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF9D1606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21B96606A31F
+	for <ntfs3@lists.linux.dev>; Tue, 29 Dec 2026 04:31:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21B96606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sNFkxFOH
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3bbe3eafe2aso816980a91.1
-        for <ntfs3@lists.linux.dev>; Mon, 28 Dec 2026 20:17:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HACOYVEn
+Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-ce1b324c772so3251667a12.2
+        for <ntfs3@lists.linux.dev>; Mon, 28 Dec 2026 20:31:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798517851; x=1799122651; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1798518716; x=1799123516; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4qU5HNzfxbH5gs4/KR6gubye3ROP1U992uFAZyD2mSc=;
-        b=sNFkxFOHAAVVOZDK5orqbBi8yU/dhgY82olC0TDHAPIYMguUsIeKyH5MlpLvelnd03
-         2vzcVuIhyfkZPxw0/vRgsBdO3S2mwv+vpzR0/CVcbYAXgKUNYliGNt/uaFf7nuaX0PFy
-         f1+9tVljzb+3C5m1PxgT+KAnuqb6AOOmiYts+vRCg9q5e+T+dPjvWgC+4HuujUgrm4LG
-         Zx6UmsSz1PIHW7iTfZB95e+1CvfyU5Ud9YazfPDuA5ojkaI43YKRfxNrF/ko5sf4895Q
-         h5Tjp+Yr44Fo71dTOt+iMXcpyiaGiyZEGv52eKcDGByXgoDmrYeTRdVGZHwSeCCKCPsN
-         yu/g==
+        bh=7hcDFacRchdQsVNpO4buGZJczH8X5xCU0ufsr1iuOWI=;
+        b=HACOYVEn2Wd4fSHCYN2Zqsj7ceX2/uE1ap/vqBL6X64/1CJQkqFTtYDRo/N2EpCs23
+         CxouBmxDkBj8UsipUPajrqCku+27VToY+OJhqd65jC4LMehpaOkPocvdr1c2kPcHtoRy
+         8fQNTj5uwMh5yHbsWS2UNHXigbdja3MhNLLhh/kVxHfqeXedFW6IISOwEZPlAjT0H+0l
+         7OBcZP0MzDfjCzOdwrwOk0ng3+qSYapZsVtaqt9LfK9qkIh22FRhdNaaHm1uXDnDvKvF
+         ZhW7aMqXuDKrRJM4ZMlw2xcl1E+LC6apecedmr4sfsNrnw+5xEVzud2BM445euKJwilg
+         p9gw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798517851; x=1799122651;
+        d=1e100.net; s=20260707; t=1798518716; x=1799123516;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4qU5HNzfxbH5gs4/KR6gubye3ROP1U992uFAZyD2mSc=;
-        b=eflfRq6g0q2IWq1Uw17i8/49taamflUKuC2wB0fwK79qAtFQhhgTrcc2XaRw9JhrQO
-         PSoT/e6MERIxp9EKuyJGYrv52dnNnMt519rRHqYSLYDL2udFSw/l/EVd2FPTfzlvS2j5
-         ZhzpZr2Ic4quVxRipxwgx0/UL4la/ZLkjGa48wUWMqt1G/s0gcTxaH/9zhSMbO8IHiAD
-         yt6ENcPLmZrGQ7LFrVw9J4AVZxCrV/G3mbYjE7BwSwY+ixaJ9dVy0BBAaKTPyFze5td8
-         vK0CzhHbF19qIOjVRsYjMvhB8djVFvKB16+vEFl85avIXWdh0z5XT3Ut7uaEbl7hOzaK
-         vUgQ==
-X-Gm-Message-State: AB4q+uFEliwk0vZ3zMa3W/nO5wYNswuLTD5RaTx3GCLfxYuj4CvC2Hky
-	QvtksIy7E02OTCgqEXxIY5CJJhZ/Z6lL4JVIxZt7Np2bCK/XtgIoJbkZ
-X-Gm-Gg: AZFdTZdu/qKbCeJG6sQ2FoRMBM3dMzIGXUQv80qgiOLUj3uXVFKTjqJqrsxpUM2bG+0
-	dsLXFU9iaxLouyBNTioE69Qxh8vovmITHdJ/Xn7UhSlhXe/JDS0uOkG/QL9qGKS7h9OS7QH1N9i
-	kAd1WAbGIc3RwnO94x/boEqQxcrxCGuHSqaMjwXhT1uPIkvZbwPFeryQL7wyPXuB+MUOtDPgPM3
-	+u4I9yL/j5ncuiS+R+TWh9M7V/mZ7574eZw/qMdR5dUrWfjtUgwU2bksH4nFWnK9d0N8CPB2YUn
-	MEXEZqx/za1HquwUeEtltVLkEt7MDj1DkUMjZss10ZcsbJfhxHp2bUQ/HdSx9Z5MTYf/LBNdfSU
-	mTJQXB3r8KKMf4XX3dW9sW6WyAWRCI78JPiTF2JQnFcm3JJfisI1xgLBrlvWnujDO25Tqs7nk7U
-	qTtU1RxUI0Fyz9Axse2+4Ivp02lhoyaLZZKdDrVAGwFQNMdfRC14wec5G9z9jMx8hdbCkk8Uydl
-	2abKrNn4UT31Pqyd+Iv4fVdL6VeiKgxHImRt2F65cmqPRSh6NuKBBxGTBlthw7Av8uqMBVPiIBl
-	UoaxWUCz9mXLTwmj0iVP+VpJinHwWxYvSou7EbWJTkUycQCsM9Sh7GhOyqnETkHQ8Ng+R+A=
-X-Received: by 2002:a17:90b:1b0e:b0:3bb:c9da:5225 with SMTP id 98e67ed59e1d1-3bbc9da546cmr28920165a91.5.1798517850898;
-        Mon, 28 Dec 2026 20:17:30 -0800 (PST)
-Received: from security.datascience.hku.hk ([175.159.181.20])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce43c12aed8sm15277955a12.27.2026.12.28.20.17.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 20:17:30 -0800 (PST)
-From: Junzhe Yu <junzheyu1@gmail.com>
+        bh=7hcDFacRchdQsVNpO4buGZJczH8X5xCU0ufsr1iuOWI=;
+        b=ld3b2Ni4Um+hEYahnFGDL5TS6Vl0IDAQXkgQfbhofgjguabRq9l93Ri5H6sPk7jJHB
+         G4D3O3pe32xePOpGwNc8/AV8YaiNPEtfmJImrfWN7UsHDm4G3TMdZTmKxoPdBT10rNyL
+         ebtK1KUKrCOgF8NXogR7dqcHVuHSRzWpHXEeHKRrG2/NA5uWE9N8npk2zolG1J42Zk/x
+         9qh+xileCaGYzHGAem2EMHVMoKFU7oXY/khD7zr76SUvPaAQpfWTasnJpUn7Rl7Qav47
+         mp33SGR4V1v1azfZSdLKt+QrJZpbJJra92aR1ulxvjdZ24GOGNWrbKwrW5cOOwdqO7fd
+         5/Xw==
+X-Gm-Message-State: AB4q+uEHNdOHVMhI4Q1I4qBj4YE0zPD2Gyi9jYUdUSPaSc1Si1+Wyu/o
+	6ENlC1HfkG0/sWNkFuArsImle+nqCnQr1bgh88/2T0FZjvq0R34AYQK1+egm1Q==
+X-Gm-Gg: AZFdTZfmU75ZoHZXU72ZT9FJUQ0fmPTUNFyXfOdhI+IXXEpWbwXXEl4m5520P50mh4U
+	1tsBnrRIewMJQtOq2NCmqpRaRfXEpWTUy6PHsxyGaujn6luLljnvv62uGOu7XjWjJSJ4uJ4WQKY
+	uu1jqqugxYeSv5Itvz11Yxws5wEhlQWgWJhNKik7hDPureyRgOhLBeUz/ePEq6ZBiuZtT3hZml4
+	YJ7307xnmLsD+v02iQvRW7qdVEDQ32JuwJGmuy9zb3frwZZPY3yr5ecJQayboSDSinvBHffWTKx
+	Ghj+nbW8V0zt1khg6weccLbzUjXEpmc0s5tejHqeLBbpMFPHrBy75r+tEl6pj1MtvkPG9HFVweQ
+	vqhwb4iorMQ2+D0yhtkssSG072yWgD+1T1fAV0/iZOnVnfL0C+c3wuvjWQSZ7SVoyknTNcXpOKL
+	vdN43isS0B26JruALB4V/kCdGUZ2+WzZuK+tel9M957mmEauPmV7NrF3SD63uVf58q5XQBwQBSW
+	Lvno+4kmAsVHnG3lTtX5LWVjkWVMtQm+VJaBCyTKAcQ/L070KpMgwSaJNpI6r74Vwmh+C/UfXYO
+	M8pYAK1Mbz4TZFZlwFRP6eFm3XHcdEnQveMfyFYjxNEMY3MGfCmo4XGzrL68iR7QeoGCS4rYY86
+	9oxBzfIXKF1cQj996iGFwPIup5kGNTdKj3bEKi+h1UQ==
+X-Received: by 2002:a05:6a21:4eb8:b0:42e:b619:5518 with SMTP id adf61e73a8af0-430daddcd09mr20377287637.4.1798518716292;
+        Mon, 28 Dec 2026 20:31:56 -0800 (PST)
+Received: from LDYT9Q2G2M.pvgl.sap.corp ([2a09:bac5:cad5:3705::57b:3f])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce46f97995csm6210259a12.20.2026.12.28.20.31.54
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 28 Dec 2026 20:31:55 -0800 (PST)
+From: Zhiqi Zhang <zhiqizhangg@gmail.com>
 To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Cc: ntfs3@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Junzhe Yu <junzheyu1@gmail.com>
-Subject: [PATCH] fs/ntfs3: write only up to i_size when decompressing a WOF compressed file in place
-Date: Tue, 29 Dec 2026 04:17:21 +0000
-Message-ID: <20261229121720.305581220-1-junzheyu1@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	Zhiqi Zhang <zhiqizhangg@gmail.com>
+Subject: [PATCH] fs/ntfs3: avoid out-of-bounds user access in ntfs_fiemap()
+Date: Tue, 29 Dec 2026 12:31:43 +0800
+Message-ID: <20261229043143.67251-1-zhiqizhangg@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -95,76 +95,108 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ni_decompress_file() decompresses a WOF (system compressed) file in place
-when it is opened for writing. It allocates clusters for the decompressed
-data only up to bytes_to_cluster(i_size) (fs/ntfs3/frecord.c, the
-`cend = bytes_to_cluster(sbi, i_size)` computation), but ni_read_frame()
-is called with copy=1 and then writes a *full* compression frame:
+After iomap_fiemap() returns, ntfs_fiemap() walks fieinfo->fi_extents_start
+for fieinfo->fi_extents_mapped entries on compressed files to set
+FIEMAP_EXTENT_ENCODED on extents whose fe_physical equals COMPRESSED_LBO.
 
-    /* fs/ntfs3/frecord.c, ni_read_frame(), out1: */
-    if (!err && copy) {
-            /* We are called from 'ni_decompress_file' */
-            /* Copy decompressed LZX or XPRESS data into new place. */
-            down_read(&ni->file.run_lock);
-            err = ntfs_write_run(sbi, &ni->file.run, frame_mem,
-                                 frame_vbo, frame_size);
-            up_read(&ni->file.run_lock);
-    }
+However, when userspace calls FS_IOC_FIEMAP with fm_extent_count == 0 to
+count extents, fieinfo->fi_extents_max is 0 and fieinfo->fi_extents_start
+points immediately past struct fiemap with zero allocated extent slots,
+while fiemap_fill_next_extent() still increments fi_extents_mapped.
+Iterating up to fi_extents_mapped therefore performs out-of-bounds
+get_user() reads past struct fiemap; if an adjacent user word at
+&fe->fe_physical equals COMPRESSED_LBO ((u64)-3), ntfs_fiemap() ORs
+FIEMAP_EXTENT_ENCODED (0x8) into &fe->fe_flags, silently corrupting
+userspace memory.
 
-For the last frame of a file whose size is not a multiple of the frame
-size (XPRESS4K/8K/16K: 4 KiB..16 KiB, LZX: 32 KiB), frame_vbo + frame_size
-exceeds i_size, and with the usual 4 KiB clusters the write also reaches
-past bytes_to_cluster(i_size). ntfs_read_write_run() then walks past the
-last entry of ni->file.run and returns -ENOENT (fs/ntfs3/fsntfs.c:1584-1588).
-ni_decompress_file() marks the inode bad and ntfs_file_open() fails, so
-open(O_WRONLY) on such a file returns ENOENT and the file is left
-partially decompressed on disk. No memory corruption is involved; the
-oracle is functional.
+The same loop also ignores the return values of get_user() and put_user(),
+silently swallowing -EFAULT on failed user accesses, and evaluates
+is_compressed(ni) after dropping inode_lock_shared(inode).
 
-Reproduce by loop-mounting an NTFS volume that holds a WOF-compressed
-file (reparse tag 0x80000017, e.g. XPRESS8K) whose i_size is not a
-multiple of the frame size, then opening it for writing. Reading the file
-works (decompress-on-read); open(O_WRONLY) fails with ENOENT.
+Sample is_compressed(ni) while holding inode_lock_shared(inode), bound the
+post-processing loop to min(fieinfo->fi_extents_mapped,
+fieinfo->fi_extents_max), and return -EFAULT if any get_user() or
+put_user() fails.
 
-Tested on c44104f3642d (v7.4-rc3) with a hand-built volume image: the file
-reads back correctly, open(O_WRONLY) fails, and with this change
-open(O_WRONLY) succeeds, the WofCompressedData stream and the reparse
-attribute are removed as designed, and the content reads back unchanged.
-The code is the same on master ec4bfec84a86 (2026-12-28), after the ntfs3
-updates for 7.5.
+Tested in QEMU (arm64, KASAN, PROVE_LOCKING, PREEMPT, USERFAULTFD) with a
+reproducer exercising count-only FIEMAP (fm_extent_count == 0) and
+userfaultfd-injected faults on get_user() and put_user(): before this fix,
+adjacent canary entries were corrupted and faulted accesses returned 0;
+after this fix, canaries stay untouched, a count-only query before a
+PROT_NONE guard page succeeds, faulted accesses return -EFAULT, and normal
+compressed and uncompressed FIEMAP queries pass with no kernel warnings.
+Also checked fs/ntfs3/file.o with W=1 C=1 (upstream sparse) on arm64,
+x86_64, and 32-bit arm with zero warnings.
 
-This clamps the copy to the remaining bytes of the file in the last frame.
-A reproducer that builds the volume image is available on request.
+The bug was discovered by the author; the fix, commit message, and QEMU
+reproducer were prepared with assistance from Gemini.
 
-Signed-off-by: Junzhe Yu <junzheyu1@gmail.com>
+Fixes: bc059fdd8e3b ("fs/ntfs3: support fiemap for compressed files")
+Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
 ---
- fs/ntfs3/frecord.c | 13 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ fs/ntfs3/file.c | 29 ++++++++++++++++++++++-------
+ 1 file changed, 22 insertions(+), 7 deletions(-)
 
-diff --git a/fs/ntfs3/frecord.c b/fs/ntfs3/frecord.c
-index 16ac847..146df16 100644
---- a/fs/ntfs3/frecord.c
-+++ b/fs/ntfs3/frecord.c
-@@ -2513,9 +2513,21 @@ out1:
- 	if (!err && copy) {
- 		/* We are called from 'ni_decompress_file' */
- 		/* Copy decompressed LZX or XPRESS data into new place. */
-+		/*
-+		 * 'ni_decompress_file' allocates clusters for i_size bytes
-+		 * only, so the last (partial) frame must not be written
-+		 * past i_size: ntfs_read_write_run() would walk past the
-+		 * end of the run and fail with -ENOENT.
-+		 */
-+		u64 to_copy = frame_size;
-+		u64 end = frame_vbo + frame_size;
-+		u64 isize = i_size_read(&ni->vfs_inode);
+diff --git a/fs/ntfs3/file.c b/fs/ntfs3/file.c
+index 4350bd83a9e6..782471380332 100644
+--- a/fs/ntfs3/file.c
++++ b/fs/ntfs3/file.c
+@@ -1486,6 +1486,7 @@ int ntfs_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
+ 		__u64 start, __u64 len)
+ {
+ 	int err;
++	bool compressed;
+ 	struct ntfs_inode *ni = ntfs_i(inode);
+ 
+ 	/* Avoid any operation if inode is bad. */
+@@ -1506,6 +1507,7 @@ int ntfs_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
+ 
+ 	inode_lock_shared(inode);
+ 
++	compressed = is_compressed(ni);
+ 	err = iomap_fiemap(inode, fieinfo, start, len, ntfs_iomap_next);
+ 
+ 	inode_unlock_shared(inode);
+@@ -1514,17 +1516,30 @@ int ntfs_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
+ 	 * iomap_fiemap does not process FIEMAP_EXTENT_ENCODED.
+ 	 * Correct extents for compressed files after iomap_fiemap.
+ 	 */
+-	if (!err && fieinfo->fi_extents_mapped && is_compressed(ni)) {
+-		u64 lbo;
+-		u32 k, fe_flags;
++	if (!err && compressed) {
++		unsigned int k;
++		unsigned int count = min(fieinfo->fi_extents_mapped,
++					 fieinfo->fi_extents_max);
+ 		struct fiemap_extent __user *fe = fieinfo->fi_extents_start;
+ 
+-		for (k = 0; k < fieinfo->fi_extents_mapped; k++, fe++) {
+-			get_user(lbo, &fe->fe_physical);
++		for (k = 0; k < count; k++, fe++) {
++			u64 lbo;
++			u32 fe_flags;
 +
-+		if (end > isize)
-+			to_copy = isize - frame_vbo;
- 		down_read(&ni->file.run_lock);
- 		err = ntfs_write_run(sbi, &ni->file.run, frame_mem, frame_vbo,
--				     frame_size);
-+				     (size_t)to_copy);
- 		up_read(&ni->file.run_lock);
++			if (get_user(lbo, &fe->fe_physical)) {
++				err = -EFAULT;
++				break;
++			}
+ 			if (lbo == COMPRESSED_LBO) {
+-				get_user(fe_flags, &fe->fe_flags);
++				if (get_user(fe_flags, &fe->fe_flags)) {
++					err = -EFAULT;
++					break;
++				}
+ 				fe_flags |= FIEMAP_EXTENT_ENCODED;
+-				put_user(fe_flags, &fe->fe_flags);
++				if (put_user(fe_flags, &fe->fe_flags)) {
++					err = -EFAULT;
++					break;
++				}
+ 			}
+ 		}
  	}
- #endif
+
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+-- 
+2.43.0
+
