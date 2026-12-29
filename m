@@ -1,78 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798548826;
-	b=O4eOM4Y+VEneHvhqLj9DnPfOwn2k5H62iwsyB8HcGUUNUge7d2zCL0vhyiTfi3JbIBd2
-	 MdtT7juAGC+130nVyJxJrFyVpBagdb1RpoE941N8FiJidwtbM8gefaXQ8JQ2n17IIfVf2
-	 AmdEwJhJVPpCXaUSd99LBDTb4kLlqwY9XUAr4A5p7TUSZ9gYMYs2bW6L26HeLyoYa3oRX
-	 3Cb0p7YrzUJZ487OL3bMOhO/56nElcirwvzuJj+chpFDbjXEiMqYxkRTzKEuFvaLmQs8P
-	 Zbc6ARn6UGVA7/gGndd3nv7pABbmh71LqKoGBmU9qIpssF46A0ne7B62U3E8ZeVnxcg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798548826;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ga+t/rZzcWboE7HvLTKdtdLCyPn93Zl5E0eHkv2OTHE=;
-	b=d0gR1qMKqw92b7H0J/pXjQIfaL7TQrQ2eiYQLN+sRB1AQWujuZ+CKK4KL1XqXtRxgp4Q
-	 94yFhWYiJTOcoZ0nrmZW0X9SEBYTdtbErue5y+4NDn+zGY6uLsFSHPd5K8drf7QQbhE8F
-	 Gj6AMilDLAM6QOHn3kkg0F2MVl0//4oP3c8shWqLGf7BaErUmnpVesddXU6c6VUDtuLCj
-	 rKDhO00ltBTAV3Yo7+y27WEXpifHqIAr1S0htx30ALZfTZpa10cct1M2iPlgroIZJsVIy
-	 Oz2ye4d+DbPKlh6mEfl7W/ZSpD87QGeCiUo0X0owa4XpZDoGuFviI7CRMmUthkf4uaw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=drTjZgPT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2288D606A683;
-	Tue, 29 Dec 2026 12:53:46 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=drTjZgPT
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798548826;
-	b=cAxRT84uFoYtdUW+oHlYPr/WZZZzHJr76H07dqQ/YhKT/PLApHo3+sg1WRTcHlDy844d
-	 Wsg9KSkJUSibdN9f9r8kP6aDVfLClKjZY4nsg5VfHn9N4RUVRkMubMNwb2Cucj8sbsMQx
-	 1sxp3U/Kz5YdoeHhjOt9eJ2LrydbSdAgPbwVNmwqhFp1W5pBV7cweauiHRZ9LFTem8Rd+
-	 xKjh4wX4d1xGwJs+dLzy5sgwsu24lyllFuarIFWaGfVvCUxg+IO6qsRrewKETu6XFy10R
-	 Vm2OQ+cGGSqOd8vkOsiKLNlTOCkfHI1wHq9TIoWzOguT7yxNYO2THzffHYmN7SSEaJA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798548826;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ga+t/rZzcWboE7HvLTKdtdLCyPn93Zl5E0eHkv2OTHE=;
-	b=np0BnJ93gZo1MxOLgWXQCKYyi83QEq9k5kemkaSb2zLw51WzpKR0NYKgoOj4DDCMeafN
-	 Pp7tqA/UA5z5QxBQiCu476DC399XtZuW4MncI3yAa3x46LQpRLLQ/sRkvfoP5Oy76f5ba
-	 hT/YekTr9h2oG0s4Mk6rDPPO2XmoP/zJHbL/X9oarkqNIa4SGnEgmnweIzd9k6mhXNhbx
-	 NNjkF/+Ue1PhPhUiq9nYZmBQBTSvaw9kIekbo/lxb2SnD/LBg1MRqV34uj6s3DB7UNh20
-	 rmeDqz7e2T1sSdqxv9XGh5UCnbTM9vZd/T9rxFxZQqeWEEFdmYf9d94TL2fitAc2NTw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798570610;
+	b=RmSkUGB0gJT5CghxOeOyoMP/E4Ujt/QkIdDh46Kb8X+FxUcHmvOBHKA8Db/N43bfXc0g
+	 6mJ6UGLHjlGb2Fhn6vR/hLuepucs6ck+EsoRAK8U3053Bm432o7YcFvzX0cPyDu4iIqv7
+	 9Xinya1tCqm514qA+rwrg9VBzn1yrum5O74I6rl8AqMhuzHXNHWoNeTrs8U1pUp3K1TWn
+	 r96aX8+aV4+cUjztYpRWUpiwrNltn5cBO4FEJJEr3hurpmMjhhmQx58EcX0q8vUQM+JMw
+	 3LCxOv4/4H2FrCAtbVA8niAZTRkU1Zui+POVghZldiDU/GI/U9aNP0icUctUSGIZ5nA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798570610;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=H9f1uBLzfAnSvXP0AyYsG/W4rSZvennFQqLpoOgsPsg=;
+	b=Tbv64+B2QidJkhz0XPDycJLQxVzB8pWHUxbZeWPiansGXLeROp52QoSajP4g0ewF4wKt
+	 2W3NfMbSWqMz9YSPlnAGf2JsvN/f+fRSJzcj7wOk+JVz4CBwoO1Ffufsj0zFCexTYZJmB
+	 sG/cx1xyOhmJbtvIe6dMS8p5RkcGj+EVtUAJ3v2dVNzJzamLqImyFBVBGnQUQETN6lAek
+	 VqiuqxtDvQG8xspC8/TCiBu/0AqvvZjb2Irkq+5PBzMcpIlRSDgBDPS7lwtnoU9pnIS+0
+	 bWpfUJlzlwmMXfMP40vErEa+7LPpCrfxRGLwjSbgX3Q1HN9JgvybFPn+eNdDIK0JGLQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CllmSODg;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 89A451F000DC;
-	Tue, 29 Dec 2026 12:53:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798548826;
-	bh=ga+t/rZzcWboE7HvLTKdtdLCyPn93Zl5E0eHkv2OTHE=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=drTjZgPT1UJeThSx9oIYDzf9/f9BSQ8AIjtlBIyO7gimMjbv14Cj8TgFAnCuVt8/Z
-	 YTYPLKOOcCaxZ9Pvds3p9XChZYm3x+Rx5oi5MJnfPpBr7Ee3rjUpqI3ELEBKcHPRcD
-	 xmj/6T9T1Vh4VlQvQ9NWcEw9AXR7b14B8wZntb4YegdruSHLXaVCBV8AzYa//SFPUg
-	 CGvw4gN9tBi1u9yBRzHUL0Tf7FEScHwuSPAnqxmgemGZY1yGtPewO4EzKEjF95eHQY
-	 WjZQDx8JJwS+BVzr6VABQtASMH4fvTs6gbt25Y9/oNlSOkp9Uyex++EPGpoyVTRykL
-	 8AmWjHfcBAcWg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 137E25865C;
-	Tue, 29 Dec 2026 12:53:45 +0000 (UTC)
-From: Shahak Morag via B4 Relay <devnull+smorag.akamai.com@kernel.org>
-Date: Tue, 29 Dec 2026 14:53:45 +0200
-Subject: [PATCH] fs/ntfs3: validate dirty page entry size in log replay
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 760FB606A335
+	for <ntfs3@lists.linux.dev>; Tue, 29 Dec 2026 18:56:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 760FB606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CllmSODg
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bdb7bf1054so42790365e9.1
+        for <ntfs3@lists.linux.dev>; Tue, 29 Dec 2026 10:56:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798570608; x=1799175408; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=H9f1uBLzfAnSvXP0AyYsG/W4rSZvennFQqLpoOgsPsg=;
+        b=CllmSODg2OH+pzkrxfSoZIwLj6xx7k/ywMF6o5uKuZwCx8f2PhK6IhWhzZN4T0BsYu
+         hgu+w/QQP7oh3XI0N5AsLrJvrRyrMUtXFxmK29imhUBB3PT0bdcbG3GhCZra3l0LFAeh
+         2WmyaSoEQLo1l96kuMSDI4aIgZos7AdIE9FW85XYlh/ogh+5f/FIgotepBawy1wX9pka
+         Qp/gq82WWhbozPgLeaeW3WacZ3y6B+rYSaKJ9R41bZU07NPkvwQMe78g7/ojjEjyXp++
+         67XI+d4rWVQtdYAxUJM8CX/zFdp0ALZ1mBwHPVKxLIDAXhKuhYDy38ED2a2A08aj1/If
+         AjOQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798570608; x=1799175408;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=H9f1uBLzfAnSvXP0AyYsG/W4rSZvennFQqLpoOgsPsg=;
+        b=O+pNQLLGblAD0dXahgdZJVzODFyVgrsrnVVwpMYv2eVxohhomD4FFZtQTOaoH4cepl
+         JfUni6gEt9zjQRxtMoMIQyAOJDsdPlXi6OKnXVy2KJAUXtGDQdvhbqv7iZXFVijMrpVS
+         Q10uuezSUx2K5NhnbqPwLk/+203/WqvIw2RiPLXlIeM/TJbSeOghS2wMe1uCW5PEXZ0W
+         m4oJMUob88btnI7UesipecK6IiJ3RCuVvuGvVbFW9IhtwR4RYFtA0+FouHzxjVFGHRqF
+         kllTuuZmQcliAitthgGng2oyorYxTyMbkOssL6RiyTPQXnIwc0xekZdjFgxuZkowKYdP
+         5rlQ==
+X-Forwarded-Encrypted: i=1; AL+hErHTbS26LV5P6ibwb2PnxdPjqQqWb72qFWu23jKLt4g9sn7+FPeooFAwoGUJu3ENoY9SkjadPA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFJCmqSnZZ9m9ZT0Y6yk9lr78Tb5ro6TkELk9oJYWjjenUtZnGQ
+	puR9djh10FXBIcn7b5Lk77++hAI7JLClsDNiURB7V9XPG183yRxIozcW
+X-Gm-Gg: AZFdTZfw7rxFw7UCUVdcx9QcF0CnyUVfYJDWZuAAN5ZXwB3eBr650uloIta2VHhLhqc
+	58A6dmKuKAJkTc6ddQmmUpKpaGcq1Snhr4ALLGxgW72h8sIDwmXL8BjjjxdNVxaZKH9KoNzaKq+
+	1S/anzx49gr+Li7onug4iIxloH9EMvYYCfqXDKK6oJzmpxAx7B4ovE4XHkIAGHHgAkTB9ZUrjYe
+	NwqZ8KDWA97YHvk7nfo1Z6Tr81lq36N7ohPWPxtU8TD1hR4NZw8iXa9yytL++fkEHSRWkjiCacN
+	kwuo3WOGgWRb6I88Sb01T7nbBzGgmH7ZG8//lP7NT6qtf+IJuQcUkURR85tXrEp6Jg1UMLsGjfv
+	kfu1Gn6MD6mxWxxbewLHOd95GB0nFUZk07Ar6RjBHPPHTZEHsyBlycE9tSVVbf63UGONtsv1r1O
+	jScojLH0gCMY63J4ZfCSYXf32ukD1/jpjVtrvRgXbVmNrbf+x4aqvCg222lercwtw1m8B49tZsL
+	B33Qi1rKO3O4bSJtkNA71mXiZhdYeABi/w/BkAGDQwZcYnCRHQfiV98hNtA91j1tqEdnPqfMLxV
+	3g5ATlNuESNnl26s6IJg+rVWoKXts3pLpnVfiIbOJtkThO1/vqm+Ba6idbrQMg9MzLoqMhmOWOG
+	35rFUij2v+2wBq6SQOR79tqkKUl9M2FxK8Q==
+X-Received: by 2002:a05:600d:81af:b0:4bc:1a45:73ed with SMTP id 5b1f17b1804b1-4bdcf8c0e83mr350592195e9.35.1798570607680;
+        Tue, 29 Dec 2026 10:56:47 -0800 (PST)
+Received: from localhost.localdomain ([88.239.134.139])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f6307sm860971655e9.13.2026.12.29.10.56.46
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 29 Dec 2026 10:56:47 -0800 (PST)
+From: =?UTF-8?q?Ey=C3=BCp=20Can=20Akman?= <eyupcanakman@gmail.com>
+To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Cc: Showta Ishizaki <zakinko@snowrabbit.org>,
+	sulamufor <sulamufor@proton.me>,
+	ntfs3@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/5] fs/ntfs3: fix nocase and 8.3 name lookup, delete and rename
+Date: Tue, 29 Dec 2026 21:56:38 +0300
+Message-ID: <20261229185643.78326-1-eyupcanakman@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -82,111 +98,65 @@ List-Unsubscribe: <mailto:ntfs3+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ntfs3+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-p-15-v1-1-50729319c3f4@akamai.com>
-X-B4-Tracking: v=1; b=H4sIAFitM2sC/yXMQQ5AMBCF4avIrDXpjBRxFbFAB2OBtIikcXfF8
- kv+9wJ4dsIeqiSA41O8rEsEpgn0U7uMrMRGA2nKkahUm0KjtMkICzbWEkJMN8eDXN9N3fz2Rzd
- zv79buO8HroaAIWgAAAA=
-X-Change-ID: 20261228-p-15-053217e5dd21
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: ntfs3@lists.linux.dev, linux-kernel@vger.kernel.org, 
- Arad Cohen <arcohen@akamai.com>, stable@vger.kernel.org, 
- Shahak Morag <smorag@akamai.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798548824; l=2768;
- i=smorag@akamai.com; s=20261228; h=from:subject:message-id;
- bh=OxbUbtffJ7PEAfbdnWUUdK5c/p6Xgto61yDC8E4qfrE=;
- b=UmWo7O3UEmEF25Gf1kdt6AfvunJxCDSnLk45g4vnwNqweN1RIuxE4A2qw8alys61AWl6G+A2O
- rNFLAjOyFkjCb+wqoXb+DCKa0n0ydyttG0mQ099TIz25rPVp4jHEHrJ
-X-Developer-Key: i=smorag@akamai.com; a=ed25519;
- pk=q1prGq9QL1BKPmff6tqQEAiGPqJMbq6axbIXMryVotQ=
-X-Endpoint-Received: by B4 Relay for smorag@akamai.com/20261228 with
- auth_id=2027
-X-Original-From: Shahak Morag <smorag@akamai.com>
-Reply-To: smorag@akamai.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Shahak Morag <smorag@akamai.com>
+With the nocase option, ntfs3 cannot open a file under another case until
+the inode is cached, which was reported in September [1]. While testing a
+fix I found that deleting and renaming have the same problem, and that a
+directory with both Foo.TXT and foo.txt can lose a file or be left with a
+broken entry. Patch 1 fixes that last case and has to come first.
 
-check_dp_table() accepts a dirty page table whose entry size is smaller
-than sizeof(struct DIR_PAGE_ENTRY). log_replay() then computes a wrapped
-lcns_follow and writes the entry header and page_lcns[] past the end of
-the table when a crafted image is mounted.
+Patches 4 and 5 fix older bugs with 8.3 names, with or without nocase.
+Files cannot be opened by their 8.3 name until the inode is cached, and
+removing a name can take a hard link in another directory for its pair.
 
-alloc_rsttbl_from_idx() also follows the on-disk free list without
-checking for its end, so it can walk off the table.
+The series also applies on top of "fs/ntfs3: fix the names, file handles
+and permissions of streams" v2 from Showta Ishizaki [2], and my tests pass
+there too.
 
-Require the dirty page entry size to cover a DIR_PAGE_ENTRY, and stop
-alloc_rsttbl_from_idx() at the end of the free list.
+I tested on mainline ec4bfec84a86 in an arm64 VM with KASAN and lockdep.
+The scripts remount the volume after removing and renaming, and check
+names, link counts and contents. Apart from the first two cases below, no
+file was lost and the volume stayed clean. x86 and xfstests were not run.
 
-Found with an AI-assisted code review.
+Not fixed here:
 
-Fixes: b46acd6a6a62 ("fs/ntfs3: Add NTFS journal")
-Cc: stable@vger.kernel.org
-Co-developed-by: Arad Cohen <arcohen@akamai.com>
-Signed-off-by: Arad Cohen <arcohen@akamai.com>
-Signed-off-by: Shahak Morag <smorag@akamai.com>
----
-Retested on linux-next 20261221 (x86_64, KASAN, QEMU/KVM): the bug
-reproduces without this patch and does not with it.
----
- fs/ntfs3/fslog.c | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+- The dentry cache treats Foo.TXT and foo.txt as one name on nocase. After
+  "stat Foo.TXT", "rm foo.txt" still removes Foo.TXT.
+- After "rm" of a long name, a cached 8.3 name still leads to the deleted
+  file, and what is written to it is lost. I have a patch for this, but it
+  conflicts with [2], so I will send it after that series.
+- After "rm foo.txt" next to an existing Foo.TXT, foo.txt can be created
+  again. It failed with EEXIST before patch 1.
+- If "rm" of a file with an 8.3 name fails halfway, for example on a
+  damaged index, the name can come back with the POSIX type and in the
+  case that was typed. The wrong type is older, the wrong case is new with
+  patches 3 and 4. Patch 4 of [2] fixes both, so I left it out here.
 
-diff --git a/fs/ntfs3/fslog.c b/fs/ntfs3/fslog.c
-index da5c4523dce8..8a87ba892158 100644
---- a/fs/ntfs3/fslog.c
-+++ b/fs/ntfs3/fslog.c
-@@ -916,6 +916,16 @@ static bool check_dp_table(const struct RESTART_TABLE *dptbl)
- 	u32 rsize = le16_to_cpu(dptbl->size);
- 	struct DIR_PAGE_ENTRY *dp = NULL;
- 
-+	/*
-+	 * log_replay() creates new entries in this table and fills the
-+	 * fixed DIR_PAGE_ENTRY header, deriving lcns_follow from
-+	 * (rsize - sizeof(struct DIR_PAGE_ENTRY)) / sizeof(u64).  A smaller
-+	 * entry size makes that wrap and the header overrun the entry,
-+	 * even when no entry is allocated yet.
-+	 */
-+	if (rsize < sizeof(struct DIR_PAGE_ENTRY))
-+		return false;
-+
- 	while ((dp = enum_rstbl((struct RESTART_TABLE *)dptbl, dp))) {
- 		if (struct_size(dp, page_lcns, le32_to_cpu(dp->lcns_follow)) >
- 		    rsize)
-@@ -1094,6 +1104,9 @@ static inline void *alloc_rsttbl_from_idx(struct RESTART_TABLE **tbl, u32 vbo)
- 	 * interested and the previous entry.
- 	 */
- 	off = le32_to_cpu(rt->first_free);
-+	if (!off)
-+		return NULL;
-+
- 	e = Add2Ptr(rt, off);
- 
- 	if (off == vbo) {
-@@ -1115,6 +1128,15 @@ static inline void *alloc_rsttbl_from_idx(struct RESTART_TABLE **tbl, u32 vbo)
- 
- 		/* Lookup up the next entry the list. */
- 		off = le32_to_cpu(*last_e);
-+
-+		/*
-+		 * The on-disk table may hold free entries that are not on
-+		 * the free list.  Do not walk past the end of the list or
-+		 * outside of the table.
-+		 */
-+		if (!off || off > bytes_per_rt(rt) - esize)
-+			return NULL;
-+
- 		e = Add2Ptr(rt, off);
- 
- 		/* If this is our match we are done. */
+AI assistance: Claude Code (Claude Opus 5.6) wrote the patches, the tests
+and this text. I reviewed them.
 
----
-base-commit: 1d02cfd3728388f8a2faf25e251e4bb7ac664898
-change-id: 20261228-p-15-053217e5dd21
+[1] https://lore.kernel.org/r/b-QfpgeIM7Dlb6u4_o6qJhNO7ulaAq_u3NdHYuIPiRICddaT6UipUPJOH7p1W9o4OQStfgJzX2sn3uQYdkygel1cEM5QlXo4TnCdSbsEgsc=@proton.me
+[2] https://lore.kernel.org/r/20261229-ntfs3-stream-names-v2-0@snowrabbit.org
 
-Best regards,
---  
-Shahak Morag <smorag@akamai.com>
+Eyüp Can Akman (5):
+  fs/ntfs3: prefer the exact name on a nocase mount
+  fs/ntfs3: honour nocase when reading an inode by name
+  fs/ntfs3: honour nocase when removing a name
+  fs/ntfs3: find uncached files by their 8.3 name
+  fs/ntfs3: look for the paired name in the same directory
 
+ fs/ntfs3/dir.c     |  6 +++++-
+ fs/ntfs3/frecord.c | 24 +++++++++++++++++++-----
+ fs/ntfs3/index.c   |  6 +++---
+ fs/ntfs3/inode.c   | 11 +++++++----
+ fs/ntfs3/ntfs_fs.h |  6 ++++++
+ fs/ntfs3/super.c   |  2 +-
+ 6 files changed, 41 insertions(+), 14 deletions(-)
+
+
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+-- 
+2.47.3
 
