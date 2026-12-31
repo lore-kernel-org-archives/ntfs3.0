@@ -1,82 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798677734;
-	b=RDZ/fHeBiKTXmOm/tbxJCS7/CgGi2IiOpj3xpNs7HHZAiCBZ6nrxf5DWm90xP6810pMF
-	 LxuXC6NCTXi4s3LRh00omwBogsJ0T3AodSrVqmoIhonA/UYkr0iaiZDWTO11hRWViLQf7
-	 uLcdxp7Xh27P/RQWD5mlnHZOUXA5IP8jPpqXaybKBXexvyy14A7eHs3jkiA4XxMVGsilN
-	 9L9K98tlvOxwkj4KG/MU53NUIJSr4/XO3wFiVPQZ6j/LKlWdWgAQRTHMgBCy1H/pHbjJ0
-	 Xmm8TztFnDafzIZ+2Im4ww3gd5zDUvwgzN8dzBsNwkbxNj6RxclbIuAfaYMh7UMRAig==
+	b=ZqaoiUSdItrAQAZlY31/HIb3B0IsMN4yfVo9ztOmsVIK7qStxFkzYpfpYt9TRa5E3utq
+	 RGMp3Z7DW2wDJQee3aJcx3Ek1rKJ7YYd1mmbLjtbe6yErJiukR2li1u6O3d9NDDfZ0hF5
+	 NTqajD2ffiJ90oM3dlB48r+NluFbynpX36ZelPpJzou2/2XhoQTqzyChZeFKkg/zn3WK4
+	 LTNTPDQKifYqvaHFr/73FoiFZ9j4LgyMGjCNDQE55hhqF4amWUkj4ZybyekStfg4uGxZV
+	 3GjEzG/6Xyn8jH094tIoSZAcq7adQhg0UPXJr0CE/3LFw9bwEkiA/FphV77hCqV2/Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798677734;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=2DBN1N1foo5F7X+4DR10/FpKZOu9k6oRn/amglqjHbc=;
-	b=4Xkupr/Mi34y2Ul9LxCHsStcfK6fpsU8M2A/YdXme9DcnzGw/MyBTLly5T54/QMEPV6M
-	 8+bCuTpyp26K+TNWnpv33Kmiz2ot3to+1cOWmCcsWaEh41vKM7eHKX1kkVbAnOpBc6nla
-	 W5DvAN0f0xXKrL16qzb9UpipLPF4yVMbFyQWmP+GezPvqtw8fQg7xXsfgB6ugJECKgRUi
-	 TgeeJaU8fJTBaUxTQJ+bEHuSv4EkH1teC7Vg7CsiaTD2l0kcRKpbsuaRdRops9zL7Uvkp
-	 sfBjIHTitB1n/ndYjNMF2tKgT+aozG0dxC1c3Qh9MM54chjvLqVXoW/hjTrJlp/DQFw==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=36HEpgT2JLeauoCK+iulTMQh8hQE4t5bRBQK3f3mYYk=;
+	b=ekMcB2qtRIo3W3chGbwW7IxXjkMYvXlpPI6h3MVtndQInmEMUe5G5ztzhfN4vX7hJ42C
+	 jhae0c/sFqcFdA7GqQOi+9GEvUUqCWBn87niWWT/KMtMaAgk9mVCmk7AIJE3yYsHee9Dm
+	 Y1jdnG9HS6+xcEarSyMRAo+nsraM1CNcmti2rSl2cCPNDuGmg04hfIqQ5pU7UO5cDY1hI
+	 ECxHdxO+nuEhPEiMau0NXESHcxejOeyp89Kxh7i2KxiPGcdLuYuVvr5x30nlU80jHgemr
+	 2/9qZ4NE28diuyirkYOjTgfX3IR1Oc58Hy1cRb1cgw/xJb1OqZ6kM8miOyxxbdgAQvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r4Bh0btk;
-	arc=none smtp.remote-ip=209.85.219.53
-Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N+7s3+5z;
+	arc=none smtp.remote-ip=209.85.160.182
+Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD29C606A31F
-	for <ntfs3@lists.linux.dev>; Thu, 31 Dec 2026 00:42:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD29C606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54AA3606A683
+	for <ntfs3@lists.linux.dev>; Thu, 31 Dec 2026 00:42:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54AA3606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r4Bh0btk
-Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-926505c05cbso62281056d6.3
-        for <ntfs3@lists.linux.dev>; Wed, 30 Dec 2026 16:42:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N+7s3+5z
+Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-560910df2e6so68907831cf.2
+        for <ntfs3@lists.linux.dev>; Wed, 30 Dec 2026 16:42:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798677733; x=1799282533; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2DBN1N1foo5F7X+4DR10/FpKZOu9k6oRn/amglqjHbc=;
-        b=r4Bh0btkjTGpyW4bgdEMBO+j6AtHOO+aIXsBHk/aiFgnaoTOq2RFAnlogiLhNjJvCJ
-         xyUVGUU0wcHzf+8H+7eqMdcLkjHbdC0Z2OcXPyaHlbvE170dPGcoRc9WIOhNkWopH02s
-         4CyMJwNEbKfyC+IwHe7GEDvfp+3y1iewZDJz8xGlSs29znqjEHQBsQEAQ/HvD7nAMGcz
-         FHEcGll/N86D+lP7LAzV/BWJnDB3mHA/Co5EO6kURysT5nMmPwz7bRpuIQuPq4m7TVWg
-         fL0bK+ehf2gg6xOoTZ1B96BI7++mxyMJ4wEU6bx1fir5zf2r/yyjjJz/SrgzIKBN67Bk
-         P/Bw==
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=36HEpgT2JLeauoCK+iulTMQh8hQE4t5bRBQK3f3mYYk=;
+        b=N+7s3+5zFjo2WwuO6FtO37pIesEPggVVKkgNxMs4ZVcD6ArG/5qpmvZOxNwTkZF2t7
+         RlL4YKAQtUl47yXUGeVJJF7bqLRXs/cCT+Dod4GiZNk5PbNb6mgq1OEodcF9SKMtkF9L
+         vfrNl6PWIUpVJb69Rdq0J7ZNJR+dgyU+fGojMpApyzOw8HCGt0bz76hn53IjgpNWdGJz
+         ZNzSzNDLyad0i21NHeO5LhIxXvPQIH8zlGE+yh1neLtVaEafArD+e5nj+b2OrdB/IKV1
+         RJxEHDbmMgd3V8qSPE/pH6VpRYztAmKVP6Hq5Tgk+rZjNvz10RfDJ2LF8qwR7HbIgl87
+         gjJA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798677733; x=1799282533;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2DBN1N1foo5F7X+4DR10/FpKZOu9k6oRn/amglqjHbc=;
-        b=D/poZ3RHIsqFRyJF+JeHevJ3dqrp4hj+yv7JNMEmZ5k9/+qLx2kC+pV+P7ij5Jxv96
-         x+jCiJh+/OMuhe9LZ/ErlrJQ7QvroF4ktwiHHM504w/iJsKOMecew1B22JwWckDLtWXm
-         eN91FlMHDEYhdvk+8qFRSrPlltc+HBRDSAC85h1ejDAunCC/m3j/16swgMEWNqkK6C47
-         NMdMRwCWa0dPcjl/JTGRKeJILZijysZyrWgHh0+nLLBGN5GUnZu0GsAP62EFZ4ZEA/1y
-         A9YSj5CLiALcIPLMQkl9mWqvDLusXR/WGvjlhfE+JiIzlsK+ZEr/sf+4yWn4bvNeyapR
-         e/hw==
-X-Gm-Message-State: AB4q+uGeIP0GOZYIHfeQ1e+b6DtneixPZssTir7gPHaP6q/b64DA23D0
-	kqRwQFpc0TOyJNMYbx6OxpK7YXGY3VXlsocB128JYC2mreDjFZDAK50L
-X-Gm-Gg: AZFdTZexDO6kYojwQ1K3x2Q2c89HIgmte6FHjdLhswkjvOrZkoQTqKPpQH398R/bI4D
-	JmAHdxxgSNcYv3+ISvoLh50TN3s5+4uAy36uLLpKYWomvKOisP7+c5b0xmg6Rf+TQvqbMqbgvCd
-	59+OY73mgl3ISOTnsOidloqezgBTLhD2RrLFwdEgCLgGtBIzcDd/NaukqC0stqYFPzaNyeRYChn
-	D6A4PsQ19QuAYlN0DgSNuJYSmcd9o5syoiRLwmCS5zCt0iU6G2ApGk9A/+OK8sz3ffh8KiLy9UJ
-	uSIIcK2YRRhW1ad2X1pB2/uy4hxyT3YbjKSfRJNpj8J+wYO9qrEqAdMl/8kmZtqwnDVRMiIvdVP
-	N3ByQTuaT3NeGDJMILe36aqTnezWRk57uL72Ncldqb+zeVOxtEKJm8ONBdADYAPFPjdopzIno5I
-	Ckl0XsTZQv8LDEvDoNCEONc2ctI8hK4H1wA9bh/SXxM60bZMDUHote2CcEUXo7ZDGJAtbTnWmLx
-	nUvOmCTLqwlltXJcz7H09U5pnVW9uMVJtRmVmtQV5I0Muh1Q5+hXHPrJMAelvwypsvx09o/Mo/s
-	/LBUutQNHYCsYF5JvdfVAeffordLcU7hkN12WPRwIZsLCYAPXsbO+i9o55TjXbLxafF2CV22DVI
-	inisFqfCq8AX8mfDoYIkGNAaWL9hibc5Zf0MZDzlKSxBYyDVAMNtp2y6YnivT1To/46K7Djt05o
-	UiEzYaGng1fOTPDqlddNmhjk55R2V4zWo=
-X-Received: by 2002:a05:6214:4585:b0:924:8d59:29e2 with SMTP id 6a1803df08f44-9249fdaca70mr406138976d6.35.1798677732697;
-        Wed, 30 Dec 2026 16:42:12 -0800 (PST)
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=36HEpgT2JLeauoCK+iulTMQh8hQE4t5bRBQK3f3mYYk=;
+        b=Zs63W4KLGrrwdu00XCnOqa/Rww8OGZoDbHs8MbC9P2ZcciAx4Ja6xL6nECnp+FeaFL
+         C/b5+r2lgYjJc0OCFv7+iYi4hQZ/bnQct6qa4Oevi8CNcQxImve46kjN8YkzNFykW4rf
+         wOjDDpEyat50AHPDQw1MoX6MzEYMiZGpp7Fq9ZyQ/M69BNn+E0IV1Gzl7G6hU4clC0xh
+         1MLku/fPAC4HhGucc/qMWVYZmhUppo1+baPP+BLJUK61dIfeLP1X43GOBe+19K10hwY4
+         p8NNFwr3QpEE4UEYbslgvgETgRfxduIBbuJlmm/E638vU0GNAGOuxlMyMgmQHfWFx5gT
+         fkuQ==
+X-Gm-Message-State: AB4q+uFwmYaFKzfk5tZBpi2KomlD6NMAcJjGJ30lkXfPLXcM2No5acaL
+	Z0IZTt05Nu2DT1AJM213fOsZfxebMsGXh6R1wUbGondasouneorFWHUG
+X-Gm-Gg: AZFdTZeY9LQtja6HywOLOcBB3bw/EAxjE5ZYnJMSG+3ET9LgOWtClTpet6NeStgRhCQ
+	s+i38PHgghD9ZEMtAMqNdIyqvptLOM5FhaEy9POTEPH59RzEoQ2qinMQy4R7G8fl0+X80pcgeBj
+	SFFcFTQxforxM4ArSXEr+Vs/IvCMxg2UL9xL9+x3m9mHl8IJJuoMS3cDVPBZe/3NSbwGWkAS2a5
+	xme0etS+CSFShm6JRQeEJq8P2GrQslWmdyYddJ1GyAn852DYi76LANHEjKoGogLWAU+AA5Vzqky
+	zS/tzzJGsBHLTczy9thdZVxSv/hL1G9qdHij2kcMSzf/MxwiT5JV1DQyXjZy6baQYIOH6pMid60
+	ihuXlBHBc6h5spHhhHX3nz/wRUMlMJDNUPZqz1TNoTZR6O4N7KnWIYAjQZbZqRqjnLScHcX2fG1
+	AbYjXsRnO2DP0Dsz8WEbzIpEddxSJwB3sNChwyNtn3q9pszePlN2i+vrKkkt5AfIXavWI7fT2VM
+	gvjqYyQVz/DxanemlAAqpUI1Iba5fac0ca/DdBvGIXH02In7Xxh5B3yHuNReblp58VxhkKOHY6l
+	mr/vUGaL1w3ZO6wNhz1cbD/kl5D0ovMSIhVEWsk4pJD4C+NP9THFqEYP+dGXIxrw09WDq5ShVEA
+	AbeqAYqSno24Qi5F6D0Kf9DIO9UJii0kQsJ1KE6saZhxbVurWlddOPlq4gm+7lP/QxVNvw6ClBq
+	vT9xzXNPmlMQ==
+X-Received: by 2002:a05:622a:314:b0:560:a273:adc3 with SMTP id d75a77b69052e-560a273aee9mr419264181cf.33.1798677733330;
+        Wed, 30 Dec 2026 16:42:13 -0800 (PST)
 Received: from battlestation (pool-100-38-106-31.nycmny.fios.verizon.net. [100.38.106.31])
         by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92493a954bdsm250241706d6.23.2026.12.30.16.42.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 16:42:12 -0800 (PST)
+        Wed, 30 Dec 2026 16:42:13 -0800 (PST)
 From: Richard Varone <rich.varone271@gmail.com>
 To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Cc: ntfs3@lists.linux.dev,
@@ -86,10 +88,12 @@ Cc: ntfs3@lists.linux.dev,
 	Kamil Chojnowski <contact@diath.net>,
 	Henry Martin <bsdhenrymartin@gmail.com>,
 	Haru Yang <haru@ten.jp>
-Subject: [PATCH v2 0/4] fs/ntfs3: fix small writes, attribute list order and fsync()
-Date: Wed, 30 Dec 2026 19:42:05 -0500
-Message-ID: <20261231004209.2537616-1-rich.varone271@gmail.com>
+Subject: [PATCH v2 1/4] fs/ntfs3: take ni_lock to store a small write in the MFT record
+Date: Wed, 30 Dec 2026 19:42:06 -0500
+Message-ID: <20261231004209.2537616-2-rich.varone271@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261231004209.2537616-1-rich.varone271@gmail.com>
+References: <20261231004209.2537616-1-rich.varone271@gmail.com>
 X-Mailing-List: ntfs3@lists.linux.dev
 List-Id: <ntfs3.lists.linux.dev>
 List-Post: <mailto:ntfs3@lists.linux.dev>
@@ -101,79 +105,93 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Please apply these four patches to ntfs3 master (1d02cfd37283), in this
-order. No other patch is needed first. They fix:
-1. A small write is copied into the MFT record without ni_lock. Beside a
-   rename it can land outside the record. I sent this patch alone before.
-2. With a very fragmented named stream, adding or using another stream can
-   damage the list of its parts, or make the file and the next mount fail.
-3. fsync() returns 0 without writing when another task holds ni_lock.
-4. fsync() reads the parents of a file without ni_lock. Beside a rename
-   this can end in EINVAL and a dirty volume.
-1, 3 and 4 concern ordinary files. 2 was seen with named streams, which
-programs can open only since 7.3, and on master only with -o ads.
+The contents of a small file or named stream are stored in the MFT
+record. ntfs_iomap_end() looks up the attribute there and copies the new
+bytes into it without ni_lock. If another task that holds the lock changes
+the record meanwhile, the attribute can move and the copy uses a stale
+position. The bytes can then land in another part of the record or outside
+its buffer. A damaged record makes later calls on the file fail with EINVAL
+or ENOENT. KASAN reports slab-out-of-bounds and use-after-free writes in
+this copy, which is inlined in ntfs_iomap_next():
 
-Changes since version 1 [1], none in the code: 1 is added, because fsync()
-can still miss a small write without it. 2 joins the old patches 1 and 2,
-because each alone does harm. The old patch 5 is left out: Showta Ishizaki
-found that it can show data of a deleted file after a crash. A corrected
-one is not ready, so changes of a stream can still be lost, even after
-fsync(), as before. Thanks to Showta for testing version 1 and for
-offering to test this one.
+  BUG: KASAN: slab-out-of-bounds in ntfs_iomap_next+0x8b2/0xd30 [ntfs3]
+  Call Trace:
+   __asan_memcpy
+   ntfs_iomap_next [ntfs3]
+   iomap_iter
+   iomap_file_buffered_write
+   ntfs_file_write_iter [ntfs3]
+   vfs_write
 
-Kamil Chojnowski's patch [2] was posted first and fixes what 4 fixes. Take
-only one; Kamil's also applies after 1 to 3. From reading the code, 4 also
-covers a directory that is removed just then. Haru Yang's patch [3] fixes
-another fault and is needed too. This series applies unchanged after it;
-the reverse needs a 3-way merge. Shawn Shao's patch and Piyus Kedia's four
-from version 1's letter are still wanted. The other faults listed in that
-letter are not fixed.
+mi_write() also clears the dirty flag of the record after it has written
+the record. If the copy happens in between, the new bytes stay in memory
+until the record changes again.
 
-Tested in an x86-64 VM, -o ads, KASAN, lockdep; master -> all four patches:
-1. KASAN reports in 3 of 12 runs -> 0. Errors of rename() or fsync() beside
-   100-byte stream writes in 30 s: 167 in 362742 renames -> 0 in 190862.
-2. 26 checks fail -> pass. 31 others fail with all four, because changes of
-   a stream are lost: 29 of them fail on master too, 2 cannot run there.
-3. fsync() and fdatasync() of a file, beside writes and fsync() of its
-   stream, returned too early: 197 of 273429 calls -> 0 of 253528. For the
-   stream itself they still do in almost every call, as before.
-4. As 1, but 60 s, and 100-byte and 8 KiB writes to the file: 507 in
-   406768 -> 0 in 464861, with 35 % fewer fsync() calls. In 1 there were
-   47 % fewer renames, because on master the KASAN report turns lockdep
-   off, which makes it faster (debug kernels, no speed test).
-Not tested: a real power failure, failed allocations, linux-next, NFS
-export, compressed streams, other architectures (i386 only built).
-In crash tests where only the old patch 5 showed data of a deleted file,
-these four show none. But a crash during writes can still leave old data
-in a file. That is a separate fault, which this series does not address:
-Haru saw it with and without Haru's patches. As 3 writes the MFT record
-more often, it may be more likely (not measured).
+Take the lock for the lookup and the copy, as the code before the
+conversion to iomap did. The callers do not hold it, or they would
+deadlock in ntfs_iomap_begin(), which takes and releases the same lock.
 
-Reproducers are available to the maintainers in private. Claude, an AI
-assistant, found the problems, wrote the patches, the tests and this text,
-and ran the tests.
+Also mark the inode dirty after the copy, as the old code did. iomap marks
+it before it calls ntfs_iomap_end(). If the inode is written in between,
+it is clean afterwards although the record with the new bytes is not
+written. For a named stream the mark does not get the record written:
+ni_write_inode() does nothing for the inode of a stream, and this patch
+does not change that.
 
-[1] https://lore.kernel.org/r/20261223111144.998658-1-rich.varone271@gmail.com
-[2] https://lore.kernel.org/r/20261030-ntfs3-resident-fixes-v1-5-7b6c857d4330@diath.net
-[3] https://lore.kernel.org/r/20261228045304.36608-2-haru@ten.jp
+Tested on ntfs3 master in a virtual machine with KASAN and lockdep. When
+one process renamed a file and another wrote 100 bytes at a time to a
+stream of it, rename() or fsync() ended in an error 167 times in two runs
+before, and never with this series.
 
-Richard Varone (4):
-  fs/ntfs3: take ni_lock to store a small write in the MFT record
-  fs/ntfs3: compare the names of all attribute list entries
-  fs/ntfs3: wait for ni_lock when fsync() writes an inode
-  fs/ntfs3: take ni_lock to read the parents of a file in fsync()
+Claude, an AI assistant, found the problem while it tested another change,
+and wrote the fix, the tests and this message.
 
- fs/ntfs3/attrlist.c | 59 +++++++++++++++++++++-----------------------
- fs/ntfs3/file.c     |  3 ++-
- fs/ntfs3/frecord.c  | 60 +++++++++++++++++++++++++++++++++++++--------
- fs/ntfs3/fsntfs.c   |  2 +-
- fs/ntfs3/inode.c    |  9 ++++++-
- fs/ntfs3/ntfs_fs.h  |  6 +++--
- fs/ntfs3/super.c    |  1 -
- 7 files changed, 93 insertions(+), 47 deletions(-)
+Fixes: 099ef9ab9203 ("fs/ntfs3: implement iomap-based file operations")
+Cc: stable@vger.kernel.org
+Signed-off-by: Richard Varone <rich.varone271@gmail.com>
+---
+Changes in v2:
+- Sent alone before this series, now its first patch:
+  https://lore.kernel.org/r/20261223104047.88902-1-rich.varone271@gmail.com
+- No change in the code. The message says how it was tested.
 
+ fs/ntfs3/inode.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-base-commit: 1d02cfd3728388f8a2faf25e251e4bb7ac664898
+diff --git a/fs/ntfs3/inode.c b/fs/ntfs3/inode.c
+index 3bb3271222c7..11ac94960aff 100644
+--- a/fs/ntfs3/inode.c
++++ b/fs/ntfs3/inode.c
+@@ -1117,16 +1117,19 @@ static int ntfs_iomap_end(struct inode *inode, loff_t pos, loff_t length,
+ 			struct ATTRIB *attr;
+ 			struct mft_inode *mi;
+ 
++			ni_lock(ni);
+ 			attr = ni_find_attr(ni, NULL, NULL, ATTR_DATA,
+ 					    ni->file.ads.name, ni->file.ads.len,
+ 					    NULL, &mi);
+ 			if (!attr || attr->non_res) {
++				ni_unlock(ni);
+ 				err = -EINVAL;
+ 				goto out;
+ 			}
+ 
+ 			data_size = le32_to_cpu(attr->res.data_size);
+ 			if (!(pos < data_size && endbyte <= data_size)) {
++				ni_unlock(ni);
+ 				err = -EINVAL;
+ 				goto out;
+ 			}
+@@ -1136,6 +1139,9 @@ static int ntfs_iomap_end(struct inode *inode, loff_t pos, loff_t length,
+ 			       iomap_inline_data(iomap, pos), written);
+ 			mi->dirty = true;
+ 			ni->i_valid = data_size;
++			ni_unlock(ni);
++			/* iomap did it before the copy, fsync() may have cleared it. */
++			mark_inode_dirty(inode);
+ 		} else if (ni->i_valid < endbyte) {
+ 			ni->i_valid = endbyte;
+ 			mark_inode_dirty(inode);
 -- 
 2.56.1
 
