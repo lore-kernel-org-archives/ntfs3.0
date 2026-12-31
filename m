@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798677736;
-	b=arD1pyslXwgDYR9spNPOe3RbjonG5QW3e31QkKoe8xszVm2S5s3d0Qsf93LPFBoAR7OY
-	 M6IcCpWlcFOaxAe7kzDHGR0JhMVo+OYrngKHMR+V/XvYF21HOu8U3nv2tARBjCKf3Vo6K
-	 t1XHFlqas5U0ajulfVeHx8Mp9dUTVlQKkvwhX++9fHo/l6UAB7yS7oFCgBE7DSJh1/zag
-	 C/09fGjPOnGDiunXe/8PxuJZ4JCPDic1jJBW1xQNck7WdVeKqVt/ffy5HMncfBTFl+tOH
-	 FPsdvTvXOReojq6BpQy/QyomsJFtK7p4z7/Z7pvaJiKT21CcPZ0apzFOpSIaoo4/4Sw==
+	b=qYl7Ld2B0QGB/PjkTQONxqZwxWtnKjky1WwsCMURuohubLh2wdNJPqIdhzT9VYSYrp2y
+	 Hx5q063ePc1zg3z+SQLRLV5mltmyI7v41jqlOA9vLXVY5Ie+fubQMor79uEuOANFPHOtp
+	 GGWwLYGkXiDkJsHsJpbGfnOMYjVFJKOoyOI3yh8jUFuaYnZxHkwAxOnwqFe5NEtu9DvsT
+	 0oXFr/fUVALnBf7QkzDX5bn1Dfa/kMtIfSzPOtEo0MH9DHAshOwtGjBSHo6tiTZEUGvMa
+	 I/S9DUJkINNHS5ypEBsCqqok2HrZDv8ZTO6Am/N2Eu/qDQvQVyZdumdYTjjJZGaQOZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798677736;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Kg4mmvuD7NU9MTU3hhgYzWLcCETYtKRVZ5g9xvpvRhE=;
-	b=D13rfZVet4RN7BpIACd0+KeDx2RW7/rapFj+IN7GPDOciOy9G4wkUAj9a1eHPJJsH0z0
-	 o/CLr7QMhZtdsoK2XZTPr2ErBQbIAt+gs++4DpI4Mdvy1dSQgBWQeHENpFJOn+hN7h8BZ
-	 qYqSXOTDQiZBHKi3ZcXk2r6wztFouwydn+QxqMorPiy5heZEwDEnYtXzn5MlVzbITZelx
-	 F8J+nsOoqIJD/Lj2t0d/VhX7RgslYWP4h05OVettT+c78ItQ3RsNZcRhk27iTmA40WJp1
-	 Veg5WwuU0wVVraX7FkiW9mL5OpwTtoY3ws8B/d4MmBhJQUwlPe+Urc0UxPkhj/Aoq3w==
+	bh=vC38bVYWeBK35Ug1VUbjNziCKnyyDS4bFW1DgGtH6zY=;
+	b=vHX6FCkPlWFOuLLa8YYq+x/Wuk1nrLaoMEsvPChY8Xukjgg2NCkXNVQay2gIn0ptsqpm
+	 1119jS8NSUmeoGsMDNS8DPFRAbBxxqNeR49U4GYvOZGhSvduGnf8r+09BRXXNKBjAtprG
+	 ZNgnNDp2aAj1W8LCAw7aM/QSATpV7HlgFBnud02RC9TOkAruDgdGnqY+2crzuw91oGFaP
+	 hOFR0zE13y50MtfZ6uqJmLXW5+2hhXLEhjP0Hcsukx2ecv1/LPPwusYXUj39wW3M9xze5
+	 0ireGQwM3fME8BrKUHn9OuP9L50H9tdZHEp2ku7eYL58aMEyIZ1BQG6A7bhMPbOIouQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fuMqO+it;
-	arc=none smtp.remote-ip=209.85.219.49
-Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bL8T2f6H;
+	arc=none smtp.remote-ip=209.85.219.45
+Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com [209.85.219.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5B7D606A683
-	for <ntfs3@lists.linux.dev>; Thu, 31 Dec 2026 00:42:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5B7D606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 683B1606A683
+	for <ntfs3@lists.linux.dev>; Thu, 31 Dec 2026 00:42:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 683B1606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fuMqO+it
-Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-9249ee83464so58657006d6.1
-        for <ntfs3@lists.linux.dev>; Wed, 30 Dec 2026 16:42:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bL8T2f6H
+Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-9243e459b1aso95540056d6.1
+        for <ntfs3@lists.linux.dev>; Wed, 30 Dec 2026 16:42:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798677735; x=1799282535; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Kg4mmvuD7NU9MTU3hhgYzWLcCETYtKRVZ5g9xvpvRhE=;
-        b=fuMqO+itJ3i+ScHmCz89pg6df3kJu09BDJFeaXRiOeBl25mZQhxxCD58Fdnwhl71ik
-         fhG4/PJlz8Np/1vfpRhC4oqXRPv+ibDuRMlHy5MrFiCORVGVZpFGincvHny5TmGZACZF
-         CyLADEg4zcWqvGACP3pG1ebhfyU6KkstBSuUg16OBp1U9DNhz5iKZm6tcSejpv5syUUV
-         tD8M4djFNLuC+n+PrODXPfRET1FU37THOO3Qj+unHi7PjZ+NnnokB/dXvazriLzZY3oX
-         NDS7sHuT3EkJdyGcmNyNpJz3ZvEoJBMyWtfgVWElD9X6dCSoz3ttUEAhH3SyEaxI4kzE
-         Jg7A==
+        bh=vC38bVYWeBK35Ug1VUbjNziCKnyyDS4bFW1DgGtH6zY=;
+        b=bL8T2f6HLSP1aPkDX7hGkvqJcmZ4oKnSLMlf0BDcM3F0eyJUdZLfFVkOjvs2dym9ft
+         gRY2xAaXnFdO7s/l3bq+AcKewlaBvhKFP6xzaaskMWXXQPJ9Zez/wcSd6WyNSKmwcZEB
+         34OOr6dS0MT15I5h/4Mteg6hev4a3ZIsYUDDk/dGZi4HESYqJGBx6zR1LlcOuuPd89Sk
+         qa+2zBqbQhruhJ8gkteBRAcP3FrKpnTIM/r5gxIhUVqQWcuNipoNxuNpWcjlPtRZ8YRn
+         TdqS4kY+eSMqkV3ub2S5eVa/GQl7fUHk5tfQ7EsKGyEP7WPXzvB83twNdDSVe+7t80zm
+         cljw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798677735; x=1799282535;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Kg4mmvuD7NU9MTU3hhgYzWLcCETYtKRVZ5g9xvpvRhE=;
-        b=N3IRxRL2W7DOnRsYi3vWeFXuIJIYvG/CDM4ylGlDYm8847WAMh1Gm387ffufo/D7nP
-         toMKBLDo4CWhJCZw9niwrN7wbWzvs5H/AxDzNO/nLuVY1CqNTaiSxGpMWs2+0EblOuJd
-         yzHTJrKlXODZmB8aIQvQmYkUGa5de4UH+alQ26H5pzs8YOnR3SoRHIWKYgH7YpoUZiNT
-         CMvOpyJuIw+E6ieU1z3Sumvg0pkjtvUkcVtihMEzMb3Id3qRL3zY+gEoWwtn1ljK/iA8
-         Oz7xO+nrX/bXcAwMx1Ku5oMljKZheFfC1WscnETZMZDQ8bKEz7CrS+zyOyjWS87x9Kew
-         mNnw==
-X-Gm-Message-State: AB4q+uH+3g7PToSQPFCdRZ3d7x20gxtryeduU3k1h0of18f4fnjWaaNs
-	9+7+f0O0kB+mT8Sk+52SCyJ524i8LZX6pHRUIDn6A7X6Xb4GKQdRr4Ls
-X-Gm-Gg: AZFdTZeXb6SZi6Ra6INW9egUoFVlPn2OYgtLxhwh+E9dMhs6UIP7Us9A+5iRcY4hRk9
-	cZtnkGN1Mu2iZoQj5KM4cxw3B92h2fzpA26svzr+Qr/WFAIQGafFUx3fdt6c4uSkJXgOM2BXVis
-	rBUfahH+TuVtkaXJzsYlnPftiZfZJH9Q5eKxN/rVo9Ndx2dfvSgvhIca/avw5hQWQNNti7U+7k8
-	uT/iMtyVIcPt8ETmj1aXBv3nqddbtCxbDVZTHJQQC89WLKYwdYxivT/bqcs9eQxrzr6X1KwpWOU
-	CYtID/mch1ReMlVbUJ0kbKp6YJKUGOhFn0DPyjtp67B1YnwxD5o1WY2EKA/+Jzqj0ZOn0Ox4Q0L
-	rJNpBtXOpPj+1S+01CusIc2FqeKjT8sq2TrdUARM/Gv+Ui4vpO1pIhOmBFaMgtJJeaPX1CjI+DY
-	ShzaBUYlM7Vjd3xIEqic2ol+T7LAfl4MTaD1TMTrwDvg16Gh+O4p7r92RXTltFE2iuCQgfFE82p
-	MN8SIucM6RjFQbA6JMqn6yQ23LJGtSoP+MBGdSNwUQdheIVw9l+cgInLnHXEHQg75H4Md+ZJCq8
-	tlU6nJ05rd3rOVh/iUCa104WxxQEq5OsYhyfcvevPOy+0mZPdq0R6B3HD7HgMnZjepo1WCFwEvb
-	UDHWnLBTFvDD9V5FtqJOP8oVlTmS90AMqsTSWwqyXzSwP4x1/15LIuWWIVh4w5lq+frBnBcWmVE
-	dgvjN/wnZr2A==
-X-Received: by 2002:a05:6214:19cf:b0:924:4b32:c4d9 with SMTP id 6a1803df08f44-9249fd4606bmr538505436d6.52.1798677734628;
-        Wed, 30 Dec 2026 16:42:14 -0800 (PST)
+        bh=vC38bVYWeBK35Ug1VUbjNziCKnyyDS4bFW1DgGtH6zY=;
+        b=EOPl1L2MbXZiKWeke6SsyB1iRNvtOxhvM2AdeSmO7Y4dPwtPeZgijABO9sJ9bLb32X
+         Fq0lsw5NwwaEHych/WobDNi51k/1OeYjLLTfzRT312zK3lrWDQeHhmsh4SiD8siJliUA
+         V/aAWf4yl9vOyohuPoHuKft1Xa2Sy1U7HAdfnbvYTQ3x7Vyh8aEjh0Fi/17wATI1gn+i
+         1OGdx/B4XeLSIrnXulk/lmqfgFIQqY9uGGO2xA7GGrQQddg7WP7V3ihtK7qwdN26HI2n
+         DLsBif7m/CaaiNmlCF4vR1VPm4iLoDEQf8t08/Ay8ee4xpI3iPwRiclpBc80JOXG4ait
+         113w==
+X-Gm-Message-State: AB4q+uF+Xm+yY/MqLVCGETu903Fgi87KXwTYWb9RB5HbkmwP3kI8CqDA
+	kHsOP8xAr7uKSwiHr2szas/SjLbx760nVd++Sw4tjWCiqJBKZYZxYDZ+
+X-Gm-Gg: AZFdTZfpKProcr8gQqHjwV8LrHrPNHEOVGbg9Z9+J/6JkWW9O5V1i8C4s6u9BKhr2yg
+	XCre05B27wVlr0/k0OxY/wJ8jKZ5zjHV1AHYL2GkE7D3f7dn9gXm1Kp4dbQ8mA4rgAPs2rOo5qW
+	FQ/THDJ8veOj72/Xe4AxaK5sXsSJK3eid/W3H6/wLTi7vHnRwWOH726HyMmGG4PofEvlfdvDlN3
+	iHg/eYBwkfUzqt+WV9IbVs3we0Mt28cyvYe999X5T0GMjoEUku8mTRqmzAMJ5oVxMO/+pA3yQ8i
+	oFzlwJKxP6TkfUGW/V/1HpudG32CSRbeZYrnDfuEZ1kMgBR5xGAsnE7dMP+ITVyknez1grNxvf9
+	qyFiZNqJ+9HilcfQ3TWYazPHHVCJDvfu4R9VMb+wyh3/qLZwts/C1T5EkPBBaQg9IWGl+wNoKgl
+	a/Aj+LQaWxunNIYXF59Y6A+ll/OYqyOHBlH750UZbVY9dv1dTMIBzgEMZtTq9Jr13vslnOwKhkF
+	lbYZipz0+E3t0+Tslly4Ohr0Bnmazgto2wCcjPcTZPXqYB9IB/ttudRuhvJVYa7vRkt8OVbo/BY
+	x1K2yoR6c8Ybgeqw0hGLk8Yv/aJV4JkdDGVPEy9AnunBX2DsmZhNLIWv5ssWHWbnx2IOqGQE8dZ
+	CmjwheTedxmiZNYnRPb3SihCZuX0WJdT85za7BuT//hu8OiL/a96g2VDPBMXOBsc8kpz8JHLHTk
+	umR2e0uGEOfA==
+X-Received: by 2002:a05:6214:3d8d:b0:926:5744:e60e with SMTP id 6a1803df08f44-9265744eefamr321073836d6.27.1798677735405;
+        Wed, 30 Dec 2026 16:42:15 -0800 (PST)
 Received: from battlestation (pool-100-38-106-31.nycmny.fios.verizon.net. [100.38.106.31])
         by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92493a954bdsm250241706d6.23.2026.12.30.16.42.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 16:42:14 -0800 (PST)
+        Wed, 30 Dec 2026 16:42:15 -0800 (PST)
 From: Richard Varone <rich.varone271@gmail.com>
 To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Cc: ntfs3@lists.linux.dev,
@@ -88,9 +88,9 @@ Cc: ntfs3@lists.linux.dev,
 	Kamil Chojnowski <contact@diath.net>,
 	Henry Martin <bsdhenrymartin@gmail.com>,
 	Haru Yang <haru@ten.jp>
-Subject: [PATCH v2 3/4] fs/ntfs3: wait for ni_lock when fsync() writes an inode
-Date: Wed, 30 Dec 2026 19:42:08 -0500
-Message-ID: <20261231004209.2537616-4-rich.varone271@gmail.com>
+Subject: [PATCH v2 4/4] fs/ntfs3: take ni_lock to read the parents of a file in fsync()
+Date: Wed, 30 Dec 2026 19:42:09 -0500
+Message-ID: <20261231004209.2537616-5-rich.varone271@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261231004209.2537616-1-rich.varone271@gmail.com>
 References: <20261231004209.2537616-1-rich.varone271@gmail.com>
@@ -105,191 +105,138 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ni_write_inode() only tries to take ni_lock. When another task holds it,
-the inode is marked dirty again and 0 is returned, so fsync() reports
-success although the MFT record was not written. After a power cut the
-new size, the new cluster map or the contents of a small file can be
-missing. This happens for ordinary files.
+fsync() also writes the directories a file is in. ni_write_parents() reads
+their numbers from the name attributes in the MFT record without ni_lock.
 
-Wait for the lock when the inode is written for data integrity: in fsync(),
-sync, the last iput() at unmount and the metadata commit for NFS. None of
-these holds a ni_lock.
+When another task renames the file at the same time, attributes move while
+they are read. The search then finds a broken attribute and marks the inode
+as bad. Every later write or rename of that file fails with EINVAL, fsync()
+can fail too, and the volume is marked dirty. The number of the parent can
+be wrong as well, and then that directory is not written.
 
-Background writeback does not wait. It skips an inode whose lock is taken,
-and the inode stays dirty. Two other callers do not wait either, because
-they can already hold a ni_lock:
+Look up the directories under the lock. Write them after it is dropped:
+ntfs_rename() locks the directory before the file, so waiting for the
+directory with the lock of the file held could deadlock.
 
-- ntfs_set_state() can be called with the lock of another inode held.
+fsync() can now also fail with ENOMEM, when there is no memory for the list
+of the directories.
 
-- ntfs_rename() always holds the lock of the directory it passes to
-  ntfs_sync_inode(), so with dirsync that call still writes nothing, as
-  before.
+This patch needs the one before it, "fs/ntfs3: wait for ni_lock when
+fsync() writes an inode". fsync() takes the lock more often now, and
+without that patch another fsync() of the same file would skip its write
+more often.
 
-fdatasync() has the same problem, because it calls write_inode_now()
-without sync. The size and the cluster map are needed to read the data
-back, so always pass sync there. ntfs_file_fsync() waits for the block
-device afterwards anyway.
+Kamil Chojnowski posted a patch for the same fault first (link below). It
+opens the directories after the lock is dropped, while this one opens them
+under the lock, because a directory that is removed in between could make
+ntfs_iget5() fail and mark a healthy volume as dirty (from reading the
+code, not from a test).
 
-Check for a bad inode after the lock is taken, because the inode can
-become bad while the task waits. Remove the TODO in super.c: the function
-there waits now and ntfs_sync_inode() does not.
+Tested on ntfs3 master in a virtual machine with KASAN and lockdep. When
+one process renamed a file and another wrote to it and called fsync(),
+rename() or fsync() ended in an error 507 times in two runs before, and
+never with this series.
 
-Tested on ntfs3 master in a virtual machine with KASAN and lockdep. While
-another process wrote to a stream of the same file and synced it, 197 of
-273429 fsync() and fdatasync() calls on the file returned before its data
-was on the disk. With this series it was 0 of 253528.
-
-fsync() gets slower when others use the file at the same time: a busy lock
-made it skip the write before, now it waits and writes. Beside a process
-that renames the file, about 35 % fewer fsync() calls were done in the
-same time. This was measured with debug kernels and is not a proper speed
-test.
-
-As fsync() now writes the MFT record more often, a crash while a file is
-being written might leave old data from the disk in that file more often
-(not measured). Haru Yang reported such old data after a power cut on
-7.3.11 (link below), so it also happens without this patch, which does not
-address it.
+syzbot reported a use-after-free in ntfs_iget5(), called from
+ni_write_parents(), on 7.0-rc5 (link below): the MFT record with the name
+was freed while it was read. From reading the code, the lock prevents that
+too. The report has no reproducer, so this was not tested.
 
 Claude, an AI assistant, found the problem while it tested another change,
 and wrote the fix, the tests and this message.
 
-Fixes: 4342306f0f0d ("fs/ntfs3: Add file operations and implementation")
 Fixes: dcd9d6a47199 ("fs/ntfs3: fsync files by syncing parent inodes")
-Link: https://lore.kernel.org/r/20261228045304.36608-1-haru@ten.jp
+Link: https://lore.kernel.org/r/69cbb62b.050a0220.183828.0029.GAE@google.com
+Link: https://lore.kernel.org/r/20261030-ntfs3-resident-fixes-v1-5-7b6c857d4330@diath.net
 Cc: stable@vger.kernel.org
 Signed-off-by: Richard Varone <rich.varone271@gmail.com>
 ---
 Changes in v2:
-- Was patch 3 of version 1 as well. No change in the code.
-- The message says what fsync() costs now, what a crash might show, that
-  background writeback does not wait either, and that rename() with dirsync
-  writes as little as before.
+- Was patch 4 of version 1 as well. No change in the code.
+- The message names Kamil Chojnowski's patch and the new ENOMEM, and
+  says that this patch needs patch 3.
+- Names a syzbot report that the lock should fix too. Its Reported-by tag
+  is left out, because this was not tested.
 
- fs/ntfs3/file.c    |  3 ++-
- fs/ntfs3/frecord.c | 19 +++++++++++++------
- fs/ntfs3/fsntfs.c  |  2 +-
- fs/ntfs3/inode.c   |  3 ++-
- fs/ntfs3/ntfs_fs.h |  6 ++++--
- fs/ntfs3/super.c   |  1 -
- 6 files changed, 22 insertions(+), 12 deletions(-)
+ fs/ntfs3/frecord.c | 41 +++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 37 insertions(+), 4 deletions(-)
 
-diff --git a/fs/ntfs3/file.c b/fs/ntfs3/file.c
-index 2e37acc6fd6c..2f04229e64a7 100644
---- a/fs/ntfs3/file.c
-+++ b/fs/ntfs3/file.c
-@@ -1566,7 +1566,8 @@ int ntfs_file_fsync(struct file *file, loff_t start, loff_t end, int datasync)
- 	if (ret)
- 		return ret;
- 
--	ret = write_inode_now(inode, !datasync);
-+	/* fdatasync() needs the size and the cluster map on disk as well. */
-+	ret = write_inode_now(inode, 1);
- 
- 	if (!ret) {
- 		ret = ni_write_parents(ntfs_i(inode), !datasync);
 diff --git a/fs/ntfs3/frecord.c b/fs/ntfs3/frecord.c
-index e0a1aa6b6d20..2df2240025c2 100644
+index 2df2240025c2..963aab3e872f 100644
 --- a/fs/ntfs3/frecord.c
 +++ b/fs/ntfs3/frecord.c
-@@ -3142,8 +3142,11 @@ static bool ni_update_parent(struct ntfs_inode *ni, struct NTFS_DUP_INFO *dup,
- 
+@@ -2962,7 +2962,7 @@ loff_t ni_seek_data_or_hole(struct ntfs_inode *ni, loff_t offset, bool data)
  /*
-  * ni_write_inode - Write MFT base record and all subrecords to disk.
-+ *
-+ * With @wait the caller must not hold any ni_lock. Without it the inode stays
-+ * dirty when somebody else holds the lock, and nothing is written.
+  * ni_write_parents
+  *
+- * Helper function for ntfs_file_fsync.
++ * Helper function for ntfs_file_fsync. The caller must not hold any ni_lock.
   */
--int ni_write_inode(struct inode *inode, int sync, const char *hint)
-+int ni_write_inode(struct inode *inode, int sync, bool wait, const char *hint)
+ int ni_write_parents(struct ntfs_inode *ni, int sync)
  {
- 	int err = 0, err2;
- 	struct ntfs_inode *ni = ntfs_i(inode);
-@@ -3160,19 +3163,23 @@ int ni_write_inode(struct inode *inode, int sync, const char *hint)
+@@ -2971,11 +2971,36 @@ int ni_write_parents(struct ntfs_inode *ni, int sync)
+ 	struct ATTR_LIST_ENTRY *le = NULL;
+ 	struct ntfs_sb_info *sbi = ni->mi.sbi;
+ 	struct super_block *sb = sbi->sb;
++	struct inode **dirs = NULL;
++	u32 count = 0, n = 0, i;
+ 
  	if (!is_ni_base(ni))
  		return 0;
  
--	/* Avoid any operation if inode is bad. */
--	if (unlikely(is_bad_ni(ni)))
--		return -EINVAL;
--
- 	if (unlikely(ntfs3_forced_shutdown(sb)))
- 		return -EIO;
- 
--	if (!ni_trylock(ni)) {
-+	if (wait) {
-+		ni_lock(ni);
-+	} else if (!ni_trylock(ni)) {
- 		/* 'ni' is under modification, skip for now. */
- 		mark_inode_dirty_sync(inode);
- 		return 0;
- 	}
- 
-+	/* Avoid any operation if inode is bad, maybe since we waited. */
-+	if (unlikely(is_bad_ni(ni))) {
-+		ni_unlock(ni);
-+		return -EINVAL;
++	/*
++	 * ntfs_rename() changes the names, and locks a directory before the
++	 * file. Get the directories under the lock, write them without it.
++	 */
++	ni_lock(ni);
++
+ 	while ((attr = ni_find_attr(ni, attr, &le, ATTR_NAME, NULL, 0, NULL,
++				    NULL)))
++		count++;
++
++	if (count) {
++		dirs = kmalloc_array(count, sizeof(*dirs), GFP_NOFS);
++		if (!dirs) {
++			ni_unlock(ni);
++			return -ENOMEM;
++		}
 +	}
 +
- 	if (!ni->mi.mrec)
- 		goto out;
++	attr = NULL;
++	le = NULL;
++
++	/* Never store more than the array can hold. */
++	while (n < count &&
++	       (attr = ni_find_attr(ni, attr, &le, ATTR_NAME, NULL, 0, NULL,
+ 				    NULL))) {
+ 		struct inode *dir;
+ 		struct ATTR_FILE_NAME *fname;
+@@ -3002,14 +3027,22 @@ int ni_write_parents(struct ntfs_inode *ni, int sync)
+ 			continue;
+ 		}
  
-diff --git a/fs/ntfs3/fsntfs.c b/fs/ntfs3/fsntfs.c
-index 4eca751f6b36..eb365cc8c3a8 100644
---- a/fs/ntfs3/fsntfs.c
-+++ b/fs/ntfs3/fsntfs.c
-@@ -1071,7 +1071,7 @@ out:
- 	/* verify(!ntfs_update_mftmirr()); */
+-		if (!is_bad_inode(dir)) {
+-			int err2 = write_inode_now(dir, sync);
++		dirs[n++] = dir;
++	}
++
++	ni_unlock(ni);
++
++	for (i = 0; i < n; i++) {
++		if (!is_bad_inode(dirs[i])) {
++			int err2 = write_inode_now(dirs[i], sync);
++
+ 			if (!err)
+ 				err = err2;
+ 		}
+-		iput(dir);
++		iput(dirs[i]);
+ 	}
  
- 	/* write mft record on disk. */
--	err = _ni_write_inode(&ni->vfs_inode, 1);
-+	err = _ni_try_write_inode(&ni->vfs_inode, 1);
- 
++	kfree(dirs);
  	return err;
  }
-diff --git a/fs/ntfs3/inode.c b/fs/ntfs3/inode.c
-index 11ac94960aff..d62b5b211751 100644
---- a/fs/ntfs3/inode.c
-+++ b/fs/ntfs3/inode.c
-@@ -1287,7 +1287,8 @@ int ntfs3_write_inode(struct inode *inode, struct writeback_control *wbc)
  
- int ntfs_sync_inode(struct inode *inode)
- {
--	return _ni_write_inode(inode, 1);
-+	/* ntfs_rename() holds the lock. */
-+	return _ni_try_write_inode(inode, 1);
- }
- 
- /*
-diff --git a/fs/ntfs3/ntfs_fs.h b/fs/ntfs3/ntfs_fs.h
-index be069febe820..ad1f245b4765 100644
---- a/fs/ntfs3/ntfs_fs.h
-+++ b/fs/ntfs3/ntfs_fs.h
-@@ -629,8 +629,10 @@ struct ATTR_FILE_NAME *ni_fname_type(struct ntfs_inode *ni, u8 name_type,
- int ni_new_attr_flags(struct ntfs_inode *ni, enum FILE_ATTRIBUTE new_fa);
- enum REPARSE_SIGN ni_parse_reparse(struct ntfs_inode *ni, struct ATTRIB *attr,
- 				   struct REPARSE_DATA_BUFFER *buffer);
--int ni_write_inode(struct inode *inode, int sync, const char *hint);
--#define _ni_write_inode(i, w) ni_write_inode(i, w, __func__)
-+int ni_write_inode(struct inode *inode, int sync, bool wait, const char *hint);
-+#define _ni_write_inode(i, w) ni_write_inode(i, w, w, __func__)
-+/* For callers that may hold the ni_lock of this or of another inode. */
-+#define _ni_try_write_inode(i, w) ni_write_inode(i, w, false, __func__)
- int ni_read_folio_cmpr(struct ntfs_inode *ni, struct folio *folio);
- int ni_decompress_file(struct ntfs_inode *ni);
- int ni_read_frame(struct ntfs_inode *ni, u64 frame_vbo, struct page **pages,
-diff --git a/fs/ntfs3/super.c b/fs/ntfs3/super.c
-index 506409d12742..7c3353232133 100644
---- a/fs/ntfs3/super.c
-+++ b/fs/ntfs3/super.c
-@@ -956,7 +956,6 @@ static struct dentry *ntfs_fh_to_parent(struct super_block *sb, struct fid *fid,
- 				    ntfs_export_get_inode);
- }
- 
--/* TODO: == ntfs_sync_inode */
- static int ntfs_nfs_commit_metadata(struct inode *inode)
- {
- 	return _ni_write_inode(inode, 1);
 -- 
 2.56.1
 
